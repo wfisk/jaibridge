@@ -7,6 +7,7 @@ le mort et les enchères. Les mains cachées viennent du modèle (modele.py) : d
 
     conseil_plan(d, contrat, decl, entame, encheres)     -> texte ou "" (le déclarant)
     conseil_defense(d, contrat, decl, entame, encheres)  -> texte ou "" (l'entameur, le mort étalé)
+    conseil_troisieme(d, contrat, decl, entame, encheres) -> texte ou "" (le partenaire de l'entameur, au premier pli)
     conseil_encheres(r)                                  -> texte ou "" (les décisions serrées du moteur ; pas dans
                                                            l'analyse standard : ses explications les disent déjà)
 """
@@ -191,6 +192,32 @@ def conseil_defense(d, contrat, decl, entame, encheres):
     else:
         phrases.append("Le mort n'a ni longue ni coupe : rien ne presse, laisser le déclarant ouvrir les couleurs.")
     return " ".join(phrases)
+
+
+def conseil_troisieme(d, contrat, decl, entame, encheres):
+    """Le troisième joueur au premier pli (2026-11-22, un membre : « l'analyse du jeu en défense pourrait être
+    approfondie, à cartes cachées ») : il voit sa main, le mort, l'entame et la carte du mort, rien d'autre. Sa carte
+    est celle que jouent les robots (carte.Partie.carte_defense : les donnes qu'il imagine d'après ce qu'il voit, puis
+    ses habitudes et ses signaux, signaux.py), avec leur raison (carte.justification). Rien quand la carte est forcée,
+    ou que ses cartes se valent sans rien dire au partenaire."""
+    if not entame or contrat == "passe" or not d.get("mains"): return ""
+    import carte
+    mort, troisieme = PART[decl], PART[LHO[decl]]
+    try:
+        p = carte.Partie(d, contrat, decl, encheres)
+        if p.premiere() is None: return ""
+        regle = entame["carte"]
+        if carte.carte_fr(*p.premiere()) != regle: return ""          # une autre entame que celle des règles : pas la même donne
+        m = p.carte_robot(); p.poser(m)                      # le mort : le choix du déclarant
+        if p.au_trait() != troisieme: return ""
+        x = p.carte_robot(); pz = p.pensees[-1]
+    except Exception:
+        return ""
+    if pz.get("force"): return ""
+    pourquoi = carte.justification(pz, decl)
+    if not pz.get("signal") and not pz.get("habitude") and "se valent" in pourquoi: return ""
+    return (f"Au premier pli, le mort fournit {carte.carte_fr(*m)} ; {NOMS[troisieme]}, troisième, joue "
+            f"{carte.carte_fr(*x)}. {pourquoi}")
 
 
 def conseil_encheres(r):

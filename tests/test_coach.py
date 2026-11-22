@@ -64,4 +64,22 @@ jeu.compter_plan(_d22, "3SA", "N", {"joueur": "E", "carte": "♥5"}, None, infos
 _inf2 = {}
 jeu.compter_plan(_d22, "3SA", "N", None, None, infos=_inf2)
 assert _inf["ks"] == _inf2["ks"] + 1 and _inf["k"] >= 9, (_inf, _inf2)
+
+# le troisième au premier pli (2026-11-22) : la donne 4 du 20/11, 4♠ par Ouest, entame ♥D de Nord, le mort a ♥R sec :
+# Sud prend de l'♥A (il ne voit que sa main, le mort et l'entame)
+_d4 = dict(n=4, donneur="O", vul="Tous",
+           mains={"N": "872 DVX96 96 A87", "E": "V95 R532 2 RV952", "S": "A6 A8 DX83 DX643", "O": "RDX43 74 ARV754 -"})
+_seq4 = ["1♠", "passe", "2♠", "passe", "passe", "passe"]
+_e4 = jeu.entame_et_defense(_d4, "2♠", "O", _seq4)["entame"]
+_t = coach.conseil_troisieme(_d4, "2♠", "O", _e4, _seq4)
+assert _t.startswith(f"Au premier pli, le mort fournit ") and "Sud, troisième, joue ♥" in _t, _t
+assert coach.conseil_troisieme(_d4, "2♠", "O", {"joueur": "N", "carte": "♣A"}, _seq4) == ""   # pas l'entame des règles
+assert coach.conseil_troisieme(_d4, "passe", None, None, []) == ""
+
+# la parité : « impaire » finit aussi par « paire » (le texte disait « nombre pair » pour une parité impaire)
+import carte
+assert "nombre impair" in carte.explication_signal("parité impaire", "♠2")
+assert "nombre pair" in carte.explication_signal("parité paire", "♠7") and "impair" not in carte.explication_signal("parité paire", "♠7")
+assert "nombre impair" in carte.explication_signal("défausse parité impaire:♦", "♦2")
+assert "nombre pair" in carte.explication_signal("défausse parité paire:♦", "♦8")
 print("ok")

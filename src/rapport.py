@@ -111,8 +111,9 @@ def encheres_auto(d, marque="IMP"):
     if r["contrat"] != "passe" and d.get("mains"):         # entame, défense et plan de jeu (jeu.py)
         ed = entame_et_defense(d, r["contrat"], r["declarant"], r["encheres"])
         out.update(entame=ed["entame"],
-                   defense=avec_coach("", " ".join(x for x in (ed["pourquoi"], coach.conseil_defense(   # la défense : le coach,
-                       d, r["contrat"], r["declarant"], ed["entame"], r["encheres"])) if x)),           # raison de l'entame d'abord
+                   defense=avec_coach("", " ".join(x for x in (ed["pourquoi"],                      # la défense : le coach,
+                       coach.conseil_troisieme(d, r["contrat"], r["declarant"], ed["entame"], r["encheres"]),   # raison de l'entame
+                       coach.conseil_defense(d, r["contrat"], r["declarant"], ed["entame"], r["encheres"])) if x)),   # d'abord, puis le 1er pli
                    plan=avec_coach("", coach.redaction_plan(d, r["contrat"], r["declarant"], ed["entame"], r["encheres"])),   # tout le plan : le coach
                    vues=cartes_vues(d, r["contrat"], r["declarant"], ed["entame"]))
     return out
@@ -136,7 +137,8 @@ def conseil_pour(d, enc, entame=None):
     lead, pourquoi = ed["entame"], ed["pourquoi"]
     if entame and entame.get("carte") and entame.get("carte") != (lead or {}).get("carte"):
         lead, pourquoi = entame, ""                         # l'entame de l'expert : la raison des règles ne vaut plus
-    defense = " ".join(x for x in (pourquoi, coach.conseil_defense(d, contrat, decl, lead, appels)) if x)
+    defense = " ".join(x for x in (pourquoi, coach.conseil_troisieme(d, contrat, decl, lead, appels),
+                                   coach.conseil_defense(d, contrat, decl, lead, appels)) if x)
     plan = coach.redaction_plan(d, contrat, decl, lead, appels)
     return {k: MARQUE_COACH + " " + v for k, v in (("plan", plan), ("defense", defense)) if v}
 

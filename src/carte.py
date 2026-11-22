@@ -665,7 +665,7 @@ def explication_signal(sig, c, voeu=None, den=None, regle=None):
                 f"{'Grosse' if h == 'haute' else 'Petite'}, elle demande {'la plus chère' if h == 'haute' else 'la moins chère'} "
                 f"des deux autres couleurs hors atout : {x}.")
     if sig.startswith("parité"):
-        pair_ = sig.endswith("paire")
+        pair_ = sig == "parité paire"                     # (« impaire » finit aussi par « paire » : 2026-11-22)
         return (debut + "La carte donne la parité, pour que le partenaire compte la main. "
                 + ("Avec un nombre pair de cartes, la grosse d'abord." if pair_ else
                    "Avec un nombre impair de cartes, la plus petite."))
@@ -676,7 +676,7 @@ def explication_signal(sig, c, voeu=None, den=None, regle=None):
     if sig.startswith("défausse parité"):
         x = sig.split(":")[1]
         return (f"Il défausse dans une couleur dont il ne veut pas ({x}) et en donne la parité : "
-                + ("une grosse carte, nombre pair." if "paire" in sig else "la plus petite, nombre impair."))
+                + ("une grosse carte, nombre pair." if "parité paire" in sig else "la plus petite, nombre impair."))
     if sig.startswith("coupe "):
         h, x = sig[6:].split(":")
         return (f"Il donne une coupe à son partenaire : la hauteur de la carte demande le retour ; "
