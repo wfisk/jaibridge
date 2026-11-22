@@ -28,6 +28,11 @@ le moteur prend alors son code Python. Les fréquences guident l'ordre.
       (le surcontre et les soutiens de barrage, essayés, coûtaient des points)
 - [x] 3.2 Le répondant après 1m – 1M (1M') et autres interventions au 2e tour (31)
 - [x] 3.3 Contre de l'adversaire sur nos deux faibles : 2M passe (contre) (28)
+- [ ] 3.4 (2026-11-22) La « Décision compétitive » de l'analyse (competition.py) contredit les robots deux fois le
+      20/11 : donne 9, ils passent sur 4♥ qui gagne 40 % du temps (contrer, +2,9 IMP) ; donne 17, la défense à la
+      couleur 5♥ sur 4♠ (qui gagne 70 % du temps) coûte 7,5 IMP de plus que passer (5♥X chute trop). À essayer
+      au banc (2 × 20 000) : contre punitif des manches adverses (PUNIR_PALIER, levées de défense) et la condition
+      de défense de `sacrifier` (SACRIFICE_DEF).
 
 ## 4. Chelem
 - [x] 4.1 Blackwood 3041 : le moteur le déclenche partout, avant toute conclusion à la manche

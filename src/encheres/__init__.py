@@ -309,7 +309,7 @@ def _encherir(donne, bruit=None, imposees=None, arret=None):
             a = Appel("passe", f"({a.enchere} n'est plus possible)")
         if k >= len(imposees) and s == arret:               # au joueur de parler : on s'arrête, avec l'avis du système
             return dict(encheres=seq, explications=expl, conventions=conv, contrat=None, declarant=None, statut=statut, notes=[], alertes=alertes, ecarts=ecarts,
-                        a_vous=True, conseil=dict(enchere=a.enchere, texte=a.texte))
+                        a_vous=True, conseil=dict(enchere=a.enchere, texte=a.texte), montre=montre(infos))
         if k < len(imposees) and imposees[k] != a.enchere:   # l'enchère faite à la table, pas celle du moteur
             ecarts.append(k)
             if not legal(imposees[k], s, etat): raise ValueError(f"{imposees[k]} n'est pas possible ici")
@@ -343,7 +343,14 @@ def _encherir(donne, bruit=None, imposees=None, arret=None):
     d = etat["dernier"]
     decl = next(x for x, a in hist if camp(x) == camp(etat["par"]) and a.enchere[1:] == d[1:]) if d else None
     return dict(encheres=seq, explications=expl, conventions=conv, contrat=(d + "X" * etat["dbl"]) if d else "passe",
-                declarant=decl, statut=statut, notes=[], a_vous=False, alertes=alertes, ecarts=ecarts)
+                declarant=decl, statut=statut, notes=[], a_vous=False, alertes=alertes, ecarts=ecarts, montre=montre(infos))
+
+
+def montre(infos):
+    """Ce que chacun a montré, lu par le système (les zones des règles, jamais la main réelle) : {siège: {"pts": [min,
+    max], "L": {couleur: min}, "reg": bool}}, comme jeu.lire_encheres mais avec le sens exact de chaque enchère
+    (2026-11-22, competition.py : la lecture simple ne voyait pas un 4♠ à 18+)."""
+    return {s: {"pts": list(i.pts), "L": dict(i.L), "reg": bool(i.reguliere)} for s, i in infos.items()}
 
 
 # ---------------------------------------------------------------- vulnérabilité (placer)

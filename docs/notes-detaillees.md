@@ -605,6 +605,20 @@ notes below keep the old name where they tell the history.
       essai_modele.py   bench of modele.py: random deals (engine auctions, random play) and the real 23/10 auctions (banc_reel),
                         Brier score of honour places, error on lengths and H, against no information and the old filter;
                         banc_defense: the same deals defended with and without the model against a double-dummy declarer
+      competition.py    « Décision compétitive » in the coach's notes (2026-11-22, a member: the analysis looked for the best
+                        contract more than for the right defensive contract; « quand défendre, contrer ou laisser jouer »).
+                        Wherever both sides name a suit: the defending side's player right after the final contract, and the
+                        playing side's player who bid it when it is the cheapest level over theirs (a jump is a raise, not
+                        competition). Options: passe, contre (penalty only from the 3 level, PALIER_PUNITIF), and the cheapest
+                        level in the side's last suit where the decider holds 3+ cards; over their game our bid counts
+                        doubled. Weighed on 40 hands imagined around the decider's hand, drawn from what each player showed as
+                        the robots read it (encheres.montre, a field added to encherir's result: the rules' ranges, never the
+                        real hands; donnes.mondes_vus's jeu.lire_encheres missed a 4♠ raise at 18+ and made 4♠ fail), points
+                        -2/+1, minimum lengths; double dummy in those hands, the auction assumed to stop there; IMP
+                        against the coach's call (« mieux » for match-points). rapport.encheres_auto(d, marque) appends the
+                        sentences; ~0.5–1.5 s per competitive deal. On 20/11 it disagreed with the robots on deal 9 (pass over
+                        West's 4♥, double +2.9 IMP) and deal 17 (the 5♥ sacrifice costs 7.5 IMP against passing): logged in
+                        a-faire.md 3.4 for the bench, robot rules not changed here. tests/test_competition.py
       coach.py          « Le conseil du coach », the program's own advice at the table, never the real hidden hands nor
                         double-dummy: conseil_plan (declarer's view through modele.Modele with the lead and dummy: the
                         defenders' points from the auction, each finesse of jeu.impasses with its chance from the auction

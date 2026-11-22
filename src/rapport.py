@@ -85,8 +85,9 @@ import lignes
 import multiprocessing
 
 
-def encheres_auto(d):
-    """Grille Ouest/Nord/Est/Sud et explications des enchères calculées (moteur SEF, étape 1)."""
+def encheres_auto(d, marque="IMP"):
+    """Grille Ouest/Nord/Est/Sud et explications des enchères calculées (moteur SEF, étape 1), puis les décisions
+    compétitives de la séquence (competition.py, 2026-11-22), jugées pour la marque de la séance."""
     r = encherir(d)
     k = ["O", "N", "E", "S"].index(d["donneur"])
     cells = ["–"] * k + r["encheres"]
@@ -97,6 +98,12 @@ def encheres_auto(d):
         lignes.append(f"Contrat : <b>{r['contrat']} par {r['declarant']}</b>.")
     if r["statut"] != "complète": lignes.append(f"Séquence {r['statut']}.")
     lignes += r["notes"]
+    if d.get("mains") and r["statut"] == "complète":      # passer, contrer ou surenchérir, vu de la main qui décide
+        import competition
+        try:
+            lignes += [competition.phrase(d, x, marque) for x in competition.decisions(d, r["encheres"])]
+        except Exception as e:                             # un commentaire en moins, jamais une analyse en moins
+            print(f"Décision compétitive, donne {d.get('n')} : {e}", file=sys.stderr)
     import coach
     from build_pdf import MARQUE_COACH
     avec_coach = lambda texte, conseil: texte + (MARQUE_COACH + " " + conseil if conseil else "")   # le conseil du coach
@@ -680,9 +687,10 @@ def main():
         print("Analyse standard reprise")
     else:
         auto = {"systeme": os.environ.get("BRIDGE_COACH_SYSTEME") or "sef-2024", "automatique": True, "donnes": {}}   # celui des robots
+        import moi                                         # la marque de la séance, pour les décisions compétitives
         for k, d in enumerate(data["donnes"], 1):
             print(f"Donne {k} sur {len(data['donnes'])}", flush=True)   # l'application en fait sa barre de progression
-            x = encheres_auto(d); n = str(d["n"])
+            x = encheres_auto(d, moi.marque(data)); n = str(d["n"])
             x["vues"] = joindre(x.get("vues"), tables[n])
             auto["donnes"][n] = dict(x, comm=commentaire(d))
             chrono.etape(f"donne {n}")
