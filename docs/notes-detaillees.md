@@ -258,6 +258,28 @@ notes below keep the old name where they tell the history.
                         .md, then « Votre partenariat »: the convention card, moved here from Réglages (pages_ui["systeme"].move),
                         and « Écarts fiche / robots » (ecarts_fiche: every card line that differs from Bridge Coach, i.e. from
                         what the robots play). Family pages are drawn on demand (page_systeme). ♥ and ♦ are red in every text of the tab (systeme_vue.rouge, the global .rouge class: meanings, notes, headings, links, examples, the .md pages, page titles, search buttons, and the Fichier / Système / Rapports / Réglages sidebar entries; the user, 2026-11-16: « it makes a big difference »). tests/test_systeme_vue.py
+      resume_systeme.py the printable summary of a bidding system (2026-11-22, the user: « print out a summary of the bidding
+                        system … give it to someone and they can clearly understand it », « the same standard » as the analysis
+                        report, « including inferences, for example I don't have three spades »). The content is
+                        systems/<système>/resume.yaml, in our own words (title, sous_titre, mode_emploi, debut: the sections of
+                        page 1, chapitres: {titre, sections}; a section: titre, texte, lignes {e, sens, texte, nie} or {groupe},
+                        notes; **gras**); only sef-simplifie has one so far. Each chapter starts a new page, its title as a
+                        full-width band, later pages headed « <chapitre> (suite) » (the user, 2026-11-22: « Opening needs to start
+                        on a new page, Responses … second bid by opener … second bid by responder … entame », 2♣ and the
+                        preempts under the opening; « if you need to take more pages then take them »): L'ouverture, La
+                        réponse, La redemande de l'ouvreur, La redemande du répondant (written then from the robots' « 1N – 1M –
+                        … » sequences, with Vers le chelem), Quand l'adversaire parle, L'entame et la signalisation: 14 pages. Each line
+                        was checked against the robots' rules (that regles.yaml and the SEF 2024 one under it): when a rule
+                        changes, change its line there. pdf(systeme) writes <documents>/resume-<système>.pdf, A4 portrait,
+                        build_pdf's fonts and colours: on page 1 the title and the mode d'emploi (green box) across the page,
+                        then two columns (tried first as one column with three table columns: 9–11 pages; two columns: 8),
+                        each section a green 14 pt title, its text, a table: the call on the left (12 pt; a word such as
+                        « Soutien » in 10.5 pt, shrunk only when a word would split: keep left labels short), on the right
+                        the meaning in bold then the explanation followed by « Nie : … » in italics; group rows on the
+                        report's pale band. A short section (7 lines or fewer) never splits; a long one keeps its title with
+                        its first three lines. « page n / N » (two passes). Système › Vue d'ensemble: « Imprimer le résumé du
+                        système » under « Les robots jouent », shown only when the system shown has a resume.yaml
+                        (onglet_systeme.bouton_resume / imprimer_resume, opens the PDF). tests/test_resume_systeme.py
       palette.py        the colour palette (2026-11-16, the user: Bootstrap's approach, colours from bridge): six bases, each the
                         exact colour at its nearest step: trefle #1d7a35 (♣ of the bidding box, PASS, not vulnerable), coeur
                         #c0141c (♥♦, X, vulnerable), pique #1f3fa0 (♠ of the box, XX, ALERT), carreau #c86a00 (♦ of the box),

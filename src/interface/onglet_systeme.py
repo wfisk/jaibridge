@@ -21,6 +21,7 @@ def panneau():
             F.resultats_sy()
             if cle == "sy-vue":
                 F.choix_systeme_robots()
+                F.bouton_resume()
                 n_seq, n_enc, n_ex = systeme_vue.compter(SYSTEME_DATA)
                 ui.html(f"<div class='syst'><p>Les robots de Je bridge jouent le <b>{html_.escape(SYSTEME_DATA['titre'])}</b>, tel qu'il est écrit "
                         f"dans son fichier de règles : <b>{n_seq}</b> séquences, <b>{n_enc}</b> enchères décrites, "
@@ -100,4 +101,27 @@ def changer_systeme_robots(nom):
     ui.navigate.reload()                                               # la barre de gauche : ses pages à lui
 
 
-NOMS = ("choix_systeme_robots", "changer_systeme_robots")
+def bouton_resume():
+    """Vue d'ensemble, sous le choix du système : « Imprimer le résumé », quand le système montré en a un
+    (systems/<nom>/resume.yaml ; resume_systeme.py), avec ce qu'il imprime."""
+    import resume_systeme
+    if not resume_systeme.a_un_resume(SYSTEME_DATA["nom"]): return
+    with ui.row().classes("items-center no-wrap gap-3"):
+        ui.button("Imprimer le résumé du système", icon="print", on_click=F.imprimer_resume) \
+            .props("unelevated no-caps align=left").classes("text-base shrink-0")
+        ui.label(f"Le {SYSTEME_DATA['titre']} par chapitres, de l'ouverture à l'entame : chaque enchère, ce qu'elle "
+                 "montre et ce qu'elle nie. À donner à un partenaire ou à un élève.").classes("text-base text-gray-700")
+
+
+def imprimer_resume():
+    """Le résumé du système montré, en PDF dans documents/, ouvert : de là on l'imprime ou on l'envoie."""
+    import resume_systeme
+    try:
+        f_ = resume_systeme.pdf(SYSTEME_DATA["nom"])
+    except Exception:
+        ui.notify("Le résumé n'a pas pu être écrit.", type="negative"); return
+    ouvrir(f_)
+    ui.notify(f"Le résumé est ouvert : imprimez-le depuis là. Il est gardé dans {f_}", multi_line=True, timeout=8000)
+
+
+NOMS = ("choix_systeme_robots", "changer_systeme_robots", "bouton_resume", "imprimer_resume")

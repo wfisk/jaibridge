@@ -47,7 +47,7 @@ The code comes from earlier sessions: build on it rather than rewriting it.
                                    analysis, PDFs), build_pdf, comparer, couts, commentaires; card play (carte, lignes,
                                    modele, coups, signaux, coach, jeu); session files (fichiers, edition, brouillon,
                                    exporter); donnes (training deals), jouer, demo, quiz, classement, moi, maj (updates),
-                                   palette, systeme_vue, fiche_conventions, question_expert, regles, entames;
+                                   palette, systeme_vue, fiche_conventions, resume_systeme (the printable system summary, from systems/*/resume.yaml), question_expert, regles, entames;
                                    identite (the name « Je bridge », one capital, and the repo), raccourcis (2.0: renames
                                    members' 1.x shortcuts and Mac app at launch); icone.svg / icone-petite.svg → outils/icones.py
 
@@ -61,7 +61,7 @@ Bidding systems: a regles.yaml may say `base: sef-2024` and write only its diffe
 conventions off by their `nom:` (70 calls named: Stayman, Texas, Roudi, Drury, Spoutnik, Bicolores, Landy, 4e couleur
 forcing; Blackwood and Spoutnik also in the code, encheres.convention_active), `pret: non` hides it. The robots' system:
 donne["systeme"] or encheres.choisir_systeme. systems/sef-simplifie/ (« SEF simplifié », hidden; BRIDGEZ until 2026-11-21):
-SEF without the hard conventions, natural bids after an overcall, the user's summary; its ffb/ holds the SIF pages.
+SEF without the hard conventions, natural bids after an overcall, the user's summary; its ffb/ holds the SIF pages. Its resume.yaml is the printable summary (Système › « Imprimer le résumé du système »).
 
 Interface code: a function that belongs to the page reads and calls everything through `F` (`F.jeu`, `F.vue_jouer()`);
 a new one goes in its subject's module and in that module's `NOMS`. The other modules stay flat on purpose: members'
