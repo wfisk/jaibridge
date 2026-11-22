@@ -77,6 +77,17 @@ assert "Sud prend le pli" in _t or "Le déclarant prend le pli" in _t or "Nord p
 assert coach.conseil_troisieme(_d4, "2♠", "O", {"joueur": "N", "carte": "♣A"}, _seq4) == ""   # pas l'entame des règles
 assert coach.conseil_troisieme(_d4, "passe", None, None, []) == ""
 
+# le compte au deuxième pli : 4♠ par Ouest (la séquence du coach) ; Sud prend de l'♥A et compte ce que coûterait de
+# rendre la main au déclarant (le solveur dans les donnes qu'il imagine, sur la position après le premier pli)
+_seq4b = ["1♠", "passe", "2♠", "passe", "3♦", "passe", "4♠", "passe", "passe", "passe"]
+_e4b = jeu.entame_et_defense(_d4, "4♠", "O", _seq4b)["entame"]
+_urgent = coach.URGENT; coach.URGENT = 0                  # le seuil tient à quelques donnes imaginées : on teste le calcul
+_t = coach.conseil_troisieme(_d4, "4♠", "O", _e4b, _seq4b)
+coach.URGENT = _urgent
+assert "Sud prend le pli" in _t and "Sud compte :" in _t and "tout de suite" in _t, _t
+class _P: plis = []; _vus_mondes = []                     # sans donnes imaginées : rien à compter
+assert coach._compte(_P(), "S", "O") == ""
+
 # la parité : « impaire » finit aussi par « paire » (le texte disait « nombre pair » pour une parité impaire)
 import carte
 assert "nombre impair" in carte.explication_signal("parité impaire", "♠2")

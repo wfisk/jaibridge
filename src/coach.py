@@ -236,14 +236,67 @@ def _deuxieme_pli(p, decl):
         if p.camp(main):                                     # le déclarant a pris
             return (f"Le déclarant prend le pli. {NOMS[g]} retient le signal : {dem['texte']}") if dem else ""
         z = p.carte_robot(); pz = p.pensees[-1]
+        compte = _compte(p, main, decl)
     except Exception:
         return ""
     lu = f"{dem['texte']} " if dem else ""
+    lu += f"{compte} " if compte else ""
     pourquoi = carte.justification(pz, decl)
-    if not dem and (pz.get("force") or "se valent" in pourquoi): return ""
+    if not dem and not compte and (pz.get("force") or "se valent" in pourquoi): return ""
     suivi = " : il suit la demande" if dem and z[0] == dem["couleur"] and "demande" not in pourquoi else ""
     if lu: return f"{NOMS[main]} prend le pli. {lu}{NOMS[main]} joue {carte.carte_fr(*z)}{suivi}. {pourquoi}".strip()
     return f"{NOMS[main]} prend le pli et joue {carte.carte_fr(*z)}. {pourquoi}".strip()
+
+
+URGENT = .25       # part des donnes imaginées où rendre la main au déclarant fait gagner un contrat qui chutait
+PASSIF = .85       # part où rendre la main ne coûte aucune levée à la défense
+ESPOIR = .15       # en dessous, le contrat gagne presque toujours : rien à dire du compte
+
+
+def _compte(p, s, decl):
+    """Le compte du défenseur s, en main au deuxième pli (la défense de compte, 2026-11-22). Dans les donnes qu'il vient
+    d'imaginer pour choisir sa carte (carte.Partie._vus_mondes : sa main, le mort, les enchères, le premier pli), le
+    solveur sur la position compare les levées de la défense si elle joue au mieux maintenant, et si le déclarant (ou
+    le mort) prend la main : quand rendre la main fait souvent gagner le contrat, la défense doit prendre ses levées
+    tout de suite ; quand cela ne coûte presque jamais rien, rien ne presse (défense passive). "" sinon, sans donnes
+    imaginées, ou quand le contrat gagne presque toujours."""
+    import carte
+    from endplay.types import Deal, Denom, Player
+    from endplay.dds import solve_board
+    mondes = getattr(p, "_vus_mondes", None) or []
+    if len(mondes) < 8 or len(p.plis) != 1: return ""
+    lettre = dict(zip("SHDC", COULEURS))
+    joue = {}
+    for x, j in zip(p.pos.sieges, p.pos.jouees): joue.setdefault(x, set()).add(carte.carte_fr(lettre[j[0]], j[1:]))
+    reste = lambda main, x: " ".join("".join(r for r in (cs if cs != "-" else "") if f"{c}{r}" not in joue.get(x, ())) or "-"
+                                    for c, cs in zip(COULEURS, main.split()))
+    nous, eux = p.levees()
+    faut = 14 - p.besoin - eux                              # les levées qui manquent à la défense pour faire chuter
+    if faut <= 0: return ""
+    atout = {"♠": Denom.spades, "♥": Denom.hearts, "♦": Denom.diamonds, "♣": Denom.clubs, "SA": Denom.nt}[p.den]
+    pl = dict(zip("NESO", (Player.north, Player.east, Player.south, Player.west)))
+    reste_n = 13 - len(p.plis)
+    espoir = coute = rien = 0
+    for m in mondes:
+        dd = Deal(jeu._pbn({x: reste(m[x], x) for x in "NESO"})); dd.trump = atout
+        dd.first = pl[s]
+        maintenant = max(t for _, t in solve_board(dd))      # la défense en main : ses levées au mieux
+        apres = reste_n
+        for x in (decl, PART[decl]):                         # le déclarant en main, dans l'une ou l'autre
+            dd.first = pl[x]
+            apres = min(apres, reste_n - max(t for _, t in solve_board(dd)))
+        espoir += maintenant >= faut
+        coute += maintenant >= faut > apres
+        rien += apres >= maintenant
+    n = len(mondes)
+    if espoir / n < ESPOIR: return ""
+    if coute / n >= URGENT:
+        return (f"{NOMS[s]} compte : s'il prend la main, le déclarant fait ses levées avant la défense dans "
+                f"{round(coute / n * 20) * 5} % des donnes imaginées. La défense doit prendre les siennes tout de suite.")
+    if rien / n >= PASSIF:
+        return (f"{NOMS[s]} compte : rendre la main au déclarant ne coûte rien à la défense. Rien ne presse : ne rien "
+                "ouvrir pour lui (défense passive).")
+    return ""
 
 
 def conseil_encheres(r):
