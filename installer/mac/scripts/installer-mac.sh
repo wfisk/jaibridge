@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installe Je bridge dans un dossier, au nom de l'utilisateur : lancé par le postinstall de Je-bridge.pkg.
+# Installe Je bridge dans un dossier, au nom de l'utilisateur : lancé par le postinstall de jebridge.pkg.
 # Rien du programme n'est dans le .pkg : la dernière version publiée sur GitHub, chaque téléchargement vérifié par
 # son empreinte SHA-256 :
 #   1. l'archive du programme (jebridge-X.Y.zip), contre le SHA256SUMS publié avec elle ;

@@ -55,8 +55,8 @@ Je bridge se rouvre sur la séance et la page où vous étiez, et sur une donne 
 
 Sur la page des versions, **https://github.com/wfisk/jebridge/releases/latest**, téléchargez l'installateur :
 
-- **Windows 10 ou 11 (64 bits) :** `Je-bridge-Setup.exe`
-- **Mac :** `Je-bridge.pkg`
+- **Windows 10 ou 11 (64 bits) :** `jebridge-setup.exe`
+- **Mac :** `jebridge.pkg`
 
 Ouvrez-le et suivez les étapes. Comptez quelques minutes et une connexion à Internet : l'installateur ne contient
 pas le programme, il télécharge sa dernière version, un Python qui lui est propre (il ne touche pas à un autre
@@ -117,9 +117,9 @@ avant d'être publiée.
 GitHub, puis essayés par une installation complète sur Windows et sur Mac avant d'être publiés. Personne ne les
 fabrique sur son ordinateur. Pour le vérifier soi-même (facultatif) :
 
-- l'empreinte : `Get-FileHash Je-bridge-Setup.exe` dans PowerShell, `shasum -a 256 Je-bridge.pkg` dans le
+- l'empreinte : `Get-FileHash jebridge-setup.exe` dans PowerShell, `shasum -a 256 jebridge.pkg` dans le
   Terminal du Mac, à comparer avec la page de la version ;
-- la provenance : `gh attestation verify Je-bridge.pkg --repo wfisk/jebridge` (l'outil `gh` de GitHub)
+- la provenance : `gh attestation verify jebridge.pkg --repo wfisk/jebridge` (l'outil `gh` de GitHub)
   confirme que le fichier a été fait par GitHub Actions à partir de ce dépôt.
 
 L'empreinte de la page protège d'un téléchargement abîmé ou d'une copie venue d'ailleurs ; la provenance va plus

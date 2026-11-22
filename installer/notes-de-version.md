@@ -6,7 +6,7 @@ Déjà installé ? Pas besoin de cette page : dans Je bridge (ou Bridge Coach, s
 
 ## Installer sur Windows (10 ou 11)
 
-1. Dans **Assets**, cliquez sur **`Je-bridge-Setup.exe`** pour le télécharger.
+1. Dans **Assets**, cliquez sur **`jebridge-setup.exe`** pour le télécharger.
 2. Ouvrez le fichier téléchargé (dans le dossier *Téléchargements*).
 3. Windows affiche « Windows a protégé votre ordinateur » (l'installateur n'est pas signé) : cliquez sur *Informations complémentaires*, puis *Exécuter quand même*.
 4. Suivez l'installateur. Il télécharge le programme, Python et ses bibliothèques : comptez quelques minutes et une connexion à Internet.
@@ -14,7 +14,7 @@ Déjà installé ? Pas besoin de cette page : dans Je bridge (ou Bridge Coach, s
 
 ## Installer sur Mac
 
-1. Dans **Assets**, cliquez sur **`Je-bridge.pkg`** pour le télécharger.
+1. Dans **Assets**, cliquez sur **`jebridge.pkg`** pour le télécharger.
 2. Ouvrez le fichier téléchargé (dans le dossier *Téléchargements*).
 3. Le Mac refuse d'abord de l'ouvrir (développeur non identifié) : ouvrez *Réglages Système*, *Confidentialité et sécurité*, et cliquez sur *Ouvrir quand même* en bas de la page. Puis ouvrez de nouveau le fichier.
 4. Suivez l'installateur (il demande le mot de passe du Mac). Il télécharge le programme, Python et ses bibliothèques : comptez quelques minutes et une connexion à Internet.
@@ -30,7 +30,7 @@ Pour les personnes à l'aise avec l'ordinateur : il faut d'abord **Python 3.9 à
    - **Windows** : double-cliquez sur `installer.bat`, puis, pour ouvrir Je bridge, sur `bridge-coach.bat`.
    - **Mac** : ouvrez le Terminal, tapez `cd ` puis glissez le dossier dans la fenêtre et appuyez sur Entrée ; ensuite `sh installer.sh`, puis, pour ouvrir Je bridge, `sh bridge-coach.sh` (l'installation propose aussi une icône dans Applications).
 
-Les fichiers `Bridge-Coach-Setup.exe`, `Bridge-Coach.pkg` et `bridge-coach-@VERSION@.zip` sont les mêmes sous l'ancien nom du programme, pour les liens déjà envoyés et les versions 1.x qui se mettent à jour.
+Les fichiers `Je-bridge-Setup.exe` et `Je-bridge.pkg` (les noms de la version 2.0.0), `Bridge-Coach-Setup.exe`, `Bridge-Coach.pkg` et `bridge-coach-@VERSION@.zip` (l'ancien nom du programme) sont les mêmes, pour les liens déjà envoyés et les versions 1.x qui se mettent à jour.
 
 ## Vérifier un téléchargement (facultatif)
 
@@ -41,7 +41,7 @@ L'installateur vérifie déjà l'empreinte de chaque fichier qu'il télécharge.
 ```
 
 Pour comparer :
-- Windows, dans PowerShell : `Get-FileHash Je-bridge-Setup.exe`
-- Mac, dans le Terminal : `shasum -a 256 Je-bridge.pkg`
+- Windows, dans PowerShell : `Get-FileHash jebridge-setup.exe`
+- Mac, dans le Terminal : `shasum -a 256 jebridge.pkg`
 
-Ces fichiers ont été faits par GitHub Actions à partir de ce dépôt, ce que prouve leur attestation : `gh attestation verify Je-bridge.pkg --repo wfisk/jebridge`
+Ces fichiers ont été faits par GitHub Actions à partir de ce dépôt, ce que prouve leur attestation : `gh attestation verify jebridge.pkg --repo wfisk/jebridge`

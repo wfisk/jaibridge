@@ -1,12 +1,13 @@
 # Les installateurs, faits par GitHub (rien à faire à la main) :
-# - sur une étiquette vX.Y (./publier.sh) : l'archive du programme, Je-bridge-Setup.exe et Je-bridge.pkg, chacun
+# - sur une étiquette vX.Y (./publier.sh) : l'archive du programme, jebridge-setup.exe et jebridge.pkg, chacun
 #   essayé sur une machine Windows et un Mac (installation complète dans un dossier d'essai), puis la version sur la
 #   page Releases, avec SHA256SUMS et l'attestation de GitHub (gh attestation verify) ;
 # - sur main, quand installer/, requirements.txt ou ce fichier changent : les mêmes essais, sans rien publier ;
 # - à la demande (onglet Actions, « Run workflow ») : les essais.
 # Depuis la 2.0 (Bridge Coach devient Je bridge), chaque fichier est aussi publié sous l'ancien nom (bridge-coach-X.Y.zip,
 # Bridge-Coach-Setup.exe, Bridge-Coach.pkg) : les versions 1.x ne cherchent que bridge-coach-X.Y.zip pour se mettre à
-# jour, et les liens déjà envoyés aux membres pointent vers les anciens installateurs.
+# jour, et les liens déjà envoyés aux membres pointent vers les anciens installateurs. Les installateurs de la 2.0.0
+# s'appelaient Je-bridge-Setup.exe et Je-bridge.pkg (jebridge-setup.exe et jebridge.pkg depuis la 2.0.1) : copiés aussi.
 name: Installateurs
 
 on:
@@ -52,14 +53,15 @@ jobs:
         with:
           name: programme
           path: dist
-      - name: Je-bridge-Setup.exe (Inno Setup)
+      - name: jebridge-setup.exe (Inno Setup)
         shell: pwsh
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
           & $iscc "/DVersion=${{ needs.programme.outputs.version }}" "/O$PWD\dist" installer\windows\bridge-coach.iss
           if ($LASTEXITCODE) { exit 1 }
-          Copy-Item dist\Je-bridge-Setup.exe dist\Bridge-Coach-Setup.exe   # l'ancien nom, pour les liens déjà envoyés
+          Copy-Item dist\jebridge-setup.exe dist\Bridge-Coach-Setup.exe   # les anciens noms, pour les liens déjà envoyés
+          Copy-Item dist\jebridge-setup.exe dist\Je-bridge-Setup.exe
       - name: Essai de l'installation (Windows PowerShell, comme chez les membres)
         shell: powershell
         run: |
@@ -84,6 +86,7 @@ jobs:
           if-no-files-found: error
           name: windows
           path: |
+            dist/jebridge-setup.exe
             dist/Je-bridge-Setup.exe
             dist/Bridge-Coach-Setup.exe
 
@@ -96,10 +99,11 @@ jobs:
         with:
           name: programme
           path: dist
-      - name: Je-bridge.pkg
+      - name: jebridge.pkg
         run: |
           ./installer/mac/construire.sh "${{ needs.programme.outputs.version }}" dist
-          cp dist/Je-bridge.pkg dist/Bridge-Coach.pkg   # l'ancien nom, pour les liens déjà envoyés
+          cp dist/jebridge.pkg dist/Bridge-Coach.pkg   # les anciens noms, pour les liens déjà envoyés
+          cp dist/jebridge.pkg dist/Je-bridge.pkg
       - name: Essai de l'installation
         run: |
           ZIP="$(ls dist/jebridge-*.zip | head -1)"
@@ -117,6 +121,7 @@ jobs:
           if-no-files-found: error
           name: mac
           path: |
+            dist/jebridge.pkg
             dist/Je-bridge.pkg
             dist/Bridge-Coach.pkg
 
@@ -137,12 +142,14 @@ jobs:
       - name: Empreintes
         run: |
           cd dist
-          sha256sum jebridge-*.zip Je-bridge-Setup.exe Je-bridge.pkg bridge-coach-*.zip Bridge-Coach-Setup.exe Bridge-Coach.pkg > SHA256SUMS
+          sha256sum jebridge-*.zip jebridge-setup.exe jebridge.pkg Je-bridge-Setup.exe Je-bridge.pkg bridge-coach-*.zip Bridge-Coach-Setup.exe Bridge-Coach.pkg > SHA256SUMS
           cat SHA256SUMS
       - uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
             dist/jebridge-*.zip
+            dist/jebridge-setup.exe
+            dist/jebridge.pkg
             dist/Je-bridge-Setup.exe
             dist/Je-bridge.pkg
             dist/bridge-coach-*.zip

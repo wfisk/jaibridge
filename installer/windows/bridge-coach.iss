@@ -1,4 +1,4 @@
-﻿; Je-bridge-Setup.exe : l'installateur Windows, fait par Inno Setup 6 (GitHub Actions, .github/workflows/installateurs.yml).
+﻿; jebridge-setup.exe : l'installateur Windows, fait par Inno Setup 6 (GitHub Actions, .github/workflows/installateurs.yml).
 ;   iscc /DVersion=1.4 /DIcone=..\..\src\icone.ico installer\windows\bridge-coach.iss
 ; Il ne contient pas le programme : installer.ps1 prend la dernière version publiée sur GitHub et vérifie chaque
 ; téléchargement. Pas besoin de le refaire pour une nouvelle version de Je bridge.
@@ -29,7 +29,7 @@ PrivilegesRequired=lowest
 UninstallFilesDir={app}\.installeur
 UninstallDisplayIcon={app}\.installeur\icone.ico
 SetupIconFile={#Icone}
-OutputBaseFilename=Je-bridge-Setup
+OutputBaseFilename=jebridge-setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Je-bridge.pkg, après l'accord de l'utilisateur (il tourne en root) : installe le programme au nom de la personne
+# jebridge.pkg, après l'accord de l'utilisateur (il tourne en root) : installe le programme au nom de la personne
 # connectée, dans ~/Library/Application Support/Bridge Coach/programme (le nom d'avant la 2.0, gardé : les réglages y sont aussi),
 # puis crée l'application Je bridge dans
 # Applications et son lien sur le Bureau (raccourci-mac.sh, sans le Dock). Journal : ~/Library/Logs/Bridge Coach.

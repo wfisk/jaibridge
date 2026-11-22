@@ -23,8 +23,10 @@ notes below keep the old name where they tell the history.
 - **Why every release file comes twice.** The 1.x maj.py installed on members' computers runs the update to 2.0, not the
   new code: it looks for `bridge-coach-X.Y.zip` at wfisk/bridge-coach (GitHub redirects the renamed repo). Installers
   already downloaded look for `bridge-coach-*.zip` too, and links already sent point at Bridge-Coach-Setup.exe /
-  Bridge-Coach.pkg. So the workflow publishes jebridge-X.Y.zip, Je-bridge-Setup.exe, Je-bridge.pkg and the same three under
-  the old names (seven files with SHA256SUMS). The new maj.py and installers prefer jebridge-*, else bridge-coach-*.
+  Bridge-Coach.pkg. So the workflow publishes jebridge-X.Y.zip, jebridge-setup.exe, jebridge.pkg and the same three under
+  the old names, plus Je-bridge-Setup.exe / Je-bridge.pkg (the installers' names in 2.0.0 only; from 2.0.1 every file
+  name is lowercase `jebridge`, like the domain, the repo and the zip, the user's choice on 2026-11-22): nine files with
+  SHA256SUMS. The new maj.py and installers prefer jebridge-*, else bridge-coach-*.
   The workflow's windows and mac jobs install 1.19 and update it with the new zip through 1.19's own maj.poser
   (installer/essai-mise-a-jour.py): exactly what members' computers do, minus the download.
 - **Shortcuts** (`src/raccourcis.py`, at each launch in a thread, nothing when it's a Git folder or a test instance):

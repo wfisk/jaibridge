@@ -1,4 +1,4 @@
-﻿# Installe Je bridge dans un dossier : lancé par Je-bridge-Setup.exe (bridge-coach.iss) avant la copie de ses
+﻿# Installe Je bridge dans un dossier : lancé par jebridge-setup.exe (bridge-coach.iss) avant la copie de ses
 # fichiers, dans une fenêtre qui montre où il en est. Rien du programme n'est dans l'installateur : il prend la dernière
 # version publiée sur GitHub et vérifie chaque téléchargement par son empreinte SHA-256 :
 #   1. l'archive du programme (jebridge-X.Y.zip), contre le SHA256SUMS publié avec elle ;
