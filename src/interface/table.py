@@ -55,7 +55,7 @@ def compte_html(n, ou, roule=None):
     return f"<div class='{cls}' title='Les levées de ce camp'>{txt}</div>"
 
 
-def carte_posee(c, r, ou=None, ecoule=None, premiere=False, bulle="", cote=""):
+def carte_posee(c, r, ou=None, ecoule=None, premiere=False, bulle="", cote="", etiquette=""):
     """Une carte jouée, comme dans les mains ; ou : le côté d'où elle glisse quand elle vient d'être posée. premiere :
     la carte qui a commencé le pli, bordée de noir ; bulle : ce qu'en pensait le joueur, au survol (la Démo)."""
     anim = f" arrive-{ou}" if ou else ""
@@ -64,10 +64,13 @@ def carte_posee(c, r, ou=None, ecoule=None, premiere=False, bulle="", cote=""):
     retard = f";animation-delay:-{ecoule:.2f}s" if ou else ""
     h = (f"<div data-c='{c}{r}' class='carte{' r' if c in '♥♦' else ''}{f' premiere p-{cote}' if premiere and cote else ''}{anim}' "
          f"style='margin:0{retard}'>{F.face(r)}<br/>{c}</div>")
+    if etiquette:                                   # le signal du robot, du côté extérieur de la croix (option voir_signaux)
+        h += f"<span class='etiquette-signal e-{cote or 'bas'}'>{etiquette}</span>"
+        if not bulle: h = f"<div style='position:relative'>{h}</div>"
     return f"<div class='carte-sens'>{h}<span class='bulle'>{bulle}</span></div>" if bulle else h
 
 
-def pli_cartes(p, places, posees, derniere=None, ecoule=0, mort=None, bulles=None):
+def pli_cartes(p, places, posees, derniere=None, ecoule=0, mort=None, bulles=None, etiquettes=None):
     """Les cartes du pli, chacune sur la table juste devant le joueur qui l'a posée, comme les cartons des enchères ;
     celle du mort aussi (mort : son siège, quand il est étalé sur la table : la croix évite ses cartes)."""
     haut, gauche, droite, bas = places
@@ -92,7 +95,7 @@ def pli_cartes(p, places, posees, derniere=None, ecoule=0, mort=None, bulles=Non
         vient = cote[x] if x == derniere else None
         ici = ici_[cote[x]] + ";transform:translate(-50%,-50%)"
         h += (f"<div style='position:absolute;{ici};z-index:3'>"
-              f"{F.carte_posee(c, r, vient, ecoule, premiere=x == premier, bulle=(bulles or {}).get(x, ''), cote=cote[x])}</div>")
+              f"{F.carte_posee(c, r, vient, ecoule, premiere=x == premier, bulle=(bulles or {}).get(x, ''), cote=cote[x], etiquette=(etiquettes or {}).get(x, ''))}</div>")
     return h
 
 
@@ -111,8 +114,12 @@ def pli_en_cours(p):
 def pli_html(p, places, mort=None):
     """Le pli en cours, chaque carte devant le joueur qui l'a posée, et les plis gardés."""
     posees, derniere, ecoule = F.pli_en_cours(p)
+    etiquettes, bulles = {}, {}
+    if voir_signaux():                               # les signaux des robots (option de l'onglet Jouer)
+        for x, (e, t) in carte.signaux_vus(p.pensees, posees).items():
+            etiquettes[x] = e; bulles[x] = f"<b>{SIEGE[x]}</b> : {rouge(t)}"
     return (f"<div style='position:absolute;inset:0;pointer-events:none'>"
-            f"{F.pli_cartes(p, places, posees, derniere, ecoule, mort)}"
+            f"{F.pli_cartes(p, places, posees, derniere, ecoule, mort, bulles=bulles, etiquettes=etiquettes)}"
             + F.rangees_plis(p, places, lambda x: x == places[3] or (p.camp(x) != p.camp(places[3]) and x != p.mort()))
             + "</div>")   # les vôtres, ceux des adversaires (pas du mort : il est étalé)
 

@@ -242,10 +242,37 @@ def _deuxieme_pli(p, decl):
     lu = f"{dem['texte']} " if dem else ""
     lu += f"{compte} " if compte else ""
     pourquoi = carte.justification(pz, decl)
+    couleur = _changer(p, pz)
+    if couleur and not pz.get("signal"):                    # la couleur, puis la carte dans la couleur (l'habitude)
+        pourquoi = couleur + (f" {pz['habitude']}" if pz.get("habitude") else "")
     if not dem and not compte and (pz.get("force") or "se valent" in pourquoi): return ""
     suivi = " : il suit la demande" if dem and z[0] == dem["couleur"] and "demande" not in pourquoi else ""
     if lu: return f"{NOMS[main]} prend le pli. {lu}{NOMS[main]} joue {carte.carte_fr(*z)}{suivi}. {pourquoi}".strip()
     return f"{NOMS[main]} prend le pli et joue {carte.carte_fr(*z)}. {pourquoi}".strip()
+
+
+ECART_COULEUR = 3   # sur 16 donnes imaginées : en dessous, continuer ou changer se valent, rien à dire
+
+
+def _changer(p, pz):
+    """Continuer la couleur d'entame ou changer (2026-11-22) : les scores des cartes du défenseur en main au deuxième
+    pli (carte.Partie.carte_defense : combien de donnes imaginées chaque carte fait chuter), regroupés par couleur, la
+    meilleure carte de chacune. Une phrase quand la meilleure couleur dépasse les autres d'au moins ECART_COULEUR
+    donnes ; "" sinon."""
+    sc, n = pz.get("scores") or {}, pz.get("mondes") or 0
+    if not sc or not n or not p.plis: return ""
+    c0 = p.plis[0][0][0][1]                                 # la couleur d'entame
+    par = {}
+    for k, (chute, _) in sc.items(): par[k[0]] = max(par.get(k[0], 0), chute)
+    if len(par) < 2: return ""
+    best = max(par, key=lambda c: (par[c], c == c0))
+    autre = max((c for c in par if c != best), key=lambda c: par[c])
+    if par[best] - par[autre] < ECART_COULEUR: return ""
+    if best == c0:
+        return (f"Continuer à {c0} : le contrat chute {par[best]} fois sur {n} donnes imaginées, au mieux {par[autre]} "
+                f"en changeant de couleur.")
+    cont = f", continuer à {c0} seulement {par[c0]}" if c0 in par else ""
+    return f"Changer pour {best} : le contrat chute {par[best]} fois sur {n} donnes imaginées{cont}."
 
 
 URGENT = .25       # part des donnes imaginées où rendre la main au déclarant fait gagner un contrat qui chutait

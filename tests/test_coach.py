@@ -88,6 +88,17 @@ assert "Sud prend le pli" in _t and "Sud compte :" in _t and "tout de suite" in 
 class _P: plis = []; _vus_mondes = []                     # sans donnes imaginées : rien à compter
 assert coach._compte(_P(), "S", "O") == ""
 
+# continuer ou changer : les scores des cartes regroupés par couleur (la donne 19 du 20/11, entame ♣8)
+class _P2: plis = [([("N", "♣", "8"), ("E", "♣", "2"), ("S", "♣", "D"), ("O", "♣", "5")], "S")]
+_sc = {"♠V": [0, 13], "♥R": [0, 9], "♦4": [2, 20], "♣A": [6, 38], "♣X": [1, 21]}
+assert coach._changer(_P2(), {"scores": _sc, "mondes": 16}) == \
+    "Continuer à ♣ : le contrat chute 6 fois sur 16 donnes imaginées, au mieux 2 en changeant de couleur."
+_sc2 = {"♦8": [5, 61], "♦3": [5, 61], "♣A": [1, 48], "♠R": [1, 48]}
+assert coach._changer(_P2(), {"scores": _sc2, "mondes": 16}) == \
+    "Changer pour ♦ : le contrat chute 5 fois sur 16 donnes imaginées, continuer à ♣ seulement 1."
+assert coach._changer(_P2(), {"scores": {"♦8": [5, 61], "♣A": [4, 48]}, "mondes": 16}) == ""   # écart trop petit
+assert coach._changer(_P2(), {"scores": {"♣A": [5, 61], "♣3": [1, 40]}, "mondes": 16}) == ""   # une seule couleur
+
 # la parité : « impaire » finit aussi par « paire » (le texte disait « nombre pair » pour une parité impaire)
 import carte
 assert "nombre impair" in carte.explication_signal("parité impaire", "♠2")

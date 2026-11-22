@@ -409,10 +409,12 @@ def vue_demo(c, d, data):
                                           + (rouge(z["entame"]) if z.get("entame") else
                                              "La carte essayée : les robots reprennent de là." if z.get("essai") else
                                              rouge(carte.justification(z, m.decl))))
+                etiquettes = ({x: e for x, (e, _) in carte.signaux_vus(m.pensees[(j // 4) * 4:j + 1], posees).items()}
+                              if voir_signaux() else {})   # les signaux des robots (option de l'onglet Jouer)
                 def centre():
                     ui.html(f"<div style='position:absolute;inset:0;pointer-events:none'><div style='position:absolute;left:50%;top:50%;"
                             f"transform:translate(-50%,-50%);z-index:0'></div>"
-                            f"{F.pli_cartes(q, places, posees, mort=q.mort(), bulles=bulles)}"
+                            f"{F.pli_cartes(q, places, posees, mort=q.mort(), bulles=bulles, etiquettes=etiquettes)}"
                             + F.rangees_plis(q, places, lambda x: x != q.mort())   # les plis gardés, comme dans Jouer (pas le mort)
                             + "</div>", sanitize=False)
                 tour = None if q.fini() else q.au_trait()

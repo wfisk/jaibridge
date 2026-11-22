@@ -76,4 +76,21 @@ if gagne[0] == "S" and plus: assert h[0] == plus[-1] and h[1].startswith("Troisi
 autre = {x: (1 if x == leg[0] else 0) for x in leg}         # une carte fait chuter dans un monde de plus : elle seule compte
 h = p.habitude(s, leg, autre, egal, leg[0], 16)
 assert h is None or h[0] == leg[0]
+
+# les signaux des robots montrés sous leurs cartes (Jouer et Démo, 2026-11-22) : le nom court, puis le pli de la donne 5
+# du 20/11 (1SA par Sud, entame ♠R d'Ouest) : Est fournit le ♠2, la parité impaire
+assert [carte.etiquette_signal(x) for x in ("appel", "refus", "parité paire", "parité impaire", "préférence haute:♥",
+        "coupe basse:♣", "défausse appel:♦", "défausse parité impaire:♠", "", None)] == \
+    ["Appel : continuez", "Refus : changez", "Compte : pair", "Compte : impair", "Préférence ♥", "Retour ♣",
+     "Appel direct ♦", "Pas de ♠ (impair)", "", ""]
+assert "(pair)" in carte.sens_signal("défausse parité paire:♠", "♠") and "(impair)" in carte.sens_signal("défausse parité impaire:♠", "♠")
+_d5 = dict(n=5, donneur="N", vul="N-S",
+           mains={"N": "765 R94 RX95 V32", "E": "432 DVX86 D874 7", "S": "AX8 75 A63 ARX86", "O": "RDV9 A32 V2 D954"})
+_p = carte.Partie(_d5, "1SA", "S", ["passe", "passe", "1SA", "passe", "passe", "passe"])
+for _ in range(2): _x = _p.carte_robot(); _p.poser(_x)      # le mort, puis Est
+_pose = {x: (c, r.translate(carte.FR)) for x, c, r in _p.pos.pli}
+_vus = carte.signaux_vus(_p.pensees, _pose)
+assert set(_vus) <= {"E"} and all(e.startswith(("Compte", "Appel", "Refus", "Préférence")) for e, _ in _vus.values()), _vus
+_humain = [dict(z, humain=True) for z in _p.pensees]       # la carte d'un joueur : jamais d'étiquette
+assert carte.signaux_vus(_humain, _pose) == {}
 print("ok")

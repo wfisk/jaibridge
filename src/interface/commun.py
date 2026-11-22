@@ -407,7 +407,16 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 @keyframes vers-gauche { to { transform: translateX(-170px) scale(.3); opacity: 0; } }
 @keyframes vers-droite { to { transform: translateX(170px) scale(.3); opacity: 0; } }
 /* la carte qui a commencé le pli : rien (bord noir puis petite flèche essayés, pas compris : l'utilisateur, 2026-11-11) */
-.carte-sens { position: relative; cursor: help; }
+.carte-sens { position: relative; cursor: help; pointer-events: auto; }   /* le pli est dans un calque sans souris : la bulle s'ouvre quand même */
+.etiquette-signal { position: absolute; white-space: nowrap; z-index: 5; padding: calc(2px / var(--echelle, 1)) calc(8px / var(--echelle, 1));
+  background: var(--bc-blanc); color: var(--bc-tapis-900); border: 1px solid var(--bc-tapis-300); border-radius: 6px;
+  font-size: calc(16px / var(--echelle, 1)); font-weight: 600; line-height: 1.3; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+/* l'étiquette hors de la croix du pli : au-dessus de la carte du haut, dessous pour les autres (sur un côté, à côté de la
+   carte, elle couvrait la main de ce joueur : 2026-11-22) */
+.etiquette-signal.e-bas { top: calc(100% + 4px); left: 50%; transform: translateX(-50%); }
+.etiquette-signal.e-gauche { top: calc(100% + 4px); left: 0; }      /* vers le milieu de la table, jamais sur la main */
+.etiquette-signal.e-droite { top: calc(100% + 4px); right: 0; }
+.etiquette-signal.e-haut { bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); }
 .carte-sens .bulle { display: none; position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 40;
   width: calc(240px / var(--echelle, 1)); padding: calc(8px / var(--echelle, 1)) calc(10px / var(--echelle, 1));
   background: var(--bc-blanc); border: 1px solid var(--bc-tapis-200); border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
@@ -1061,6 +1070,13 @@ def joueur_jouer(data=None):
     « Votre nom »."""
     e = lire_etat()
     return e.get("joueur_jouer") or moi.nom() or e.get("mon_nom") or ""
+
+
+def voir_signaux():
+    """L'option de l'onglet Jouer (Jouer et Démo) : sous chaque carte d'un robot qui signale, le genre de signal
+    (compte, appel ou refus, préférence ; carte.etiquette_signal), et au survol ce qu'il dit (l'utilisateur, 2026-11-22).
+    Éteinte par défaut : on joue d'abord sans aide."""
+    return lire_etat().get("voir_signaux") is True
 
 
 def coach_arrete():

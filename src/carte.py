@@ -562,11 +562,43 @@ def sens_signal(sig, c):
         return f"défausse d'une grosse carte à {sig.split(':')[1]} : appel direct, il veut cette couleur"
     if sig.startswith("défausse parité"):
         x = sig.split(":")[1]
-        return f"défausse à {x} : il n'en veut pas, et donne sa parité ({'pair' if 'paire' in sig else 'impair'})"
+        return f"défausse à {x} : il n'en veut pas, et donne sa parité ({'pair' if 'parité paire' in sig else 'impair'})"
     return {"appel": f"un appel à {c} : grosse carte, il demande de continuer",
             "refus": f"un refus à {c} : sa plus petite, il demande de changer",
             "parité paire": f"la parité à {c} : un nombre pair de cartes (grosse puis petite)",
             "parité impaire": f"la parité à {c} : un nombre impair de cartes (la plus petite)"}.get(sig, sig)
+
+
+def etiquette_signal(sig):
+    """Le nom court d'un signal, pour l'étiquette sous la carte (Jouer et Démo, option « Montrer les signaux des
+    robots », 2026-11-22 : l'utilisateur veut voir si un robot donne le compte, l'attitude dans la couleur jouée ou une
+    préférence pour un changement). "" si la carte ne signale rien."""
+    if not sig: return ""
+    if sig == "appel": return "Appel : continuez"
+    if sig == "refus": return "Refus : changez"
+    if sig == "parité paire": return "Compte : pair"
+    if sig == "parité impaire": return "Compte : impair"
+    if sig.startswith("préférence "): return f"Préférence {sig.split(':')[1]}"
+    if sig.startswith("coupe "): return f"Retour {sig.split(':')[1]}"
+    if sig.startswith("défausse appel"): return f"Appel direct {sig.split(':')[1]}"
+    if sig.startswith("défausse parité"):
+        return f"Pas de {sig.split(':')[1]} ({'pair' if 'parité paire' in sig else 'impair'})"
+    return ""
+
+
+def signaux_vus(pensees, posees):
+    """{siège: (étiquette, explication)} des cartes posées {siège: (couleur, rang)} qu'un robot a jouées pour signaler
+    (ses pensées : Partie.pensees ; jamais la carte d'un joueur humain)."""
+    out = {}
+    for z in pensees or []:
+        if z.get("humain") or not z.get("signal"): continue
+        cr = posees.get(z.get("siege"))
+        if cr and z.get("carte") == f"{cr[0]}{cr[1]}":
+            e = etiquette_signal(z["signal"])
+            if e:
+                t = sens_signal(z["signal"], cr[0])
+                out[z["siege"]] = (e, t[0].upper() + t[1:] + ".")
+    return out
 
 
 def texte_pensee(pz, decl):

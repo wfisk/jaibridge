@@ -279,6 +279,11 @@ def vue_jouer():
         ui.label("Avant que votre enchère ou votre carte soit jouée, il dit la sienne et pourquoi, puis vous gardez votre "
                  "choix ou prenez le sien. Décochée : vous jouez sans interruption.") \
             .classes("text-base text-gray-700 max-w-2xl")
+        ui.checkbox("Montrer les signaux des robots", value=voir_signaux(),
+                    on_change=lambda ev: (ecrire_etat(voir_signaux=bool(ev.value)), F.vue_jouer.refresh())).classes("text-base mt-2")
+        ui.label("Sous chaque carte d'un robot qui signale, le genre de signal : le compte (pair ou impair), l'appel ou le "
+                 "refus dans la couleur jouée, ou la préférence pour une autre couleur. Au survol, ce qu'il dit. Dans Jouer "
+                 "et dans la Démo.").classes("text-base text-gray-700 max-w-2xl")
         return
     if e == "classement":
         page_classement(c, data, F.aller); return
