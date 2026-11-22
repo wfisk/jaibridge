@@ -1,6 +1,7 @@
 #!/bin/bash
-# Bridge-Coach.pkg, après l'accord de l'utilisateur (il tourne en root) : installe le programme au nom de la personne
-# connectée, dans ~/Library/Application Support/Bridge Coach/programme, puis crée l'application Bridge Coach dans
+# Je-bridge.pkg, après l'accord de l'utilisateur (il tourne en root) : installe le programme au nom de la personne
+# connectée, dans ~/Library/Application Support/Bridge Coach/programme (le nom d'avant la 2.0, gardé : les réglages y sont aussi),
+# puis crée l'application Je bridge dans
 # Applications et son lien sur le Bureau (raccourci-mac.sh, sans le Dock). Journal : ~/Library/Logs/Bridge Coach.
 set -u
 U="$(stat -f%Su /dev/console)"
@@ -13,9 +14,10 @@ sudo -u "$U" mkdir -p "$J"
 # le script est lu ici et donné à bash : le dossier des scripts du .pkg n'est lisible que par root
 sudo -u "$U" -H /bin/bash -s -- "$D" < "$ICI/installer-mac.sh" 2>&1 | sudo -u "$U" tee "$J/installation.txt"
 [ "${PIPESTATUS[0]}" -eq 0 ] || exit 1
-APP="/Applications/Bridge Coach.app"
+APP="/Applications/Je bridge.app"
 HOME="$H" "$D/raccourci-mac.sh" < /dev/null || exit 1
+rm -rf "/Applications/Bridge Coach.app"; rm -f "$H/Desktop/Bridge Coach"   # une installation d'avant la 2.0
 chown -R "$U":staff "$APP"
-chown -h "$U":staff "$H/Desktop/Bridge Coach" 2>/dev/null || true
+chown -h "$U":staff "$H/Desktop/Je bridge" 2>/dev/null || true
 sudo -u "$U" /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP" || true
 exit 0

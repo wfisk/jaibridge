@@ -57,4 +57,22 @@ r = copie()
 assert not maj.poser(archive("1.2", abimer=True), r, python=python, journal=lambda t: None)
 assert maj.version_locale(r) == "1.0" and os.path.exists(os.path.join(r, ".venv", "temoin"))
 assert b"\n)\n" not in open(os.path.join(r, "src", "rapport.py"), "rb").read()
+
+# Je bridge (2.0) : le dépôt wfisk/jebridge ; l'archive jebridge-X.Y.zip, sinon bridge-coach-X.Y.zip (versions d'avant)
+import json
+assert maj.DEPOT == "wfisk/jebridge"
+for noms, attendu in ((["jebridge-2.0.zip", "bridge-coach-2.0.zip"], "jebridge-2.0.zip"), (["bridge-coach-2.0.zip"], "bridge-coach-2.0.zip")):
+    contenu = {n: n.encode() for n in noms}
+    pages = {"https://api.github.com/repos/wfisk/jebridge/releases/tags/v2.0":
+             json.dumps({"assets": [{"name": n, "browser_download_url": "u/" + n} for n in noms + ["SHA256SUMS"]]}).encode(),
+             "u/SHA256SUMS": "".join(f"{hashlib.sha256(v).hexdigest()}  {n}\n" for n, v in contenu.items()).encode()}
+    pages.update({"u/" + n: v for n, v in contenu.items()})
+    vrai, maj.lire = maj.lire, lambda url, delai=20: pages[url]
+    try: assert maj.archive_verifiee("2.0", journal=lambda t: None) == attendu.encode()
+    finally: maj.lire = vrai
+# l'application Mac rouverte : « Je bridge.app », sinon « Bridge Coach.app » pas encore renommée, sinon aucune
+d = tempfile.mkdtemp(prefix="essai-applications-")
+assert maj.application_mac(d) is None
+os.makedirs(os.path.join(d, "Bridge Coach.app")); assert maj.application_mac(d).endswith("Bridge Coach.app")
+os.makedirs(os.path.join(d, "Je bridge.app")); assert maj.application_mac(d).endswith("Je bridge.app")
 print("ok")

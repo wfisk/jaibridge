@@ -2,15 +2,15 @@
 """Produit les PDF d'une séance en une seule commande.
 
 Usage : ./rapport.sh [séance.bws] [--sans-analyse] [--avec-noms] [--importer]
---importer : seulement le fichier Bridge Coach (.bc.json), sans analyse ni rapport.
+--importer : seulement le fichier Je bridge (.jb.json), sans analyse ni rapport.
 --nom=… --titre=… : le nom du fichier et le titre de la séance importée (sinon ceux que propose fichiers.py).
 --rapports : seulement les PDF, depuis les analyses déjà enregistrées (après l'import d'une analyse de l'expert).
 --analyse-seule : l'analyse standard, enregistrée dans la séance, sans les PDF (l'onglet Analyse ; les PDF se font
 dans l'onglet Rapports, avec --rapports).
-Toute séance devient d'abord un fichier Bridge Coach, <nom>.bc.json : tout ce que les rapports demandent
+Toute séance devient d'abord un fichier Je bridge, <nom>.jb.json : tout ce que les rapports demandent
 (la séance, les joueurs, les donnes, les résultats de chaque table). Il s'importe d'un .bws, d'une feuille
 de route PDF de FFBClubNet (feuille_route.py : mains, contrats, entames et résultats, sans enchères ; le
-double mort est calculé), d'un .pbn (pbn.py : les donnes, et une table jouée quand il la donne) ou d'une séance simulée ; un .bc.json se relit tel quel (l'ancien -donnes.json aussi).
+double mort est calculé), d'un .pbn (pbn.py : les donnes, et une table jouée quand il la donne) ou d'une séance simulée ; un .jb.json se relit tel quel (l'ancien -donnes.json aussi).
 
 Deux dossiers, réglés dans bridge-coach.ini : celui de Bridgemate, où le programme lit les .bws, et le dossier
 de travail (seances/, rapports/), hors du dossier où le programme est installé. Le .ini est à une place fixe (dossier_des_reglages).
@@ -21,7 +21,7 @@ les plus récents d'abord, dix à la fois ; on tape le numéro (Entrée = 1, le 
 Rangement, un dossier par mois (date de la séance), sans sous-dossier par séance ; pas
 d'espace dans les noms (remplacés par des tirets) :
   seances/AAAA-MM/   le nom d'origine (Bridgemate porte déjà la date) : <nom>.bws (copie),
-                     <nom>.bc.json (la séance et ses analyses : "analyses" {"standard" : celle du programme,
+                     <nom>.jb.json (la séance et ses analyses : "analyses" {"standard" : celle du programme,
                      refaite à chaque fois ; "expert" : celle rédigée par Claude}), versions/ (copies datées)
   rapports/AAAA-MM/  seulement les PDF, précédés de la date (l'ordre alphabétique suit les niveaux,
                      diff entre les deux analyses qu'il compare) :
@@ -40,7 +40,7 @@ Avec --rapports, les options de l'onglet Rapports, en trois groupes (2026-11-13)
       toutes sauf noms (--avec-noms l'ajoute).
 Avant la 1.4, -standard.pdf, -expert.pdf et -archive.pdf : refaire les rapports les remplace par -analyse.pdf.
 
-Les joueurs : dans le .bc.json, "joueurs" {paire: [{"initiales", "nom"}, …]}, le nom complet facultatif
+Les joueurs : dans le .jb.json, "joueurs" {paire: [{"initiales", "nom"}, …]}, le nom complet facultatif
 (le .bws le donne ; une feuille de route n'a que ce que <nom>-paires.json apporte). Les rapports restent en
 initiales ; --avec-noms ajoute une page d'ouverture avec les noms complets.
 """
@@ -65,9 +65,13 @@ def reglage(cle, defaut):
 
 
 # Les fichiers de l'utilisateur vivent hors du programme : jamais dans le dépôt git.
-DONNEES = os.environ.get("BRIDGE_COACH_DONNEES") or reglage("fichiers", "~/Documents/bridge-coach-files")
+# Sans réglage (le tout premier lancement : bridge-coach.ini n'est copié qu'après) : le dossier d'avant la 2.0 s'il existe,
+# sinon celui de bridge-coach.exemple.ini, pour que le premier lancement et les suivants rangent au même endroit.
+DEFAUT_DONNEES = next((d for d in ("~/Documents/bridge-coach-files",) if os.path.isdir(os.path.expanduser(d))), "~/Documents/jebridge-fichiers")
+DONNEES = os.environ.get("BRIDGE_COACH_DONNEES") or reglage("fichiers", DEFAUT_DONNEES)
 RAPPORTS = os.path.join(DONNEES, "rapports")
-BC = ".bc.json"                                           # le fichier Bridge Coach d'une séance
+BC = ".jb.json"                                           # le fichier Je bridge d'une séance (depuis la 2.0)
+ANCIEN_BC = ".bc.json"                                    # celui des versions 1.x (Bridge Coach) : renommé une fois (migrer)
 ANCIEN = "-donnes.json"                                   # son ancien nom, encore lu
 VERSION = 1
 SEANCES = os.path.join(DONNEES, "seances")
@@ -206,9 +210,9 @@ def preparer_donnees():
 
 
 def migrer():
-    """Une fois : reports/ devient rapports/ (les PDF y passent) et chaque <nom>-donnes.json devient <nom>.bc.json,
+    """Une fois : reports/ devient rapports/ (les PDF y passent) et chaque <nom>-donnes.json devient <nom>.jb.json,
     avec sa source et ses joueurs (<nom>-paires.json y est fondu puis retiré) ; les analyses rangées à part entrent
-    dans leur .bc.json (fondre_analyses)."""
+    dans leur .jb.json (fondre_analyses)."""
     ancien = os.path.join(DONNEES, "reports")
     if os.path.isdir(ancien):
         for r, _, fs in os.walk(ancien):
@@ -230,6 +234,20 @@ def migrer():
         os.remove(f)
         if os.path.exists(paires): os.remove(paires)
     fondre_analyses()
+    renommer_extension(ANCIEN_BC, BC)
+
+
+def renommer_extension(avant, apres):
+    """Les séances de seances/ (versions/ et brouillon compris) et de la corbeille passent de l'extension avant à apres,
+    sauf si le nouveau nom est pris. Au premier lancement de la 2.0 : .bc.json devient .jb.json ; « Annuler la mise à
+    jour » vers une version 1.x fait l'inverse d'abord (onglet_fichier), pour qu'elle retrouve ses séances."""
+    n = 0
+    for dossier in (SEANCES, os.path.join(DONNEES, "corbeille")):
+        for r, _, fs in os.walk(dossier):
+            for f in fs:
+                if f.endswith(avant) and not os.path.exists(os.path.join(r, f[:-len(avant)] + apres)):
+                    os.replace(os.path.join(r, f), os.path.join(r, f[:-len(avant)] + apres)); n += 1
+    return n
 
 
 def source_d_origine(base):
@@ -263,7 +281,7 @@ def entete(data, source, fichier):
 
 
 def ecrire_bc(data, chemin):
-    """Le fichier Bridge Coach, champs d'en-tête en premier, les analyses à la fin. Écrit sous un nom provisoire puis
+    """Le fichier Je bridge, champs d'en-tête en premier, les analyses à la fin. Écrit sous un nom provisoire puis
     mis à sa place d'un coup : une coupure en cours d'écriture ne laisse jamais un fichier à moitié écrit."""
     import datetime
     if isinstance(data.get("fichier"), dict): data["fichier"]["modifie_le"] = datetime.datetime.now().isoformat(timespec="seconds")
@@ -275,7 +293,7 @@ def ecrire_bc(data, chemin):
     os.replace(provisoire, chemin)
 
 
-# ---------------------------------------------------------------- les analyses, rangées dans le .bc.json
+# ---------------------------------------------------------------- les analyses, rangées dans le .jb.json
 ANALYSES = ("standard", "expert")       # "standard" : celle du programme, refaite à chaque fois ; "expert" : celle de Claude
 
 
@@ -292,7 +310,7 @@ def analyse_de(chemin, quoi):
 
 
 def ecrire_analyse(chemin, quoi, an, dater=True):
-    """Range l'analyse dans le .bc.json (None la retire). Le fichier d'avant est d'abord copié dans versions/ :
+    """Range l'analyse dans le .jb.json (None la retire). Le fichier d'avant est d'abord copié dans versions/ :
     toujours pour l'analyse de l'expert, qui ne se refait pas ; au plus toutes les 10 minutes sinon. dater : "fait_le"
     devient maintenant (False quand on retire seulement des donnes, comme après une donne modifiée)."""
     import datetime, edition
@@ -311,7 +329,7 @@ def ecrire_analyse(chemin, quoi, an, dater=True):
 
 
 def fondre_analyses():
-    """Une fois : les anciens <nom>-standard.json et <nom>-expert.json entrent dans leur .bc.json ; eux et les copies
+    """Une fois : les anciens <nom>-standard.json et <nom>-expert.json entrent dans leur .jb.json ; eux et les copies
     -expert-avant-<date>.json vont dans versions/, sous leur nom (rien n'est effacé)."""
     import datetime, glob
     for c in glob_seances("*" + BC):
@@ -371,7 +389,7 @@ def seances_du_dossier(dossier):
 def nom_seance(chemin):
     """Le nom de la séance dans seances/ et rapports/ : sans extension, sans date en tête, sans espace."""
     base = os.path.basename(chemin)
-    for ext in (BC, ANCIEN, ".json", ".bws", ".pdf", ".pbn", ".html"):   # .bc.json, .bws, séance simulée .json, feuille de route .pdf, .pbn, page FFB
+    for ext in (BC, ANCIEN_BC, ANCIEN, ".json", ".bws", ".pdf", ".pbn", ".html"):   # .jb.json (.bc.json avant la 2.0), .bws, séance simulée .json, feuille de route .pdf, .pbn, page FFB
         if base.lower().endswith(ext): base = base[:-len(ext)]; break
     base = re.sub(r"^\d{4}-\d\d-\d\d-", "", base)        # déjà rangée : pas de date en double
     return re.sub(r"\s+", "-", base.strip())               # pas d'espace dans les noms de fichier
@@ -449,7 +467,7 @@ def joueurs_bws(data, complets, licences=None):
 
 
 def donnes_pretes(chemin):
-    """Le contenu d'un fichier Bridge Coach (.bc.json, ou l'ancien -donnes.json), ou None pour un autre fichier. Une séance simulée est
+    """Le contenu d'un fichier Je bridge (.jb.json, ou l'ancien -donnes.json), ou None pour un autre fichier. Une séance simulée est
     aussi un .json, mais sans "donnes" : ce sont les tables d'un .bws."""
     if not chemin.lower().endswith(".json"): return None
     try:
@@ -591,7 +609,7 @@ def main():
     os.makedirs(DATA, exist_ok=True); os.makedirs(SORTIE, exist_ok=True)
     fichier = lambda suite: os.path.join(DATA, nom + suite)   # seances : le nom choisi (la date d'abord)
     donnes = seance = fichier(BC)                          # donnes peut devenir une copie provisoire ; seance reste le fichier
-    if not pret:                                           # importée : le fichier Bridge Coach se fait ici
+    if not pret:                                           # importée : le fichier Je bridge se fait ici
         data["joueurs"] = joueurs_bws(data, {str(k): v for k, v in JOUEURS.items()}, {str(k): v for k, v in LICENCES.items()})
         entete(data, source, origine)
         fichiers.nouvel_entete(data, source, originel, titre)
@@ -626,7 +644,7 @@ def main():
     # l'original n'est pas copié : une fois importé, la séance n'en a plus besoin (l'utilisateur, 2026-11-12)
     print(f"Séance : {donnes}")
     ecrire_bc(data, donnes)
-    if importer:                                           # --importer : le fichier Bridge Coach seulement
+    if importer:                                           # --importer : le fichier Je bridge seulement
         print(f"Fichier prêt : {donnes}", flush=True)
         return
     a_finir = [d["n"] for d in data["donnes"] if d.get("a_completer")]

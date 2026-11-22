@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Construit le PDF d'analyse à partir des données du .bws et de l'analyse rédigée.
 
-Usage : python3 build_pdf.py <nom>.bc.json analyse.json sortie.pdf
+Usage : python3 build_pdf.py <nom>.jb.json analyse.json sortie.pdf
 
 analyse.json :
 {
@@ -65,14 +65,14 @@ def seats(t):
     return t.replace("de Est", "d'Est").replace("de Ouest", "d'Ouest")
 
 def couleur_devant(t):
-    """« AR♣ » -> « ♣AR », « le R♠ » -> « le ♠R » : la couleur devant les cartes, comme partout ailleurs dans Bridge Coach
+    """« AR♣ » -> « ♣AR », « le R♠ » -> « le ♠R » : la couleur devant les cartes, comme partout ailleurs dans Je bridge
     (l'utilisateur, 2026-11-10). Les contrats (« 4♥ », « 3SA ») ne bougent pas."""
     return re.sub(r"(?<![\wÀ-ÿ♠♥♦♣])([ARDVX]+\d*)([♠♥♦♣])", r"\2\1", t)
 
 def txt(t): return suits(seats(couleur_devant(t)))
 
 MARQUE_AVIS = "<br/><b>Avis de l'expert :</b>"           # le jugement de Claude, après le texte du programme
-MARQUE_COACH = "<br/><b>Le conseil du coach :</b>"       # celui du programme (Bridge Coach), avant l'avis de l'expert
+MARQUE_COACH = "<br/><b>Le conseil du coach :</b>"       # celui du programme (Je bridge), avant l'avis de l'expert
 # l'avis de l'expert seul est mis en valeur : ✦, fond vert pâle, trait vert ; le conseil du coach est du texte ordinaire,
 # sa casquette et son titre en tête (fond None)
 AVIS = {"coach": (MARQUE_COACH, "#1f5f3a", None), "expert": (MARQUE_AVIS, "#1f5f3a", "#e6efe9")}

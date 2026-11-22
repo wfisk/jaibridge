@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """PDF comparant le Coach (l'analyse du programme, « standard ») et l'Expert (l'analyse de Claude).
 
-Usage : python3 comparer.py <nom>.bc.json <nom>-standard.json <nom>-expert.json sortie-comparaison.pdf
+Usage : python3 comparer.py <nom>.jb.json <nom>-standard.json <nom>-expert.json sortie-comparaison.pdf
 
 Pour chaque donne : contrat recommandé (gagnant ou non au double mort, écart au par en IMP)
 et entame recommandée (levées de la défense au double mort, comparées à la meilleure entame).

@@ -40,7 +40,7 @@ assert moi.place_du_joueur(seance, d, "MARTIN Anne")["siege"] == "N"
 # un licencié écrit de deux façons n'est qu'une fois dans la liste, sous le nom de la dernière séance
 rapport.preparer_donnees()
 dossier = os.path.join(rapport.SEANCES, "2026-11"); os.makedirs(dossier)
-for nom_f, n in (("2026-11-01-a.bc.json", "MARTIN Anne"), ("2026-11-08-b.bc.json", "MARTIN-DUPONT Anne")):
+for nom_f, n in (("2026-11-01-a.jb.json", "MARTIN Anne"), ("2026-11-08-b.jb.json", "MARTIN-DUPONT Anne")):
     json.dump({"joueurs": {"1": [{"initiales": "AM", "nom": n, "licence": "90000001"}, {"initiales": "HB", "nom": "BERNARD Henri"}]}},
               open(os.path.join(dossier, nom_f), "w", encoding="utf-8"))
 tous = moi.tous_les_joueurs(rapport.glob_seances("*" + rapport.BC))

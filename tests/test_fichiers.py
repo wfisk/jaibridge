@@ -9,7 +9,7 @@ import fichiers as F, exporter as X, rapport
 
 # noms et titres
 assert F.slug("Tournoi du Jeudi, après-midi !") == "tournoi-du-jeudi-apres-midi"
-assert F.nettoyer_nom("Mon tournoi.bc.json") == "mon-tournoi"
+assert F.nettoyer_nom("Mon tournoi.jb.json") == "mon-tournoi"
 assert F.date_longue(datetime.date(2026, 11, 1)) == "dimanche 1er novembre 2026"
 assert (F.moment("09:15"), F.moment("14:00"), F.moment("19:30"), F.moment(None)) == ("matin", "après-midi", "soir", "")
 data = {"session": {"date": "05/11/2026", "tables": 7, "heure": "14:00"}, "donnes": []}
@@ -50,7 +50,7 @@ assert F.nom_libre(dossier, "2026-11-05-tournoi-jeudi") == "2026-11-05-tournoi-j
 # ce qui va avec : essais de Jouer, versions, rapports, dossier pour Claude
 open(os.path.join(dossier, "2026-11-05-tournoi-jeudi-jeu.json"), "w").write("{}")
 os.makedirs(os.path.join(dossier, "versions"))
-open(os.path.join(dossier, "versions", "2026-11-05-tournoi-jeudi-v-2026-11-06-101010.bc.json"), "w").write("{}")
+open(os.path.join(dossier, "versions", "2026-11-05-tournoi-jeudi-v-2026-11-06-101010.jb.json"), "w").write("{}")
 r = os.path.join(rapport.RAPPORTS, "2026-11"); os.makedirs(r)
 for n in ("analyse-AB-CD", "comparaison", "analyse 2", "donnes-3-17-5", "releve-AB-CD", "resume-donne-12"):
     open(os.path.join(r, f"2026-11-05-tournoi-jeudi-{n}.pdf"), "w").write("%PDF")
@@ -62,13 +62,13 @@ rp = app.rapports_de(c)
 assert sorted(rp) == ["analyse", "comparaison", "donnes", "resume", "resume-donnes"] and rp["analyse"][0][1] == "AB/CD", rp
 assert rp["donnes"][0][1] == "3, 17, 5" and rp["resume-donnes"][0][1] == "12" and rp["resume"][0][1] == "AB/CD"   # -releve : l'ancien nom
 assert app.args_rapports("choisir", [3, 5])[-1] == "--donnes=3,5" and "--a-revoir" in app.args_rapports("revoir")
-assert app.titre_fenetre(c) == "Bridge Coach – Tournoi du jeudi"
+assert app.titre_fenetre(c) == "Je bridge – Tournoi du jeudi"
 
 # renommer : tout suit
 n = F.renommer(c, "Jeudi au club")
-assert os.path.basename(n) == "jeudi-au-club.bc.json" and not os.path.exists(c)
+assert os.path.basename(n) == "jeudi-au-club.jb.json" and not os.path.exists(c)
 assert os.path.exists(os.path.join(dossier, "jeudi-au-club-jeu.json"))
-assert os.path.exists(os.path.join(dossier, "versions", "jeudi-au-club-v-2026-11-06-101010.bc.json"))
+assert os.path.exists(os.path.join(dossier, "versions", "jeudi-au-club-v-2026-11-06-101010.jb.json"))
 assert sorted(os.listdir(r)) == ["2026-11-05-jeudi-au-club-analyse 2.pdf", "2026-11-05-jeudi-au-club-analyse-AB-CD.pdf",
                                  "2026-11-05-jeudi-au-club-comparaison.pdf", "2026-11-05-jeudi-au-club-donnes-3-17-5.pdf",
                                  "2026-11-05-jeudi-au-club-releve-AB-CD.pdf", "2026-11-05-jeudi-au-club-resume-donne-12.pdf",
@@ -112,11 +112,11 @@ vieux = os.path.join(dossier, "6000010TPP05112026A" + rapport.BC)
 rapport.ecrire_bc({"session": {"date": "05/11/2026", "tables": 7}, "source": {"type": "bws"}, "donnes": [d1]}, vieux)
 t, nom = F.proposer_pour(vieux)
 assert t == "Tournoi du jeudi 5 novembre 2026 (7 tables)" and nom == "2026-11-05-tournoi-jeudi"
-assert os.path.basename(F.adopter(vieux, t, nom)) == "2026-11-05-tournoi-jeudi.bc.json"
+assert os.path.basename(F.adopter(vieux, t, nom)) == "2026-11-05-tournoi-jeudi.jb.json"
 
 # la corbeille : tout part ensemble, rien n'est effacé
 poubelle = F.corbeille(n)
-assert not os.path.exists(n) and os.path.exists(os.path.join(poubelle, "jeudi-au-club.bc.json"))
+assert not os.path.exists(n) and os.path.exists(os.path.join(poubelle, "jeudi-au-club.jb.json"))
 assert os.path.exists(os.path.join(poubelle, "jeudi-au-club-jeu.json"))
 assert len(os.listdir(os.path.join(poubelle, "rapports"))) == 6 and os.listdir(r) == ["2026-11-05-tournoi-jeudi-2-analyse.pdf"]
 assert os.path.isdir(os.path.join(poubelle, "pour-claude")) and os.path.exists(cp)
@@ -127,7 +127,7 @@ assert len(jetees) == 1 and jetees[0][1] == "Le jeudi du club" and jetees[0][2] 
 rendu = F.remettre(jetees[0][0])
 assert rendu == n and os.path.exists(os.path.join(dossier, "jeudi-au-club-jeu.json"))
 assert "2026-11-05-jeudi-au-club-comparaison.pdf" in os.listdir(r) and os.path.isdir(F.dossier_claude(n))
-assert os.path.exists(os.path.join(dossier, "versions", "jeudi-au-club-v-2026-11-06-101010.bc.json"))
+assert os.path.exists(os.path.join(dossier, "versions", "jeudi-au-club-v-2026-11-06-101010.jb.json"))
 assert F.dans_la_corbeille() == [] and rapport.lire_bc(n)["fichier"]["journal"][-1]["quoi"] == "Remise de la corbeille"
 F.dupliquer(n, "double", "Double")                      # un nom déjà pris à la place : on le dit, rien ne bouge
 d2 = F.corbeille(os.path.join(dossier, "double" + rapport.BC)); F.dupliquer(n, "double", "Double")
@@ -140,7 +140,7 @@ os.makedirs(os.path.join(ESSAI, "documents"), exist_ok=True); open(os.path.join(
 zf = os.path.join(ESSAI, F.nom_sauvegarde())
 k = F.sauvegarder(zf)
 noms = zipfile.ZipFile(zf).namelist()
-assert k == sum(1 for x in noms if x.endswith(rapport.BC)) >= 3 and "seances/2026-11/jeudi-au-club.bc.json" in noms
+assert k == sum(1 for x in noms if x.endswith(rapport.BC)) >= 3 and "seances/2026-11/jeudi-au-club.jb.json" in noms
 assert "seances/2026-11/jeudi-au-club-jeu.json" in noms and "documents/exemple.json" in noms
 assert not any("versions" in x or x.endswith((".bws", ".pdf")) for x in noms)
 
@@ -151,7 +151,7 @@ vrai = F.vers_corbeille_systeme
 F.vers_corbeille_systeme = lambda p: (envoyes.append(p), shutil.rmtree(p))
 n_ = len(os.listdir(F.corbeille_dossier()))
 assert F.vider_corbeille() == n_ >= 1 and len(envoyes) == n_ and F.dans_la_corbeille() == []
-# un refus : rien n'est effacé, ce qui reste reste dans la corbeille de Bridge Coach
+# un refus : rien n'est effacé, ce qui reste reste dans la corbeille de Je bridge
 F.corbeille(os.path.join(dossier, "double" + rapport.BC)) if os.path.exists(os.path.join(dossier, "double" + rapport.BC)) else None
 def refus(p): raise OSError("non")
 F.vers_corbeille_systeme = refus

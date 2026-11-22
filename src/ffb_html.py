@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Les pages de résultats du site de la FFB (ffbridge.fr), enregistrées depuis le navigateur, en une séance Bridge Coach.
+"""Les pages de résultats du site de la FFB (ffbridge.fr), enregistrées depuis le navigateur, en une séance Je bridge.
 
 Le club publie ses tournois sur le site de la FFB ; on y enregistre (Fichier, Enregistrer sous… « page web ») :
   - chaque donne, « Donne n°N » : donneur, vulnérabilité, les quatre mains, la « Fiche ambulante » (une ligne par table :

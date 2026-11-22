@@ -10,7 +10,7 @@ import rapport, edition, fichiers, brouillon as B
 
 # une séance importée, avec deux analyses
 rapport.preparer_donnees()
-src = os.path.join(rapport.SEANCES, "2026-11", "tournoi.bc.json"); os.makedirs(os.path.dirname(src))
+src = os.path.join(rapport.SEANCES, "2026-11", "tournoi.jb.json"); os.makedirs(os.path.dirname(src))
 mains = {"N": "AR52 D84 RV7 A96", "E": "V3 ARX96 852 D72", "S": "D9 R7 AD9842 R76", "O": "X8764 V532 X63 V"}
 donnes = [dict(n=k, donneur="NESO"[(k - 1) % 4], vul=v, mains=mains, hcp={}, tables=[{"table": 1}], par="x", dm={})
           for k, v in ((1, "Personne"), (2, "N-S"), (3, "E-O"))]

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">
+  <!-- L'icône de Je bridge (choisie le 2026-11-21) : deux cartes tenues en main, J♥ derrière et B♠ devant, inclinées de
+       12° de part et d'autre autour du point où on les tient ; carte 2:3 comme sur la table (palette.py), sur un tapis
+       vert billard, une ombre sous la carte J seulement (celle du B retirée par l'utilisateur), descendues de 10 pour montrer moins de blanc. Les petites tailles (16, 32 px) : icone-petite.svg, lettres seules.
+       Les fichiers .ico, .icns et .png en sont tirés par src/outils/icones.py. -->
+  <defs><clipPath id="cadre"><rect width="100" height="100" rx="18"/></clipPath></defs>
+  <rect width="100" height="100" rx="18" fill="#0a6b3d"/>
+  <g clip-path="url(#cadre)"><g transform="translate(0,10)">
+    <g transform="rotate(-12 32 130)">
+      <rect x="32" y="15" width="80" height="120" rx="9" fill="#00000038"/>
+      <rect x="30" y="12" width="80" height="120" rx="9" fill="#ffffff" stroke="#00000040" stroke-width="1"/>
+      <text x="38" y="41" style="font: 600 29px 'Helvetica Neue', Arial, sans-serif; fill:#b3121a">J</text>
+      <text x="38" y="66" style="font: 400 22px 'Helvetica Neue', Arial, sans-serif; fill:#b3121a">♥</text>
+    </g>
+    <g transform="rotate(12 32 130)">
+      <rect x="30" y="12" width="80" height="120" rx="9" fill="#ffffff" stroke="#00000040" stroke-width="1"/>
+      <text x="38" y="41" style="font: 600 29px 'Helvetica Neue', Arial, sans-serif; fill:#2b2722">B</text>
+      <text x="38" y="66" style="font: 400 22px 'Helvetica Neue', Arial, sans-serif; fill:#2b2722">♠</text>
+    </g>
+  </g></g>
+</svg>

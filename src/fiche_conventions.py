@@ -10,13 +10,13 @@ contres négatifs, réponses, suite des enchères, changements après interventi
 Deux PDF (2026-11-14) :
 - pdf_ffb() : la carte FFB, recto verso, A4 à l'italienne, disposée comme la carte officielle ;
 - pdf_partenaire() : une fiche courte pour en parler avec un partenaire, dans l'esprit des feuilles de club (des
-  questions, Oui / Non), avec ce que la paire joue autrement que Bridge Coach et ce qui reste à vérifier ensemble.
+  questions, Oui / Non), avec ce que la paire joue autrement que les robots et ce qui reste à vérifier ensemble.
 
-Chaque ligne part de ce que joue Bridge Coach (systems/sef-2024/, écrit ici pour un joueur). Une ligne que le système
-marque « à confirmer » est « à vérifier » ; une ligne que Bridge Coach ne décrit pas reprend la carte FFB SEF et est
-« à vérifier » aussi ; une convention que la carte SEF joue et Bridge Coach non est « à vérifier ». Seules les lignes
+Chaque ligne part de ce que jouent les robots (systems/sef-2024/, écrit ici pour un joueur). Une ligne que le système
+marque « à confirmer » est « à vérifier » ; une ligne que le système des robots ne décrit pas reprend la carte FFB SEF et est
+« à vérifier » aussi ; une convention que la carte SEF joue et les robots non est « à vérifier ». Seules les lignes
 changées sont gardées, dans <dossier de travail>/documents/fiche-conventions.json (la sauvegarde l'emporte) :
-« Revenir à Bridge Coach » efface le changement. Les noms complets n'en sortent jamais. La fiche ne change pas ce que
+« Revenir au système des robots » efface le changement. Les noms complets n'en sortent jamais. La fiche ne change pas ce que
 jouent les robots.
 
 Le fichier de la version 1.13 se lit tel quel : « joueurs » (une ligne) devient les deux noms, « conventions » (Oui / Non)
@@ -28,9 +28,9 @@ import rapport
 
 # Pourquoi « à vérifier » (la clé « incertain » de chaque ligne)
 POURQUOI = {
-    True: "Le système de Bridge Coach marque ce point « à confirmer » : relisez-le avec votre partenaire",
-    "ffb": "Bridge Coach ne décrit pas ce point : la ligne reprend la carte FFB SEF, vérifiez-la avec votre partenaire",
-    "sef": "La carte FFB SEF joue ce point autrement que Bridge Coach : décidez-en avec votre partenaire",
+    True: "Le système des robots marque ce point « à confirmer » : relisez-le avec votre partenaire",
+    "ffb": "Le système des robots ne décrit pas ce point : la ligne reprend la carte FFB SEF, vérifiez-la avec votre partenaire",
+    "sef": "La carte FFB SEF joue ce point autrement que les robots : décidez-en avec votre partenaire",
 }
 
 
@@ -192,7 +192,7 @@ SECTIONS = [
     ]),
 ]
 
-# Le verso : le tableau des ouvertures. (id, ouverture, artificielle ?, {colonne: (ce que joue Bridge Coach, incertain)})
+# Le verso : le tableau des ouvertures. (id, ouverture, artificielle ?, {colonne: (ce que jouent les robots, incertain)})
 # La feuille de prévisions de la FFB (2026-11-14, l'image que l'utilisateur a donnée) : ses lignes qui ne sont pas
 # déjà sur la carte. Elles vont dans la section de la carte où la carte FFB les imprime.
 def C(cle, titre, options, defaut, inc=False):
@@ -425,7 +425,7 @@ SECTIONS_OUVERTURES = _ouvertures()
 TOUTES = SECTIONS + SECTIONS_OUVERTURES
 
 # Des choix à l'écran plutôt qu'un texte à taper (l'utilisateur, 2026-11-14 : « easy to fill in on the screen with all
-# standard defaults already selected »). clé : (le choix du SEF / de Bridge Coach, [(libellé court, texte sur la carte)]).
+# standard defaults already selected »). clé : (le choix du SEF / de Je bridge, [(libellé court, texte sur la carte)]).
 # « Autre… » reste toujours possible : un texte à soi. Une case vide sur la carte devient « Rien de particulier ».
 RIEN = "Rien de particulier"
 PREF = "Préférence : dans une couleur dont on ne veut pas ; haute = la plus chère des deux autres, basse = la moins chère"
@@ -598,7 +598,7 @@ def _choix():
 
 
 # le flanc : on peut cocher plusieurs choix sur chaque ligne (l'utilisateur, 2026-11-14 : « can we check more than one ») ;
-# le choix de Bridge Coach reste le seul coché au départ
+# le choix de Je bridge reste le seul coché au départ
 PLUSIEURS = {"flanc_sa_entame", "sig_entame", "defausse_sa", "flanc_couleur_entame", "sig_entame_couleur", "sig_defausse"}
 _choix()
 ITEMS = {i["cle"]: dict(i, section=s) for s, _, _, ls in TOUTES for i in ls}
@@ -613,7 +613,7 @@ NIVEAUX = ["Club / Challenge", "Espérance", "Promotion", "Honneur", "Excellence
 
 def separer_nom(complet):
     """« MARTIN Anne » ou « DE LA TOUR Marie-Claire » -> (nom, prénom) : le nom de famille en capitales d'abord, comme
-    dans Bridge Coach ; sans capitales, le dernier mot est le nom."""
+    dans Je bridge ; sans capitales, le dernier mot est le nom."""
     mots = (complet or "").split()
     if not mots: return "", ""
     i = 0
@@ -624,7 +624,7 @@ def separer_nom(complet):
 
 
 def proposer_joueurs(moi_nom=None, partenaire=None):
-    """Remplit les noms encore vides : vous (« Votre nom ») et votre partenaire, quand Bridge Coach les connaît.
+    """Remplit les noms encore vides : vous (« Votre nom ») et votre partenaire, quand Je bridge les connaît.
     Ce qui est déjà écrit ne change pas ; l'IV se tape à la main."""
     x = lire(); change = False
     for n, (nm, pr) in ((1, separer_nom(moi_nom)), (2, separer_nom(partenaire))):
@@ -682,7 +682,7 @@ def lire():
 
 def _migrer(vals):
     """Les valeurs d'avant la feuille de prévisions : un Oui / Non devenu un choix, une ligne remplacée par une autre,
-    un libellé renommé ; une valeur qui ne va plus avec sa ligne est oubliée (la ligne revient à Bridge Coach)."""
+    un libellé renommé ; une valeur qui ne va plus avec sa ligne est oubliée (la ligne revient au système des robots)."""
     out = {}
     for c, v in vals.items():
         m = MIGRE.get(c)
@@ -718,7 +718,7 @@ def ecrire(x):
 
 
 def valeur(cle, fiche=None):
-    """(ce que joue la paire : un texte, ou True / False pour une convention ; changé par rapport à Bridge Coach ?)."""
+    """(ce que joue la paire : un texte, ou True / False pour une convention ; changé par rapport au système des robots ?)."""
     it = ITEMS[cle]
     v = ((fiche if fiche is not None else lire()).get("valeurs") or {}).get(cle)
     if v is None or (it["type"] == "oui" and bool(v) == it["defaut"]): return it["defaut"], False
@@ -731,7 +731,7 @@ def valeur(cle, fiche=None):
 
 def texte(cle, fiche=None, defaut=False):
     """Ce que la carte imprime : « Oui » / « Non », le texte d'un choix (son libellé court à l'écran), ou la ligne ;
-    defaut : celui de Bridge Coach. Une case que la carte n'a pas pour cette ouverture : ""."""
+    defaut : celui des robots. Une case que la carte n'a pas pour cette ouverture : ""."""
     it = ITEMS.get(cle)
     if not it: return ""
     v = it["defaut"] if defaut else valeur(cle, fiche)[0]
@@ -778,12 +778,12 @@ def autre(cle, fiche=None):
 
 
 def convention(cle, fiche=None):
-    """(jouée par la paire ?, changé par rapport à Bridge Coach ?)."""
+    """(jouée par la paire ?, changé par rapport au système des robots ?)."""
     return valeur(cle, fiche)
 
 
 def changer(cle, v):
-    """Garde ce que joue la paire ; le même que Bridge Coach, ou un texte vide : la ligne revient au système."""
+    """Garde ce que joue la paire ; le même que celui des robots, ou un texte vide : la ligne revient au système."""
     it = ITEMS[cle]
     x = lire(); vals = x.setdefault("valeurs", {})
     if it["type"] == "oui":
@@ -821,7 +821,7 @@ def changer_entete(**champs):
 
 
 def tout_remettre():
-    """Toutes les lignes reviennent au système de Bridge Coach ; les noms, les classements et les accords restent."""
+    """Toutes les lignes reviennent au système des robots ; les noms, les classements et les accords restent."""
     x = lire(); x.pop("valeurs", None); ecrire(x)
 
 

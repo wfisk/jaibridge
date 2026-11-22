@@ -156,7 +156,7 @@ def _memoire(libre=False):
         return 8
 
 
-MARGE_LIBRE = 2    # Go de mémoire disponible laissés aux autres programmes quand Bridge Coach lance ses processus
+MARGE_LIBRE = 2    # Go de mémoire disponible laissés aux autres programmes quand Je bridge lance ses processus
 
 
 def nb_processus(coeurs=None, memoire=None, libre=None):

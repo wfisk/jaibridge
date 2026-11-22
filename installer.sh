@@ -25,13 +25,13 @@ from regles import charger; from entames import charger as ch; \
 e = charger('systems/sef-2024/regles.yaml').verifier() + ch('systems/sef-2024/entames.yaml').verifier(); \
 print('Règles lues, exemples vérifiés.' if not e else e)"
 echo
-if [ "$(uname)" = "Darwin" ] && [ -t 0 ] && [ ! -d "/Applications/Bridge Coach.app" ]; then
-    printf "Créer l'application Bridge Coach (dossier Applications et Bureau) ? [O/n] "
+if [ "$(uname)" = "Darwin" ] && [ -t 0 ] && [ ! -d "/Applications/Je bridge.app" ]; then
+    printf "Créer l'application Je bridge (dossier Applications et Bureau) ? [O/n] "
     read reponse || reponse=""
     case "$reponse" in n|N|non|Non|NON) echo "Plus tard : ./raccourci-mac.sh" ;; *) ./raccourci-mac.sh ;; esac
     echo
 fi
-echo "Installation terminée. Pour ouvrir l'application : Bridge Coach, sur le Bureau ou dans Applications (ou ./bridge-coach.sh)."
+echo "Installation terminée. Pour ouvrir l'application : Je bridge, sur le Bureau ou dans Applications (ou ./bridge-coach.sh)."
 echo "En ligne de commande :"
 echo "  ./rapport.sh                (choisir parmi les .bws du dossier de bridge-coach.ini)"
 echo "  ./rapport.sh séance.bws     (un fichier précis)"

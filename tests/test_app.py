@@ -9,8 +9,8 @@ import app, rapport
 # les fichiers de l'utilisateur sont hors du programme, créés au premier lancement
 assert rapport.SEANCES.startswith(ESSAI) and rapport.RAPPORTS.startswith(ESSAI) and rapport.CONFIG.startswith(ESSAI)
 assert not os.path.abspath(rapport.DONNEES).startswith(rapport.RACINE)
-# l'ancien rangement : reports/ devient rapports/, <nom>-donnes.json devient <nom>.bc.json avec ses joueurs ;
-# les analyses à part (-standard.json, -expert.json) entrent dans le .bc.json, les anciens fichiers vont dans versions/
+# l'ancien rangement : reports/ devient rapports/, <nom>-donnes.json devient <nom>.jb.json avec ses joueurs ;
+# les analyses à part (-standard.json, -expert.json) entrent dans le .jb.json, les anciens fichiers vont dans versions/
 import json
 os.makedirs(os.path.join(ESSAI, "reports", "2026-10")); open(os.path.join(ESSAI, "reports", "2026-10", "a-diff.pdf"), "w").close()
 os.makedirs(os.path.join(ESSAI, "seances", "2026-10"))
@@ -26,7 +26,7 @@ rapport.preparer_donnees()
 assert all(os.path.exists(x) for x in (rapport.SEANCES, rapport.RAPPORTS, rapport.CONFIG))
 assert os.path.exists(os.path.join(rapport.RAPPORTS, "2026-10", "a-diff.pdf")) and not os.path.exists(os.path.join(ESSAI, "reports"))
 assert not os.path.exists(vieux + "-donnes.json") and not os.path.exists(vieux + "-paires.json")
-bc = json.load(open(vieux + ".bc.json"))
+bc = json.load(open(vieux + ".jb.json"))
 assert list(bc)[:5] == ["format", "version", "source", "session", "joueurs"] and bc["source"]["type"] == "feuille-de-route"
 assert bc["joueurs"]["6"] == [{"initiales": "AM", "nom": "Anne Martin"}, {"initiales": "BD", "nom": "Bruno Durand"}]
 assert bc["donnes"][0]["tables"][0]["nom_ns"] == "AM/BD" and rapport.noms_complets(bc) == {"6": ["Anne Martin", "Bruno Durand"]}
@@ -55,12 +55,12 @@ assert app.message_erreur("Ce fichier n'est pas lisible.\n") == "Ce fichier n'es
 assert rapport.nom_seance("/a/2026-10-23-ma séance.bws") == "ma-séance" == rapport.nom_seance("ma séance.json") == rapport.nom_seance("ma séance.pdf")
 # la séance ouverte est retenue d'un lancement à l'autre, et son nom va dans le titre de la fenêtre
 assert app.ETAT.startswith(ESSAI) and app.seance_active() is None
-f = os.path.join(ESSAI, "s.bc.json"); open(f, "w").close()
+f = os.path.join(ESSAI, "s.jb.json"); open(f, "w").close()
 app.retenir(f); assert app.seance_active() == f
 os.remove(f); assert app.seance_active() is None             # fichier disparu : rien
-assert app.titre_fenetre("/a/b/s.bc.json") == "Bridge Coach – s.bc.json" and app.titre_fenetre(None) == "Bridge Coach"
+assert app.titre_fenetre("/a/b/s.jb.json") == "Je bridge – s.jb.json" and app.titre_fenetre(None) == "Je bridge"
 # l'analyse de l'expert par Claude sur le web : le dossier préparé, puis l'import vérifié et fondu donne par donne
-sc = os.path.join(rapport.SEANCES, "2026-10", "club.bc.json")
+sc = os.path.join(rapport.SEANCES, "2026-10", "club.jb.json")
 json.dump({"format": "bridge-coach", "source": {"type": "bws", "fichier": "6000010CLUB23102026A.bws"},
            "session": {"date": "23/10/2026", "titre": "Club des Lilas"},
            "joueurs": {"1": [{"initiales": "AM", "nom": "Anne Martin"}, {"initiales": "BD", "nom": "Bruno Durand"}]},
@@ -94,7 +94,7 @@ assert "2 donnes sur 2" in app.importer_expert(sc, x)                 # la donne
 bc = json.load(open(sc))
 assert set(bc["analyses"]["expert"]["donnes"]) == {"1", "2"} and bc["analyses"]["standard"]["donnes"] == {"1": {"enc": []}}
 assert app.lire_analyses(sc)[1]["donnes"]["1"]["notes"] == "a"
-assert len(glob.glob(os.path.join(rapport.SEANCES, "2026-10", "versions", "club-v-*.bc.json"))) >= 1   # le fichier d'avant gardé
+assert len(glob.glob(os.path.join(rapport.SEANCES, "2026-10", "versions", "club-v-*.jb.json"))) >= 1   # le fichier d'avant gardé
 assert not glob.glob(os.path.join(rapport.SEANCES, "2026-10", "club-*.json"))                     # plus de fichiers à part
 for mauvais, mot in (('{"donnes": {"9": {"enc": []}}}', "pas dans cette séance"), ('{"donnes": {"1": {"enc": [["1♠"]]}}}', "quatre colonnes"),
                      ("pas du json", "lisible"), ('{"autre": 1}', "donnes")):
@@ -130,10 +130,10 @@ assert "n'ont pas pu être vérifiées (donne 1)" in app.importer_expert(sc, x)
 # une analyse déjà rangée avec une carte absente : le rapport saute les cartes vues au lieu de s'arrêter
 assert rapport.entame_valide({"mains": {"E": "943 RD82 7 V8652"}}, "N", "♥R") and not rapport.entame_valide({"mains": {"E": "943 RD82 7 V8652"}}, "N", "♦A")
 assert rapport.cartes_vues({"n": 1, "mains": {"E": "943 RD82 7 V8652"}}, "1♠", "N", {"carte": "♦A"}) == ""
-# un .bc.json (ou l'ancien -donnes.json) se lit tel quel ; une séance simulée reste aux tables, et le reste est refusé
-assert rapport.nom_seance("/a/ma-séance.bc.json") == "ma-séance" == rapport.nom_seance("/a/ma-séance-donnes.json")
-assert rapport.nom_seance("/a/entrainement-2026-11-01-224232.bc.json") == "entrainement-2026-11-01-224232"
-essai = os.path.join(ESSAI, "x.bc.json")
+# un .jb.json (ou l'ancien -donnes.json) se lit tel quel ; une séance simulée reste aux tables, et le reste est refusé
+assert rapport.nom_seance("/a/ma-séance.jb.json") == "ma-séance" == rapport.nom_seance("/a/ma-séance-donnes.json")
+assert rapport.nom_seance("/a/entrainement-2026-11-01-224232.jb.json") == "entrainement-2026-11-01-224232"
+essai = os.path.join(ESSAI, "x.jb.json")
 def ecrire(texte):
     with open(essai, "w", encoding="utf-8") as f: f.write(texte)
 ecrire('{"session": {"date": "23/10/2026"}, "donnes": [{"n": 1}]}')
@@ -157,8 +157,8 @@ assert donnes.lire_quotas(["Squeeze=4", "Aléatoire=8", "Inconnu=3", "Texas=0", 
 noms = donnes.themes_tries()
 assert noms[0] == "Aléatoire" and all(x in noms for x in ("Chelem", "Drury", "Roudi", "Squeeze")) and noms.index("Entame décisive") < noms.index("Grand chelem")
 t = app.Travail(1.0, "Création de la donne")
-app.lire_ligne(t, "Donne 2 sur 4\n"); app.lire_ligne(t, "Thème non trouvé : Squeeze, 1 donne(s)\n"); app.lire_ligne(t, "Fichier prêt : /x/y.bc.json\n")
-assert t.fraction == .25 and t.texte == "Création de la donne 2 sur 4" and t.notes == ["Squeeze, 1 donne(s)"] and t.fichier == "/x/y.bc.json"
+app.lire_ligne(t, "Donne 2 sur 4\n"); app.lire_ligne(t, "Thème non trouvé : Squeeze, 1 donne(s)\n"); app.lire_ligne(t, "Fichier prêt : /x/y.jb.json\n")
+assert t.fraction == .25 and t.texte == "Création de la donne 2 sur 4" and t.notes == ["Squeeze, 1 donne(s)"] and t.fichier == "/x/y.jb.json"
 # le .pbn : Nord d'abord, rangs anglais, chicane vide
 pbn = donnes.pbn(dict(session=dict(date="01/11/2026"), donnes=[dict(n=2, donneur="O", vul="N-S", theme="Texas", mains=dict(N="ARDV X - 2", E="- - - -", S="9 9 9 9", O="8 8 8 8"))]))
 assert '[Dealer "W"]' in pbn and '[Vulnerable "NS"]' in pbn and '[Deal "N:AKQJ.T..2 ... 9.9.9.9 8.8.8.8"]' in pbn and '[Date "2026.11.01"]' in pbn
@@ -166,7 +166,7 @@ assert '[Dealer "W"]' in pbn and '[Vulnerable "NS"]' in pbn and '[Deal "N:AKQJ.T
 assert open(rapport.CONFIG, encoding="utf-8").read().count("~/Documents/") == 2 and rapport.reglage("bridgemate", "").endswith("bridgemate-files")
 # le tournoi proposé est le dernier fichier créé, pas le nom le plus récent
 assert os.path.isfile(app.AIDE)
-assert "<h1>Aide de Bridge Coach</h1>" in app.texte_aide() and "<style>" not in app.texte_aide()   # l'aide s'affiche dans la fenêtre
+assert "Aide de Je bridge</h1>" in app.texte_aide() and "<style>" not in app.texte_aide()   # l'aide s'affiche dans la fenêtre
 with open(rapport.CONFIG, "w") as f: f.write("[dossiers]\nbridgemate = seances\n")
 for nom in ("ancien-01012026.bws", "nouveau-31122026.bws"): open(os.path.join(rapport.SEANCES, nom), "w").close()
 import interface.commun
@@ -245,7 +245,7 @@ assert {e[1:] for e in etiquettes if e.startswith("v")} <= {v for v, _, _ in tou
 # le journal des temps de calcul : des durées seulement, une ligne d'en-tête (version, ordinateur), 300 lignes au plus
 for i in range(305): app.noter_temps("Essai", 1.5)
 lignes = open(os.path.join(rapport.RAPPORTS, app.TEMPS), encoding="utf-8").read().splitlines()
-assert lignes[0].startswith("Bridge Coach") and len(lignes) == 301 and lignes[-1].endswith("Essai · 1,5 s"), lignes[-1]
+assert lignes[0].startswith("Je bridge") and len(lignes) == 301 and lignes[-1].endswith("Essai · 1,5 s"), lignes[-1]
 
 # Jouer : le sens d'une enchère d'un joueur dont on ne voit pas les cartes, sans sa main (l'utilisateur, 2026-11-18)
 assert app.sens_public("11 H, quatre piques, singleton cœur, quatre trèfles : 13+ points, fit différé ; HLD 14 = 11 H + 2 (courtes)") == "13+ points, fit différé"

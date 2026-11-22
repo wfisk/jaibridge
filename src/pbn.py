@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Lit un fichier PBN (Portable Bridge Notation) et en fait une séance Bridge Coach, comme un entraînement : les mains,
+"""Lit un fichier PBN (Portable Bridge Notation) et en fait une séance Je bridge, comme un entraînement : les mains,
 le donneur et la vulnérabilité de chaque donne ; le double mort, les points et le par sont calculés (donnes.donne_complete).
 Quand le fichier donne aussi le contrat, le déclarant et le résultat (et les enchères, l'entame), la donne garde cette
 table jouée, avec son score et son écart au par.
 
-    seance(chemin) -> les données d'une séance (session, donnes, paires, alertes), que rapport.py range en .bc.json
+    seance(chemin) -> les données d'une séance (session, donnes, paires, alertes), que rapport.py range en .jb.json
 
 Ce qui est lu : [Board] [Dealer] [Vulnerable] [Deal] [Date] [Event] [Scoring], et [Auction] [Contract] [Declarer] [Result] [Play]
 (la première carte : l'entame). Les notes (=1=), les commentaires ({…}, ;…) et les autres balises sont ignorés.

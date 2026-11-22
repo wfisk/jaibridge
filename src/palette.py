@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""La palette de Bridge Coach (l'utilisateur, 2026-11-16) : comme Bootstrap, quelques couleurs de base, chacune déclinée
+"""La palette de Je bridge (l'utilisateur, 2026-11-16) : comme Bootstrap, quelques couleurs de base, chacune déclinée
 en dix nuances (50 à 900), puis des noms de rôle (primary, success, danger…) qui pointent dedans ; le tout en variables
 CSS (--bc-…), pour qu'une couleur ne se choisisse qu'ici.
 

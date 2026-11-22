@@ -140,7 +140,7 @@ def demander_expert(c, d, apres, analyse=False):
 
 
 def demander_qui(c):
-    """Après le premier import, une fois : « Qui utilise Bridge Coach ? », parmi les joueurs de ce tournoi."""
+    """Après le premier import, une fois : « Qui utilise Je bridge ? », parmi les joueurs de ce tournoi."""
     data = lire_seance(c) or {}
     noms_ = sorted({(j.get("nom") or "").strip() for v in (data.get("joueurs") or {}).values() for j in v} - {""}, key=str.lower)
     ecrire_etat(qui_demande=True)

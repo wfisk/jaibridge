@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Le fichier d'une séance Bridge Coach (.bc.json) : son nom, son titre, ce qu'on sait de lui, et ce qu'on en fait.
+"""Le fichier d'une séance Je bridge (.jb.json) : son nom, son titre, ce qu'on sait de lui, et ce qu'on en fait.
 
-Le nom proposé commence par la date de la séance, puis quelques mots : 2026-11-05-tournoi-jeudi-apres-midi.bc.json.
+Le nom proposé commence par la date de la séance, puis quelques mots : 2026-11-05-tournoi-jeudi-apres-midi.jb.json.
 Le titre est gardé dans le fichier (session.titre) : « Tournoi du jeudi 5 novembre 2026, après-midi ». Le fichier garde
 aussi d'où il vient (source : le type, le nom et le chemin du fichier importé, sa date) et sa propre histoire
 ("fichier" : créé le, modifié le, avec quelle version, un court journal). Une fois importé, le fichier d'origine ne sert
@@ -20,7 +20,7 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
 NOMS_GENERIQUES = {"", "bridge game", "bridge coach", "session", "séance", "seance", "tournoi"}   # le nom par défaut de Bridgemate ne dit rien
 JOURNAL_MAX = 60
 PETITS_MOTS = {"du", "de", "des", "la", "le", "les", "d", "l", "en", "au", "aux", "et"}
-# ce qui, à côté du .bc.json, porte le nom de la séance : les essais de Jouer, les anciens originaux et exports
+# ce qui, à côté du .jb.json, porte le nom de la séance : les essais de Jouer, les anciens originaux et exports
 SUITES = ["-jeu.json", "-paires.json", ".bws", ".pbn", ".pdf", ".json", ".csv", ".xlsx",
           "-resultats.csv", "-donnes.csv", "-paires.csv"]
 QUOI_PDF = r"(?:analyse|a-revoir|comparaison|standard|expert|archive|diff|(?:(?:releve|resume)-)?donnes?(?:-\d+)+|(?:releve|resume)-a-revoir|releve|resume)"
@@ -47,7 +47,7 @@ def slug(texte, longueur=48):
 
 
 def nettoyer_nom(nom):
-    """Un nom de fichier tapé : sans .bc.json, sans accent ni espace ni caractère interdit."""
+    """Un nom de fichier tapé : sans .jb.json, sans accent ni espace ni caractère interdit."""
     nom = (nom or "").strip()
     if nom.lower().endswith(rapport.BC): nom = nom[:-len(rapport.BC)]
     return slug(nom, 80)
@@ -182,7 +182,7 @@ def nom_d_origine(chemin):
 
 
 def deja_importe(chemin):
-    """Le .bc.json déjà importé de ce fichier (même nom de fichier d'origine), ou None."""
+    """Le .jb.json déjà importé de ce fichier (même nom de fichier d'origine), ou None."""
     base = nom_d_origine(chemin)
     for c in rapport.glob_seances("*" + rapport.BC):
         if entete(c).get("source", {}).get("fichier") == base: return c
@@ -232,7 +232,7 @@ _ENTETES = {}
 
 
 def entete(c):
-    """L'en-tête d'un .bc.json (source, session sans ses rondes, fichier), lu une fois par version du fichier ; {} s'il
+    """L'en-tête d'un .jb.json (source, session sans ses rondes, fichier), lu une fois par version du fichier ; {} s'il
     ne se lit pas."""
     try:
         cle = (c, os.path.getmtime(c))
@@ -470,9 +470,9 @@ def vers_corbeille_systeme(chemin):
 
 
 def vider_corbeille():
-    """Vide la corbeille de Bridge Coach dans la Corbeille de l'ordinateur, séance par séance (chacune reste un dossier
+    """Vide la corbeille de Je bridge dans la Corbeille de l'ordinateur, séance par séance (chacune reste un dossier
     à son nom, qu'on peut encore y reprendre). Rien n'est effacé pour de bon. Renvoie le nombre de séances envoyées ;
-    OSError à la première qui ne part pas (les autres restent dans la corbeille de Bridge Coach)."""
+    OSError à la première qui ne part pas (les autres restent dans la corbeille de Je bridge)."""
     racine = corbeille_dossier()
     n = 0
     for f in sorted(os.listdir(racine)) if os.path.isdir(racine) else []:
@@ -522,7 +522,7 @@ def nom_sauvegarde():
 
 def sauvegarder(cible):
     """Un .zip de vos séances (seances/, sans les copies de versions/ ni les originaux), et du dossier documents/ :
-    ce que Bridge Coach ne peut pas refaire (l'analyse de l'expert surtout). Les PDF se refont : ils n'y sont pas.
+    ce que Je bridge ne peut pas refaire (l'analyse de l'expert surtout). Les PDF se refont : ils n'y sont pas.
     Renvoie le nombre de séances sauvegardées."""
     import zipfile
     n = 0

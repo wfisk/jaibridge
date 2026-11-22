@@ -6,7 +6,7 @@ jour, puis le Brouillon peut être vidé.
 
 Une donne ajoutée emporte ses mains, son donneur et sa vulnérabilité, son thème, son double mort et son par, les
 analyses du coach et de l'expert, et d'où elle vient ("origine") ; pas les résultats des tables, qui n'ont de sens que
-dans leur tournoi. Elle est dans <dossier de travail>/seances/brouillon/brouillon.bc.json."""
+dans leur tournoi. Elle est dans <dossier de travail>/seances/brouillon/brouillon.jb.json."""
 import copy, datetime, os
 
 import rapport

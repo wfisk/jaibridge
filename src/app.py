@@ -12,7 +12,7 @@ import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-if __name__ == "__mp_main__" and sys.platform == "darwin":  # la fenêtre : son processus s'appelle Python, le Dock garde Bridge Coach
+if __name__ == "__mp_main__" and sys.platform == "darwin":  # la fenêtre : son processus s'appelle Python, le Dock garde Je bridge
     try:
         import webview.platforms.cocoa as _cocoa           # elle se déclare au Dock en se chargeant, ensuite on la retire
         _cocoa.BrowserView.app.setActivationPolicy_(1)
@@ -63,9 +63,11 @@ def principal():
     opts = dict(native=True, window_size=(1200, 850)) if fenetre else dict(show="--sans-ouvrir" not in sys.argv)
     app.on_shutdown(lambda: (annuler(T), annuler(D), annuler(I)))
     app.on_startup(lambda: threading.Thread(target=precharger, daemon=True).start())
+    import raccourcis                                      # 2.0 : les raccourcis de Bridge Coach prennent le nom Je bridge
+    app.on_startup(lambda: threading.Thread(target=raccourcis.migrer, daemon=True).start())
     # 127.0.0.1 : seul cet ordinateur joint l'application ; sans fenêtre, NiceGUI ouvrirait sinon le port à tout le réseau
     if os.path.isdir(IMAGES_AIDE): app.add_static_files("/aide-images", IMAGES_AIDE)   # les captures de l'aide
-    ui.run(title=TITRE, host="127.0.0.1", port=PORT, reload=False, show_welcome_message=False, favicon="♠", language="fr", **opts)
+    ui.run(title=TITRE, host="127.0.0.1", port=PORT, reload=False, show_welcome_message=False, favicon=os.path.join(os.path.dirname(os.path.abspath(__file__)), "icone.png"), language="fr", **opts)
 
 
 if __name__ == "__main__":

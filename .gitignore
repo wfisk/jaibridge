@@ -9,6 +9,8 @@ seances/
 bridge-coach.ini
 docs/**/*.json
 *.bws
+*.jb.json
+*.bc.json
 *.pdf
 *.zip
 # Les installateurs : faits par GitHub Actions, sur la page des versions, jamais dans le dépôt

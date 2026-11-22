@@ -7,10 +7,10 @@ import html as html_
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # src/
 sys.path.insert(0, ICI)
 import dds_verrou                                         # noqa: F401 — un seul appel au solveur double mort à la fois
-import brouillon, carte, classement, quiz, donnes, edition, exporter, fichiers, fiche_conventions, jouer, maj, moi, palette, question_expert, rapport, systeme_vue
+import brouillon, carte, classement, quiz, donnes, edition, exporter, fichiers, fiche_conventions, jouer, maj, identite, moi, palette, question_expert, rapport, systeme_vue
 from nicegui import app, background_tasks, run, ui
 
-TITRE = "Bridge Coach"
+TITRE = identite.NOM
 PORT = int(os.environ.get("BRIDGE_COACH_PORT") or 8123)    # un autre port : une seconde instance d'essai
 CORBEILLE_SYSTEME = "Corbeille de Windows" if sys.platform == "win32" else "Corbeille du Mac"   # où va la corbeille vidée
 DEV = maj.est_depot_git()
@@ -62,7 +62,7 @@ PAGES_EN_PLUS = (("noms", "Liste des joueurs", "les noms complets, en première 
                  ("comparaison", "Le Coach face à l'Expert", "un rapport à part, quand l'expert a analysé la séance"))
 PAGES_DEFAUT = ["champ", "parcours", "synthese", "comparaison"]
 TYPES_FICHIERS = ("Tournois (*.bws;*.pdf;*.pbn;*.json)", "Tous les fichiers (*.*)")
-TYPES_SEANCES = ("Séances Bridge Coach (*.bc.json;*.json)", "Tous les fichiers (*.*)")
+TYPES_SEANCES = ("Séances Je bridge (*.jb.json;*.bc.json;*.json)", "Tous les fichiers (*.*)")
 TYPES_BWS = ("Bridgemate feuille de route ou pages du site de la FFB (*.bws;*.pdf;*.html)", "Tous les fichiers (*.*)")
 TYPES_PBN = ("PBN (*.pbn)", "Tous les fichiers (*.*)")
 TYPES_EXPERT = ("Analyse expert (*.json)", "Tous les fichiers (*.*)")   # pywebview : lettres et espaces seulement, pas d'apostrophe
@@ -91,7 +91,7 @@ class Travail:
 
 T = Travail()                                              # les rapports
 D = Travail(1.0, "Création de la donne")                   # les donnes
-I = Travail(1.0, "Import")                                 # un import (le .bc.json seulement)
+I = Travail(1.0, "Import")                                 # un import (le .jb.json seulement)
 
 
 NOM_VERSION = {"Standard": "Coach", "Expert": "Expert"}   # l'analyse « standard » s'appelle « du coach » à l'écran
@@ -718,10 +718,10 @@ def noter_temps(quoi, secondes, detail=False):
         os.makedirs(rapport.RAPPORTS, exist_ok=True)
         lignes = open(f_, encoding="utf-8").read().splitlines() if os.path.exists(f_) else []
         machine = f"{platform.system()} {platform.release()}, {os.cpu_count() or '?'} cœurs"
-        if not lignes or not lignes[0].startswith("Bridge Coach"):
-            lignes = [f"Bridge Coach {maj.version_locale()} · {machine}"] + lignes
+        if not lignes or not lignes[0].startswith((identite.NOM, identite.ANCIEN_NOM)):
+            lignes = [f"{identite.NOM} {maj.version_locale()} · {machine}"] + lignes
         else:
-            lignes[0] = f"Bridge Coach {maj.version_locale()} · {machine}"
+            lignes[0] = f"{identite.NOM} {maj.version_locale()} · {machine}"
         lignes.append(f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S} · {quoi}" + ("" if detail else " · " + f"{secondes:.1f} s".replace(".", ",")))
         lignes = lignes[:1] + lignes[1:][-300:]
         with open(f_, "w", encoding="utf-8") as f: f.write("\n".join(lignes) + "\n")
@@ -787,7 +787,7 @@ def lancer_import(chemin, nom=None, titre=None):
 
 
 def seances_bc():
-    """Les séances Bridge Coach (.bc.json), les plus récentes d'abord : date de la séance, puis création du fichier."""
+    """Les séances Je bridge (.jb.json), les plus récentes d'abord : date de la séance, puis création du fichier."""
     def cle(c):
         j, m, a = (infos_seance(c)[0].split("/") + ["", "", ""])[:3]
         return (a + m + j, creation(c))
@@ -798,7 +798,7 @@ _INFOS = {}
 
 
 def infos_seance(c):
-    """(date de la séance « JJ/MM/AAAA », sa source en clair) d'un .bc.json, lus une fois par version du fichier."""
+    """(date de la séance « JJ/MM/AAAA », sa source en clair) d'un .jb.json, lus une fois par version du fichier."""
     try:
         cle = (c, os.path.getmtime(c))
         if cle not in _INFOS:
@@ -920,7 +920,7 @@ def titre_bws(b):
 
 
 def deja_importe(bws):
-    """Le .bc.json de ce fichier, s'il a déjà été importé (le nom du fichier d'origine gardé dans sa source, ou, pour
+    """Le .jb.json de ce fichier, s'il a déjà été importé (le nom du fichier d'origine gardé dans sa source, ou, pour
     une séance d'avant, le même nom) ; sinon None."""
     return fichiers.deja_importe(bws) or next((c for c in rapport.glob_seances(rapport.nom_seance(bws) + rapport.BC)), None)
 
@@ -1076,7 +1076,7 @@ def place_jouer():
 
 
 def titre_fenetre(c):
-    """« Bridge Coach – Tournoi du jeudi 5 novembre 2026 » : le titre de la séance, son nom de fichier quand elle n'en a
+    """« Je bridge – Tournoi du jeudi 5 novembre 2026 » : le titre de la séance, son nom de fichier quand elle n'en a
     pas ; sans séance, le nom du programme."""
     if not c: return TITRE
     t = fichiers.entete(c).get("session", {}).get("titre") if os.path.isfile(c) else None
@@ -1136,8 +1136,8 @@ _SEANCE = {}
 
 
 def lire_seance(c):
-    """Le contenu d'un fichier Bridge Coach (relu s'il a changé), ou None."""
-    if not c or not (c.endswith(rapport.BC) or c.endswith(rapport.ANCIEN)) or not os.path.isfile(c): return None
+    """Le contenu d'un fichier Je bridge (relu s'il a changé), ou None."""
+    if not c or not c.endswith((rapport.BC, rapport.ANCIEN_BC, rapport.ANCIEN)) or not os.path.isfile(c): return None
     try:
         cle = (c, os.path.getmtime(c))
         if cle not in _SEANCE: _SEANCE.clear(); _SEANCE[cle] = json.load(open(c, encoding="utf-8"))
@@ -1222,7 +1222,7 @@ def classement_paires(data):
 
 
 def changer_marque(c, marque):
-    """La marque choisie sur la page Séance : gardée dans le .bc.json (session.marque, marque_choisie : un réimport la
+    """La marque choisie sur la page Séance : gardée dans le .jb.json (session.marque, marque_choisie : un réimport la
     garde) ; les rapports la suivent à la prochaine création."""
     data = json.load(open(c, encoding="utf-8"))
     if (data.get("session") or {}).get("marque") == marque: return
@@ -1474,11 +1474,11 @@ def recommandee(c, d):
 
 def base_seance(c):
     """Le chemin d'une séance sans son extension : <dossier>/<nom>."""
-    return c[:-len(rapport.BC)] if c.endswith(rapport.BC) else c[:-len(rapport.ANCIEN)] if c.endswith(rapport.ANCIEN) else c
+    return next((c[:-len(e)] for e in (rapport.BC, rapport.ANCIEN_BC, rapport.ANCIEN) if c.endswith(e)), c)
 
 
 def lire_analyses(c):
-    """(analyse du programme, analyse de l'expert) de la séance, rangées dans son .bc.json ("analyses"), ou None."""
+    """(analyse du programme, analyse de l'expert) de la séance, rangées dans son .jb.json ("analyses"), ou None."""
     try:
         cle = (c, os.path.getmtime(c))
         if cle not in _ANALYSES:
@@ -1534,7 +1534,7 @@ POUR_CLAUDE = [("systems/sef-2024/systeme.md", "systeme.md"), ("systems/sef-2024
                ("systems/sef-2024/entames.yaml", "entames.yaml"), ("systems/technique/jeu-de-la-carte.md", "jeu-de-la-carte.md"),
                ("systems/sef-2024/regles.yaml", "regles.yaml"), ("docs/bridge-analysis/lecons-expert.md", "lecons-expert.md")]
 
-CONSIGNE = """Tu es l'expert de Bridge Coach, un programme qui analyse les séances de bridge d'un club français.
+CONSIGNE = """Tu es l'expert de Je bridge, un programme qui analyse les séances de bridge d'un club français.
 Écris l'analyse experte de la séance du fichier joint, {nom}.ai.json, et rends-la dans un seul fichier
 JSON à télécharger, nommé {nom}-expert.json. Réponds en français.
 
@@ -1666,7 +1666,7 @@ def preparer_pour_claude(c):
 
 
 def importer_expert(c, chemin):
-    """Range l'analyse de l'expert rendue par Claude : vérifiée, fondue donne par donne dans le .bc.json de la séance
+    """Range l'analyse de l'expert rendue par Claude : vérifiée, fondue donne par donne dans le .jb.json de la séance
     (la version d'avant du fichier est gardée dans versions/). Renvoie le message à montrer ; ValueError avec un message en français si elle ne va pas."""
     try:
         neuf = json.load(open(chemin, encoding="utf-8"))

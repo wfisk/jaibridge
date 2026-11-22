@@ -263,7 +263,7 @@ def construire():
             ui.button("Supprimer", icon="delete", on_click=lambda: F.supprimer()).props("color=red")
 
     with ui.dialog() as F.remettre_fiche_d, ui.card().classes("w-full max-w-md"):
-        ui.label("Préremplir toute la carte avec les choix standard du SEF 2024 (ce que joue Bridge Coach) ? Les lignes que "
+        ui.label("Préremplir toute la carte avec les choix standard du SEF 2024 (ce que jouent les robots) ? Les lignes que "
                  "vous avez changées sont effacées ; les noms, les IV, le niveau et vos accords particuliers restent.") \
             .classes("text-base")
         with ui.row().classes("gap-3 justify-end w-full"):
@@ -273,7 +273,7 @@ def construire():
     with ui.dialog() as F.qui_d, ui.card().classes("w-full max-w-md gap-3"):   # après le premier import : qui êtes-vous ?
         @ui.refreshable
         def fenetre_qui():
-            ui.label("Qui utilise Bridge Coach ?").classes("text-lg font-bold")
+            ui.label("Qui utilise Je bridge ?").classes("text-lg font-bold")
             ui.label("Si vous le voulez, choisissez votre nom parmi les joueurs de ce tournoi : vos tables seront surlignées "
                      "partout, et les rapports faits pour votre paire. C'est facultatif : sans nom, vous restez « inconnu ». "
                      "Vous pourrez le changer dans Réglages, Votre nom.").classes("text-base text-gray-700")
@@ -291,7 +291,7 @@ def construire():
             f_ = F.question["f"]
             if not f_: return
             ui.label("Demander à l'expert").classes("text-lg font-bold")
-            ui.label("Bridge Coach a préparé la donne pour l'expert. Trois gestes :").classes("text-base")
+            ui.label("Je bridge a préparé la donne pour l'expert. Trois gestes :").classes("text-base")
             etape_ = lambda k, t: ui.html(f"<div style='font-size:16px'><b>{k}.</b> {t}</div>", sanitize=False)
             etape_(1, f"Ouvrez l'expert ({html_.escape(nom_outil(url_expert()))}) dans votre navigateur.")
             ui.button("Ouvrir l'expert", icon="open_in_new",
@@ -367,7 +367,7 @@ def construire():
         F.neuf = nouveautes(F.vue_v, F.version_) if F.vue_v else []   # (la première installation : rien à montrer)
         if F.neuf:
             with ui.dialog() as F.quoi_neuf, ui.card().classes("w-full max-w-lg gap-2"):
-                F.titre_ = f"Quoi de neuf dans Bridge Coach {F.version_} ?"
+                F.titre_ = f"Quoi de neuf dans Je bridge {F.version_} ?"
                 ui.label(F.titre_).classes("text-lg font-bold")
                 for F.v, F.h in F.neuf:
                     if len(F.neuf) > 1: ui.label(f"Version {F.v}").classes("text-base font-bold text-gray-700 mt-1")

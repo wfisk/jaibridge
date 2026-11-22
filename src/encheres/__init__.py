@@ -2,7 +2,7 @@
 """Enchères recommandées calculées sans Claude (étape 2 : les deux camps enchérissent).
 
     from encheres import encherir
-    r = encherir(donne)      # donne = un élément de <nom>.bc.json["donnes"]
+    r = encherir(donne)      # donne = un élément de <nom>.jb.json["donnes"]
     r["encheres"]            # séquence depuis le donneur : ["1♠", "2♥", "2♠", ...]
     r["explications"]        # [(siège, enchère, explication)] pour les quatre joueurs
     r["contrat"], r["declarant"], r["statut"]   # contrat : "4♠", "3♥X"… ; statut : "complète" ou "non couverte : …"

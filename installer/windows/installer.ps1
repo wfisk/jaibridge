@@ -1,7 +1,7 @@
-﻿# Installe Bridge Coach dans un dossier : lancé par Bridge-Coach-Setup.exe (bridge-coach.iss) avant la copie de ses
+﻿# Installe Je bridge dans un dossier : lancé par Je-bridge-Setup.exe (bridge-coach.iss) avant la copie de ses
 # fichiers, dans une fenêtre qui montre où il en est. Rien du programme n'est dans l'installateur : il prend la dernière
 # version publiée sur GitHub et vérifie chaque téléchargement par son empreinte SHA-256 :
-#   1. l'archive du programme (bridge-coach-X.Y.zip), contre le SHA256SUMS publié avec elle ;
+#   1. l'archive du programme (jebridge-X.Y.zip), contre le SHA256SUMS publié avec elle ;
 #   2. Python, contre l'empreinte écrite dans installer/python.txt de l'archive vérifiée ;
 #   3. les bibliothèques, contre les empreintes de requirements.txt (pip --require-hashes).
 # Essai sans GitHub (le build de GitHub Actions) : -Zip archive.zip -Sommes SHA256SUMS -SansPause
@@ -14,15 +14,15 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'          # la barre de progression de PowerShell 5 ralentit les téléchargements
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$Depot = 'wfisk/bridge-coach'
+$Depot = 'wfisk/jebridge'
 $Tmp = Join-Path $env:TEMP ("bridge-coach-" + [guid]::NewGuid().ToString('N'))
 $Journal = Join-Path $env:TEMP 'bridge-coach-installation.txt'
 New-Item -ItemType Directory -Force $Tmp | Out-Null
 Start-Transcript -Path $Journal -Force | Out-Null
-$Host.UI.RawUI.WindowTitle = 'Installation de Bridge Coach'
+$Host.UI.RawUI.WindowTitle = 'Installation de Je bridge'
 
 function Etape($texte) { Write-Host ''; Write-Host $texte -ForegroundColor Cyan }
-function Telecharger($url, $fichier) { Invoke-WebRequest -Uri $url -OutFile $fichier -UseBasicParsing -UserAgent 'Bridge-Coach' }
+function Telecharger($url, $fichier) { Invoke-WebRequest -Uri $url -OutFile $fichier -UseBasicParsing -UserAgent 'JeBridge' }
 function Verifier($fichier, $attendu) {
     $h = (Get-FileHash -Algorithm SHA256 -LiteralPath $fichier).Hash.ToLower()
     if ($h -ne $attendu.ToLower()) {
@@ -36,10 +36,11 @@ function Lancer($programme, [string[]]$arguments) {
 
 $code = 0
 try {
-    Etape '1/5  Dernière version de Bridge Coach'
+    Etape '1/5  Dernière version de Je bridge'
     if (-not $Zip) {
-        $version = Invoke-RestMethod -Uri "https://api.github.com/repos/$Depot/releases/latest" -UserAgent 'Bridge-Coach'
-        $a = $version.assets | Where-Object { $_.name -like 'bridge-coach-*.zip' } | Select-Object -First 1
+        $version = Invoke-RestMethod -Uri "https://api.github.com/repos/$Depot/releases/latest" -UserAgent 'JeBridge'
+        $a = $version.assets | Where-Object { $_.name -like 'jebridge-*.zip' } | Select-Object -First 1
+        if (-not $a) { $a = $version.assets | Where-Object { $_.name -like 'bridge-coach-*.zip' } | Select-Object -First 1 }   # avant la 2.0
         $s = $version.assets | Where-Object { $_.name -eq 'SHA256SUMS' } | Select-Object -First 1
         if (-not $a -or -not $s) { throw "la version $($version.tag_name) n'a pas d'archive vérifiable sur GitHub." }
         Write-Host "Version $($version.tag_name)"

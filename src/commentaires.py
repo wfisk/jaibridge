@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Commentaire automatique d'une donne, sans analyse rédigée.
 
-Phrases factuelles tirées de la séance (<nom>.bc.json) : meilleur contrat de
+Phrases factuelles tirées de la séance (<nom>.jb.json) : meilleur contrat de
 chaque camp au double mort, par, contrat et levées de chaque table comparés au
 double mort, manche ou chelem manqués, écart entre les tables.
 N, S, E, O et N-S, E-O sont écrits en toutes lettres par build_pdf.py.

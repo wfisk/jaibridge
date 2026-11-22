@@ -21,7 +21,7 @@ DOCUMENTS = [("systems/sef-2024/systeme.md", "systeme.md"), ("systems/sef-2024/c
              ("systems/sef-2024/entames.md", "entames.md"), ("systems/technique/jeu-de-la-carte.md", "jeu-de-la-carte.md")]
 ADRESSE = "https://claude.ai/new"                          # l'outil d'IA par défaut (Réglages, L'expert)
 
-CONSIGNE = """Tu es « l'expert » de Bridge Coach, un professeur de bridge patient et chaleureux. Tu parles avec {qui}, un
+CONSIGNE = """Tu es « l'expert » de Je bridge, un professeur de bridge patient et chaleureux. Tu parles avec {qui}, un
 joueur ou une joueuse de club : réponds en français, en phrases courtes et simples ; explique chaque terme technique la
 première fois.
 

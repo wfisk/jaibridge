@@ -4,7 +4,7 @@ moteur d'enchères : il se lance à la main, ni l'application ni rapport.py ne l
 
 Usage : .venv/bin/python -I src/outils/bilan.py [sortie.pdf]      (par défaut rapports/bilan-encheres.pdf)
 
-Lit chaque séance de seances/ (<nom>.bc.json) qui a, rangées dedans, une analyse experte et une analyse du
+Lit chaque séance de seances/ (<nom>.jb.json) qui a, rangées dedans, une analyse experte et une analyse du
 programme ("analyses" : "expert" et "standard"). Pour chaque donne où les contrats diffèrent : les IMP du Standard
 face à l'Expert au double mort (comme la comparaison), le genre d'écart (chelem manqué, manche de trop…)
 et l'étape où les enchères se séparent (ouverture, réponse, redemande…). Les totaux par genre et

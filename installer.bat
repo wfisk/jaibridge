@@ -1,5 +1,5 @@
 @echo off
-rem Installe Bridge Coach : environnement Python dans .venv et bibliotheques.
+rem Installe Je bridge : environnement Python dans .venv et bibliotheques.
 rem Le solveur de donnes (endplay) existe pour Python 3.9 a 3.13 : on cherche d'abord 3.12.
 setlocal
 cd /d "%~dp0"
@@ -30,27 +30,27 @@ if not exist .venv\Scripts\python.exe goto echec
 if errorlevel 1 goto echec
 rem Raccourci : cmd /c lance bridge-coach.bat, fenetre noire reduite ; un raccourci vers cmd s epingle,
 rem pas un raccourci vers un .bat.
-set "PS=$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:LNK); $s.TargetPath=$env:ComSpec; $q=[char]34; $s.Arguments='/c '+$q+$env:ICI+'bridge-coach.bat'+$q; $s.WorkingDirectory=$env:ICI; $s.IconLocation=$env:ICI + 'src\icone.ico'; $s.WindowStyle=7; $s.Description='Bridge Coach'; $s.Save()"
+set "PS=$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:LNK); $s.TargetPath=$env:ComSpec; $q=[char]34; $s.Arguments='/c '+$q+$env:ICI+'bridge-coach.bat'+$q; $s.WorkingDirectory=$env:ICI; $s.IconLocation=$env:ICI + 'src\icone.ico'; $s.WindowStyle=7; $s.Description='Je bridge'; $s.Save()"
 set "ICI=%~dp0"
 for /f "usebackq delims=" %%d in (`powershell -NoProfile -Command "[Environment]::GetFolderPath('Desktop')"`) do set "BUREAU=%%d"
-set "LNK=%BUREAU%\Bridge Coach.lnk"
-powershell -NoProfile -Command "%PS%" && echo Raccourci cree sur le Bureau : Bridge Coach.
+set "LNK=%BUREAU%\Je bridge.lnk"
+powershell -NoProfile -Command "%PS%" && echo Raccourci cree sur le Bureau : Je bridge.
 echo.
-choice /c ON /m "Ajouter aussi Bridge Coach au menu Demarrer, pour l epingler a la barre des taches"
+choice /c ON /m "Ajouter aussi Je bridge au menu Demarrer, pour l epingler a la barre des taches"
 if errorlevel 2 goto fin
-set "LNK=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Bridge Coach.lnk"
-powershell -NoProfile -Command "%PS%" && echo Bridge Coach est dans le menu Demarrer.
+set "LNK=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Je bridge.lnk"
+powershell -NoProfile -Command "%PS%" && echo Je bridge est dans le menu Demarrer.
 echo Pour la barre des taches, Windows demande un clic : menu Demarrer, Toutes les applications,
-echo clic droit sur Bridge Coach, Plus, Epingler a la barre des taches.
+echo clic droit sur Je bridge, Plus, Epingler a la barre des taches.
 :fin
 echo.
-echo Installation terminee. Double-cliquez sur Bridge Coach, sur le Bureau, pour ouvrir l application.
+echo Installation terminee. Double-cliquez sur Je bridge, sur le Bureau, pour ouvrir l application.
 pause
 exit /b 0
 
 :sans_python
 echo.
-echo Bridge Coach a besoin de Python 3.12 (les versions 3.9 a 3.13 conviennent).
+echo Je bridge a besoin de Python 3.12 (les versions 3.9 a 3.13 conviennent).
 echo Le solveur de donnes ne fonctionne pas encore avec Python 3.14.
 echo Python 3.12 s installe a cote d une autre version, sans la remplacer.
 echo.

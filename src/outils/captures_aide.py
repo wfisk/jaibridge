@@ -101,7 +101,7 @@ async def ouvrir(c, demo, page, attente=3.0, **etat):
 
 def seance_demo(demo):
     import glob
-    return sorted(glob.glob(os.path.join(demo, "seances", "*", "*tournoi*.bc.json")))[0]
+    return sorted(glob.glob(os.path.join(demo, "seances", "*", "*tournoi*.jb.json")))[0]
 
 
 # ---------------------------------------------------------------- les captures

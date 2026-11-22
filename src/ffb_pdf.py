@@ -301,7 +301,7 @@ def est_page_ffb(chemin):
 
 
 def seance(chemin):
-    """La séance Bridge Coach de ce PDF, par l'importeur des pages de la FFB."""
+    """La séance Je bridge de ce PDF, par l'importeur des pages de la FFB."""
     import ffb_html
     return ffb_html.seance(chemin, pages=lire(chemin))
 

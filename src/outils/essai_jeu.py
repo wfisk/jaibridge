@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Banc d'essai du déclarant simulé :
-    .venv/bin/python -I src/outils/essai_jeu.py <nom>.bc.json <analyse.json> [k]
+    .venv/bin/python -I src/outils/essai_jeu.py <nom>.jb.json <analyse.json> [k]
     .venv/bin/python -I src/outils/essai_jeu.py --aleatoire <nombre de donnes> [graine]
 
 Chaque contrat est joué sur la donne réelle par le déclarant simulé (lignes.py), qui ne la voit pas, et

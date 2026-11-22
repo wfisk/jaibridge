@@ -39,7 +39,7 @@ assert f["analyse_du_coach"]["comm"] == "…" and "analyse_de_l_expert" not in f
 
 # écrit dans pour-claude/<séance>/, le message, l'adresse avec le message pour claude.ai et ChatGPT seulement
 rapport.preparer_donnees()
-c = os.path.join(rapport.SEANCES, "2026-11", "2026-11-05-tournoi-jeudi.bc.json"); os.makedirs(os.path.dirname(c))
+c = os.path.join(rapport.SEANCES, "2026-11", "2026-11-05-tournoi-jeudi.jb.json"); os.makedirs(os.path.dirname(c))
 chemin = Q.ecrire(c, f, 1, True)
 assert chemin.endswith(os.path.join("pour-claude", "2026-11-05-tournoi-jeudi", "donne-1-apres.ai.json"))
 assert json.load(open(chemin, encoding="utf-8"))["moment"] == "apres"

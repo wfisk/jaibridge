@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Qui est l'utilisateur : son nom complet, choisi dans Réglages (« Vous êtes »), gardé dans etat.json à côté de
 bridge-coach.ini. Les rapports et l'onglet Donnes surlignent la ligne de ses tables : les paires de la séance dont un
-joueur porte ce nom ("joueurs" du .bc.json). Léger : build_pdf.py l'importe sans le reste du programme."""
+joueur porte ce nom ("joueurs" du .jb.json). Léger : build_pdf.py l'importe sans le reste du programme."""
 import json, os, sys
 
 
@@ -91,7 +91,7 @@ def tous_les_joueurs(seances):
 
 
 def tous_les_noms(seances):
-    """Les noms complets des joueurs de ces séances (.bc.json), triés : de quoi choisir le sien (un licencié une fois)."""
+    """Les noms complets des joueurs de ces séances (.jb.json), triés : de quoi choisir le sien (un licencié une fois)."""
     return sorted(tous_les_joueurs(seances), key=str.lower)
 
 

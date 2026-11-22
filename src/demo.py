@@ -8,7 +8,7 @@ se lit à tout moment (dm), et l'enseignant peut essayer une autre carte (essaye
 Tout ici est des données (des dict, du texte), sans écran : une version web (les élèves sur leur téléphone) pourra
 servir les mêmes pas et les mêmes questions.
 
-    m = Demo(d, analyses)        # analyses : (standard, expert) du .bc.json, ou (None, None)
+    m = Demo(d, analyses)        # analyses : (standard, expert) du .jb.json, ou (None, None)
     m.n_encheres                 # les pas d'enchères (0 … n_encheres - 1), puis les cartes
     m.etape(k)                   # {"type": "enchere"|"carte"|"fin", …} ; une carte se calcule à la demande
     m.position(j)                # la Partie après la carte j (j = -1 : avant l'entame)

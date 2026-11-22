@@ -22,11 +22,11 @@ async def chercher_maj():
     except Exception:
         F.etat_maj.text = "GitHub ne répond pas : vérifiez la connexion à Internet, puis réessayez."; return
     if not v or maj.cle(v) <= maj.cle(maj.version_locale()):
-        F.etat_maj.text = f"Bridge Coach est à jour (version {maj.version_locale()})."; return
+        F.etat_maj.text = f"Je bridge est à jour (version {maj.version_locale()})."; return
     F.maj_vue["version"] = v
     refusee = lire_etat().get("maj_annulee") == v      # annulée une fois : proposée encore, mais on le rappelle
     F.etat_maj.text = ((f"Vous aviez annulé la version {v}. " if refusee else f"La version {v} est disponible. ") +
-                     "Bridge Coach va se fermer, se mettre à jour en une minute environ, "
+                     "Je bridge va se fermer, se mettre à jour en une minute environ, "
                      "puis se rouvrir. Vos séances, vos rapports et vos réglages ne changent pas.")
     F.bouton_maj.text = f"Mettre à jour vers {v}"; F.bouton_maj.set_visibility(True)
 
@@ -40,7 +40,7 @@ def lancer_maj():
     subprocess.Popen([sys.executable, "-I", "-X", "utf8", os.path.join(ICI, "maj.py"), "--appliquer", v,
                       "--attendre", str(os.getpid()), "--journal", rapport.RAPPORTS], cwd=rapport.RACINE,
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **opts)
-    F.etat_maj.text = "Bridge Coach se ferme pour la mise à jour, puis se rouvre tout seul."
+    F.etat_maj.text = "Je bridge se ferme pour la mise à jour, puis se rouvre tout seul."
     ui.timer(1.5, app.shutdown, once=True)
 
 
@@ -51,11 +51,13 @@ def annuler_maj():
     if any(x.actif for x in (T, D, I)):
         F.etat_maj.text = "Un calcul est en cours : attendez qu'il se termine, puis recommencez."; return
     ecrire_etat(maj_annulee=a["apres"])
+    if maj.cle(a["avant"]) < (2,):                      # une version 1.x ne connaît que .bc.json : les séances le redeviennent
+        rapport.renommer_extension(rapport.BC, rapport.ANCIEN_BC)   # (si l'annulation échoue, la 2.0 les renomme au lancement)
     opts = {"creationflags": 0x00000008 | 0x00000200} if sys.platform == "win32" else {"start_new_session": True}
     subprocess.Popen([sys.executable, "-I", "-X", "utf8", os.path.join(ICI, "maj.py"), "--appliquer", "annuler",
                       "--attendre", str(os.getpid()), "--journal", rapport.RAPPORTS], cwd=rapport.RACINE,
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **opts)
-    F.etat_maj.text = f"Bridge Coach se ferme, revient à la version {a['avant']}, puis se rouvre tout seul."
+    F.etat_maj.text = f"Je bridge se ferme, revient à la version {a['avant']}, puis se rouvre tout seul."
     ui.timer(1.5, app.shutdown, once=True)
 
 
@@ -228,7 +230,7 @@ def mettre_a_la_corbeille():
 
 
 def demander_vider(n):
-    F.vider_texte.text = (f"Vider la corbeille de Bridge Coach ? {'Ses ' + str(n) + ' séances' if n > 1 else 'La séance qu’elle contient'}, "
+    F.vider_texte.text = (f"Vider la corbeille de Je bridge ? {'Ses ' + str(n) + ' séances' if n > 1 else 'La séance qu’elle contient'}, "
                         f"avec leurs rapports et leurs parties jouées, iront dans la {CORBEILLE_SYSTEME}. Vous pourrez encore "
                         "les y reprendre, jusqu'à ce que vous la vidiez.")
     F.vider_d.open()
@@ -393,7 +395,7 @@ def panneau():
                         "cette séance à jour ; ses analyses, ses parties jouées et les noms complets restent.",
                         sanitize=False).classes("text-base text-gray-700")
             titre_in = ui.input("Titre", value=x["titre"]).props("outlined").classes("w-full text-base")
-            nom_in = ui.input("Nom du fichier", value=x["nom"]).props("outlined suffix=.bc.json").classes("w-full text-base")
+            nom_in = ui.input("Nom du fichier", value=x["nom"]).props("outlined suffix=.jb.json").classes("w-full text-base")
             nom_in.set_enabled(not p["deja"])          # un réimport garde son fichier (Fichier, Infos le renomme)
             aide = ui.label("").classes("text-base")
 
@@ -401,8 +403,8 @@ def panneau():
                 n = fichiers.nettoyer_nom(nom_in.value); x["nom"] = nom_in.value; x["titre"] = titre_in.value
                 pris = n and not p["deja"] and os.path.exists(os.path.join(p["dossier"], n + rapport.BC))
                 aide.text = ("Donnez un nom au fichier." if not n else
-                             f"Ce nom est déjà pris : {n}.bc.json" if pris else
-                             f"Enregistré sous : {n}.bc.json" if n != nom_in.value.strip() else "")
+                             f"Ce nom est déjà pris : {n}.jb.json" if pris else
+                             f"Enregistré sous : {n}.jb.json" if n != nom_in.value.strip() else "")
                 aide.classes(replace="text-base " + ("text-red-800" if (pris or not n) else "text-gray-700"))
                 ok.set_enabled(bool(n) and not pris and bool(titre_in.value.strip()))
 
@@ -429,7 +431,7 @@ def panneau():
     with ui.column().classes("w-full gap-0") as F.sections_n["themes"]:
       ui.label("Choisissez des thèmes et combien de donnes de chacun ; sans thème, la séance est vide et vous tapez "
                "les mains dans l'onglet Donnes. Les thèmes d'enchères et de jeu de la carte choisis ensemble sont "
-               "réunis dans les mêmes donnes. Elles sont créées dans une nouvelle séance .bc.json, avec un .pbn à côté "
+               "réunis dans les mêmes donnes. Elles sont créées dans une nouvelle séance .jb.json, avec un .pbn à côté "
                "pour Bridgemate.").classes("text-base text-gray-700")
       F.quotas = {x: 0 for x in donnes.themes_tries()}
       F.niveaux = set(lire_etat().get("niveaux") or [1])   # les niveaux montrés, gardés d'une fois sur l'autre
@@ -666,12 +668,12 @@ def pages_ouvrir_nouveau():
             if F.faute_o["texte"]: ui.label(F.faute_o["texte"]).classes("text-base text-red-800")
         F.liste = liste
         F.liste()
-        ui.label("Ou une séance Bridge Coach (.bc.json) ailleurs sur l'ordinateur :").classes("text-base mt-2")
+        ui.label("Ou une séance Je bridge (.jb.json, ou .bc.json d'avant la 2.0) ailleurs sur l'ordinateur :").classes("text-base mt-2")
         F.envoi = ui.upload(on_upload=lambda e: F.recu(e), auto_upload=True, max_files=1).props('accept=".json"').classes("hidden")
         ui.button("Choisir un fichier…", on_click=lambda: F.parcourir()).props("outline")
 
     with F.pages_ui["nouveau"], ui.column().classes("w-full gap-2") as F.sections_n["bws"]:   # Nouveau, depuis un tournoi Bridgemate
-        ui.html("Choisissez un tournoi : Bridge Coach en reprend les donnes, les joueurs, les enchères et les résultats dans "
+        ui.html("Choisissez un tournoi : Je bridge en reprend les donnes, les joueurs, les enchères et les résultats dans "
                 "une nouvelle séance, sous le titre que vous voulez. Le tournoi de Bridgemate reste tel quel.",
                 sanitize=False).classes("text-base text-gray-700")
         ui.label("Les tournois du dossier de Bridgemate, les plus récents d'abord :").classes("text-base mt-1")
@@ -707,7 +709,7 @@ def pages_ouvrir_nouveau():
 
     with F.pages_ui["nouveau"], ui.column().classes("w-full gap-2") as F.sections_n["pbn"]:   # Nouveau, depuis un fichier PBN
         ui.html("Un fichier .pbn (Portable Bridge Notation) : les donnes d'un tournoi, de BBO, de Funbridge ou d'un autre "
-                "logiciel. Bridge Coach <b>importe</b> les mains, le donneur et la vulnérabilité, et, quand le fichier les donne, "
+                "logiciel. Je bridge <b>importe</b> les mains, le donneur et la vulnérabilité, et, quand le fichier les donne, "
                 "le contrat, les enchères, l'entame et le résultat d'une table, dans une nouvelle séance. Le fichier .pbn reste "
                 "tel quel.",
                 sanitize=False).classes("text-base text-gray-700")
@@ -763,7 +765,7 @@ def pages_exporter_infos():
         titre_page("Infos sur la séance", "infos")
         F.infos_ui = {"copie": False, "faute": "", "fait": ""}
         def bloc_ordre(c, data):
-            """Fichier, Infos : « Donneur et vulnérabilité selon le numéro », pour les séances faites dans Bridge Coach ; une
+            """Fichier, Infos : « Donneur et vulnérabilité selon le numéro », pour les séances faites dans Je bridge ; une
             séance importée garde ceux qui ont été joués (la dupliquer d'abord)."""
             ok_, pourquoi = edition.modifiable(c)
             if not ok_: return                              # une séance importée : rien à régler ici (l'utilisateur, 2026-11-17)
@@ -834,8 +836,8 @@ def pages_exporter_infos():
             prop = None if est_b else fichiers.proposer_pour(c)   # une séance d'avant les titres : titre et nom proposés
             if prop:
                 with ui.column().classes("w-full gap-1 p-3").style("border-radius:10px;background:var(--bc-pique-50)"):
-                    ui.label("Ce fichier date d'avant les titres. Bridge Coach propose :").classes("text-base")
-                    ui.html(f"le titre <b>{html_.escape(prop[0])}</b><br/>et le nom <b>{html_.escape(prop[1])}.bc.json</b>",
+                    ui.label("Ce fichier date d'avant les titres. Je bridge propose :").classes("text-base")
+                    ui.html(f"le titre <b>{html_.escape(prop[0])}</b><br/>et le nom <b>{html_.escape(prop[1])}.jb.json</b>",
                             sanitize=False).classes("text-base")
                     ui.button("Utiliser ces propositions", icon="auto_fix_high", on_click=lambda: F.adopter_(c, *prop)).props("unelevated").classes("self-start mt-1")
 
@@ -854,7 +856,7 @@ def pages_exporter_infos():
                 with ui.expansion("Détails du fichier", icon="description").classes("w-full text-base mt-4") \
                         .props("dense header-class='text-base text-gray-700'"):                       # séance avant le fichier)
                     bloc("Le fichier", [("Nom", os.path.basename(c)), ("Dossier", os.path.dirname(c)), ("Créé le", quand_iso(cree)),
-                                        ("Avec Bridge Coach", f.get("cree_avec")),
+                                        ("Avec Je bridge", f.get("cree_avec")),
                                         ("Versions gardées", len([v for v in lies_["versions"] if v.endswith(rapport.BC)]) or ""),
                                         ("Modifié le", quand_iso(f.get("modifie_le") or datetime.datetime.fromtimestamp(os.path.getmtime(c)).isoformat(timespec="seconds")))])
                     bloc("D'où elle vient", [("Source", SOURCES.get(src.get("type"), src.get("type"))),
@@ -901,7 +903,7 @@ def pages_exporter_infos():
                     with ui.column().classes("w-full gap-2 p-3").style("border:2px solid var(--bc-pique-600);border-radius:10px;background:var(--bc-pique-50)"):
                         ui.label("Une séance avec les donnes du Brouillon et leurs analyses :").classes("text-base")
                         t_in = ui.input("Titre", value=t0).props("outlined").classes("w-full text-base")
-                        n_in = ui.input("Nom du fichier", value=n0).props("outlined suffix=.bc.json").classes("w-full text-base")
+                        n_in = ui.input("Nom du fichier", value=n0).props("outlined suffix=.jb.json").classes("w-full text-base")
                         with ui.row().classes("gap-3"):
                             ui.button("Enregistrer", icon="save", on_click=lambda: F.enregistrer_brouillon(n_in.value, t_in.value)).props("unelevated")
                             ui.button("Annuler", on_click=lambda: (F.infos_ui.update(copie=False), F.page_infos.refresh())).props("flat")
@@ -909,7 +911,7 @@ def pages_exporter_infos():
                 details(); return
             titre_section("Le fichier")
             with ui.row().classes("items-start gap-3 w-full no-wrap"):
-                nom_in = ui.input("Nom du fichier", value=fichiers.base(c)).props("outlined suffix=.bc.json").classes("grow text-base")
+                nom_in = ui.input("Nom du fichier", value=fichiers.base(c)).props("outlined suffix=.jb.json").classes("grow text-base")
                 ui.button("Renommer", icon="drive_file_rename_outline", on_click=lambda: F.renommer_(c, nom_in.value)).props("outline").classes("mt-2")
             ui.label("Ses rapports, ses parties jouées et ses versions gardées suivent le nouveau nom.").classes("text-base text-gray-700")
             with ui.row().classes("gap-3"):
@@ -921,7 +923,7 @@ def pages_exporter_infos():
                 with ui.column().classes("w-full gap-2 p-3").style("border:2px solid var(--bc-pique-600);border-radius:10px;background:var(--bc-pique-50)"):
                     ui.label("Une copie de la séance, ses analyses comprises (pas ses parties jouées ni ses rapports) :").classes("text-base")
                     t_in = ui.input("Titre de la copie", value=t0).props("outlined").classes("w-full text-base")
-                    n_in = ui.input("Nom du fichier", value=n0).props("outlined suffix=.bc.json").classes("w-full text-base")
+                    n_in = ui.input("Nom du fichier", value=n0).props("outlined suffix=.jb.json").classes("w-full text-base")
                     with ui.row().classes("gap-3"):
                         ui.button("Créer la copie", icon="content_copy", on_click=lambda: F.dupliquer_(c, n_in.value, t_in.value)).props("unelevated")
                         ui.button("Annuler", on_click=lambda: (F.infos_ui.update(copie=False), F.page_infos.refresh())).props("flat")

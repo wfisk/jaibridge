@@ -22,7 +22,7 @@ def panneau():
             if cle == "sy-vue":
                 F.choix_systeme_robots()
                 n_seq, n_enc, n_ex = systeme_vue.compter(SYSTEME_DATA)
-                ui.html(f"<div class='syst'><p>Les robots de Bridge Coach jouent le <b>{html_.escape(SYSTEME_DATA['titre'])}</b>, tel qu'il est écrit "
+                ui.html(f"<div class='syst'><p>Les robots de Je bridge jouent le <b>{html_.escape(SYSTEME_DATA['titre'])}</b>, tel qu'il est écrit "
                         f"dans son fichier de règles : <b>{n_seq}</b> séquences, <b>{n_enc}</b> enchères décrites, "
                         f"<b>{n_ex}</b> mains d'exemple vérifiées à chaque lancement. Les pages à gauche les montrent "
                         "famille par famille, en lecture seule. Ce qui n'y est pas décrit, les robots le jouent avec "
@@ -62,10 +62,10 @@ def panneau():
         @ui.refreshable
         def page_ecarts():
             ec = F.ecarts_fiche()
-            ui.label("Les robots jouent toujours le système de Bridge Coach. Votre fiche dit ce que vous jouez avec "
+            ui.label("Les robots jouent toujours le système des robots. Votre fiche dit ce que vous jouez avec "
                      "votre partenaire : voici où elle s'en écarte.").classes("text-base text-gray-700 max-w-3xl")
             if not ec:
-                ui.label("Aucun écart : votre fiche est celle de Bridge Coach.").classes("text-base font-bold"); return
+                ui.label("Aucun écart : votre fiche est celle des robots.").classes("text-base font-bold"); return
             ui.html("<table class='syst' style='border-collapse:collapse'><tr style='text-align:left'><th style='padding:6px 12px 6px 0'>"
                     "Point</th><th style='padding:6px 12px'>Votre fiche</th><th style='padding:6px 12px'>Les robots</th></tr>"
                     + "".join(f"<tr style='border-top:1px solid var(--bc-tapis-200)'><td style='padding:6px 12px 6px 0'>"
@@ -92,7 +92,7 @@ def choix_systeme_robots():
 
 
 def changer_systeme_robots(nom):
-    """Les robots jouent ce système dès la donne suivante, et aux prochaines ouvertures de Bridge Coach."""
+    """Les robots jouent ce système dès la donne suivante, et aux prochaines ouvertures de Je bridge."""
     import threading, encheres
     encheres.choisir_systeme(nom); ecrire_etat(systeme_robots=nom)
     threading.Thread(target=encheres.systeme, daemon=True).start()    # ses règles lues d'avance (2 à 3 secondes)

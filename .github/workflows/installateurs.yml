@@ -1,9 +1,12 @@
 # Les installateurs, faits par GitHub (rien à faire à la main) :
-# - sur une étiquette vX.Y (./publier.sh) : l'archive du programme, Bridge-Coach-Setup.exe et Bridge-Coach.pkg, chacun
+# - sur une étiquette vX.Y (./publier.sh) : l'archive du programme, Je-bridge-Setup.exe et Je-bridge.pkg, chacun
 #   essayé sur une machine Windows et un Mac (installation complète dans un dossier d'essai), puis la version sur la
 #   page Releases, avec SHA256SUMS et l'attestation de GitHub (gh attestation verify) ;
 # - sur main, quand installer/, requirements.txt ou ce fichier changent : les mêmes essais, sans rien publier ;
 # - à la demande (onglet Actions, « Run workflow ») : les essais.
+# Depuis la 2.0 (Bridge Coach devient Je bridge), chaque fichier est aussi publié sous l'ancien nom (bridge-coach-X.Y.zip,
+# Bridge-Coach-Setup.exe, Bridge-Coach.pkg) : les versions 1.x ne cherchent que bridge-coach-X.Y.zip pour se mettre à
+# jour, et les liens déjà envoyés aux membres pointent vers les anciens installateurs.
 name: Installateurs
 
 on:
@@ -31,7 +34,8 @@ jobs:
         run: |
           V="${{ steps.v.outputs.version }}"
           mkdir dist
-          git archive --format=zip --prefix="bridge-coach-$V/" -o "dist/bridge-coach-$V.zip" HEAD
+          git archive --format=zip --prefix="jebridge-$V/" -o "dist/jebridge-$V.zip" HEAD
+          cp "dist/jebridge-$V.zip" "dist/bridge-coach-$V.zip"   # le même, pour les versions 1.x
           ls -l dist
       - uses: actions/upload-artifact@v4
         with:
@@ -48,26 +52,40 @@ jobs:
         with:
           name: programme
           path: dist
-      - name: Bridge-Coach-Setup.exe (Inno Setup)
+      - name: Je-bridge-Setup.exe (Inno Setup)
         shell: pwsh
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
           & $iscc "/DVersion=${{ needs.programme.outputs.version }}" "/O$PWD\dist" installer\windows\bridge-coach.iss
           if ($LASTEXITCODE) { exit 1 }
+          Copy-Item dist\Je-bridge-Setup.exe dist\Bridge-Coach-Setup.exe   # l'ancien nom, pour les liens déjà envoyés
       - name: Essai de l'installation (Windows PowerShell, comme chez les membres)
         shell: powershell
         run: |
-          $zip = Get-ChildItem dist\bridge-coach-*.zip | Select-Object -First 1
+          $zip = Get-ChildItem dist\jebridge-*.zip | Select-Object -First 1
           $h = (Get-FileHash -Algorithm SHA256 $zip.FullName).Hash.ToLower()
           "$h  $($zip.Name)" | Set-Content -Encoding ascii "$env:RUNNER_TEMP\SHA256SUMS"
-          powershell -NoProfile -ExecutionPolicy Bypass -File installer\windows\installer.ps1 -Dossier "$env:RUNNER_TEMP\Bridge Coach" -Zip $zip.FullName -Sommes "$env:RUNNER_TEMP\SHA256SUMS" -SansPause
+          powershell -NoProfile -ExecutionPolicy Bypass -File installer\windows\installer.ps1 -Dossier "$env:RUNNER_TEMP\Je bridge" -Zip $zip.FullName -Sommes "$env:RUNNER_TEMP\SHA256SUMS" -SansPause
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Essai de la mise à jour depuis la 1.19 (Bridge Coach), par son propre maj.py
+        shell: powershell
+        run: |
+          $r = 'https://github.com/wfisk/bridge-coach/releases/download/v1.19.0'
+          Invoke-WebRequest "$r/bridge-coach-1.19.0.zip" -OutFile "$env:RUNNER_TEMP\bridge-coach-1.19.0.zip" -UseBasicParsing
+          Invoke-WebRequest "$r/SHA256SUMS" -OutFile "$env:RUNNER_TEMP\SHA256SUMS-1.19" -UseBasicParsing
+          powershell -NoProfile -ExecutionPolicy Bypass -File installer\windows\installer.ps1 -Dossier "$env:RUNNER_TEMP\Ancien" -Zip "$env:RUNNER_TEMP\bridge-coach-1.19.0.zip" -Sommes "$env:RUNNER_TEMP\SHA256SUMS-1.19" -SansPause
+          if ($LASTEXITCODE) { exit 1 }
+          $zip = Get-ChildItem dist\bridge-coach-*.zip | Select-Object -First 1
+          & "$env:RUNNER_TEMP\Ancien\.venv\Scripts\python.exe" -I -X utf8 installer\essai-mise-a-jour.py "$env:RUNNER_TEMP\Ancien" $zip.FullName
           if ($LASTEXITCODE) { exit 1 }
       - uses: actions/upload-artifact@v4
         with:
           if-no-files-found: error
           name: windows
-          path: dist/Bridge-Coach-Setup.exe
+          path: |
+            dist/Je-bridge-Setup.exe
+            dist/Bridge-Coach-Setup.exe
 
   mac:
     needs: programme
@@ -78,18 +96,29 @@ jobs:
         with:
           name: programme
           path: dist
-      - name: Bridge-Coach.pkg
-        run: ./installer/mac/construire.sh "${{ needs.programme.outputs.version }}" dist
+      - name: Je-bridge.pkg
+        run: |
+          ./installer/mac/construire.sh "${{ needs.programme.outputs.version }}" dist
+          cp dist/Je-bridge.pkg dist/Bridge-Coach.pkg   # l'ancien nom, pour les liens déjà envoyés
       - name: Essai de l'installation
         run: |
-          ZIP="$(ls dist/bridge-coach-*.zip | head -1)"
+          ZIP="$(ls dist/jebridge-*.zip | head -1)"
           (cd dist && shasum -a 256 "$(basename "$ZIP")") > "$RUNNER_TEMP/SHA256SUMS"
           /bin/bash installer/mac/scripts/installer-mac.sh "$RUNNER_TEMP/Bridge Coach/programme" "$PWD/$ZIP" "$RUNNER_TEMP/SHA256SUMS"
+      - name: Essai de la mise à jour depuis la 1.19 (Bridge Coach), par son propre maj.py
+        run: |
+          R=https://github.com/wfisk/bridge-coach/releases/download/v1.19.0
+          curl -fsSL -o "$RUNNER_TEMP/bridge-coach-1.19.0.zip" "$R/bridge-coach-1.19.0.zip"
+          curl -fsSL -o "$RUNNER_TEMP/SHA256SUMS-1.19" "$R/SHA256SUMS"
+          /bin/bash installer/mac/scripts/installer-mac.sh "$RUNNER_TEMP/Ancien" "$RUNNER_TEMP/bridge-coach-1.19.0.zip" "$RUNNER_TEMP/SHA256SUMS-1.19"
+          "$RUNNER_TEMP/Ancien/.venv/bin/python" -I -X utf8 installer/essai-mise-a-jour.py "$RUNNER_TEMP/Ancien" "$(ls "$PWD"/dist/bridge-coach-*.zip | head -1)"
       - uses: actions/upload-artifact@v4
         with:
           if-no-files-found: error
           name: mac
-          path: dist/Bridge-Coach.pkg
+          path: |
+            dist/Je-bridge.pkg
+            dist/Bridge-Coach.pkg
 
   publier:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -108,11 +137,14 @@ jobs:
       - name: Empreintes
         run: |
           cd dist
-          sha256sum bridge-coach-*.zip Bridge-Coach-Setup.exe Bridge-Coach.pkg > SHA256SUMS
+          sha256sum jebridge-*.zip Je-bridge-Setup.exe Je-bridge.pkg bridge-coach-*.zip Bridge-Coach-Setup.exe Bridge-Coach.pkg > SHA256SUMS
           cat SHA256SUMS
       - uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
+            dist/jebridge-*.zip
+            dist/Je-bridge-Setup.exe
+            dist/Je-bridge.pkg
             dist/bridge-coach-*.zip
             dist/Bridge-Coach-Setup.exe
             dist/Bridge-Coach.pkg
@@ -126,4 +158,4 @@ jobs:
           python3 -c "import os; t = open('installer/notes-de-version.md').read(); \
           t = t.replace('@NOTE@', os.environ['NOTE'].strip()).replace('@VERSION@', os.environ['V']); \
           t = t.replace('@SHA256SUMS@', open('dist/SHA256SUMS').read().strip()); open('notes.md', 'w').write(t)"
-          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "Bridge Coach $V" --notes-file notes.md
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "Je bridge $V" --notes-file notes.md

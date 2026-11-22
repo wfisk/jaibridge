@@ -31,8 +31,8 @@ def panneau():
 
     with ui.column().classes("w-full gap-3") as F.pages_ui["nom"]:
       titre_page("Votre nom", "votre-table")
-      ui.label("Qui utilise Bridge Coach sur cet ordinateur : choisissez votre nom tel que la FFB l'écrit, dans la liste "
-               "des joueurs de vos tournois. Bridge Coach vous reconnaît ensuite par votre numéro de licence, même si "
+      ui.label("Qui utilise Je bridge sur cet ordinateur : choisissez votre nom tel que la FFB l'écrit, dans la liste "
+               "des joueurs de vos tournois. Je bridge vous reconnaît ensuite par votre numéro de licence, même si "
                "votre nom est écrit autrement d'un tournoi à l'autre.").classes("text-base text-gray-700")
 
       def choisir_mon_nom(e):
@@ -51,7 +51,7 @@ def panneau():
           n_ = lire_etat().get("mon_nom")
           if not n_:                              # facultatif : sans nom, l'utilisateur est « inconnu »
               ui.html("<div style='font-size:16px'>Vous êtes : <b>inconnu</b>.</div>", sanitize=False)
-              ui.label("C'est facultatif. Sans nom, Bridge Coach marche aussi : vos tables ne sont simplement pas "
+              ui.label("C'est facultatif. Sans nom, Je bridge marche aussi : vos tables ne sont simplement pas "
                        "surlignées.").classes("text-base text-gray-700"); return
           lic_ = moi.licence_de(n_)
           ui.html(f"<div style='font-size:16px'>Vous êtes <b>{html_.escape(n_)}</b>" +
@@ -68,7 +68,7 @@ def panneau():
       titre_page("Dossiers", "reglages")
       for F.titre, F.chemin in (("Dossier de Bridgemate : les fichiers .bws, lus sans être modifiés", F.dossier),
                             ("Dossier de travail : vos séances et vos rapports", rapport.DONNEES),
-                            ("Programme Bridge Coach : là où il est installé", rapport.RACINE)):
+                            ("Programme Je bridge : là où il est installé", rapport.RACINE)):
           with ui.row().classes("w-full items-center justify-between no-wrap"):
               with ui.column().classes("gap-0"):
                   ui.label(F.titre).classes("text-base")
@@ -78,12 +78,12 @@ def panneau():
               else:
                   ui.label("Dossier introuvable").classes("text-base text-red-800 shrink-0")
       ui.button("Modifier les réglages", on_click=ouvrir_reglages).classes("w-full text-base py-3")
-      ui.label("Après une modification : enregistrez, puis fermez et rouvrez Bridge Coach.").classes("text-base text-gray-700")
+      ui.label("Après une modification : enregistrez, puis fermez et rouvrez Je bridge.").classes("text-base text-gray-700")
 
     with ui.column().classes("w-full gap-2") as F.pages_ui["systeme"]:   # Réglages, Votre système : la carte de conventions
       titre_page("Votre fiche de conventions", "systeme")
       ui.label("Votre feuille de prévisions, rangée comme celle de la FFB : ouvertures, interventions, flanc. Tout "
-               "est déjà coché comme le joue Bridge Coach (SEF 2024) : changez seulement ce que votre paire joue "
+               "est déjà coché comme le jouent les robots (SEF 2024) : changez seulement ce que votre paire joue "
                "autrement. Ce qui est écrit ici ne change pas ce que jouent les robots.").classes("text-base text-gray-700")
       # les noms : vous (« Votre nom ») et votre partenaire de la séance ouverte, s'ils sont encore vides ; l'IV à la main
       try:
@@ -124,13 +124,13 @@ def panneau():
                 on_click=lambda: F.remettre_fiche_d.open()).props("outline no-caps").classes("text-base")
       with ui.row().classes("items-center gap-2"):
           ui.label("à vérifier").classes("text-base").style("color:var(--bc-jaune-700)")
-          ui.label(": Bridge Coach n'en est pas sûr, ou la carte FFB SEF le joue autrement ;").classes("text-base text-gray-700")
+          ui.label(": le système des robots n'en est pas sûr, ou la carte FFB SEF le joue autrement ;").classes("text-base text-gray-700")
           ui.label("changé").classes("text-base text-primary font-bold")
-          ui.label(": votre paire joue autrement que Bridge Coach.").classes("text-base text-gray-700")
+          ui.label(": votre paire joue autrement que les robots.").classes("text-base text-gray-700")
 
       def ligne_fiche(it, rafraichir, titre=None):
           """Une ligne de la carte : Oui / Non pour une convention, un texte sinon ; « à vérifier », « changé »,
-          « Revenir à Bridge Coach »."""
+          « Revenir au système des robots »."""
           cle_ = it["cle"]
           val_, _ = fiche_conventions.valeur(cle_, F.fiche_)
           with ui.row().classes("w-full items-start no-wrap gap-3 py-1").style("border-bottom:1px solid var(--bc-tapis-100)"):
@@ -174,9 +174,9 @@ def panneau():
                       av = ui.label("à vérifier").classes("text-base").style("color:var(--bc-jaune-700)") \
                           .tooltip(fiche_conventions.POURQUOI.get(it["incertain"], ""))
                       ch = ui.label("changé").classes("text-base text-primary font-bold") \
-                          .tooltip("Bridge Coach : " + (fiche_conventions.texte(cle_, defaut=True) or
+                          .tooltip("Je bridge : " + (fiche_conventions.texte(cle_, defaut=True) or
                                                         fiche_conventions.RIEN))
-                      rt = ui.button("Revenir à Bridge Coach", icon="undo").props("flat dense no-caps")
+                      rt = ui.button("Revenir au système des robots", icon="undo").props("flat dense no-caps")
               def montrer(cle=cle_, av=av, ch=ch, rt=rt):
                   x_ = fiche_conventions.lire()
                   c_ = fiche_conventions.valeur(cle, x_)[1]
@@ -241,7 +241,7 @@ def panneau():
                   F.ligne_fiche(fiche_conventions.ITEMS[F.c_], lambda: None, fiche_conventions.titre_feuille(F.c_))
       # puis le reste de la carte FFB SEF, replié : ce qu'il faut de plus pour la carte officielle
       ui.label("LE DÉTAIL DE LA CARTE FFB SEF").classes("text-xl font-bold mt-8").style("color:var(--bc-coeur-600)")
-      ui.label("Ce que la carte officielle imprime en plus, déjà rempli comme le joue Bridge Coach ; ce que vous "
+      ui.label("Ce que la carte officielle imprime en plus, déjà rempli comme le jouent les robots ; ce que vous "
                "avez choisi plus haut y est repris.").classes("text-base text-gray-700")
       for F.partie_, F.nom_partie in fiche_conventions.PARTIES:      # rangé comme sur la carte FFB
           F.sections_ = [(sec_, titre_sec, fiche_conventions.reste(items_))
@@ -297,7 +297,7 @@ def panneau():
 
     with ui.column().classes("w-full gap-3") as F.pages_ui["contact"]:   # Réglages, Un problème, une idée ?
       titre_page("Un problème, une idée ?", "signaler")
-      ui.label("Bridge Coach se discute sur GitHub, le site où vit son programme. Il faut un compte GitHub, gratuit, "
+      ui.label("Je bridge se discute sur GitHub, le site où vit son programme. Il faut un compte GitHub, gratuit, "
                "pour écrire ; tout le monde peut lire. Écrivez en français.").classes("text-base text-gray-700")
       for F.titre_, F.texte_, F.lien_, F.icone_ in (
               ("Signaler un problème", "Quelque chose ne marche pas, un message d'erreur, un résultat faux : dites ce que "
@@ -317,7 +317,7 @@ def panneau():
       def fichier_erreur():
           f_ = os.path.join(rapport.RAPPORTS, "derniere-erreur.txt")
           if not os.path.exists(f_):
-              ui.label("Quand un calcul échoue, Bridge Coach en écrit le détail dans le fichier derniere-erreur.txt "
+              ui.label("Quand un calcul échoue, Je bridge en écrit le détail dans le fichier derniere-erreur.txt "
                        "du dossier des rapports. Il n'y en a pas pour l'instant.").classes("text-base text-gray-700"); return
           le_ = datetime.datetime.fromtimestamp(os.path.getmtime(f_)).strftime("%d/%m/%Y à %H:%M")
           ui.html(f"<b>La dernière erreur</b> (le {le_}) est dans le fichier <b>derniere-erreur.txt</b>. Joignez-le à "
@@ -331,14 +331,14 @@ def panneau():
       F.fichier_erreur()
       F.f_t = os.path.join(rapport.RAPPORTS, TEMPS)       # le temps des calculs sur cet ordinateur (2026-11-18)
       if os.path.exists(F.f_t):
-          ui.html("<b>Bridge Coach vous semble lent ?</b> Il note le temps de ses calculs dans le fichier "
+          ui.html("<b>Je bridge vous semble lent ?</b> Il note le temps de ses calculs dans le fichier "
                   "<b>temps-de-calcul.txt</b> : seulement des durées et le type d'ordinateur, aucune main ni aucun "
                   "nom. Joignez-le à votre message, il nous aide à le rendre plus rapide.", sanitize=False) \
               .classes("text-base text-gray-700")
           with ui.row().classes("gap-3"):
               ui.button("Montrer le fichier", icon="folder_open", on_click=lambda: montrer_fichier(F.f_t)).props("outline")
               ui.button("L'ouvrir", icon="description", on_click=lambda: ouvrir(F.f_t)).props("flat")
-      ui.label("N'envoyez pas vos fichiers de séance (.bc.json) sur GitHub : ils contiennent les noms complets des "
+      ui.label("N'envoyez pas vos fichiers de séance (.jb.json) sur GitHub : ils contiennent les noms complets des "
                "joueurs, et tout ce qu'on y dépose est public.").classes("text-base text-gray-700")
 
     if DEV:                                            # Outils de développement : principes et fondations (palette.py)
@@ -349,22 +349,22 @@ def panneau():
 
     with ui.column().classes("w-full gap-3") as F.pages_ui["maj"]:
       titre_page("Mise à jour et nouveautés", "mise-a-jour")
-      ui.label(f"Bridge Coach, version {maj.version_locale()}").classes("text-base font-bold")
+      ui.label(f"Je bridge, version {maj.version_locale()}").classes("text-base font-bold")
       with ui.row().classes("items-center gap-3"):
           ui.button("Rechercher une mise à jour", on_click=lambda: F.chercher_maj()).props("outline")
           F.bouton_maj = ui.button("", on_click=lambda: F.lancer_maj()).props("unelevated")
           F.bouton_maj.set_visibility(False)
-      F.etat_maj = ui.label("Bridge Coach ne contacte GitHub que si vous cliquez ; il n'envoie rien.").classes("text-base text-gray-700")
+      F.etat_maj = ui.label("Je bridge ne contacte GitHub que si vous cliquez ; il n'envoie rien.").classes("text-base text-gray-700")
       F.a_maj = maj.annulable()
       if F.a_maj:                                         # juste après une mise à jour : on peut revenir en arrière, une fois
           with ui.column().classes("w-full gap-2 p-3 mt-1").style(
                   "border:1px solid var(--bc-tapis-300);border-radius:10px;background:var(--bc-tapis-50)"):
-              ui.label(f"Bridge Coach est passé de la version {F.a_maj['avant']} à la {F.a_maj['apres']}. Si quelque chose ne va "
+              ui.label(f"Je bridge est passé de la version {F.a_maj['avant']} à la {F.a_maj['apres']}. Si quelque chose ne va "
                        f"pas, vous pouvez revenir à la {F.a_maj['avant']}, telle que vous l'aviez.").classes("text-base")
               def confirmer_annulation(a_maj=F.a_maj):
                   with ui.dialog() as dlg, ui.card().classes("max-w-md"):
                       ui.label(f"Revenir à la version {a_maj['avant']} ?").classes("text-lg font-bold")
-                      ui.label("Bridge Coach se ferme, remet la version d'avant et se rouvre. Vos séances, vos "
+                      ui.label("Je bridge se ferme, remet la version d'avant et se rouvre. Vos séances, vos "
                                "rapports et vos réglages restent ; ce que la nouvelle version a ajouté peut ne "
                                "pas s'afficher dans l'ancienne.").classes("text-base")
                       with ui.row().classes("justify-end w-full gap-2"):

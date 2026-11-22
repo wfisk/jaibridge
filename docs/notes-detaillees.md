@@ -5,6 +5,57 @@ shortened to a map on 2026-11-19. Read the part about a file before changing it;
 Since 2026-11-19 the app.py functions named below live in src/interface/ (see CLAUDE.md, Layout), and the developer
 tools in src/outils/.
 
+Bridge Coach became **Je bridge** in version 2.0 (2026-11-22, the user; jebridge.fr; « Entrain de bridge » dropped). The
+notes below keep the old name where they tell the history.
+
+## The 2.0 rename (Je bridge)
+
+- **What changed, what didn't.** Only what members see changed: the window, the help, « Quoi de neuf », the PDFs, dialogs,
+  the installers' file names, shortcuts, the Mac app, the Windows « Applications » entry, README and LICENSE (« Je bridge
+  (anciennement Bridge Coach) »). The name sits in `src/identite.py` (NOM, ANCIEN_NOM, DEPOT `wfisk/jebridge`, SITE); it
+  isn't called `marque` because « marque » already means MP / IMP in this code. Where « de Je bridge » read badly,
+  sentences were rephrased: the convention card's « Revenir à Bridge Coach » is « Revenir au système des robots ».
+- **Hidden names kept**, so updates, settings and files keep working: bridge-coach.ini, `~/Library/Application
+  Support/Bridge Coach` (on the Mac the program itself lives inside it, `programme/`, so moving it would move the running
+  program), `%APPDATA%\Bridge Coach`, an existing `%LOCALAPPDATA%\Programs\Bridge Coach` (the same Inno AppId keeps it;
+  new installs go to `Programs\Je bridge`), bridge-coach.sh / .bat (the 1.x updater reopens bridge-coach.bat),
+  `BRIDGE_COACH_*` variables, `"format": "bridge-coach"`, the pkg identifier fr.bridgecoach.installateur.
+- **Why every release file comes twice.** The 1.x maj.py installed on members' computers runs the update to 2.0, not the
+  new code: it looks for `bridge-coach-X.Y.zip` at wfisk/bridge-coach (GitHub redirects the renamed repo). Installers
+  already downloaded look for `bridge-coach-*.zip` too, and links already sent point at Bridge-Coach-Setup.exe /
+  Bridge-Coach.pkg. So the workflow publishes jebridge-X.Y.zip, Je-bridge-Setup.exe, Je-bridge.pkg and the same three under
+  the old names (seven files with SHA256SUMS). The new maj.py and installers prefer jebridge-*, else bridge-coach-*.
+  The workflow's windows and mac jobs install 1.19 and update it with the new zip through 1.19's own maj.poser
+  (installer/essai-mise-a-jour.py): exactly what members' computers do, minus the download.
+- **Shortcuts** (`src/raccourcis.py`, at each launch in a thread, nothing when it's a Git folder or a test instance):
+  Windows renames « Bridge Coach.lnk » in the Start menu and on the Desktop (OneDrive Desktop too), copies the new
+  icone.ico into `.installeur\` (updates never touch it), and renames the « Applications » entry (HKCU Uninstall key of
+  the AppId). Mac runs `raccourci-mac.sh --remplacer`: creates « Je bridge.app » unless it exists (it may be the one
+  running), swaps the Dock tile in place (defaults export / import through the program's Python, `book` dropped so the
+  Dock resolves the new URL), removes the old Desktop link, and removes « Bridge Coach.app » once it isn't running (it
+  launched the first 2.0 session, so it goes at the next launch). Idempotent: no flag in etat.json. maj.rouvrir opens
+  whichever app exists (maj.application_mac). A reinstall with the new installers removes the old shortcuts too
+  (Inno [InstallDelete], the pkg's postinstall).
+- **`.jb.json`** (the user, 2026-11-21). rapport.BC is `.jb.json`, ANCIEN_BC `.bc.json`. rapport.migrer renames every
+  `.bc.json` in seances/ (versions/, brouillon) and the corbeille at each launch unless the new name is taken
+  (renommer_extension), like the old `-donnes.json` → `.bc.json` step. « Annuler la mise à jour » back to a 1.x renames
+  them back first (onglet_fichier.annuler_maj), so 1.19 finds its sessions; if the undo fails, 2.0 renames them forward
+  again at launch. A `.bc.json` opened from elsewhere (another member) is read as before; nom_seance strips both. This
+  replaced the plan's « read both everywhere, never rename »: one extension in the ~40 places that build names was safer.
+  `.gitignore` now lists both extensions (the files live outside the repo; this guards a copy dropped into it).
+- **Data folder.** New installs use `~/Documents/jebridge-fichiers` (bridge-coach.exemple.ini). rapport.DEFAUT_DONNEES
+  gives the same folder when the ini doesn't exist yet (the very first launch reads the setting before copying the ini),
+  or `bridge-coach-files` if that folder already exists, so the first and later launches agree.
+- **The icon** (chosen with the user over many drafts on 2026-11-21): two cards held in the hand, J♥ behind and B♠ in
+  front, turned ±12° around the point where they're held (near their bottom-left corners, so they overlap with no V
+  gap: the J card shows only its left edge and its index), 2:3 cards as on the table (palette.py), indices with equal
+  left and top margins, only the top of the cards showing (they run off the bottom and the B off the right), on
+  billiard green #0a6b3d, a shadow under the J card only (the B's was dropped: too much white). Capitals J and B: they
+  are card indices, while the name is written « Je bridge ». At 16, 24 and 32 px the letters-only drawing
+  (icone-petite.svg). `src/outils/icones.py` renders both SVGs with Quick Look (qlmanage fills the background white, so
+  the rounded corners are cut back with a Pillow mask) into icone.ico (16–256), icone.icns (in Apple's 824/1024 margin,
+  via iconutil), icone.png (the window's favicon) and help/images/icone.png (the help title).
+
 ## Background
 
 - `.bws` files come from Bridgemate Control Software, used to score duplicate

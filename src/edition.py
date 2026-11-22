@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Une séance créée dans Bridge Coach se modifie donne par donne : chaque changement est enregistré tout de suite
-dans son .bc.json, et la version précédente est gardée dans versions/ (une copie au plus toutes les 10 minutes,
+"""Une séance créée dans Je bridge se modifie donne par donne : chaque changement est enregistré tout de suite
+dans son .jb.json, et la version précédente est gardée dans versions/ (une copie au plus toutes les 10 minutes,
 les 20 dernières), pour revenir en arrière.
 
 Une donne en cours de saisie est enregistrée telle quelle, marquée "a_completer" ; quand ses 52 cartes sont posées,
 le double mort, les points et le par sont calculés (donnes.donne_complete). Seules les séances faites dans
-Bridge Coach (entraînement, donnes saisies) se modifient. Une donne changée perd son analyse standard, et son
+Je bridge (entraînement, donnes saisies) se modifient. Une donne changée perd son analyse standard, et son
 analyse de l'expert est retirée, après une copie du fichier dans versions/ : les autres donnes gardent les leurs.
 """
 import datetime, glob, json, os, random, re, shutil
@@ -26,8 +26,8 @@ def lire(c):
 
 
 def nouvelle_seance(maintenant=None):
-    """Une séance vide, « Entraînement du mardi 3 novembre 2026 » (2026-11-03-entrainement.bc.json, -2 si ce nom est pris),
-    à remplir donne par donne ; renvoie le chemin de son .bc.json."""
+    """Une séance vide, « Entraînement du mardi 3 novembre 2026 » (2026-11-03-entrainement.jb.json, -2 si ce nom est pris),
+    à remplir donne par donne ; renvoie le chemin de son .jb.json."""
     now = maintenant or datetime.datetime.now()
     rapport.preparer_donnees()
     dossier = os.path.join(rapport.SEANCES, now.strftime("%Y-%m"))
@@ -56,7 +56,7 @@ def modifiable(c):
 
 
 def est_copie(data):
-    """Une copie faite dans Bridge Coach (Fichier, Infos, Dupliquer…) : elle se modifie, même copiée d'un tournoi."""
+    """Une copie faite dans Je bridge (Fichier, Infos, Dupliquer…) : elle se modifie, même copiée d'un tournoi."""
     f = data.get("fichier") or {}
     return bool(f.get("copie_de")) or any(str(x.get("quoi", "")).startswith("Copie de") for x in f.get("journal") or [])
 
