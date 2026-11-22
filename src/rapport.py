@@ -629,6 +629,11 @@ def main():
                 fichiers.journal(data, f"Réimportée de {os.path.basename(originel)}")
             import edition
             edition.garder_version(donnes, force=True)
+            import verifier                                # réimport : les déclarants corrigés le restent
+            verifier.rejouer(data, ancien.get("corrections"), s_av.get("places_corrigees"))
+        import verifier                                    # les incohérences de saisie (entame, double mort)
+        deja = set(data["alertes"])
+        data["alertes"] += [m for m in verifier.messages(data) if m not in deja]
     else:
         entete(data, "inconnue", origine)
     for paires in (fichier("-paires.json"), os.path.join(DATA, nom_seance(originel) + "-paires.json")):

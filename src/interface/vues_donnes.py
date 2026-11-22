@@ -42,10 +42,10 @@ def vue_seance():
                 with ui.row().classes("items-center gap-3 mt-2"):
                     ui.button("Enregistrer le cours…", icon="save_as", on_click=vers_enregistrer).props("unelevated no-caps")
                     ui.label("en fait une séance datée d'aujourd'hui, avec ces donnes et leurs analyses.").classes("text-base text-gray-700")
-            if data.get("alertes"): page_alertes(data)
+            page_alertes(data, c)
             if ok: F.page_versions(c)
         elif e == "joueurs": page_joueurs(data)
-        elif e == "alertes": page_alertes(data)
+        elif e == "alertes": page_alertes(data, c)
         elif not any(f"d{x['n']}" == e for x in data["donnes"]):   # Options, Classement de l'onglet Jouer : la séance
             page_seance(data, c)
         else:

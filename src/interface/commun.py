@@ -1196,27 +1196,44 @@ def page_seance(data, c):
 
 
 def classement_paires(data):
-    """Le classement de la séance : les paires par % (ou IMP), Nord-Sud et Est-Ouest à part en Mitchell ; la vôtre en
-    jaune."""
+    """Le classement de la séance : les paires par % en match-points, par IMP en IMP (2026-11-22, l'utilisateur : « où
+    sont les résultats en IMP ? » : le tableau montrait le % quelle que soit la marque) ; Nord-Sud et Est-Ouest à part
+    en Mitchell ; la vôtre en jaune. En IMP, le rang suit les IMP par donne (classement.resultats_paires) : une paire
+    qui a joué moins de donnes (relais) n'est pas désavantagée ; le total est montré à côté."""
     ps = data.get("paires") or {}
-    if not ps or not any(isinstance(v.get("pct"), (int, float)) for v in ps.values()): return
+    imp_ = moi.marque(data) == "IMP"
+    vals = {}
+    if imp_:
+        vals = {k: (v["valeur"], v["donnes"]) for k, v in classement.resultats_paires(data, "IMP").items()}
+    else:
+        vals = {k: (ps[k]["pct"], None) for k in ps if isinstance(ps[k].get("pct"), (int, float))}
+    if not vals: return
     mes = {str(k) for k in moi.paires(data)}
     j = data.get("joueurs") or {}
-    noms = lambda k: " – ".join(x.get("nom") or x.get("initiales", "") for x in j.get(k, [])) or (ps[k].get("nom") or k)
-    cotes = [("NS", "Nord-Sud"), ("EO", "Est-Ouest")] if any(k.endswith(("NS", "EO")) for k in ps) else [("", "")]
+    noms = lambda k: " – ".join(x.get("nom") or x.get("initiales", "") for x in j.get(k, [])) or ((ps.get(k) or {}).get("nom") or k)
+    cotes = [("NS", "Nord-Sud"), ("EO", "Est-Ouest")] if any(k.endswith(("NS", "EO")) for k in vals) else [("", "")]
+    virgule = lambda x, n: format(x, f".{n}f").replace(".", ",").replace("-", "−")
+    th = "<th style='text-align:{};padding:4px 10px'>{}</th>"
+    td = "<td style='text-align:{};padding:4px 10px'>{}</td>"
     for cote, nom_c in cotes:
-        ks = sorted((k for k in ps if k.endswith(cote) and isinstance(ps[k].get("pct"), (int, float))), key=lambda k: -ps[k]["pct"])
+        ks = sorted((k for k in vals if k.endswith(cote)), key=lambda k: -vals[k][0])
         if not ks: continue
-        titre_section("Classement" + (f" {nom_c}" if nom_c else ""))
+        titre_section("Classement" + (f" {nom_c}" if nom_c else "") + (" en IMP" if imp_ else ""))
+        tetes = [("right", "Rang"), ("left", "Paire")] + ([("right", "IMP"), ("right", "Par donne")] if imp_ else [("right", "%")])
         h = ["<table style='border-collapse:collapse;font-size:var(--fs-texte)'><tr style='font-size:var(--fs-petit);color:var(--bc-tapis-700)'>"
-             "<th style='text-align:right;padding:4px 10px'>Rang</th><th style='text-align:left;padding:4px 10px'>Paire</th>"
-             "<th style='text-align:right;padding:4px 10px'>%</th></tr>"]
+             + "".join(th.format(*x) for x in tetes) + "</tr>"]
         for k in ks:
-            rang = ps[k].get("rang") or (1 + sum(1 for x in ks if ps[x]["pct"] > ps[k]["pct"]))
+            v, n = vals[k]
+            rang = (None if imp_ else (ps.get(k) or {}).get("rang")) or (1 + sum(1 for x in ks if vals[x][0] > v + 1e-9))
             fond = f"background:{moi.SURLIGNE};" if k in mes else ""
-            h.append(f"<tr style='{fond}border-top:1px solid var(--bc-tapis-100)'><td style='text-align:right;padding:4px 10px'>{rang}</td>"
-                     f"<td style='padding:4px 10px'>{html_.escape(noms(k))}</td>"
-                     f"<td style='text-align:right;padding:4px 10px'>{format(ps[k]['pct'], '.1f').replace('.', ',')} %</td></tr>")
+            if imp_:
+                total = round(v * n)
+                chiffres = [td.format("right", ("+" if total > 0 else "") + virgule(total, 0)),
+                            td.format("right", ("+" if v > 0 else "") + virgule(v, 2))]
+            else:
+                chiffres = [td.format("right", virgule(v, 1) + " %")]
+            h.append(f"<tr style='{fond}border-top:1px solid var(--bc-tapis-100)'>" + td.format("right", rang)
+                     + td.format("left", html_.escape(noms(k))) + "".join(chiffres) + "</tr>")
         h.append("</table>")
         ui.html("".join(h), sanitize=False)
 
@@ -1229,6 +1246,7 @@ def changer_marque(c, marque):
     data["session"].update(marque=marque, marque_choisie=True)
     edition.enregistrer(c, data)
     ui.notify(f"Marque : {moi.MARQUES[marque]}. Les rapports la suivront à la prochaine création.")
+    F.vue_seance.refresh()                                 # le classement suit la marque (% ou IMP)
 
 
 def page_joueurs(data):
@@ -1245,9 +1263,50 @@ def page_joueurs(data):
              rows=rows, row_key="paire").props("flat dense").classes("w-full")
 
 
-def page_alertes(data):
-    ui.label("Alertes de l'import").classes("text-lg font-bold")
-    for a in data.get("alertes") or []: ui.label(a).classes("text-base")
+def page_alertes(data, c=None):
+    """Les incohérences de la séance (2026-11-22, l'utilisateur : « un rapport des incohérences à l'import, qu'on puisse
+    revoir ») : celles de verifier.py, recalculées à chaque affichage, les plus graves d'abord, avec un bouton pour
+    corriger le déclarant quand l'entame et le double mort le désignent ; puis les autres alertes gardées à l'import
+    (enchères, pages de la FFB) et les corrections déjà faites."""
+    import verifier
+    vus = verifier.controler(data)
+    textes = {x["texte"] for x in vus}
+    autres = [a for a in data.get("alertes") or [] if a not in textes]
+    if not vus and not autres: return
+    titre_section("Incohérences de saisie")
+    ui.label("Ce que l'import a trouvé d'étrange dans les résultats saisis au Bridgemate. Une erreur de déclarant fausse "
+             "la marque de la donne, le classement et les bilans des paires.").classes("text-base text-gray-700 max-w-3xl")
+    groupes = (("declarant", "La marque est fausse"), ("partenaire", "Le déclarant est son partenaire (la marque ne change pas)"),
+               ("entame", "Entame mal saisie"), ("double_mort", "À vérifier"))
+    for genre, titre in groupes:
+        xs = [x for x in vus if x["genre"] == genre]
+        if not xs: continue
+        ui.label(titre).classes("text-base font-bold mt-2")
+        for x in xs:
+            with ui.row().classes("items-center gap-3 no-wrap"):
+                ui.label(x["texte"]).classes("text-base max-w-3xl" + (" text-red-800" if genre == "declarant" else ""))
+                if c and x["declarant"]:
+                    ui.button(f"Corriger : {verifier.NOM[x['declarant']]}", icon="build",
+                              on_click=lambda x=x: corriger_declarant(c, x)).props("outline no-caps").classes("shrink-0")
+    if autres:
+        ui.label("Autres alertes et corrections").classes("text-base font-bold mt-2")
+        for a in autres: ui.label(a).classes("text-base max-w-3xl")
+
+
+def corriger_declarant(c, x):
+    """Le déclarant d'une table corrigé (verifier.rectifier_declarant), la version d'avant gardée dans versions/."""
+    import verifier
+    data = json.load(open(c, encoding="utf-8"))
+    edition.garder_version(c, force=True)
+    try:
+        verifier.rectifier_declarant(data, x["n"], x["table"], x["declarant"], "entame et double mort")
+    except ValueError as e:
+        ui.notify(f"Correction impossible : {e}", type="negative"); return
+    fichiers.journal(data, f"Donne {x['n']}, table {x['table']} : déclarant corrigé en {verifier.NOM[x['declarant']]}")
+    rapport.ecrire_bc(data, c)
+    ui.notify(f"Donne {x['n']} : déclarant corrigé, la marque est refaite. Relancez l'analyse et les rapports pour qu'ils suivent.",
+              multi_line=True, timeout=10000)
+    F.vue_seance.refresh()
 
 
 def main_html(d, s):

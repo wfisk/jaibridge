@@ -16,3 +16,7 @@ bench allows it; a lesson stays here until then.
   serrée ».
 - 2026-11-20, deals 9 and 22: **never lead away from an ace against a suit contract.** entames.yaml's card rule
   gives ♠V from AV9763 (the leader's own long suit): the expert leads ♠A and says so (gap logged for entames.yaml).
+- 2026-11-22, deal 4 of 20/11 (a member caught it): **check each table's declarer against its lead.** 5♠ was recorded
+  by South, but the ♥D lead was in North's hand, so West declared (a pass was missing from the Bridgemate auction).
+  When the lead is not in the hand on the declarer's left, or the declarer beats double dummy by many tricks, say in
+  the comments that the result looks mis-entered, and do not draw lessons from that table.

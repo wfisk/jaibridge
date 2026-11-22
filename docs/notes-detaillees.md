@@ -133,7 +133,7 @@ notes below keep the old name where they tell the history.
                         date-first name gets « Utiliser ces propositions », fichiers.proposer_pour / adopter), Exporter… (exporter.py: PBN, CSV
                         or Excel, written beside the .bc.json, the session unchanged; « Avec les noms complets » off by default) and Ouvrir le dossier de travail; the open session is remembered in etat.json beside
                         bridge-coach.ini (retenir, seance_active) and named in the window title (titre_fenetre). The page open is saved too (etat.json "page": tab, sidebar entry, Standard | Expert, help section, Rapports and Réglages pages; retenir_page on every change) and reopened at start (PAGE). Fichier, Nouveau, Créer des donnes d'entraînement: "Créer une séance vide" (edited in the Donnes tab with the deal editor, editeur_donne),
-                        then the theme drawing (a − / + count per kind of hand, 36 at most); either new file opens in the Donnes tab. Donnes › Séance is the séance seen as bridge, not as a file (page_seance, 2026-11-17): title, date, tables, deals; « Vous avec … : 45,8 %, 3e sur 4 paires Nord-Sud »; Votre parcours; the pairs' ranking per direction, yours in yellow (classement_paires); the scoring toggle. Fichier › Infos shows the séance and the work done first, then the file actions; file name, folder, origin, versions and history are folded in « Détails du fichier ». Tabs: Donnes (opens on it) views the open
+                        then the theme drawing (a − / + count per kind of hand, 36 at most); either new file opens in the Donnes tab. Donnes › Séance is the séance seen as bridge, not as a file (page_seance, 2026-11-17): title, date, tables, deals; « Vous avec … : 45,8 %, 3e sur 4 paires Nord-Sud »; Votre parcours; the pairs' ranking per direction, yours in yellow (classement_paires: by % in match-points; in IMP since 2026-11-22, « Classement en IMP », total and per deal, ranked per deal as classement.resultats_paires, so a relay pair is not penalised; before, it showed the % whatever the scoring); the scoring toggle, which redraws the page. Fichier › Infos shows the séance and the work done first, then the file actions; file name, folder, origin, versions and history are folded in « Détails du fichier ». Tabs: Donnes (opens on it) views the open
                         .bc.json with a sidebar (ui.left_drawer, light warm grey GRIS_BARRE like Claude's sidebar, the chosen entry a rounded darker pill, full height, Donnes tab only: Séance (alerts at its foot), Joueurs, a divider, one entry per deal (every tab has two entries then a divider, so Donne 1 stays in place): hands, each table's auction (encheres_html),
                         table results; vue_seance, page_donne…), view only so far. A deal page in Donnes, Analyse and Jouer opens with the same heading at the same place (titre_donne, 2026-11-17: « Donne 1 » bold, « Donneur : Nord · Vulnérabilité : personne », the theme; centred, at the top: the Donnes and Analyse panels have no top padding like Jouer's, the Bridgemate « Nouveau tournoi » banner shows on the Séance page only, and the empty import lines are hidden) and has the same right sidebar (panneau_droit: fixed, LARGEUR_PANNEAU, a small board case and par, no longer the deal's name or theme; Analyse adds the Standard | Expert toggle, the recommended contract, the lead and the double-dummy table (dm_html); Donnes the « Modifier la donne » button); Analyse: sidebar Analyse standard (status, date, "Lancer
                         l'analyse": rapport.py --analyse-seule, the analysis only, no PDF; the run block stays visible while it runs), Analyse expert
@@ -350,6 +350,25 @@ notes below keep the old name where they tell the history.
                         French Excel), Excel .xlsx written with zipfile and XML only (no openpyxl: requirements are hash-locked and
                         members would need it; sheets Séance, Donnes, Résultats, Paires, header frozen, filters). Initials unless noms=True
       bws_extract.py    .bws -> donnes-AAAA-MM-JJ.json (prints ALERTES for broken auctions)
+      verifier.py       entry errors in a session's results (2026-11-22: deal 4 of 20/11, 5♠ by West recorded by South; the
+                        Bridgemate auction lacked a pass, so it led to South and bws_extract.valider found nothing). controler
+                        grades each table: "declarant" (the lead is not on the declarer's left, and the seat whose left-hand
+                        opponent holds it is on the other side, with double dummy within 2 tricks of the result: the score is wrong),
+                        "partenaire" (same, but the declarer's partner: score unchanged, only declarer stats; common, ~5 per session),
+                        "entame" (no declarer fits: the lead card was mis-entered), "double_mort" (5+ tricks over double dummy; 3 flagged
+                        too many). rapport.py adds the messages to "alertes" at import. rectifier_declarant changes the seat and
+                        re-scores the deal (score, IMP two tables face to face or datum, %, écart au par, dm) and moves the pairs' totals
+                        by difference (an official FFB % stays right); the auction is marked encheres_ok False; logged in
+                        data["corrections"] (a field that only grows), which a reimport replays (rejouer). The Séance page
+                        (commun.page_alertes) recomputes controler at each display, « Incohérences de saisie », worst first, with
+                        « Corriger : Ouest » buttons (corriger_declarant: a version kept, the journal, the analysis and PDFs not redone);
+                        the end of an import warns when a "declarant" one exists. replacer_paires (2026-11-22): pairs whose names
+                        were entered at the wrong places in the Bridgemate; {Bridgemate number: real pair} moves paire_ns/eo and
+                        their names, session.rondes and the pairs' totals (names stay with the real pair, as joueurs);
+                        stored in session.places_corrigees. The 20/11 session's renumbering was first made by hand (21/11), so
+                        the user's reimport on 22/11 lost it (restored from versions/); a reimport now runs rejouer: places
+                        first, then the declarers in their order. Checked by reimporting the .bws into a copy: identical
+                        deals, pairs and rounds. tests/test_verifier.py
       pbn.py            .pbn import (rapport.py, the app's Importer): deals as in a training session (donnes.donne_complete:
                         double-dummy, points, par), source "pbn", title from [Event], date from [Date]; a deal with
                         [Contract] [Declarer] [Result] keeps one table played ([Auction] from the dealer, AP, notes skipped;

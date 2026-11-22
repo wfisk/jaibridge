@@ -301,6 +301,13 @@ def rafraichir():
         F.faute_i.text = "" if I.annule else I.erreur
         if I.fichier and not I.erreur:
             F.choisir(I.fichier)
+            import verifier                               # les incohérences : dites tout de suite, revues sur la page Séance
+            graves = [x for x in verifier.controler(rapport.lire_bc(I.fichier)) if x["genre"] == "declarant"]
+            if graves:
+                ui.notify(f"{len(graves)} donne{'s' if len(graves) > 1 else ''} avec un déclarant mal saisi "
+                          f"({', '.join(str(x['n']) for x in graves)}) : la marque est fausse. Voyez « Incohérences de "
+                          "saisie » sur la page Séance pour la corriger.", type="warning", multi_line=True, timeout=0,
+                          close_button="OK")
             e_ = lire_etat()
             if not e_.get("mon_nom") and not e_.get("qui_demande"): F.demander_qui(I.fichier)   # une fois : qui êtes-vous ?
         F.nouveau.refresh()
