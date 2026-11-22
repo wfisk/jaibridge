@@ -109,8 +109,9 @@ a line marked **(à confirmer)** without saying the treatment is uncertain.
 - `enc` and `notes`: each call chosen from that player's hand and the auction so far, as at the table; when two calls
   were reasonable, « Décision serrée : » names the other. Check the coach's auction call by call: keep it only when every
   call reads naturally to a club partner.
-- `entame`, `defense`: the leader's hand and the auction only, by entames.yaml. `plan`: declarer's and dummy's cards,
-  the lead and the auction only.
+- `entame`: the leader's hand and the auction only, by entames.yaml. `defense`: then each defender's own hand, dummy,
+  the auction and the cards played (third hand, signals, counting). `plan`: declarer's and dummy's cards, the lead and
+  the auction only. Where both sides bid, `notes` judges each competitive choice (« Décision compétitive : »).
 - In `plan` and `defense`, keep the coach's text (« Le conseil du coach ») unchanged, then `<br/><b>Avis de l'expert
   :</b>` as a comment on it (« Le coach a raison : … », « Le coach oublie que … »), adding only what it corrects; when
   the expert's contract differs, still comment on the coach's advice, then what changes. Look for a hold-up,

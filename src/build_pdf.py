@@ -780,7 +780,8 @@ NOUVEAU_PARAGRAPHE = {   # les phrases du coach qui ouvrent un paragraphe, et le
 
 PARAGRAPHE_LONG = 150   # un paragraphe se ferme à la fin de la phrase qui lui fait passer cette longueur
 FORCE = r"(Ordre :|Le coach |Si |Sinon|En défense|Ensuite)"
-COURT = 60             # une idée nouvelle n'ouvre un paragraphe qu'après un paragraphe de cette longueur (sauf « Décision serrée »)
+COURT = 60             # une idée nouvelle n'ouvre un paragraphe qu'après un paragraphe de cette longueur (sauf « Décision serrée »,
+                       # « Décision compétitive » : la consigne de l'expert, 2026-11-22)
 
 
 def paragraphes(texte):
@@ -790,7 +791,7 @@ def paragraphes(texte):
     out = []
     for ph in phrases:
         neuf = any(re.match(m, ph) for m in list(NOUVEAU_PARAGRAPHE.values()) + [FORCE])
-        if out and ((neuf and len(out[-1]) >= COURT) or ph.startswith("Décision serrée") or len(out[-1]) >= PARAGRAPHE_LONG):
+        if out and ((neuf and len(out[-1]) >= COURT) or ph.startswith(("Décision serrée", "Décision compétitive")) or len(out[-1]) >= PARAGRAPHE_LONG):
             out.append(ph)
         elif out: out[-1] += " " + ph
         else: out.append(ph)

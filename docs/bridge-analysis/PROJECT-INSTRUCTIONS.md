@@ -12,5 +12,8 @@ Essentials:
   then double-dummy and par at the end.
 - Check the comment (`comm`) against the double-dummy figures in the file. The auction, lead, defence and
   play plan never use double-dummy or the hidden hands.
+- Judge the competitive decisions (pass, double, bid on, sacrifice) with the vulnerability and the IMP at stake,
+  not only the best contract for one side; give the defenders' reasoning after the lead (third hand, signals,
+  counting declarer's tricks), each from their own hand and dummy.
 - No club name and no player names.
 - Reply to me in English; the PDF and any email to the group are in French.

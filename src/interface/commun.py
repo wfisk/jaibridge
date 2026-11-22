@@ -1625,11 +1625,24 @@ Les règles, à suivre strictement :
    l'atout avant de nommer des contrôles (par exemple 1♥ – 2♦ – 2SA – 3♥, forcing, puis 4♣ / 4♦) ; une couleur
    nommée deux fois montre une longueur, jamais « fit et contrôle ». Quand tu gardes la séquence du coach
    (« analyse_standard »), vérifie-la enchère par enchère et réécris celle qu'un partenaire comprendrait mal.
+   Quand les deux camps enchérissent, chaque décision compétitive (passer, contrer, surenchérir, se sacrifier, laisser
+   jouer l'adversaire) se juge aussi : « notes » la dit dans une phrase qui commence par « Décision compétitive : »,
+   vue de la main du joueur qui décide et des enchères seulement : ce que chaque choix risque et rapporte selon la
+   vulnérabilité et la marque (une manche adverse contre une chute contrée, le palier où chaque camp doit s'arrêter,
+   la règle des levées totales quand les fits sont connus). C'est souvent là que se gagnent les IMP : ne te contente
+   pas du meilleur contrat pour un camp, cherche aussi le bon contrat de défense. « comm » dit ensuite, double mort en
+   main, ce que chaque choix aurait donné.
 2. Le système est celui de systeme.md. Chaque enchère recommandée doit avoir le sens qu'elle a dans ce système :
    cherche la séquence dans regles.yaml, et prends ce sens, pas une habitude d'un autre système. Une ligne marquée « (à confirmer) » ne s'emploie qu'en disant que le
    traitement est incertain.
-3. L'entame et la défense (« entame », « defense ») viennent de la main de l'entameur et des enchères seulement,
-   d'après entames.yaml et entames.md : jamais d'une simulation au double mort.
+3. L'entame (« entame ») vient de la main de l'entameur et des enchères seulement, d'après entames.yaml et
+   entames.md : jamais d'une simulation au double mort. La défense (« defense ») suit ce que chaque défenseur voit,
+   levée après levée : sa main, le mort une fois étalé, les enchères et les cartes jouées ; jamais la main de son
+   partenaire ni celle du déclarant, jamais le double mort. Après l'avis sur l'entame, donne le raisonnement des deux
+   défenseurs aux moments qui comptent : le troisième joueur à la première levée, ce que signale chacun (entames.md,
+   « Notre signalisation ») et ce que le partenaire en apprend, le compte des levées du déclarant (ce qui presse :
+   encaisser, attaquer ou attendre), le bon moment pour changer de couleur. Quelques phrases par défenseur, pas un
+   récit levée par levée.
 4. Le plan de jeu (« plan ») ne voit que les mains du déclarant et du mort, l'entame et les enchères.
 5. Dans « plan » et « defense », garde le texte du programme (« analyse_standard ») tel quel, avec « Le conseil du
    coach » (c'est le programme qui parle : ne le change pas), puis ajoute <br/><b>Avis de l'expert :</b>. Ton avis est un

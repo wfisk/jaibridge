@@ -35,8 +35,16 @@ working directory, keep the .bws in its own folder, and run Python with `-I`.
    - `comm`: comment on the contracts actually played (IMP).
    - `entame`: recommended opening lead against the recommended contract, e.g. `{"joueur": "E", "carte": "♥X"}`
      (the leader is the player to the declarer's left).
-   - `defense`: short comment on the lead and the defence (partner's suit, passive or active lead,
-     trump lead, forcing defence…), from the leader's hand and the auction only.
+   - `defense`: the lead (partner's suit, passive or active lead, trump lead, forcing defence…), from the leader's
+     hand and the auction only; then the defence as each defender sees it after the lead: own hand, dummy, the
+     auction and the cards played, never partner's or declarer's hand. Cover the moments that matter for both
+     defenders: third hand at trick 1, the signals (entames.md, « Notre signalisation ») and what partner learns,
+     counting declarer's tricks (cash, attack or wait), when to switch. A few sentences per defender.
+   - In `notes`, wherever both sides bid: a « Décision compétitive : » sentence at each competitive choice (pass,
+     double, bid on, sacrifice, let them play), from the deciding player's hand and the auction only, weighing what
+     each choice risks with the vulnerability and the scoring. `comm` then says, with double dummy, what each gave.
+     (Added 2026-11-22 after a member's comment: the analysis looked for the best contract for one side more than for
+     the right defensive contract, and the defence deserved hidden-card reasoning beyond the lead.)
 3. **The auction, lead, defence and play plan are written at the table** (see CLAUDE.md): never from the
    other hands or double-dummy. Only `comm` is checked against double-dummy (`dm` and `par` in the JSON),
    after the fact: number of tricks, makeable contracts, sacrifices. Never claim there that a contract
