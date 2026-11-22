@@ -210,14 +210,40 @@ def conseil_troisieme(d, contrat, decl, entame, encheres):
         if carte.carte_fr(*p.premiere()) != regle: return ""          # une autre entame que celle des règles : pas la même donne
         m = p.carte_robot(); p.poser(m)                      # le mort : le choix du déclarant
         if p.au_trait() != troisieme: return ""
-        x = p.carte_robot(); pz = p.pensees[-1]
+        x = p.carte_robot(); pz = p.pensees[-1]; p.poser(x)
     except Exception:
         return ""
-    if pz.get("force"): return ""
     pourquoi = carte.justification(pz, decl)
-    if not pz.get("signal") and not pz.get("habitude") and "se valent" in pourquoi: return ""
-    return (f"Au premier pli, le mort fournit {carte.carte_fr(*m)} ; {NOMS[troisieme]}, troisième, joue "
-            f"{carte.carte_fr(*x)}. {pourquoi}")
+    dit = not pz.get("force") and (pz.get("signal") or pz.get("habitude") or "se valent" not in pourquoi)
+    debut = f"Au premier pli, le mort fournit {carte.carte_fr(*m)} ; {NOMS[troisieme]}, troisième, joue {carte.carte_fr(*x)}."
+    suite = _deuxieme_pli(p, decl)
+    if dit: return f"{debut} {pourquoi} {suite}".strip()
+    return f"{debut} {suite}" if suite else ""               # le premier pli dit quand même, pour que la suite se lise
+
+
+def _deuxieme_pli(p, decl):
+    """La suite du premier pli : le déclarant fournit, puis celui qui a pris la main. Un défenseur en main : ce qu'il a lu
+    dans le signal de son partenaire (carte.Partie.demande, signaux.phrase) et la carte qu'il joue, avec sa raison ; le
+    déclarant en main : ce que l'entameur retient du signal, pour sa prochaine main. Rien si le signal ne dit rien et
+    que la carte est forcée ou sans raison à dire."""
+    import carte
+    g = LHO[decl]
+    try:
+        y = p.carte_robot(); p.poser(y)                      # le déclarant, quatrième
+        main = p.au_trait()
+        if p.fini(): return ""
+        dem = p.demande(main) if not p.camp(main) else p.demande(g)
+        if p.camp(main):                                     # le déclarant a pris
+            return (f"Le déclarant prend le pli. {NOMS[g]} retient le signal : {dem['texte']}") if dem else ""
+        z = p.carte_robot(); pz = p.pensees[-1]
+    except Exception:
+        return ""
+    lu = f"{dem['texte']} " if dem else ""
+    pourquoi = carte.justification(pz, decl)
+    if not dem and (pz.get("force") or "se valent" in pourquoi): return ""
+    suivi = " : il suit la demande" if dem and z[0] == dem["couleur"] and "demande" not in pourquoi else ""
+    if lu: return f"{NOMS[main]} prend le pli. {lu}{NOMS[main]} joue {carte.carte_fr(*z)}{suivi}. {pourquoi}".strip()
+    return f"{NOMS[main]} prend le pli et joue {carte.carte_fr(*z)}. {pourquoi}".strip()
 
 
 def conseil_encheres(r):

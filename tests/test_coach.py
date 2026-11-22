@@ -73,6 +73,7 @@ _seq4 = ["1♠", "passe", "2♠", "passe", "passe", "passe"]
 _e4 = jeu.entame_et_defense(_d4, "2♠", "O", _seq4)["entame"]
 _t = coach.conseil_troisieme(_d4, "2♠", "O", _e4, _seq4)
 assert _t.startswith(f"Au premier pli, le mort fournit ") and "Sud, troisième, joue ♥" in _t, _t
+assert "Sud prend le pli" in _t or "Le déclarant prend le pli" in _t or "Nord prend le pli" in _t, _t   # puis le 2e pli
 assert coach.conseil_troisieme(_d4, "2♠", "O", {"joueur": "N", "carte": "♣A"}, _seq4) == ""   # pas l'entame des règles
 assert coach.conseil_troisieme(_d4, "passe", None, None, []) == ""
 
