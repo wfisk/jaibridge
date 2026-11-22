@@ -554,7 +554,7 @@ notes below keep the old name where they tell the history.
                         (paires[].pct / .imp, else from the tables; IMP ranked per deal played), « Vous : 54,2 % — 3e sur 11
                         paires »; deals not replayed are listed, not counted (provisional ranking). The page: that line in
                         large type on yellow, a row per deal (click opens it), then the pairs with you in place. The deal list
-                        marks « · jouée » (finished) or « · enchérie ». tests/test_classement.py
+                        marks « · jouée » (finished) or « · enchérie ». Until every deal is replayed (cl["complet"]), « Vous » is left out of « Les paires du club » and ligne_seance gives no rank (2026-11-22, the user: « 1er » after 2 deals of 20, one of them +12, against the pairs' averages over 20 misled). tests/test_classement.py
       carte.py          card play in the Jouer tab: Partie (coups.Position, lead from the rules, legal cards, tricks, claim
                         checked double-dummy); Partie(humain=seat): the player holds declarer and dummy, or one defender (en_defense; the
                         player then leads himself when on lead, the program plays declarer and dummy through indice() = lignes._carte and

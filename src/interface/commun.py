@@ -1430,7 +1430,7 @@ def tableau_resultats(d, mes, reco):
 def page_classement(c, data, aller_donne):
     """Le classement du tournoi rejoué (onglet Jouer, entrée Classement) : la ligne de la séance d'abord, en grand, puis
     donne par donne votre contrat, votre résultat à la carte, votre score, votre % (ou vos IMP) et le meilleur de la
-    salle ; enfin les paires du club avec vous à votre place. Un clic sur une donne l'ouvre pour la rejouer."""
+    salle ; enfin les paires du club, avec vous à votre place quand toutes les donnes sont rejouées. Un clic sur une donne l'ouvre pour la rejouer."""
     cl = classement.classement(data, jouer.lire_essais(base_seance(c)))
     imp_ = cl["marque"] == "IMP"
     titre_page("Classement du tournoi rejoué", "classement")
@@ -1487,11 +1487,16 @@ def page_classement(c, data, aller_donne):
     for k in ("contrat", "meilleur", "val"):
         tb.add_slot(f"body-cell-{k}", '<q-td :props="props"><span v-html="props.value"></span></q-td>')
     tb.on("rowClick", lambda e: aller_donne(f"d{e.args[1]['k']}"))
-    if cl["paires"]:
+    # vous parmi les paires seulement quand toutes les donnes sont rejouées (2026-11-22, l'utilisateur : « 1er » après
+    # 2 donnes sur 20 face aux paires sur 20 donnes trompait) ; d'ici là, les paires seules
+    paires_ = cl["paires"] if cl["complet"] else [p for p in cl["paires"] if not p["vous"]]
+    if paires_:
         ui.label("Les paires du club" + (" (IMP par donne)" if imp_ else "")).classes("text-base font-bold mt-4")
+        if not cl["complet"]:
+            ui.label("Vous y prendrez votre place quand toutes les donnes seront rejouées.").classes("text-base text-gray-700")
         lignes = []
-        for i, p in enumerate(cl["paires"]):                # le rang avec vous parmi elles : 1 + celles devant
-            rang = 1 + sum(1 for q in cl["paires"] if q["valeur"] > p["valeur"] + 1e-9)
+        for i, p in enumerate(paires_):                # le rang avec vous parmi elles : 1 + celles devant
+            rang = 1 + sum(1 for q in paires_ if q["valeur"] > p["valeur"] + 1e-9)
             v = (("+" if p["valeur"] >= 0 else "−") + classement.fr(abs(p["valeur"]), 2)) if imp_ else f"{classement.fr(p['valeur'])} %"
             lignes.append(dict(k=str(i), rang=classement.rang_txt(rang), nom=p["nom"] + (" (votre paire ce soir-là)" if p["la_votre"] else ""),
                                val=v, vous=p["vous"], la_votre=p["la_votre"]))

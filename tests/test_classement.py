@@ -49,7 +49,7 @@ assert l1["etat"] == "rejouee" and l1["score"] == 450 and l1["pct"] == 100.0 and
 assert l1["meilleur"]["score"] == 420                                          # la meilleure table de votre camp
 assert cl["lignes"][1]["etat"] == "a_rejouer" and cl["rejouees"] == 1 and not cl["complet"]
 assert cl["total"] == 100.0 and cl["rang"] == 1 and cl["nb_paires"] == 6
-assert C.ligne_seance(cl) == "Vous : 100,0 % — 1er sur 6 paires"
+assert C.ligne_seance(cl) == "Vous : 100,0 %"                                # 1 donne sur 3 : pas de rang encore
 
 # en entier : donne 2 en Est, 3SA par Ouest = : −600 pour N-S bat −630 et −660, égale −600 : 83,3 % N-S, 16,7 % E-O ;
 # donne 3 en Nord, 2♥ +1 (140 bat 110 : 100 %)
@@ -79,7 +79,7 @@ assert cl["lignes"][0]["imp"] == 4 and cl["total"] == 4 and cl["par_donne"] == 4
 # les paires : leurs IMP des tables, par donne jouée ; 1NS : 4 − 2 + 0 = 2 sur 3 donnes
 assert abs(C.resultats_paires(DATA_IMP, "IMP")["1NS"]["valeur"] - 2 / 3) < 1e-9
 # QR/ST (2EO) : 9 + 0 sur 2 donnes, 4,5 par donne, devant vous
-assert cl["rang"] == 2 and C.ligne_seance(cl) == "Vous : +4 IMP (+4,00 par donne) — 2e sur 6 paires"
+assert cl["rang"] == 2 and C.ligne_seance(cl) == "Vous : +4 IMP (+4,00 par donne)"   # provisoire : sans rang
 cl = C.classement(DATA_IMP, {"donnes": {"1": [{"siege": "E", "contrat": "4♠", "declarant": "S", "levees": 10}]}})
 assert cl["total"] == -4 and C.ligne_seance(cl).startswith("Vous : −4 IMP (−4,00 par donne)")
 print("ok")

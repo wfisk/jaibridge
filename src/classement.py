@@ -145,11 +145,13 @@ def rang_txt(r, ex_aequo=False):
 
 
 def ligne_seance(cl):
-    """« Vous : 54,2 % — 3e sur 11 paires » (ou « Vous : +12 IMP (+0,5 par donne) — … »), "" sans donne rejouée."""
+    """« Vous : 54,2 % — 3e sur 11 paires » (ou « Vous : +12 IMP (+0,5 par donne) — … »), "" sans donne rejouée. Le rang
+    seulement quand toutes les donnes sont rejouées (2026-11-22, l'utilisateur : « 1er » après 2 donnes sur 20, une
+    excellente, face aux paires sur 20 donnes, trompait)."""
     if not cl["rejouees"]: return ""
     if cl["marque"] == "IMP":
         t = f"Vous : {cl['total']:+d} IMP ({'+' if cl['par_donne'] >= 0 else '−'}{fr(abs(cl['par_donne']), 2)} par donne)"
     else:
         t = f"Vous : {fr(cl['total'])} %"
-    if cl["rang"]: t += f" — {rang_txt(cl['rang'], cl['ex_aequo'])} sur {cl['nb_paires']} paires"
+    if cl["rang"] and cl["complet"]: t += f" — {rang_txt(cl['rang'], cl['ex_aequo'])} sur {cl['nb_paires']} paires"
     return t.replace("-", "−") if cl["marque"] == "IMP" and cl["total"] < 0 else t
