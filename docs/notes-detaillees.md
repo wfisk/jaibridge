@@ -308,6 +308,34 @@ where they tell the history.
                         its first three lines. « page n / N » (two passes). Système › Vue d'ensemble: « Imprimer le résumé du
                         système » under « Les robots jouent », shown only when the system shown has a resume.yaml
                         (onglet_systeme.bouton_resume / imprimer_resume, opens the PDF). tests/test_resume_systeme.py
+                        Two versions (2026-11-23, the user: « one like this one that has all these details and a shorter
+                        one … just a comment at the beginning of the section stating the overall goal »): pdf(…, court=True)
+                        writes resume-court-<système>.pdf, « l'essentiel »: sous_titre_court and mode_emploi_court, each
+                        section's texte (its goal; every section has one now), then each call with its meaning only (a
+                        line's « court » replaces « sens » where the meaning alone says nothing: H, HL, HLD), no
+                        explanation, « Nie » or notes; each chapter at the top of a new page (the user, 2026-11-23: « some page
+                        breaks so that new sections start at the top of the page »), its title in the column (18 pt, kept
+                        with its first section), and no section split between columns: one that does not fit moves whole to
+                        the next column (the user: « doesn't matter if you have blank space », « can still be 10ish pages »;
+                        tightening the rows instead was tried and dropped), no « (suite) » header (page 1: the title and
+                        « Compter ses points »). Then (the user, 2026-11-23): « La manche et le chelem » on page 1 (25 / 29
+                        / 33 / 37 and the one question of every auction: do we have game?); two calls of one level written
+                        1♣/1♦ (not « 1♣ ou 1♦ », nor « 1♣ / 1♦ »; a sequence such as « 1♥ – 2♥ ou 1♠ – 2♠ » keeps its « ou »);
+                        the two rebid chapters open each section with that question (« 25 ensemble : la manche ; peut-être :
+                        on invite ; sinon on passe ») and their passes say « pas de manche, on passe »; the signals are a
+                        table by situation (what partner led, what dummy shows: at SA, count when partner leads a small card;
+                        preference when dummy has a singleton). A bid label too wide for its column shrinks like a word. A line with « alerte: oui »
+                        carries an ALERTE label under the call, white on the blue of the ALERT cards (BLEU_ALERTE = palette
+                        pique 700, --bc-pique-700; the user, 2026-11-23, for a tournament): what the robots' rules mark
+                        « alerte: oui »: the minor texas 2♠/3♣ on 1SA, the 3♣/3♦ relay after 1m – 1M – 2SA, and the 2♣ and 2♦
+                        openings (the user: « he has to at least alert 2T and 2K »; also marked « alerte: oui » in
+                        sef-simplifie/regles.yaml, so the robots ask for the alert in Jouer). The user has no FFB page on
+                        alerts: the 2♦ relay over 2♣, the penalty double after an overcall, Stayman and the major texas stay
+                        unmarked. A section with « colonne: nouvelle » starts at the top of the next column (page 1: La manche
+                        et le chelem, the second column). Never nest a KeepTogether in
+                        another: reportlab wraps the inner one as 0xffffff high, so the outer always jumps to the next
+                        frame (the half-empty columns of the first try). Two buttons: « Imprimer le résumé détaillé »,
+                        « Imprimer l'essentiel ».
       palette.py        the colour palette (2026-11-16, the user: Bootstrap's approach, colours from bridge): six bases, each the
                         exact colour at its nearest step: trefle #1d7a35 (♣ of the bidding box, PASS, not vulnerable), coeur
                         #c0141c (♥♦, X, vulnerable), pique #1f3fa0 (♠ of the box, XX, ALERT), carreau #c86a00 (♦ of the box),

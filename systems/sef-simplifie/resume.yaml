@@ -8,21 +8,33 @@
 # titre en haut sur toute la largeur (l'utilisateur, 2026-11-22 : l'ouverture, la réponse, la redemande de
 # l'ouvreur, celle du répondant, l'entame, chacune sur une nouvelle page ; le 2♣ et les barrages avec l'ouverture).
 # Une section : titre, texte (facultatif), lignes. Une ligne : e (l'enchère), sens (en gras), texte (l'explication),
-# nie (ce que l'enchère dit ne pas avoir, facultatif) ; ou groupe (un intertitre dans le tableau). notes : des phrases
+# nie (ce que l'enchère dit ne pas avoir, facultatif), alerte (oui : l'enchère s'alerte, comme « alerte: oui » dans
+# regles.yaml ; une étiquette ALERTE blanche sur bleu), colonne (nouvelle : la section commence en haut de la colonne
+# suivante), court (le sens dans la version courte, si « sens » ne suffit pas seul) ; ou groupe (un intertitre dans le tableau). notes : des phrases
 # sous le tableau. **gras** est permis.
 titre: "Le SEF simplifié"
 sous_titre: "Le système d'enchères en bref : chaque enchère, ce qu'elle montre et ce qu'elle nie"
-mode_emploi: "Pour chaque enchère : en gras ce qu'elle montre ; dessous, une explication ; en italique, ce qu'elle nie, c'est-à-dire ce que le partenaire peut en déduire. Le SEF simplifié est le SEF 2024 sans les conventions qu'on apprend plus tard : seuls restent le Stayman, les texas et le Blackwood."
+sous_titre_court: "L'essentiel : le but de chaque famille d'enchères, et ce que montre chaque enchère"
+mode_emploi_court: "Chaque section commence par son but en une phrase, puis donne chaque enchère et ce qu'elle montre. La version détaillée explique chaque enchère et dit ce qu'elle nie. Le SEF simplifié est le SEF 2024 sans les conventions qu'on apprend plus tard : seuls restent le Stayman, les texas et le Blackwood. Une enchère marquée **ALERTE** s'alerte en tournoi : son partenaire dit « Alerte » (ou pose le carton), et l'adversaire peut demander ce qu'elle veut dire."
+mode_emploi: "Pour chaque enchère : en gras ce qu'elle montre ; dessous, une explication ; en italique, ce qu'elle nie, c'est-à-dire ce que le partenaire peut en déduire. Le SEF simplifié est le SEF 2024 sans les conventions qu'on apprend plus tard : seuls restent le Stayman, les texas et le Blackwood. Une enchère marquée **ALERTE** s'alerte en tournoi : son partenaire dit « Alerte » (ou pose le carton), et l'adversaire peut demander ce qu'elle veut dire."
 
 debut:
   - titre: "Compter ses points"
+    texte: "Avant d'enchérir, on compte ses points : les honneurs d'abord, puis la longueur, puis les courtes quand on a trouvé un fit."
     lignes:
-      - { e: "H", sens: "Les points d'honneur", texte: "As 4, Roi 3, Dame 2, Valet 1 : 40 points dans le jeu." }
-      - { e: "HL", sens: "Honneurs et longueur", texte: "On ajoute 1 point par carte au-delà de la quatrième dans une couleur : 1 pour une cinquième carte, 2 pour une sixième." }
-      - { e: "HLD", sens: "Avec un fit", texte: "Pour soutenir le partenaire, les courtes comptent : doubleton 1, singleton 2, chicane 3." }
+      - { e: "H", sens: "Les points d'honneur", court: "As 4, Roi 3, Dame 2, Valet 1", texte: "As 4, Roi 3, Dame 2, Valet 1 : 40 points dans le jeu." }
+      - { e: "HL", sens: "Honneurs et longueur", court: "+1 par carte au-delà de la quatrième", texte: "On ajoute 1 point par carte au-delà de la quatrième dans une couleur : 1 pour une cinquième carte, 2 pour une sixième." }
+      - { e: "HLD", sens: "Avec un fit", court: "Avec un fit : doubleton 1, singleton 2, chicane 3", texte: "Pour soutenir le partenaire, les courtes comptent : doubleton 1, singleton 2, chicane 3." }
       - { e: "Régulière", sens: "4-3-3-3, 4-4-3-2 ou 5-3-3-2", texte: "Ni singleton ni chicane, et un seul doubleton au plus." }
-    notes:
-      - "Il faut environ 25 points ensemble pour une manche à SA ou en majeure, 29 en mineure, 33 pour un petit chelem et 37 pour un grand chelem."
+  - titre: "La manche et le chelem"
+    colonne: nouvelle
+    texte: "La question de toutes les enchères : **avons-nous les points de la manche ?** On ajoute ses points à ceux que le partenaire a montrés. Assez : on dit la manche. Peut-être : on invite. Pas assez : on s'arrête."
+    lignes:
+      - { e: "3SA", sens: "La manche à SA : 25 points ensemble" }
+      - { e: "4♥/4♠", sens: "La manche en majeure : 25 points ensemble, avec un fit de huit cartes" }
+      - { e: "5♣/5♦", sens: "La manche en mineure : 29 points ensemble", texte: "Plus difficile : avec les arrêts, on préfère souvent 3SA." }
+      - { e: "6", sens: "Le petit chelem : 33 points ensemble", texte: "On compte d'abord les clés par le Blackwood (voir « Vers le chelem »)." }
+      - { e: "7", sens: "Le grand chelem : 37 points ensemble" }
 
 chapitres:
   - titre: "L'ouverture"
@@ -34,9 +46,10 @@ chapitres:
           - { e: "1♦", sens: "12–21 H, au moins 4 carreaux", texte: "Avec quatre carreaux et quatre trèfles, 1♦. Seule exception, trois carreaux : 4-4 en majeures avec trois carreaux et deux trèfles.", nie: "une majeure de cinq cartes, et plus de trèfles que de carreaux." }
           - { e: "1♥ 1♠", sens: "12–21 H, au moins 5 cartes", texte: "Avec cinq cœurs et cinq piques, 1♠.", nie: "plus de piques que de cœurs (pour 1♥), et 15–16 H en 5-3-3-2 (on ouvrirait de 1SA)." }
           - { e: "1SA", sens: "15–17 H, main régulière", texte: "Aussi avec 15–16 H et une majeure de cinq cartes en 5-3-3-2, ou une mineure de six cartes en 6-3-2-2.", nie: "un singleton ou une chicane." }
-          - { e: "2♣", sens: "Main forte : 22 points ou plus", texte: "Toutes les mains fortes, régulières ou non. Le partenaire répond 2♦, quel que soit son jeu (voir « L'ouverture de 2♣ »)." }
-          - { e: "2♦ 2♥ 2♠", sens: "Deux faible : 6 cartes, 5–10 H", texte: "Une belle couleur de six cartes. Vulnérable contre non vulnérables, 8 H au moins.", nie: "une ouverture (11 H ou plus) ; pour 2♥ et 2♠, quatre cartes dans l'autre majeure ; pour 2♦, toute majeure de quatre cartes." }
-          - { e: "2SA", sens: "20–21 H, main régulière", texte: "Le partenaire répond comme sur 1SA, un palier plus haut (voir « 1SA et 2SA »)." }
+          - { e: "2♣", alerte: oui, sens: "Main forte : 22 points ou plus", texte: "Toutes les mains fortes, régulières ou non. Le partenaire répond 2♦, quel que soit son jeu (voir « Le 2♣ fort et ses suites »). À alerter : en SEF, 2♣ n'est pas toujours une main de manche." }
+          - { e: "2♦", alerte: oui, sens: "Deux faible : 6 carreaux, 5–10 H", texte: "Une belle couleur de six cartes, sans majeure de quatre cartes. Vulnérable contre non vulnérables, 8 H au moins. À alerter : en SEF, 2♦ est une ouverture forte.", nie: "une ouverture (11 H ou plus) et toute majeure de quatre cartes." }
+          - { e: "2♥/2♠", sens: "Deux faible : 6 cartes, 5–10 H", texte: "Une belle couleur de six cartes. Vulnérable contre non vulnérables, 8 H au moins.", nie: "une ouverture (11 H ou plus) et quatre cartes dans l'autre majeure." }
+          - { e: "2SA", sens: "20–21 H, main régulière", texte: "Le partenaire répond comme sur 1SA, un palier plus haut (voir « Après 1SA/2SA »)." }
           - { e: "3♣ à 3♠", sens: "Barrage : 7 cartes, 4–10 H", texte: "Pour gêner l'adversaire. Vulnérable contre non vulnérables, 8 H au moins.", nie: "une ouverture." }
           - { e: "4♣ à 4♠", sens: "Barrage : 8 cartes (ou 7-4), 5–10 H", texte: "Le même barrage, un palier plus haut.", nie: "une ouverture." }
       - titre: "Le 2♣ fort et ses suites"
@@ -50,44 +63,45 @@ chapitres:
           - { e: "4♥ 4♠", sens: "26–27 points, 5+ cartes", texte: "Le partenaire dit le chelem avec deux atouts et 6 points." }
           - { groupe: "Le partenaire, après 2♣ – 2♦ – 2♥ (ou 2♠)" }
           - { e: "passe", sens: "0–3 points", texte: "On joue la partielle." }
-          - { e: "3♥ / 3♠", sens: "Fit, 2–3 points", texte: "Invitation." }
-          - { e: "4♥ / 4♠", sens: "Fit (3 cartes), 4+ points", texte: "La manche." }
+          - { e: "3♥/3♠", sens: "Fit, 2–3 points", texte: "Invitation." }
+          - { e: "4♥/4♠", sens: "Fit (3 cartes), 4+ points", texte: "La manche." }
           - { e: "3SA", sens: "4+ H, sans fit", texte: "La manche à SA." }
       - titre: "Les deux faibles et les barrages : le partenaire"
+        texte: "Le partenaire d'un barrage compte les levées, pas seulement les points : il ne cherche la manche qu'avec une main forte, et avec du fit il monte au palier de ses atouts pour gêner l'adversaire."
         lignes:
-          - { groupe: "Après 2♥ ou 2♠" }
+          - { groupe: "Après 2♥/2♠" }
           - { e: "2SA", sens: "Relais : 15+ H, forcing", texte: "L'ouvreur décrit sa main : 3♣ minimum (5–8 H) et couleur moyenne, 3♦ minimum et bonne couleur, 3♥ maximum (9–10 H) et couleur moyenne, 3♠ maximum et bonne couleur, 3SA avec ARD." }
           - { e: "Couleur", sens: "Nouvelle couleur : 5+ cartes, 14+ H, forcing un tour", texte: "L'ouvreur soutient avec trois cartes ou un honneur deuxième, sinon répète sa couleur.", nie: "un fit (il soutiendrait)." }
-          - { e: "3♥ / 3♠", sens: "3 atouts : barrage", texte: "Neuf atouts ensemble : pour jouer, pas une invitation." }
-          - { e: "4♥ / 4♠", sens: "La manche", texte: "Avec la force, ou pour barrer avec quatre atouts (dix ensemble)." }
+          - { e: "3♥/3♠", sens: "3 atouts : barrage", texte: "Neuf atouts ensemble : pour jouer, pas une invitation." }
+          - { e: "4♥/4♠", sens: "La manche", texte: "Avec la force, ou pour barrer avec quatre atouts (dix ensemble)." }
           - { groupe: "Après 2♦ faible" }
-          - { e: "2♥ / 2♠", sens: "5+ cartes, 14+ H, forcing un tour", texte: "L'ouvreur soutient avec trois cartes ou un honneur deuxième, sinon répète ses carreaux." }
+          - { e: "2♥/2♠", sens: "5+ cartes, 14+ H, forcing un tour", texte: "L'ouvreur soutient avec trois cartes ou un honneur deuxième, sinon répète ses carreaux." }
           - { e: "3♦", sens: "3 atouts : barrage", texte: "Pour jouer." }
           - { e: "3SA", sens: "16+ H, au moins deux carreaux", texte: "Pour jouer : les carreaux de l'ouvreur fourniront des levées." }
           - { e: "5♦", sens: "Fit et 20+ points", texte: "La manche en mineure." }
           - { groupe: "Après un barrage de 3" }
-          - { e: "4♥ / 4♠", sens: "Sur 3♥ / 3♠ : 2+ atouts et 12+ points", texte: "La manche face au barrage en majeure ; aussi avec dix atouts ensemble, pour barrer." }
-          - { e: "3SA", sens: "Sur 3♣ / 3♦ : 13+ H avec un gros honneur dans sa couleur", texte: "Ou 15+ H avec deux cartes : la couleur du barrage fera les levées." }
+          - { e: "4♥/4♠", sens: "Sur 3♥/3♠ : 2+ atouts et 12+ points", texte: "La manche face au barrage en majeure ; aussi avec dix atouts ensemble, pour barrer." }
+          - { e: "3SA", sens: "Sur 3♣/3♦ : 13+ H avec un gros honneur dans sa couleur", texte: "Ou 15+ H avec deux cartes : la couleur du barrage fera les levées." }
           - { e: "passe", sens: "Pas de manche", texte: "Le barrage a dit l'essentiel." }
 
   - titre: "La réponse"
     sections:
-      - titre: "Après 1♥ ou 1♠ : le répondant"
+      - titre: "Après 1♥/1♠ : le répondant"
         texte: "Le répondant cherche d'abord le **fit** : trois cartes dans la majeure de l'ouvreur. Avec le fit, il compte en HLD et dit tout de suite sa force."
         lignes:
           - { e: "passe", sens: "0–5 H", texte: "Pas de quoi répondre." }
-          - { e: "2♥ / 2♠", sens: "Soutien simple : 3+ atouts, 6–10 points", texte: "L'ouvreur passe avec un minimum (14 HL ou moins), invite avec 15–17 et dit la manche avec 18.", nie: "11 points ou plus." }
-          - { e: "3♥ / 3♠", sens: "Soutien limite : 3+ atouts, 11–12 points", texte: "Invitation : l'ouvreur dit la manche dès 13 HL.", nie: "13 points ou plus." }
-          - { e: "4♥ / 4♠", sens: "La manche : 3+ atouts, 13–16 points", texte: "Aussi, pour barrer, avec cinq atouts, un singleton ou une chicane et moins de 11 H.", nie: "17 points ou plus (il passerait par le fit différé)." }
+          - { e: "2♥/2♠", sens: "Soutien simple : 3+ atouts, 6–10 points", texte: "L'ouvreur passe avec un minimum (14 HL ou moins), invite avec 15–17 et dit la manche avec 18.", nie: "11 points ou plus." }
+          - { e: "3♥/3♠", sens: "Soutien limite : 3+ atouts, 11–12 points", texte: "Invitation : l'ouvreur dit la manche dès 13 HL.", nie: "13 points ou plus." }
+          - { e: "4♥/4♠", sens: "La manche : 3+ atouts, 13–16 points", texte: "Aussi, pour barrer, avec cinq atouts, un singleton ou une chicane et moins de 11 H.", nie: "17 points ou plus (il passerait par le fit différé)." }
           - { e: "1♠", sens: "Sur 1♥ : 4+ piques, 6+ H", texte: "Forcing : l'ouvreur reparle.", nie: "trois cœurs avec 6–10 points (il soutiendrait d'abord)." }
           - { e: "1SA", sens: "6–10 H, sans fit", texte: "Pas forcément régulier : c'est la réponse « fourre-tout » des mains faibles.", nie: "trois cartes dans la majeure de l'ouvreur ; sur 1♥, quatre piques." }
-          - { e: "2♣ / 2♦", sens: "11+ H, 4+ cartes, forcing", texte: "Une nouvelle couleur au palier de 2 promet presque une ouverture.", nie: "trois atouts avec 11 à 16 points (il les soutiendrait)." }
+          - { e: "2♣/2♦", sens: "11+ H, 4+ cartes, forcing", texte: "Une nouvelle couleur au palier de 2 promet presque une ouverture.", nie: "trois atouts avec 11 à 16 points (il les soutiendrait)." }
           - { e: "2♥", sens: "Sur 1♠ : 11+ H, 5+ cœurs, forcing", texte: "Les cœurs au palier de 2 promettent cinq cartes.", nie: "trois piques avec 11 à 16 points." }
           - { e: "2SA", sens: "11–12 H, régulier, sans fit", texte: "Invitation à 3SA.", nie: "trois cartes dans la majeure de l'ouvreur ; sur 1♥, quatre piques." }
           - { e: "3SA", sens: "13–15 H, régulier, sans fit", texte: "Pour jouer.", nie: "trois cartes dans la majeure de l'ouvreur ; sur 1♥, quatre piques." }
           - { groupe: "Le fit différé : 17 points ou plus avec le fit" }
-          - { e: "2♣ / 2♦", sens: "Puis le soutien : 3+ atouts et 17+ points", texte: "Le répondant nomme d'abord une couleur au palier de 2, puis soutient la majeure : le chelem est en vue." }
-      - titre: "Après 1♣ ou 1♦ : le répondant"
+          - { e: "2♣/2♦", sens: "Puis le soutien : 3+ atouts et 17+ points", texte: "Le répondant nomme d'abord une couleur au palier de 2, puis soutient la majeure : le chelem est en vue." }
+      - titre: "Après 1♣/1♦ : le répondant"
         texte: "**Les majeures d'abord** : une majeure de quatre cartes se nomme au palier de 1, même avec une mineure plus longue, sauf avec 12 H ou plus. Le soutien d'une mineure promet **cinq cartes**."
         lignes:
           - { e: "passe", sens: "0–5 H", texte: "Pas de quoi répondre." }
@@ -96,39 +110,39 @@ chapitres:
           - { e: "1♠", sens: "4+ piques, 6+ H", texte: "Forcing.", nie: "quatre cœurs, sauf avec plus de piques que de cœurs." }
           - { e: "1SA", sens: "6–10 H, sans majeure de quatre cartes", texte: "La réponse des mains faibles sans majeure.", nie: "une majeure de quatre cartes." }
           - { e: "2♣", sens: "Sur 1♦ : 11+ H, 4+ trèfles, forcing", texte: "Avec 12 H ou plus, une majeure de quatre cartes et des trèfles plus longs, 2♣ d'abord.", nie: "une main faible (moins de 11 H)." }
-          - { e: "2♣ / 2♦", sens: "Soutien : 5+ cartes, 6–10 H", texte: "2♣ sur 1♣, 2♦ sur 1♦ : le soutien simple de la mineure.", nie: "une majeure de quatre cartes ; sur 1♣, une main régulière (on dirait 1SA)." }
-          - { e: "3♣ / 3♦", sens: "11–12 H, 5+ cartes : invitation", texte: "L'ouvreur passe, dit 3SA avec les arrêts ou la manche en mineure.", nie: "une majeure de quatre cartes." }
-          - { e: "4♣ / 4♦", sens: "13–16 points, 5+ cartes, main irrégulière", texte: "Pour la manche en mineure : l'ouvreur dit 5 avec 16 points ou plus.", nie: "une main régulière (on dirait 3SA)." }
+          - { e: "2♣/2♦", sens: "Soutien : 5+ cartes, 6–10 H", texte: "2♣ sur 1♣, 2♦ sur 1♦ : le soutien simple de la mineure.", nie: "une majeure de quatre cartes ; sur 1♣, une main régulière (on dirait 1SA)." }
+          - { e: "3♣/3♦", sens: "11–12 H, 5+ cartes : invitation", texte: "L'ouvreur passe, dit 3SA avec les arrêts ou la manche en mineure.", nie: "une majeure de quatre cartes." }
+          - { e: "4♣/4♦", sens: "13–16 points, 5+ cartes, main irrégulière", texte: "Pour la manche en mineure : l'ouvreur dit 5 avec 16 points ou plus.", nie: "une main régulière (on dirait 3SA)." }
           - { e: "2SA", sens: "11–12 H, régulier, sans majeure de quatre cartes", texte: "Invitation à 3SA.", nie: "une majeure de quatre cartes." }
           - { e: "3SA", sens: "13–15 H, régulier, sans majeure de quatre cartes", texte: "Pour jouer.", nie: "une majeure de quatre cartes." }
         notes:
           - "Avec 13 H ou plus et rien d'autre à dire, le répondant nomme l'autre mineure (1♦ sur 1♣, 2♣ sur 1♦), même avec trois cartes : c'est forcing."
-      - titre: "1SA et 2SA : le répondant"
+      - titre: "Après 1SA/2SA : le répondant"
         texte: "Face à 1SA (15–17), le répondant fait le compte : 25 points ensemble pour la manche, 33 pour le petit chelem. Avec une majeure, le Stayman ou le texas passent avant les SA."
         lignes:
           - { e: "passe", sens: "0–7 H", texte: "Pas de manche possible." }
           - { e: "2♣", sens: "Stayman : 8+ H et une majeure de quatre cartes", texte: "Demande les majeures de l'ouvreur : 2♦ aucune, 2♥ quatre cœurs, 2♠ quatre piques, 2SA les deux. Avec 5-4 en majeures et la manche, le Stayman aussi.", nie: "une main de moins de 8 H (sauf avec cinq cartes et quatre dans les majeures)." }
           - { e: "2♦", sens: "Texas cœur : 5+ cœurs, dès 0 H", texte: "L'ouvreur dit 2♥ (3♥ avec quatre cœurs et 16–17 H). Le répondant passe avec une main faible, invite ou conclut." }
           - { e: "2♥", sens: "Texas pique : 5+ piques, dès 0 H", texte: "L'ouvreur dit 2♠ (3♠ avec quatre piques et 16–17 H)." }
-          - { e: "2♠ / 3♣", sens: "Texas mineur : 6+ trèfles / 6+ carreaux, faible", texte: "L'ouvreur nomme la mineure et le répondant passe : on joue la partielle.", nie: "une majeure de quatre cartes et 8 H." }
+          - { e: "2♠/3♣", alerte: oui, sens: "Texas mineur : 6+ trèfles / 6+ carreaux, faible", texte: "L'ouvreur nomme la mineure et le répondant passe : on joue la partielle.", nie: "une majeure de quatre cartes et 8 H." }
           - { e: "2SA", sens: "8–9 H : invitation", texte: "L'ouvreur passe avec 15, dit 3SA avec 16–17.", nie: "une majeure de quatre ou cinq cartes." }
           - { e: "3SA", sens: "10–15 H : la manche", texte: "Pour jouer.", nie: "une majeure de quatre ou cinq cartes." }
           - { e: "4SA", sens: "16–17 H : invitation au chelem", texte: "Quantitatif : l'ouvreur dit 6SA avec un maximum, sinon passe. Ce n'est pas un Blackwood." }
           - { e: "6SA", sens: "18–21 H : le petit chelem", texte: "Pour jouer." }
           - { groupe: "Après 1SA, l'adversaire intervient (par exemple 1SA – 2♠)" }
           - { e: "contre", sens: "D'appel : 8+ H, court dans leur couleur, une majeure de quatre cartes", texte: "L'ouvreur laisse le contre avec quatre cartes et l'arrêt dans leur couleur, sinon nomme sa majeure, les SA ou une mineure." }
-          - { e: "2SA / 3SA", sens: "8–9 H / 10+ H, avec l'arrêt", texte: "Invitation ou manche à SA." }
+          - { e: "2SA/3SA", sens: "8–9 H / 10+ H, avec l'arrêt", texte: "Invitation ou manche à SA." }
           - { e: "Couleur", sens: "5+ cartes ; au palier de 3, 10+ H et forcing", texte: "Au palier de 2, pour jouer." }
           - { groupe: "Après 2SA (20–21) : le même système, un palier plus haut" }
           - { e: "3♣", sens: "Stayman", texte: "Réponses : 3♦ aucune majeure, 3♥, 3♠, 3SA les deux." }
-          - { e: "3♦ / 3♥", sens: "Texas cœur / pique, 5+ cartes", texte: "L'ouvreur nomme la majeure." }
+          - { e: "3♦/3♥", sens: "Texas cœur / pique, 5+ cartes", texte: "L'ouvreur nomme la majeure." }
           - { e: "3SA", sens: "5–10 H : la manche", texte: "Pour jouer.", nie: "une majeure de quatre ou cinq cartes." }
-          - { e: "4SA / 6SA", sens: "11–12 H invitation / 13–15 H petit chelem", texte: "4SA est quantitatif, pas un Blackwood." }
+          - { e: "4SA/6SA", sens: "11–12 H invitation / 13–15 H petit chelem", texte: "4SA est quantitatif, pas un Blackwood." }
           - { e: "passe", sens: "0–4 H", texte: "Pas de manche." }
 
   - titre: "La redemande de l'ouvreur"
     sections:
-      - titre: "Après 1♣ ou 1♦ et une réponse au palier de 1"
+      - titre: "Après 1♣/1♦ et une réponse au palier de 1"
         texte: "L'ouvreur dit sa force : **minimum** 12–14, **moyenne** 15–17, **forte** 18–21. Soutenir le partenaire passe avant tout le reste. Exemple : 1♦ – 1♥."
         lignes:
           - { e: "2♥", sens: "4 cartes de soutien, 12–14 points", texte: "Le soutien simple : le minimum.", nie: "15 points ou plus." }
@@ -138,73 +152,73 @@ chapitres:
           - { e: "1SA", sens: "12–14 H, régulier", texte: "La redemande minimum des mains régulières.", nie: "quatre cartes dans la majeure du répondant ; après 1♥, quatre piques ; un singleton." }
           - { e: "2SA", sens: "18–19 H, régulier", texte: "Invitation : le répondant dit 3SA dès 6 H.", nie: "quatre cartes dans la majeure du répondant." }
           - { e: "2♣", sens: "Sur 1♦ : 4+ trèfles, 12–17 H", texte: "Une deuxième couleur moins chère que la première.", nie: "quatre cartes dans la majeure du répondant." }
-          - { e: "2♣ / 2♦", sens: "Sa mineure répétée : 6+ cartes, 12–15", texte: "Répéter sa mineure promet six cartes, sauf faute de mieux.", nie: "quatre cartes dans la majeure du répondant." }
-          - { e: "3♣ / 3♦", sens: "Sa mineure à saut : 6+ cartes, 16–18", texte: "Invitation." }
-          - { e: "2♦ / 2♥", sens: "Bicolore cher : 17+ HL, forcing", texte: "Une deuxième couleur plus chère que la première, au palier de 2 (1♣ – 1♥ – 2♦, 1♦ – 1♠ – 2♥) : la main est forte." }
-      - titre: "Après 1♥ ou 1♠ et la réponse 1SA"
-        texte: "Le répondant a 6–10 H sans fit : la manche est rare."
+          - { e: "2♣/2♦", sens: "Sa mineure répétée : 6+ cartes, 12–15", texte: "Répéter sa mineure promet six cartes, sauf faute de mieux.", nie: "quatre cartes dans la majeure du répondant." }
+          - { e: "3♣/3♦", sens: "Sa mineure à saut : 6+ cartes, 16–18", texte: "Invitation." }
+          - { e: "2♦/2♥", sens: "Bicolore cher : 17+ HL, forcing", texte: "Une deuxième couleur plus chère que la première, au palier de 2 (1♣ – 1♥ – 2♦, 1♦ – 1♠ – 2♥) : la main est forte." }
+      - titre: "Après 1♥/1♠ et la réponse 1SA"
+        texte: "Le répondant a 6–10 H sans fit : la manche demande 18 H ou plus en face. Le plus souvent, on passe ou on choisit la couleur."
         lignes:
           - { e: "passe", sens: "Régulier, 12–17 H", texte: "On joue 1SA.", nie: "une couleur de six cartes ou une deuxième couleur." }
-          - { e: "2♣ / 2♦", sens: "4+ cartes, 12–19", texte: "Une deuxième couleur, non forcing." }
+          - { e: "2♣/2♦", sens: "4+ cartes, 12–19", texte: "Une deuxième couleur, non forcing." }
           - { e: "2♥", sens: "Après 1♠ : 4+ cœurs", texte: "La deuxième couleur, moins chère que les piques." }
-          - { e: "2♥ / 2♠", sens: "Sa majeure répétée : 6+ cartes, 12–15", texte: "Pour jouer.", nie: "une deuxième couleur de quatre cartes." }
-          - { e: "3♥ / 3♠", sens: "Sa majeure à saut : 6+ cartes, 16–19", texte: "Invitation." }
+          - { e: "2♥/2♠", sens: "Sa majeure répétée : 6+ cartes, 12–15", texte: "Pour jouer.", nie: "une deuxième couleur de quatre cartes." }
+          - { e: "3♥/3♠", sens: "Sa majeure à saut : 6+ cartes, 16–19", texte: "Invitation." }
           - { e: "2SA", sens: "18–19 H, régulier", texte: "Invitation." }
           - { e: "2♠", sens: "Après 1♥ : bicolore cher, 4 piques, 17+ HL", texte: "Forcing." }
       - titre: "Après une réponse au palier de 2"
-        texte: "Le répondant a 11 H ou plus (exemple : 1♠ – 2♣) : l'ouvreur décrit sa main sans craindre que le partenaire passe."
+        texte: "Le répondant a 11 H ou plus (exemple : 1♠ – 2♣) : avec vos 12, la manche est proche. Décrivez votre main, le répondant choisira."
         lignes:
           - { e: "2SA", sens: "15–17 H, régulier", texte: "Forcing de manche.", nie: "quatre cartes dans la mineure du répondant (il la soutiendrait)." }
           - { e: "3SA", sens: "18–19 H, régulier", texte: "Pour jouer." }
-          - { e: "2♥ / 2♠", sens: "Sa majeure répétée : le minimum", texte: "Souvent six cartes ; répéter sa majeure ne promet pas de force." }
+          - { e: "2♥/2♠", sens: "Sa majeure répétée : le minimum", texte: "Souvent six cartes ; répéter sa majeure ne promet pas de force." }
           - { e: "Couleur", sens: "Une deuxième couleur : 4+ cartes, 12–17 H", texte: "Au palier de 2, moins chère que la couleur d'ouverture." }
-          - { e: "3♣ / 3♦", sens: "Soutien : 4+ cartes dans la mineure du répondant", texte: "Au palier de 3, forcing." }
+          - { e: "3♣/3♦", sens: "Soutien : 4+ cartes dans la mineure du répondant", texte: "Au palier de 3, forcing." }
       - titre: "Après un soutien du répondant"
-        texte: "Le fit est trouvé : l'ouvreur ajoute ses points à ceux que le partenaire a montrés."
+        texte: "Le fit est trouvé : ajoutez vos points à ceux du partenaire. **25 ensemble : la manche. Pas assez : passez.** Entre les deux, invitez."
         lignes:
           - { groupe: "Après 1♥ – 2♥ ou 1♠ – 2♠ (6–10 points)" }
-          - { e: "passe", sens: "14 HL ou moins", texte: "Pas de manche." }
-          - { e: "3♥ / 3♠", sens: "15–17 HL : invitation", texte: "Le répondant dit la manche avec le haut de son soutien (8 points ou plus)." }
-          - { e: "4♥ / 4♠", sens: "18+ HL : la manche" }
+          - { e: "passe", sens: "14 HL ou moins : pas de manche, on passe" }
+          - { e: "3♥/3♠", sens: "15–17 HL : peut-être, on invite", texte: "Le répondant dit la manche avec le haut de son soutien (8 points ou plus)." }
+          - { e: "4♥/4♠", sens: "18+ HL : la manche" }
           - { groupe: "Après 1♥ – 3♥ ou 1♠ – 3♠ (11–12 points)" }
-          - { e: "4♥ / 4♠", sens: "13+ HL : accepte l'invitation" }
+          - { e: "4♥/4♠", sens: "13+ HL : accepte l'invitation" }
           - { e: "passe", sens: "Le minimum : refuse" }
           - { groupe: "Après 1♣ – 2♣ ou 1♦ – 2♦ (6–10 H, cinq cartes)" }
-          - { e: "passe", sens: "14 HL ou moins", texte: "Pas de manche." }
-          - { e: "3♣ / 3♦", sens: "15–17 HL : invitation" }
+          - { e: "passe", sens: "14 HL ou moins : pas de manche, on passe" }
+          - { e: "3♣/3♦", sens: "15–17 HL : invitation" }
           - { e: "3SA", sens: "18–19 H, régulier", texte: "3SA plutôt que 5 en mineure." }
-          - { e: "5♣ / 5♦", sens: "18+ HL : la manche en mineure" }
+          - { e: "5♣/5♦", sens: "18+ HL : la manche en mineure" }
           - { groupe: "Après 1♣ – 3♣ ou 1♦ – 3♦ (11–12 H)" }
           - { e: "3SA", sens: "14+ H, régulier : accepte, à SA" }
-          - { e: "5♣ / 5♦", sens: "14+ HL : accepte, en mineure" }
+          - { e: "5♣/5♦", sens: "14+ HL : accepte, en mineure" }
           - { e: "passe", sens: "Le minimum : refuse" }
 
   - titre: "La redemande du répondant"
     sections:
-      - titre: "Après 1♣ ou 1♦ – 1♥ ou 1♠ – 1SA"
-        texte: "L'ouvreur a montré 12–14 H réguliers : le répondant fait le compte, **25 points ensemble pour la manche**. Ses zones : 6–10 il s'arrête, 11–12 il invite, 13 et plus il dit la manche."
+      - titre: "Après 1♣/1♦ – 1♥/1♠ – 1SA"
+        texte: "L'ouvreur a 12–14 H réguliers. Avec 13 H, dites la manche (25 ensemble) ; avec 11–12, invitez ; avec moins, arrêtez-vous."
         lignes:
           - { e: "passe", sens: "6–10 H", texte: "On joue 1SA.", nie: "une couleur de six cartes." }
-          - { e: "2♥ / 2♠", sens: "Sa majeure répétée : 6+ cartes, 6–10 H", texte: "Pour jouer." }
+          - { e: "2♥/2♠", sens: "Sa majeure répétée : 6+ cartes, 6–10 H", texte: "Pour jouer." }
           - { e: "2♥", sens: "Après 1♠ : 5 piques et 4 cœurs, 6–10 H", texte: "Pour jouer : l'ouvreur choisit la majeure." }
           - { e: "2SA", sens: "11–12 H : invitation", texte: "L'ouvreur passe avec un minimum, dit 3SA avec un maximum." }
-          - { e: "3♥ / 3♠", sens: "Sa majeure à saut : 6+ cartes, 11–12 H", texte: "Invitation." }
+          - { e: "3♥/3♠", sens: "Sa majeure à saut : 6+ cartes, 11–12 H", texte: "Invitation." }
           - { e: "3♥", sens: "Après 1♠ : 5 piques et 4 cœurs, 13+ H, forcing de manche", texte: "L'ouvreur dit 4♥ avec quatre cœurs, 3♠ avec trois piques, sinon 3SA." }
           - { e: "3SA", sens: "13+ H : la manche", texte: "Pour jouer.", nie: "une majeure de six cartes." }
-          - { e: "4♥ / 4♠", sens: "6+ cartes, 13+ H : la manche", texte: "Pour jouer." }
+          - { e: "4♥/4♠", sens: "6+ cartes, 13+ H : la manche", texte: "Pour jouer." }
       - titre: "Après un soutien de l'ouvreur"
-        texte: "Exemple : 1♦ – 1♥ – 2♥ (12–14 points, quatre atouts). Le répondant compte en HLD."
+        texte: "L'ouvreur a 12–14 points et quatre atouts (1♦ – 1♥ – 2♥). Comptez en HLD : avec 13 points, la manche ; avec 11–12, invitez ; sinon passez."
         lignes:
-          - { e: "passe", sens: "10 points ou moins", texte: "Pas de manche." }
-          - { e: "3♥ / 3♠", sens: "11–12 points : invitation", texte: "L'ouvreur dit la manche avec un maximum." }
-          - { e: "4♥ / 4♠", sens: "13+ points : la manche" }
+          - { e: "passe", sens: "10 points ou moins : pas de manche, on passe" }
+          - { e: "3♥/3♠", sens: "11–12 points : peut-être, on invite", texte: "L'ouvreur dit la manche avec un maximum." }
+          - { e: "4♥/4♠", sens: "13+ points : la manche" }
           - { groupe: "Après le soutien à saut (1♦ – 1♥ – 3♥ : 15–17)" }
-          - { e: "4♥ / 4♠", sens: "9+ points : accepte" }
+          - { e: "4♥/4♠", sens: "9+ points : accepte" }
           - { e: "passe", sens: "Le minimum : refuse" }
       - titre: "Après la répétition de l'ouvreur"
-        texte: "Exemple : 1♦ – 1♠ – 2♦ (12–15, six carreaux)."
+        texte: "L'ouvreur a 12–15 et six cartes (1♦ – 1♠ – 2♦). Avec 13 H, la manche ; avec 11–12, invitez ; sinon passez, ou répétez une majeure de six cartes."
         lignes:
-          - { e: "passe", sens: "10 H ou moins", texte: "Pas de manche." }
+          - { e: "passe", sens: "10 H ou moins : pas de manche, on passe" }
           - { e: "2♠", sens: "Sa majeure répétée : 6+ cartes, 6–10 H", texte: "Pour jouer." }
           - { e: "2SA", sens: "11–12 H : invitation" }
           - { e: "3♦", sens: "Fit (2+ cartes), 11–12 H : invitation" }
@@ -215,7 +229,7 @@ chapitres:
           - { e: "3SA", sens: "8+ H : la manche", texte: "Les carreaux de l'ouvreur fourniront les levées." }
           - { e: "passe", sens: "Le minimum" }
       - titre: "Après une deuxième couleur de l'ouvreur"
-        texte: "Exemple : 1♦ – 1♥ – 2♣ (12–17 H, quatre trèfles)."
+        texte: "L'ouvreur a 12–17 H et deux couleurs (1♦ – 1♥ – 2♣). Sans manche, choisissez sa meilleure couleur (la préférence) ; avec 11–12, invitez ; avec 13, dites la manche."
         lignes:
           - { e: "2♦", sens: "Préférence : au moins autant de carreaux que de trèfles", texte: "Pour jouer : retour à la première couleur de l'ouvreur, souvent la plus longue." }
           - { e: "passe", sens: "Préfère les trèfles", texte: "Pour jouer.", nie: "plus de carreaux que de trèfles." }
@@ -226,45 +240,46 @@ chapitres:
         notes:
           - "Le SEF simplifié n'a pas de quatrième couleur forcing : avec 13 H ou plus, le répondant dit la manche (3SA, ou 4 dans la majeure avec un fit)."
       - titre: "Après 2SA de l'ouvreur (18–19 H)"
-        texte: "Exemple : 1♦ – 1♠ – 2SA. Il manque au plus 7 points pour la manche."
+        texte: "L'ouvreur a 18–19 H (1♦ – 1♠ – 2SA) : avec 6 H, la manche ; sinon passez."
         lignes:
-          - { e: "passe", sens: "Moins de 6 H", texte: "Trop faible pour la manche." }
+          - { e: "passe", sens: "Moins de 6 H : pas de manche, on passe" }
           - { e: "3SA", sens: "6+ H : la manche" }
-          - { e: "3♣ / 3♦", sens: "Relais : cinq cartes dans la majeure, 6+ H", texte: "3♣ après 1♦, 3♦ après 1♣ : l'ouvreur dit la majeure avec trois cartes (on joue 4 dans la majeure), sinon 3SA." }
-          - { e: "4♥ / 4♠", sens: "6+ cartes, 7+ H : la manche" }
-      - titre: "Après 1♥ ou 1♠ – 1SA et la redemande de l'ouvreur"
-        texte: "Le répondant a déjà dit 6–10 H : il fait une préférence, ou accepte une invitation avec son maximum (8–10 H)."
+          - { e: "3♣/3♦", alerte: oui, sens: "Relais : cinq cartes dans la majeure, 6+ H", texte: "3♣ après 1♦, 3♦ après 1♣ : l'ouvreur dit la majeure avec trois cartes (on joue 4 dans la majeure), sinon 3SA." }
+          - { e: "4♥/4♠", sens: "6+ cartes, 7+ H : la manche" }
+      - titre: "Après 1♥/1♠ – 1SA et la redemande de l'ouvreur"
+        texte: "Vous avez déjà dit 6–10 H. Sur une invitation, acceptez avec le haut (8–10 H) ; sinon choisissez la couleur et passez."
         lignes:
           - { groupe: "L'ouvreur répète sa majeure (12–15, six cartes)" }
           - { e: "passe", sens: "Le minimum", texte: "On joue 2 dans la majeure." }
-          - { e: "3♥ / 3♠", sens: "2+ cartes, 9–10 H : invitation" }
+          - { e: "3♥/3♠", sens: "2+ cartes, 9–10 H : invitation" }
           - { groupe: "L'ouvreur nomme une deuxième couleur (exemple : 1♠ – 1SA – 2♥)" }
           - { e: "2♠", sens: "Préférence : au moins autant de piques que de cœurs", texte: "Pour jouer." }
           - { e: "passe", sens: "Préfère la deuxième couleur" }
           - { e: "3♥", sens: "Sur 1♠ – 1SA – 2♥ : 4+ cœurs, 9–10 H", texte: "Invitation." }
           - { groupe: "L'ouvreur dit 2SA (18–19) ou répète sa majeure à saut (16–19)" }
           - { e: "3SA", sens: "8+ H : la manche", texte: "Après le saut dans la majeure, 3SA avec un singleton dans sa couleur." }
-          - { e: "4♥ / 4♠", sens: "8+ H et un fit : la manche", texte: "Trois cartes après 2SA, deux cartes après le saut dans la majeure." }
+          - { e: "4♥/4♠", sens: "8+ H et un fit : la manche", texte: "Trois cartes après 2SA, deux cartes après le saut dans la majeure." }
           - { e: "passe", sens: "Le minimum" }
       - titre: "Après une réponse au palier de 2 et la redemande de l'ouvreur"
-        texte: "Le répondant a promis 11 H (exemple : 1♠ – 2♣ – 2♠) : il cherche la meilleure manche, ou invite."
+        texte: "Vous avez promis 11 H (exemple : 1♠ – 2♣ – 2♠) : avec 13, dites la manche ; avec 11–12, invitez."
         lignes:
           - { groupe: "L'ouvreur répète sa majeure" }
-          - { e: "4♥ / 4♠", sens: "3+ atouts, 13+ points : la manche" }
-          - { e: "3♥ / 3♠", sens: "3+ atouts, 11–12 points : invitation" }
-          - { e: "2♠", sens: "Après 1♥ – 2♣ ou 2♦ – 2♥ : 4+ piques, 11+ H", texte: "Forcing." }
+          - { e: "4♥/4♠", sens: "3+ atouts, 13+ points : la manche" }
+          - { e: "3♥/3♠", sens: "3+ atouts, 11–12 points : invitation" }
+          - { e: "2♠", sens: "Après 1♥ – 2♣/2♦ – 2♥ : 4+ piques, 11+ H", texte: "Forcing." }
           - { e: "2SA", sens: "11–12 H : invitation", texte: "Sans fit." }
           - { e: "3SA", sens: "13+ H : la manche", texte: "Sans fit." }
-          - { e: "3♣ / 3♦", sens: "Sa mineure répétée : 6+ cartes" }
+          - { e: "3♣/3♦", sens: "Sa mineure répétée : 6+ cartes" }
           - { groupe: "L'ouvreur dit 2SA (15–17 H)" }
-          - { e: "4♥ / 4♠", sens: "3+ atouts : la manche dans la majeure" }
+          - { e: "4♥/4♠", sens: "3+ atouts : la manche dans la majeure" }
           - { e: "3SA", sens: "Sans fit : la manche" }
       - titre: "Après une invitation de l'ouvreur"
-        texte: "Exemple : 1♥ – 2♥ – 3♥ (15–17)."
+        texte: "L'ouvreur invite (1♥ – 2♥ – 3♥ : 15–17). Avec le haut de votre soutien (8 points ou plus), dites la manche ; sinon passez."
         lignes:
-          - { e: "4♥ / 4♠", sens: "8+ points : le haut du soutien simple", texte: "La manche." }
+          - { e: "4♥/4♠", sens: "8+ points : le haut du soutien simple", texte: "La manche." }
           - { e: "passe", sens: "6–7 points : refuse" }
       - titre: "Vers le chelem"
+        texte: "Avec un fit et environ 33 points ensemble, on compte les clés par le Blackwood avant de dire le chelem : il ne doit pas en manquer deux."
         lignes:
           - { e: "4SA", sens: "Blackwood 3041 : combien de clés ?", texte: "Les clés : les quatre as et le roi d'atout. On le dit une fois le fit trouvé." }
           - { e: "5♣", sens: "0 ou 3 clés", texte: "Le partenaire sait lequel d'après les enchères." }
@@ -282,11 +297,11 @@ chapitres:
         lignes:
           - { e: "Soutien", sens: "3+ atouts, 6–10 points", texte: "Au palier le plus bas.", nie: "11 points ou plus." }
           - { e: "Saut", sens: "Soutien à saut : 3+ atouts, 11–12 points", texte: "Invitation (en majeure)." }
-          - { e: "4♥ / 4♠", sens: "3+ atouts, 13+ points", texte: "La manche." }
+          - { e: "4♥/4♠", sens: "3+ atouts, 13+ points", texte: "La manche." }
           - { e: "Cue-bid", sens: "Leur couleur : 4+ atouts et 13+ points, forcing de manche", texte: "Ou 13+ H sans rien de naturel à dire." }
           - { e: "contre", sens: "Punitif : 10+ H et 5+ cartes dans leur couleur", texte: "Quatre cartes suffisent sur une intervention au palier de 2. L'ouvreur laisse le contre, sauf avec six cartes et une courte dans leur couleur.", nie: "un fit dans la couleur de l'ouvreur." }
           - { e: "Couleur", sens: "Nouvelle couleur. Palier de 1 : 4+ cartes en majeure, 6+ H ; palier de 2 : 5+ cartes, 12+ HL ; palier de 3 : 13+ H", texte: "Forcing." }
-          - { e: "1SA 2SA 3SA", sens: "8–10 / 11–12 / 13+ H, avec un arrêt dans leur couleur", texte: "Régulier de préférence.", nie: "un fit ; sur 1♣ ou 1♦, une majeure de quatre cartes qu'on pouvait nommer au palier de 1." }
+          - { e: "1SA 2SA 3SA", sens: "8–10 / 11–12 / 13+ H, avec un arrêt dans leur couleur", texte: "Régulier de préférence.", nie: "un fit ; sur 1♣/1♦, une majeure de quatre cartes qu'on pouvait nommer au palier de 1." }
           - { e: "passe", sens: "Moins de 6 H, ou rien d'adapté", texte: "Le partenaire n'est pas forcé de parler." }
           - { groupe: "L'adversaire contre notre ouverture (contre d'appel)" }
           - { e: "surcontre", sens: "10+ H", texte: "La majorité des points est chez nous : on cherche à punir.", nie: "un fit avec 11 à 15 points (on soutiendrait)." }
@@ -307,7 +322,7 @@ chapitres:
           - { groupe: "Le partenaire du contre d'appel" }
           - { e: "Couleur", sens: "Sans saut : 0–7 H", texte: "Sa meilleure couleur, une majeure de quatre cartes d'abord. Il doit parler, sauf si l'adversaire a enchéri." }
           - { e: "Saut", sens: "Couleur à saut : 8–11 H", texte: "Quatre cartes en majeure, cinq en mineure." }
-          - { e: "1SA / 2SA", sens: "7–10 H / 10–11 H, avec un arrêt", texte: "Sans majeure de quatre cartes." }
+          - { e: "1SA/2SA", sens: "7–10 H / 10–11 H, avec un arrêt", texte: "Sans majeure de quatre cartes." }
           - { e: "Manche", sens: "12+ H", texte: "Le contreur a une ouverture : la manche est là." }
 
   - titre: "L'entame et la signalisation"
@@ -320,8 +335,18 @@ chapitres:
           - { e: "À SA", sens: "La 4e meilleure de la plus longue couleur", texte: "Le R de ARV, la D de RD ; de trois petites, la plus haute." }
           - { e: "À la couleur", sens: "Jamais sous un as", texte: "La plus petite d'un nombre impair de cartes, la 2e d'un nombre pair. Contre un chelem, on encaisse un as. Un singleton, pour couper, avec deux atouts ou plus." }
       - titre: "La signalisation"
-        texte: "La même carte n'a pas toujours le même sens : **la situation le dit**. Un signal ne se donne qu'entre cartes de même valeur : il ne coûte jamais une levée."
+        texte: "Trois signaux : l'**appel-refus** (une grosse carte : continuez ; la plus petite : non), la **parité**, ou le compte (la plus petite : nombre impair de cartes ; une grosse puis une petite : nombre pair), et la **préférence** (une grosse carte : la plus chère des deux autres couleurs ; une petite : la moins chère). Ce que le partenaire entame, et ce que montre le mort, disent lequel donner. Un signal se donne entre cartes de même valeur : il ne coûte jamais une levée."
         lignes:
-          - { e: "Appel", sens: "Appel-refus : une grosse carte dit « continuez », la plus petite « non »", texte: "Quand le partenaire entame l'as ou la dame à SA, ou l'as ou le roi à la couleur et que le mort a trois petites cartes." }
-          - { e: "Parité", sens: "Parité : la plus petite avec un nombre impair de cartes, une grosse puis une petite avec un nombre pair", texte: "Dans les autres cas : quand le déclarant joue une couleur, quand le partenaire entame une petite carte, et sur ses défausses." }
-          - { e: "Retour", sens: "Préférence : une grosse carte demande la plus chère des deux autres couleurs, une petite la moins chère", texte: "Quand le mort a un singleton dans la couleur entamée : la carte dit quelle couleur rejouer." }
+          - { groupe: "À sans-atout, le partenaire entame…" }
+          - { e: "A ou D", sens: "L'as ou la dame : appel-refus", texte: "Une grosse carte si l'on veut qu'il continue, la plus petite sinon." }
+          - { e: "R", sens: "Le roi : débloquez l'as, la dame ou le valet ; sinon la parité", texte: "Le roi demande de lâcher un honneur, pour ne pas bloquer la couleur." }
+          - { e: "Petite", sens: "Une petite carte : jouez pour la levée ; sinon la parité", texte: "Oui : à sans-atout, on donne le compte quand on ne peut pas prendre." }
+          - { groupe: "À la couleur, le partenaire entame…" }
+          - { e: "A ou R", sens: "L'as ou le roi, le mort a trois petites cartes : appel-refus", texte: "Une grosse carte : continuez ; la plus petite : changez de couleur." }
+          - { e: "A ou R", sens: "L'as ou le roi, le mort a un singleton : préférence", texte: "Continuer ne sert à rien (le mort coupe) : la carte dit quelle couleur rejouer." }
+          - { e: "A ou R", sens: "L'as ou le roi, le mort a un doubleton ou un honneur : la parité", texte: "Le partenaire compte combien de tours il peut encaisser." }
+          - { e: "Autre", sens: "Une autre carte : la parité" }
+          - { groupe: "Partout" }
+          - { e: "Déclarant", sens: "Le déclarant ou le mort joue une couleur : la parité", texte: "Le partenaire sait quand prendre son as, ou combien de cartes garder." }
+          - { e: "Défausse", sens: "Une défausse : la parité dans une couleur dont on ne veut pas", texte: "En urgence, l'appel direct : une grosse carte de la couleur qu'on veut." }
+          - { e: "Atout", sens: "À l'atout, ou en jouant un honneur : aucun signal" }

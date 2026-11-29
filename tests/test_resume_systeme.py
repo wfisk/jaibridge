@@ -35,7 +35,29 @@ for nom in systemes:
             assert re.sub(r"\s+", " ", c["titre"]) in debuts, (nom, c["titre"], debuts)
         assert d["titre"] in texte and "Nie :" in texte and f"page 1 / {len(doc)}" in texte
         assert "**" not in texte                                         # le gras est traduit
+        if any(l.get("alerte") for sec in toutes for l in sec["lignes"]):
+            assert "ALERTE" in texte, nom                                # l'étiquette des enchères à alerter
         doc.close()
+
+# l'essentiel (court=True) : plus court, sans « Nie », chaque section a son but
+for nom in systemes:
+    d = r.lire(nom)
+    for c in d.get("chapitres") or []:
+        for sec in c["sections"]:
+            assert sec.get("texte"), (nom, sec["titre"])                # le but de la section, seul texte de l'essentiel
+    with tempfile.TemporaryDirectory() as t:
+        import pypdfium2 as p
+        long_ = len(p.PdfDocument(r.pdf(nom, os.path.join(t, "long.pdf"))))
+        doc = p.PdfDocument(r.pdf(nom, os.path.join(t, "court.pdf"), court=True))
+        texte = " ".join(doc[i].get_textpage().get_text_range() for i in range(len(doc)))
+        assert len(doc) < long_ and "Nie :" not in texte and "l'essentiel" in texte, (nom, len(doc), long_)
+        debuts = [doc[i].get_textpage().get_text_range().split("\n")[1].strip() for i in range(len(doc))]
+        for c in d.get("chapitres") or []:                              # chaque chapitre en haut d'une page
+            assert any(re.sub(r"\s+", " ", c["titre"]).startswith(x) for x in debuts if x), (nom, c["titre"], debuts)
+        doc.close()
+assert r.sortie_par_defaut("x", court=True).endswith("resume-court-x.pdf")
+import palette
+assert r.BLEU_ALERTE == palette.echelles()["pique"][700]                 # le bleu des cartons ALERT de l'application
 
 # le SEF simplifié : les points qui le distinguent du SEF 2024 sont dans le résumé
 d = r.lire("sef-simplifie")
