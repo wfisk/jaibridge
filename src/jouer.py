@@ -129,6 +129,14 @@ def avancer(d, seq, siege):
     return avancer_alertes(d, seq, siege)[:3]
 
 
+def saut(seq, donneur, b):
+    """L'enchère b, dite après seq, saute-t-elle un palier ? (plus haut que le plus bas possible dans sa dénomination :
+    le Stop d'abord)"""
+    if not b[:1].isdigit(): return False
+    possibles = [int(x[0]) for x in legales(seq, donneur) if x[1:] == b[1:]]
+    return bool(possibles) and int(b[0]) > min(possibles)
+
+
 def avancer_alertes(d, seq, siege):
     """Comme avancer, plus les rangs des enchères à alerter (alerte: oui dans regles.yaml)."""
     if fin(seq):

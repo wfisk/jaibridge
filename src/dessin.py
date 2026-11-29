@@ -623,10 +623,10 @@ def main_html(cartes, grande=False, a_vous=False, colonnes=False, depart=None):
     return "".join(out) + "</div>"
 
 
-def boite_html(rangees, tout, ok, attrs=lambda b: "", actif=True):
+def boite_html(rangees, tout, ok, attrs=lambda b: "", actif=True, stop=None, alerte=None):
     """La boîte à enchères, comme jouer_encheres.boite_encheres : rangees, tout = contenu_boite(…) ; attrs(enchère) :
-    les attributs qui la rendent cliquable (hx-post… sur le site), « autres » pour « … les autres enchères ». Sans le
-    Stop ni l'Alerte (pas encore sur le site)."""
+    les attributs qui la rendent cliquable (hx-post… sur le site), « autres » pour « … les autres enchères », « stop »
+    et « alerte » pour leurs onglets. stop, alerte : posés ou non ; None (les deux) : la boîte sans eux."""
     h = [f"<div class='boite-encheres{'' if actif else ' en-attente'}'><div class='ratelier'>"]
     for rangee in rangees:
         h.append("<div class='nicegui-row gap-1 no-wrap'>")
@@ -639,7 +639,13 @@ def boite_html(rangees, tout, ok, attrs=lambda b: "", actif=True):
     h.append("</div><div class='nicegui-column gap-1 compartiment'><div class='nicegui-row gap-1 no-wrap justify-center w-full'>")
     for b, nom in (("passe", "PASS"), ("contre", "X"), ("surcontre", "XX")):
         h.append(f"<div class='onglet {b}{'' if b in ok else ' eteint'}' data-tab='{nom}' {attrs(b) if b in ok else ''}>{nom}</div>")
-    return "".join(h) + "</div></div></div>"
+    h.append("</div>")
+    if stop is not None or alerte is not None:            # le second rang, comme sur le bureau : ce ne sont pas des enchères
+        h.append("<div class='nicegui-row gap-1 no-wrap justify-center w-full'>"
+                 f"<div class='onglet stop{' pose' if stop else ''}' data-tab='S' title='Avant un saut' {attrs('stop')}>STOP</div>"
+                 f"<div class='onglet alerte{' pose' if alerte else ''}' data-tab='A' title='Votre partenaire a fait une "
+                 f"enchère conventionnelle : alertez avant votre enchère' {attrs('alerte')}>ALERT</div></div>")
+    return "".join(h) + "</div></div>"
 
 
 def places_depuis(bas):

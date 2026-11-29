@@ -21,6 +21,11 @@ layout classes the CSS assumes), mains_cartes, carte_html, main_html (table.even
 places_depuis, table_html (table.table without a dummy laid out). A change to table.eventail, table.table or
 boite_encheres's markup must be made in dessin.py's copies too. The user's next wish: the mini cards' rank and suit in
 26 px (20 before), still top left within the 33 px left visible: done in CSS_CARTES, so the desktop changes too.
+Stop and Alert on the website (same day): dessin.boite_html draws the box's second row (STOP, ALERT, `pose` when put
+down) when given stop / alerte; jouer.saut (does a call skip a level) moved out of jouer_encheres.saut, which now calls
+it. The website follows jeu_annonce's rules: the Alert first on partner's conventional call (nothing is bid until then),
+« Prendre » the coach's call puts down his Stop and Alert, and a note for a jump without Stop, a Stop without a jump, or
+a needless Alert.
 
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in

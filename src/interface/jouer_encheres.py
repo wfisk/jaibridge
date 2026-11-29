@@ -174,10 +174,8 @@ def sieges_vus():
 
 
 def saut(d, b):
-    """L'enchère b saute-t-elle un palier ? (plus haut que le plus bas possible dans sa dénomination)"""
-    if not b[:1].isdigit(): return False
-    possibles = [int(x[0]) for x in jouer.legales(F.jeu["seq"], d["donneur"]) if x[1:] == b[1:]]
-    return bool(possibles) and int(b[0]) > min(possibles)
+    """L'enchère b saute-t-elle un palier ? (jouer.saut, partagé avec le site)"""
+    return jouer.saut(F.jeu["seq"], d["donneur"], b)
 
 
 def avis_enchere(b, k, ex):
