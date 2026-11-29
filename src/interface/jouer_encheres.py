@@ -255,28 +255,19 @@ def boite_encheres(d, actif=True):
     enchérissent, la boîte reste là, grisée (l'utilisateur, 2026-11-11 : la barre ne saute pas à chaque tour)."""
     seq_v = F.jeu["seq"][:F.jeu["affiche"]]               # les enchères déjà montrées, pas celles que les robots vont dire
     ok = jouer.legales(seq_v, d["donneur"])          # grisée, la boîte ne se clique pas (.en-attente : pointer-events)
-    rang = lambda b: int(b[0]) * 5 + jouer.DENOMS.index(b[1:])
-    # comme une vraie boîte (l'utilisateur, 2026-11-11) : votre dernière enchère et tous les cartons en dessous sont
-    # sortis (posés sur la table) ; ceux que les enchères des autres ont dépassés restent, en gris pâle
-    miennes = [b for k, b in enumerate(seq_v) if F.siege_de(d, k) == F.jeu["siege"] and b and b[:1].isdigit()]
-    sortis = rang(miennes[-1]) if miennes else 0
-    legaux = sorted({int(b[0]) for b in ok if b[0].isdigit()})
-    if not legaux: return
-    presents = [n for n in range(1, 8) if any(rang(f"{n}{den}") > sortis for den in jouer.DENOMS)]
-    niveaux = [n for n in presents if n >= legaux[0] - 1]   # au plus un palier tout en gris au-dessus des cartons
-    tout = F.jeu.get("tout_voir") or len(niveaux) <= 4
-    montres = niveaux if tout else niveaux[:4]
+    # comme une vraie boîte (l'utilisateur, 2026-11-11) : dessin.contenu_boite, partagé avec le site
+    rangees, tout = dessin.contenu_boite(seq_v, d["donneur"], F.jeu["siege"], ok, F.jeu.get("tout_voir"))
+    if not rangees: return
     with ui.element("div").classes("boite-encheres" + ("" if actif else " en-attente")):   # une boîte : les cartons debout, derrière
         with ui.element("div").classes("ratelier"):
-            for n in montres:
+            for rangee in rangees:
                 with ui.row().classes("gap-1 no-wrap"):
-                    for den in jouer.DENOMS:                  # ♣ ♦ ♥ ♠ SA : l'ordre des enchères
-                        b = f"{n}{den}"
-                        if b in ok:
-                            ui.html(f"<div class='tirette {F.COUL_BOITE[den]}'>{n}{den}</div>", sanitize=False) \
+                    for b, etat_ in rangee:                  # ♣ ♦ ♥ ♠ SA : l'ordre des enchères
+                        if etat_ == "ok":
+                            ui.html(f"<div class='tirette {F.COUL_BOITE[b[1:]]}'>{b}</div>", sanitize=False) \
                                 .on("click", lambda b=b: F.jeu_annonce(d, b))
-                        elif rang(b) > sortis:              # dépassée par les autres : encore dans la boîte, en gris
-                            ui.html(f"<div class='tirette depassee'>{n}{den}</div>", sanitize=False)
+                        elif etat_ == "depassee":          # dépassée par les autres : encore dans la boîte, en gris
+                            ui.html(f"<div class='tirette depassee'>{b}</div>", sanitize=False)
                         else:
                             ui.html("<div class='tirette vide'></div>", sanitize=False)
             if not tout:

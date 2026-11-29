@@ -125,109 +125,30 @@ def pli_html(p, places, mort=None):
 
 
 def etui(d, places, petit=False, pale=False):
-    """L'étui de la donne au centre, comme un vrai étui : Nord et Sud toujours sur les petits côtés (debout quand
-    Nord-Sud sont en haut et en bas, couché sinon), leurs bandes sur toute la largeur, Est et Ouest entre elles ;
-    chaque nom se lit depuis sa place, en capitales, blanc sur rouge si son camp est vulnérable, sur vert sinon ; le
-    donneur écrit « Donneur » en rouge ou vert sur blanc ; le joueur qui réfléchit clignote. pale : pendant le jeu de la
-    carte, l'étui reste sur la table en filigrane, ses couleurs à peine plus foncées que la table (ETUI_PALE)."""
-    v = d["vul"]; vul = lambda x: v == "Tous" or v == ("N-S" if x in "NS" else "E-O")
-    l, L, h, f = (84, 149, 22, 12) if petit else F.ETUI      # l × L : l'étui (9:16), h : épaisseur des bandes
-    haut, gauche, droite, bas = places
-    debout = haut in "NS"
-    W, H = (l, L) if debout else (L, l)
-    if debout:                                            # grid-area : ligne, colonne, ligne de fin, colonne de fin
-        place = {haut: "1 / 1 / 2 / 4", bas: "3 / 1 / 4 / 4", gauche: "2 / 1 / 3 / 2", droite: "2 / 3 / 3 / 4"}
-    else:                                                 # Nord et Sud à gauche et à droite, Est-Ouest entre eux
-        place = {gauche: "1 / 1 / 4 / 2", droite: "1 / 3 / 4 / 4", haut: "1 / 2 / 2 / 3", bas: "3 / 2 / 4 / 3"}
-    P = F.ETUI_PALE
-    def bande(x):
-        teinte = (P["rouge"] if vul(x) else P["vert"]) if pale else "var(--bc-danger)" if vul(x) else "var(--bc-success)"
-        blanc = P["fond"] if pale else "var(--bc-blanc)"
-        if x == d["donneur"]:                             # le donneur : « Donneur » en couleur sur blanc
-            nom, fond, encre = "Donneur", f"{blanc};border:2px solid {teinte}", P["encre"] if pale else teinte
-        else:                                             # les autres : le nom en capitales, blanc sur la couleur
-            nom, fond, encre = SIEGE[x].upper(), teinte, P["encre"] if pale else "var(--bc-blanc)"
-        if x in (haut, bas):
-            forme = "width:100%;height:100%;" + ("transform:rotate(180deg);" if x == haut else "")
-        else:
-            forme = "width:100%;height:100%;writing-mode:vertical-rl;" + ("transform:rotate(180deg);" if x == droite else "")   # le haut des lettres vers le centre, loin du lecteur
-        return (f"<div class='{'pense' if F.jeu.get('pense') == x else ''}' style='grid-area:{place[x]};{forme}display:flex;"
-                f"align-items:center;justify-content:center;border-radius:5px;font-size:{f}px;font-weight:700;color:{encre};"
-                f"box-sizing:border-box;background:{fond}'>{nom}</div>")
-    return (f"<div title='En rouge les camps vulnérables, en vert les autres' style='display:grid;box-sizing:border-box;"
-            f"width:{W}px;height:{H}px;grid-template-columns:{h}px 1fr {h}px;grid-template-rows:{h}px 1fr {h}px;gap:4px;"
-            f"padding:6px;border-radius:8px;" + (f"background:{P['fond']};border:1px solid {P['bord']}'>" if pale else
-            "background:var(--bc-tapis-200);border:1px solid var(--bc-tapis-300);box-shadow:0 1px 2px rgba(0,0,0,.12)'>") +
-            f"{bande(haut)}{bande(gauche)}{bande(droite)}{bande(bas)}</div>")
+    """L'étui de la donne au centre (dessin.etui) ; le joueur qui réfléchit clignote."""
+    return dessin.etui(d, places, petit, pale, pense=F.jeu.get("pense"))
 
 
 def tapis_encheres(d, places, vues=None):
-    """Les enchères posées devant chaque joueur, comme les cartons d'une boîte à enchères ; la dernière ressort.
-    vues : les enchères à montrer (la démonstration) ; sinon celles de la donne jouée."""
+    """Les enchères posées devant chaque joueur (dessin.tapis_encheres), avec l'état de la page : le carton qui vient
+    d'être posé glisse, le Stop et l'Alerte posés devant leur joueur. vues : les enchères à montrer (la démonstration) ;
+    sinon celles de la donne jouée."""
     demo_ = vues is not None
     if vues is None: vues = F.jeu["seq"][:F.jeu["affiche"]]
-    devant = {x: [] for x in "NESO"}
-    for k, b in enumerate(vues): devant[F.siege_de(d, k)].append(b)
-    dernier = F.siege_de(d, len(vues) - 1) if vues else None
     if len(vues) > F.jeu.get("vus", 0): F.jeu["arrive"] = (len(vues), time.monotonic())   # un carton vient d'être posé
     F.jeu["vus"] = len(vues)
     n_, t_ = F.jeu.get("arrive") or (0, 0)
     ecoule = time.monotonic() - t_                       # la table se redessine souvent : le glissement reprend où il en était
     nouveau = n_ == len(vues) and ecoule < .5
-    def carton(b, recent, k, derniere=False, avant=None):
-        """Un carton, dessiné à l'endroit pour qui le lit en face : la bande de droite (le niveau et la couleur, ou le
-        nom) reste visible sous le carton suivant ; Passe, X et XX sont presque carrés, avec leur onglet."""
-        cls = " derniere" * derniere + " recent" * recent
-        retard = ""
-        if recent and nouveau:                           # depuis le bord du joueur (le cadre est tourné vers lui)
-            cls += " arrive-bas"; retard = f";animation-delay:-{ecoule:.2f}s"
-        if b in ("passe", "contre", "surcontre"):        # le nom écrit le long de la base, l'onglet en haut à droite
-            tab, corps = {"passe": ("PASS", f"<span class='base mot'>{F.lettres('PASS')}</span>"),   # PASS, même en France
-                          "contre": ("X", "<span class='base croix'><b>X</b></span>"),
-                          "surcontre": ("XX", f"<span class='base croix'>{F.lettres('XX')}</span>")}[b]
-            face = f"<span class='tab'></span>{corps}"   # l'onglet sans texte : rien à choisir dans une boîte ici
-            cls = f" carre {b}" + cls
-        else:
-            n, den = b[0], b[1:]
-            c = F.COUL_BOITE.get(den, "sa")
-            face = (f"<span class='grand'><b>{n}</b>"
-                    f"<i class='{'sa' if den == 'SA' else ''}'>{den}</i></span>")
-            cls = f" bid {c}" + cls
-        marge = f";margin-left:-{F.LARGEUR_CARTON[avant] - F.VU_CARTON[avant]}px" if avant else ""   # le carton d'avant en dépasse de VU_CARTON
-        return f"<div class='carton{cls}' style='z-index:{k + 1}{marge}{retard}'><div class='face'>{face}</div></div>"
-    def a_part(x):
-        """Stop et Alerte : posés devant le joueur, à gauche de sa rangée, pas parmi les enchères."""
-        out = ""
-        if demo_: return out
-        if x == F.jeu["siege"] and F.jeu.get("stop"):
-            out += "<div class='carton carre stop a-part derniere'><div class='face'><span class='tab gauche'></span><span class='base mot'>"+F.lettres('STOP')+"</span></div></div>"
+    stop, alertes = None, set()
+    if not demo_:
+        if F.jeu.get("stop"): stop = F.jeu["siege"]
+        if F.jeu.get("alerte"): alertes.add(F.jeu["siege"])
         vu = F.jeu.get("affiche", len(F.jeu.get("seq") or [])) - 1
-        par_robot = (vu >= 0 and vu in set(F.jeu.get("alertes") or []) and vu < len(F.jeu.get("ex") or [])
-                     and PART_[F.jeu["ex"][vu][0]] == x and x != F.jeu["siege"])   # le robot partenaire de l'enchère conventionnelle
-        if (x == F.jeu["siege"] and F.jeu.get("alerte")) or par_robot:
-            out += "<div class='carton carre alerte a-part derniere'><div class='face'><span class='tab'></span><span class='base mot'>"+F.lettres('ALERT')+"</span></div></div>"
-        return out
-    def pile(x, ou):
-        """Les cartons d'un joueur, posés de gauche à droite devant lui, retournés (à l'endroit pour son partenaire,
-        qui les lit de droite à gauche), le dernier dessus. La rangée part d'un point fixe, à la même distance du bord
-        pour les quatre joueurs : un carton de plus s'ajoute au bout, les autres ne bougent pas. Le cadre est dessiné
-        comme pour le joueur du bas, puis tourné vers la place du joueur (origine : le coin bas-gauche de la rangée)."""
-        bs = devant[x]
-        forme = lambda b: "carre" if b in ("passe", "contre", "surcontre") else "bid"
-        cartons = "".join(carton(b, x == dernier and k == len(bs) - 1, k, k == len(bs) - 1, forme(bs[k - 1]) if k else None)
-                          for k, b in enumerate(bs))
-        sep = a_part(x)
-        dec = 120 + (86 if sep else 0)                   # Stop ou Alerte posé : la rangée commence un peu plus à gauche
-        pos = {"bas": f"left:calc(50% - {dec}px);bottom:{bord}px",
-               "haut": f"left:calc(50% + {dec}px);bottom:calc(100% - {bord}px);transform:rotate(180deg)",
-               "gauche": f"left:{bord}px;bottom:calc(50% + {dec}px);transform:rotate(90deg)",
-               "droite": f"left:calc(100% - {bord}px);bottom:calc(50% - {dec}px);transform:rotate(-90deg)"}[ou]
-        return f"<div class='cadre' style='{pos}'>{sep}<div class='pile'>{cartons}</div></div>"
-    haut, gauche, droite, bas = places
-    bord = 24                                          # la distance au bord de la table (l'onglet dépasse un peu)
-    return (f"<div style='position:absolute;inset:0'>"
-            f"{pile(haut, 'haut')}{pile(bas, 'bas')}{pile(gauche, 'gauche')}{pile(droite, 'droite')}"
-            f"<div style='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)'>{F.etui(d, places)}</div></div>")
+        ex = F.jeu.get("ex") or []
+        if vu >= 0 and vu in set(F.jeu.get("alertes") or []) and vu < len(ex) and PART_[ex[vu][0]] != F.jeu["siege"]:
+            alertes.add(PART_[ex[vu][0]])                # le robot partenaire de l'enchère conventionnelle l'alerte
+    return dessin.tapis_encheres(d, places, vues, (nouveau, ecoule), stop, alertes, pense=F.jeu.get("pense"))
 
 
 def carte_el(coul, r, jouables, sur_clic):
@@ -277,21 +198,8 @@ def mort_etale(cartes, jouables, sur_clic, atout, cote="haut", posee="", a_vous=
         if posee and cote != "bas": ui.html(posee, sanitize=False)
 
 
-def serrer(n):
-    """Une ligne d'une main sur le côté : (style, classe). Sa largeur est fixe, celle de LIGNE_CARTES cartes ; au-delà,
-    les cartes se chevauchent davantage, et leurs chiffres rapetissent quand il ne reste que peu de place (« serre »)."""
-    if n <= LIGNE_CARTES: return "", ""
-    pas = (LARGEUR_LIGNE - CARTE_L) / (n - 1)
-    return f"--marge:{pas - CARTE_L:.1f}px", " serre" * (pas < 26)
-
-
-def largeur_main(cartes, grande):
-    """La largeur d'une main en ligne : chaque couleur 55 px + 33 par carte de plus (chaque carte déborde de −22 px,
-    .carte), l'espace entre les couleurs et ce que dépasse la dernière."""
-    groupes = [len(v) for v in cartes.values() if v]
-    if not groupes: return 0
-    g, fin = (30, 22) if grande else (26, 16)
-    return sum(CARTE_L + (n - 1) * PAS_CARTE - 22 for n in groupes) + (len(groupes) - 1) * g + fin
+serrer = dessin.serrer               # une ligne d'une main sur le côté (dessin.py)
+largeur_main = dessin.largeur_main   # la largeur d'une main en ligne (dessin.py)
 
 
 def eventail(cartes, jouables=None, sur_clic=None, colonnes=False, grande=False, a_vous=False, cote="", depart=None):
@@ -320,16 +228,9 @@ def eventail(cartes, jouables=None, sur_clic=None, colonnes=False, grande=False,
 
 
 def dos(ou, n):
-    """Une main cachée : n dos de cartes en éventail fermé, tenu par le joueur (les cartes tournent autour du coin
-    qu'il tient) ; l'éventail est tourné vers le centre de la table."""
+    """Une main cachée (dessin.dos_html)."""
     if n <= 0: return
-    m = (n - 1) / 2
-    cartes = "".join(f"<div class='dos' style='position:absolute;left:19px;top:10px;transform-origin:50% 100%;"
-                     f"transform:rotate({(k - m) * 4:.1f}deg)'></div>" for k in range(n))
-    tour = {"haut": 180, "gauche": 90, "droite": -90}.get(ou, 0)
-    l, h = (60, 70) if ou in ("gauche", "droite") else (70, 60)   # la place prise, une fois l'éventail tourné
-    ui.html(f"<div style='position:relative;width:{l}px;height:{h}px'><div style='position:absolute;left:50%;top:50%;"
-            f"width:70px;height:60px;transform:translate(-50%,-50%) rotate({tour}deg)'>{cartes}</div></div>", sanitize=False)
+    ui.html(dessin.dos_html(ou, n), sanitize=False)
 
 
 def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True, clic=None):

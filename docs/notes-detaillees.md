@@ -9,6 +9,19 @@ Bridge Coach became **Je bridge** in version 2.0 (2026-11-22, the user; jebridge
 **J'ai bridge** in 2.1 (2026-11-29, the user; jaibridge.fr; repo wfisk/jaibridge). The notes below keep the old names
 where they tell the history.
 
+## dessin.py: the table's drawing, shared with the website (2026-11-29)
+The user: the website must look like the desktop app. The drawing that was plain HTML and CSS moved, unchanged, from
+interface/commun.py and interface/table.py into src/dessin.py (no NiceGUI, no page state): CSS_CARTES, JS_SENS,
+JS_GLISSE (now a raw string: Python 3.12 warned about `\s`; same text), rouge, nom_html, grille_html, etui (the
+thinking player is a parameter, `pense`), tapis_encheres (the page state, the glide of the last card, Stop and Alert,
+computed by table.tapis_encheres and passed in), dos_html, serrer, largeur_main, the card measures, and contenu_boite
+(which call cards the box shows; jouer_encheres.boite_encheres draws them). Checked by recording the HTML of 25 drawings
+before and after: identical. For the website only (HTML without NiceGUI clicks): CSS_NICEGUI (the few NiceGUI/Tailwind
+layout classes the CSS assumes), mains_cartes, carte_html, main_html (table.eventail without clicks), boite_html,
+places_depuis, table_html (table.table without a dummy laid out). A change to table.eventail, table.table or
+boite_encheres's markup must be made in dessin.py's copies too. The user's next wish: the mini cards' rank and suit in
+26 px (20 before), still top left within the 33 px left visible: done in CSS_CARTES, so the desktop changes too.
+
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in
 systems/sef-2024/ffb/ (ignored). Everything written is in systems/sef-2024/regles.yaml, each change benched alone

@@ -47,7 +47,7 @@ The code comes from earlier sessions: build on it rather than rewriting it.
                                    analysis, PDFs), build_pdf, comparer, couts, commentaires; card play (carte, lignes,
                                    modele, coups, signaux, coach, jeu); session files (fichiers, edition, brouillon,
                                    exporter); donnes (training deals), jouer, demo, quiz, classement, moi, maj (updates),
-                                   palette, systeme_vue, fiche_conventions, resume_systeme (the printable system summary, from systems/*/resume.yaml), question_expert, regles, entames;
+                                   palette, dessin (the table's drawing and CSS, shared with jaibridge-web), systeme_vue, fiche_conventions, resume_systeme (the printable system summary, from systems/*/resume.yaml), question_expert, regles, entames;
                                    identite (the name « J'ai bridge », one capital, the former names, the repo), raccourcis (renames
                                    members' older shortcuts and Mac app at launch); icone.svg / icone-petite.svg → outils/icones.py
 

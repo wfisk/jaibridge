@@ -49,7 +49,7 @@ def construire():
 
     F.jeu = {"cle": None, "mode": lire_etat().get("mode_jouer") or "jouer"}   # la donne en cours dans l'onglet Jouer ; Jouer | Démonstration (gardé)
 
-    F.COUL_BOITE = {"SA": "sa", "♠": "pique", "♥": "coeur", "♦": "carreau", "♣": "trefle"}   # les couleurs des cartons
+    F.COUL_BOITE = dessin.COUL_BOITE                         # les couleurs des cartons
 
     F.CARTE_H, F.PAS_COLONNE = CARTE_L * 3 / 2, 26   # une carte (2:3, --carte-h), et ce qu'en montre la suivante dans une colonne du mort
     F.HAUT_NOM_MORT = 12              # le bord de la table (le nom du mort est hors du tapis) : là commencent ses colonnes
@@ -62,22 +62,21 @@ def construire():
                "gauche": f"left:{F.BORD_PLI}px;top:50%;transform:translateY(-50%)",
                "droite": f"right:{F.BORD_PLI}px;top:50%;transform:translateY(-50%)"}
 
-    F.ETUI = (135, 240, 30, 14)    # les côtés de l'étui (9:16), l'épaisseur des bandes, le texte
+    F.ETUI = dessin.ETUI           # les côtés de l'étui (9:16), l'épaisseur des bandes, le texte
     F.TOURNE = 1.4                 # secondes : la table tourne d'un demi-tour quand le déclarant que vous jouez passe devant vous
     # l'étui en filigrane pendant le jeu de la carte : quelques nuances de la table (tapis-100), sans rouge ni vert
-    F.ETUI_PALE = {"fond": "var(--bc-tapis-200)", "bord": "var(--bc-tapis-300)", "rouge": "var(--bc-tapis-300)",
-                 "vert": "var(--bc-tapis-300)", "encre": "var(--bc-tapis-500)"}
+    F.ETUI_PALE = dessin.ETUI_PALE                           # l'étui en filigrane pendant le jeu de la carte
 
-    F.LARGEUR_CARTON = {"bid": 89, "carre": 50}             # .carton.bid, .carton.carre
-    F.VU_CARTON = {"bid": 58, "carre": 36}                   # ce qui dépasse d'un carton recouvert : son indice, ou son onglet
+    F.LARGEUR_CARTON = dessin.LARGEUR_CARTON                # .carton.bid, .carton.carre
+    F.VU_CARTON = dessin.VU_CARTON                           # ce qui dépasse d'un carton recouvert
 
-    F.lettres = lambda m: "".join(f"<b>{c}</b>" for c in m)   # un mot écrit tout le long du bord du carton
+    F.lettres = dessin.lettres                               # un mot écrit tout le long du bord du carton
 
                 # l'étui au centre pendant les enchères seulement ; pendant le jeu de la carte, la table reste libre (l'utilisateur)
 
-    F.ORDRE_MAIN = "♠♥♣♦"                                    # noir, rouge, noir, rouge
+    F.ORDRE_MAIN = dessin.ORDRE_MAIN                         # noir, rouge, noir, rouge
 
-    F.face = lambda r: "<span class='dix'>10</span>" if r == "X" else r   # sur une carte à jouer, le dix s'écrit 10 (X dans les textes)
+    F.face = dessin.face                                     # sur une carte à jouer, le dix s'écrit 10
 
     F.marques_dm = {}                                       # démonstration : {(couleur, rang fr): (levées, meilleure ?)}
 
