@@ -37,6 +37,8 @@ shrinks it to five cards a side. Démo and Revoir keep their bidding cards: the 
 A light shadow under every playing card (.carte, both apps). For the website: nom_html(bande=(vulnérable, donneur)) and
 table_html(bandes=True) write the seats like the board's bands (white on red or green, the dealer « NORD · DONNEUR » in
 colour on white), since the website's board leaves the table at the student's first call (the user, 2026-11-29).
+Then the desktop too: table.table writes every seat as a band (Jouer, Démo, Revoir, card play), and in Jouer the board
+leaves the table at your first call (table.tapis_encheres, avec_etui); Démo and Revoir keep it.
 
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in

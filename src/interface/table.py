@@ -148,7 +148,11 @@ def tapis_encheres(d, places, vues=None):
         ex = F.jeu.get("ex") or []
         if vu >= 0 and vu in set(F.jeu.get("alertes") or []) and vu < len(ex) and PART_[ex[vu][0]] != F.jeu["siege"]:
             alertes.add(PART_[ex[vu][0]])                # le robot partenaire de l'enchère conventionnelle l'alerte
-    return dessin.tapis_encheres(d, places, vues, (nouveau, ecoule), stop, alertes, pense=F.jeu.get("pense"))
+    # Jouer : l'étui sur la table jusqu'à votre première enchère, puis les places, écrites comme sur l'étui, disent le
+    # donneur et la vulnérabilité (l'utilisateur, 2026-11-29, comme sur le site) ; Démo et Revoir le gardent
+    i0 = "NESO".index(d["donneur"])
+    etui_ = demo_ or not any("NESO"[(i0 + k) % 4] == F.jeu.get("siege") for k in range(len(vues)))
+    return dessin.tapis_encheres(d, places, vues, (nouveau, ecoule), stop, alertes, pense=F.jeu.get("pense"), avec_etui=etui_)
 
 
 def carte_el(coul, r, jouables, sur_clic):
@@ -256,6 +260,7 @@ def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True,
         tourne = f"animation:tourne {F.TOURNE}s ease-in-out;animation-delay:-{ecoule:.2f}s" if ecoule < F.TOURNE else ""
         noms = F.jeu.get("noms") or {}
         v = d["vul"]; vul = lambda x: v == "Tous" or v == ("N-S" if x in "NS" else "E-O")
+        bande = lambda x: (vul(x), x == d["donneur"])   # les places écrites comme sur l'étui (l'utilisateur, 2026-11-29)
         def emplacement(x, ou):                      # la place d'une main, gardée même vide (.emplacement) : les noms et
             with ui.element("div").classes("emplacement " + ou):   # la table ne bougent pas quand les cartes s'en vont
                 contenu(x, ou)
@@ -270,26 +275,26 @@ def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True,
             elif ou in ("haut", "bas"):               # « SUD Prénom NOM » sur une ligne, du côté extérieur : au-dessus des
                 with ui.column().classes("items-center gap-1" + qui):   # cartes en haut (un peu d'espace sous le titre de la
                     if ou == "haut":                                    # page : il appartient à la table), dessous en bas
-                        ui.html(nom_html(nom_x, etat=etat, siege=x, une_ligne=True), sanitize=False).style("margin-top:var(--sp-3)")
+                        ui.html(nom_html(nom_x, etat=etat, siege=x, une_ligne=True, bande=bande(x)), sanitize=False).style("margin-top:var(--sp-3)")
                     emplacement(x, ou)
-                    if ou == "bas": ui.html(nom_html(nom_x, etat=etat, siege=x, une_ligne=True), sanitize=False)
+                    if ou == "bas": ui.html(nom_html(nom_x, etat=etat, siege=x, une_ligne=True, bande=bande(x)), sanitize=False)
             elif ou in sur_table:                    # le mort étalé sur un côté de la table : son nom hors du tapis, dans
                 with ui.column().classes("items-start gap-1" + qui):   # la marge de ce côté (nom_mort, 2026-11-13)
                     contenu(x, ou)
             else:                                    # au-dessus de la main, aligné à gauche sur ses cartes ; la main seule
                 with ui.element("div").classes("main-cote" + qui):   # centrée sur le milieu de la table, le nom posé
-                    ui.html(nom_html(nom_x, deux_lignes=True, etat=etat, siege=x), sanitize=False).classes("nom-cote")   # juste
+                    ui.html(nom_html(nom_x, deux_lignes=True, etat=etat, siege=x, bande=bande(x)), sanitize=False).classes("nom-cote")   # juste
                     emplacement(x, ou)                                  # au-dessus (l'utilisateur, 2026-11-17)
         with ui.element("div").classes("grille-table").style(tourne):   # trois colonnes : la table au milieu, les côtés égaux
             def nom_mort(x):                         # le mort étalé en haut ou en bas : son nom hors du tapis, au-dessus
-                ui.html(nom_html(noms.get(x, ""), siege=x, une_ligne=True, etat=" a-jouer" if tour == x else ""),
+                ui.html(nom_html(noms.get(x, ""), siege=x, une_ligne=True, etat=" a-jouer" if tour == x else "", bande=bande(x)),
                         sanitize=False).style("margin-top:var(--sp-3)" if x == haut else "")   # (au-dessous) (2026-11-13)
             with ui.column().classes("items-center rang-haut"):
                 if "haut" not in sur_table: place(haut, "haut")
                 else: nom_mort(haut)
             with ui.column().classes("items-end"):
                 if "gauche" not in sur_table: place(gauche, "gauche")
-                else: ui.html(nom_html(noms.get(gauche, ""), deux_lignes=True, droite=True, siege=gauche,
+                else: ui.html(nom_html(noms.get(gauche, ""), deux_lignes=True, droite=True, siege=gauche, bande=bande(gauche),
                                        etat=" a-jouer" if tour == gauche else ""), sanitize=False)
             with ui.column().classes("items-center gap-4 tapis").style(       # la table, carrée comme une vraie, à la taille de la fenêtre
                     f"{forme}background:var(--bc-tapis-100);border:1px solid var(--bc-tapis-200);border-radius:var(--table-r);padding:var(--sp-3);"
@@ -307,7 +312,7 @@ def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True,
                 if "bas" in sur_table: place(bas, "bas")
             with ui.column().classes("items-start"):
                 if "droite" not in sur_table: place(droite, "droite")
-                else: ui.html(nom_html(noms.get(droite, ""), deux_lignes=True, siege=droite,
+                else: ui.html(nom_html(noms.get(droite, ""), deux_lignes=True, siege=droite, bande=bande(droite),
                                        etat=" a-jouer" if tour == droite else ""), sanitize=False)
             with ui.column().classes("items-center rang-bas" + ("" if "bas" in sur_table else " en-retrait")):
                 if "bas" not in sur_table: place(bas, "bas")             # votre main, un peu en retrait de la table
