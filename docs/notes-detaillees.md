@@ -26,6 +26,8 @@ down) when given stop / alerte; jouer.saut (does a call skip a level) moved out 
 it. The website follows jeu_annonce's rules: the Alert first on partner's conventional call (nothing is bid until then),
 « Prendre » the coach's call puts down his Stop and Alert, and a note for a jump without Stop, a Stop without a jump, or
 a needless Alert.
+The website's table (same day, comparing with BBO): dessin.tapis_encheres(avec_etui=False) leaves the board off the table;
+the website draws it (dessin.etui) at the top of its right bar with the deal number, and shrinks its table (web CSS only).
 
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in

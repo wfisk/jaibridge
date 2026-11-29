@@ -501,11 +501,12 @@ def etui(d, places, petit=False, pale=False, pense=None):
             f"{bande(haut)}{bande(gauche)}{bande(droite)}{bande(bas)}</div>")
 
 
-def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=None):
+def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=None, avec_etui=True):
     """Les enchères posées devant chaque joueur, comme les cartons d'une boîte à enchères ; la dernière ressort, l'étui
     au centre. vues : les enchères à montrer, depuis le donneur ; recent : (le dernier carton vient d'être posé, depuis
     combien de secondes) pour son glissement ; stop : le siège qui a posé le Stop ; alertes : les sièges qui ont posé
-    l'Alerte ; pense : le joueur qui réfléchit (son nom clignote sur l'étui)."""
+    l'Alerte ; pense : le joueur qui réfléchit (son nom clignote sur l'étui). avec_etui : faux sur le site, où l'étui est
+    dans la barre de droite (l'utilisateur, 2026-11-29)."""
     devant = {x: [] for x in "NESO"}
     i0 = "NESO".index(d["donneur"])
     for k, b in enumerate(vues): devant["NESO"[(i0 + k) % 4]].append(b)
@@ -560,7 +561,8 @@ def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=No
     bord = 24                                          # la distance au bord de la table (l'onglet dépasse un peu)
     return (f"<div style='position:absolute;inset:0'>"
             f"{pile(haut, 'haut')}{pile(bas, 'bas')}{pile(gauche, 'gauche')}{pile(droite, 'droite')}"
-            f"<div style='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)'>{etui(d, places, pense=pense)}</div></div>")
+            + (f"<div style='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)'>{etui(d, places, pense=pense)}</div>"
+               if avec_etui else "") + "</div>")
 
 
 def dos_html(ou, n):
