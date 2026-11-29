@@ -233,10 +233,11 @@ def dos(ou, n):
     ui.html(dessin.dos_html(ou, n), sanitize=False)
 
 
-def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True, clic=None):
+def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True, clic=None, sans_cartons=False):
     """La table, une grande surface vert clair : l'étui, les cartons, le pli et le mort posé dessus ; les mains des
     joueurs autour. contenu(siège, position) dessine une place ; sur_table : les positions posées sur la table (le mort) ;
-    tour : le siège qui doit enchérir ou jouer. ouvert : des mains visibles sur les côtés (Démo, Revoir, les mains
+    tour : le siège qui doit enchérir ou jouer. sans_cartons : les enchères finies, la table plus petite (centre sans
+    cartons). ouvert : des mains visibles sur les côtés (Démo, Revoir, les mains
     montrées) : les côtés ont la place de quatre cartes, sinon de deux (les mains cachées de Jouer). clic : un clic sur le
     tapis lui-même, hors des cartes qu'on joue (Revoir, Démo : un pas en avant ; Jouer : ramasser le pli fini).
     Le dessin est une boîte de taille fixe (CSS : .cadre-table, en largeurs de carte et en --sp-*) que le CSS met à
@@ -248,7 +249,7 @@ def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True,
     forme = ("width:var(--table-large);height:var(--table-cote);" if large else
              "width:var(--table-cote);height:calc(var(--table-cote) + var(--haut-mort));" if haute else
              "width:var(--table-cote);height:var(--table-cote);")
-    with ui.element("div").classes("w-full zone-table" + (" ouverte" if ouvert else "")), \
+    with ui.element("div").classes("w-full zone-table" + (" ouverte" if ouvert else "") + (" sans-cartons" if sans_cartons else "")), \
             ui.element("div").classes("cadre-table"), \
             ui.element("div").classes("ajuste").props(f'data-donne="{d["n"]}-{bas}"'):   # JS_GLISSE : la donne
         ecoule = time.monotonic() - F.jeu.get("tourne", -99)   # la table qui tourne : le demi-tour reprend où il en était

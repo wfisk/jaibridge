@@ -114,6 +114,12 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .zone-table.ouverte { --vu-rangee: 66px; --carte-pleine: calc(var(--carte-h) + 6px); }
 .zone-table.ouverte .emplacement.gauche, .zone-table.ouverte .emplacement.droite {
   min-height: calc(var(--carte-pleine) + 3 * var(--vu-rangee)); min-width: calc(4 * var(--carte-l)); }
+/* les quatre mains montrées : chacune sur son panneau clair, quatre groupes de treize cartes à suivre d'un coup d'œil ;
+   sans-cartons (les enchères finies, rien à jouer : les cartons quittent la table, la grille les garde) : la table, l'étui
+   seul, rétrécit et rapproche les mains (l'utilisateur, 2026-11-29 : « pas facile de suivre toutes les cartes ») */
+.zone-table.ouverte .emplacement { background: rgba(255,255,255,.6); border: 1px solid var(--bc-tapis-200);
+  border-radius: 14px; padding: 8px 10px; box-sizing: border-box; }
+.zone-table.sans-cartons { --table-cote: calc(5 * var(--carte-l)); --table-large: calc(5 * var(--carte-l) + 84px); }
 .zone-table.ouverte .emplacement.gauche > .nicegui-column > * + *,
 .zone-table.ouverte .emplacement.droite > .nicegui-column > * + * { margin-top: calc(var(--vu-rangee) - var(--carte-pleine) - var(--sp-1)); }
 ::-webkit-scrollbar { width: 14px; height: 14px; background: transparent; }
