@@ -133,7 +133,8 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .entree-barre .q-btn__content { text-align: left; justify-content: flex-start; line-height: 1.3; padding: 2px 0; }
 .entree-barre.aide-sujet { height: auto; min-height: 32px; padding-top: 6px; padding-bottom: 6px; flex-shrink: 0; }   /* un sujet sur deux lignes ne déborde pas */
 .carte { width: var(--carte-l); height: var(--carte-h); margin-right: -22px; padding: 2px 4px; background: var(--bc-blanc); border: 1px solid var(--bc-tapis-300);
-  border-radius: 6px; font-size: 26px; line-height: 1; font-weight: 700; color: var(--bc-tapis-900); }   /* une seule taille partout :
+  border-radius: 6px; font-size: 26px; line-height: 1; font-weight: 700; color: var(--bc-tapis-900);
+  box-shadow: 0 1px 3px rgba(0,0,0,.25); }   /* une ombre légère : chaque carte se détache (l'utilisateur, 2026-11-29) */   /* une seule taille partout :
    les mains, le mort, le pli (l'utilisateur, 2026-11-11) ; le bloc de la table grandit avec la fenêtre (.cadre-table).
    Le rang et la couleur en 26 px (20 avant), toujours en haut à gauche, dans la part visible d'une carte recouverte
    (33 px) : lisibles à plus de 70 ans (l'utilisateur, 2026-11-29) */
@@ -185,6 +186,14 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .nom-joueur.tour.pense-doux { text-decoration: none; animation: doux 1.4s ease-in-out infinite; }   /* un robot réfléchit */
 @keyframes doux { 50% { opacity: .45; } }
 .nom-joueur .siege-lbl { font-weight: 800; letter-spacing: .5px; color: var(--bc-tapis-900); }
+/* la place écrite comme sur l'étui (le site, l'utilisateur 2026-11-29 : l'étui quitte la table au premier carton) : en
+   capitales, blanc sur rouge si son camp est vulnérable, sur vert sinon ; le donneur en couleur sur blanc, « DONNEUR » */
+.siege-lbl.bande { display: inline-block; padding: 1px 10px; border-radius: 5px; color: var(--bc-blanc) !important;
+  background: var(--bc-success); border: 2px solid var(--bc-success); }
+.siege-lbl.bande.vul { background: var(--bc-danger); border-color: var(--bc-danger); }
+.siege-lbl.bande.donneur { background: var(--bc-blanc); color: var(--bc-success) !important; }
+.siege-lbl.bande.donneur.vul { color: var(--bc-danger) !important; }
+.siege-lbl.bande .mot-donneur { font-weight: 700; margin-left: 6px; }
 /* à qui le tour : sa place et son nom ensemble sur un fond jaune plein, sans halo (le texte reste net ; l'utilisateur,
    2026-11-14). Le fond déborde de 8 px de chaque côté (marge négative) : le texte ne bouge pas quand il s'allume */
 .nom-joueur { padding: 2px 8px; margin: 0 -8px; border-radius: 6px; transition: background .2s; }
@@ -422,17 +431,19 @@ def rouge(t):
     return str(t).replace("♥", '<span style="color:var(--bc-coeur-600)">♥</span>').replace("♦", '<span style="color:var(--bc-coeur-600)">♦</span>')
 
 
-def nom_html(nom, deux_lignes=False, droite=False, etat="", siege="", une_ligne=False):
+def nom_html(nom, deux_lignes=False, droite=False, etat="", siege="", une_ligne=False, bande=None):
     """Le nom d'un joueur près de ses cartes, discret (l'utilisateur, 2026-11-11 : pas de bandeau ni de photo) : une
-    ligne en gris foncé."""
+    ligne en gris foncé. bande : (vulnérable, donneur) : la place écrite comme sur l'étui (le site)."""
     import html as h_
-    tete = f"<div class='siege-lbl'>{SIEGE[siege].upper()}</div>" if siege else ""   # la place, en gras, au-dessus du nom
+    cls = "siege-lbl" + (" bande" + " vul" * bande[0] + " donneur" * bande[1] if bande else "")
+    lbl = (SIEGE[siege].upper() + ("<span class='mot-donneur'>· DONNEUR</span>" if bande and bande[1] else "")) if siege else ""
+    tete = f"<div class='{cls}'>{lbl}</div>" if siege else ""   # la place, en gras, au-dessus du nom
     if une_ligne:                                        # le mort étalé en haut ou en bas : « OUEST Prénom NOM » sur une ligne,
         mots = (nom or "").split()                       # ses cartes centrées dessous ; le prénom d'abord, comme sur deux lignes
         k = next((i for i, m in enumerate(mots) if not m.isupper()), len(mots)) or 1
         nom = " ".join(mots[k:] + mots[:k])
         return (f"<div class='nom-joueur {etat}' style='text-align:center;white-space:nowrap'>"
-                + (f"<span class='siege-lbl'>{SIEGE[siege].upper()}</span>" if siege else "")   # l'écart : le gap de .nom-joueur
+                + (f"<span class='{cls}'>{lbl}</span>" if siege else "")   # l'écart : le gap de .nom-joueur
                 + f"{h_.escape(nom)}</div>")
     if deux_lignes:                                      # sur deux lignes : le prénom, puis le NOM (l'utilisateur, 2026-11-11)
         mots = (nom or "").split()
@@ -668,20 +679,23 @@ def places_depuis(bas):
     return "NESO"[(i + 2) % 4], "NESO"[(i + 1) % 4], "NESO"[(i + 3) % 4], bas
 
 
-def table_html(d, places, mains, centre="", tour=None, ouvert=False, noms=None):
+def table_html(d, places, mains, centre="", tour=None, ouvert=False, noms=None, bandes=False):
     """La table, comme table.table sans mort étalé (les enchères, ou les quatre mains montrées) : le tapis carré au
     centre (centre : l'étui et les cartons, tapis_encheres), les mains autour (mains : {siège: HTML}), le nom et la place
-    de chacun, en jaune pour celui qui doit parler (tour). La boîte se met à l'échelle de sa place par le CSS seul."""
+    de chacun, en jaune pour celui qui doit parler (tour). La boîte se met à l'échelle de sa place par le CSS seul.
+    bandes : les places écrites comme sur l'étui (vulnérabilité, donneur)."""
     haut, gauche, droite, bas = places
     noms = noms or {}
+    v = d["vul"]
+    bande = lambda x: (v == "Tous" or v == ("N-S" if x in "NS" else "E-O"), x == d["donneur"]) if bandes else None
     etat = lambda x: " a-jouer" if tour == x else ""
     place = lambda x, ou: f"<div class='emplacement {ou}'>{mains.get(x, '')}</div>"
     def ligne(x, ou):
-        nom = nom_html(noms.get(x, ""), etat=etat(x), siege=x, une_ligne=True)
+        nom = nom_html(noms.get(x, ""), etat=etat(x), siege=x, une_ligne=True, bande=bande(x))
         if ou == "haut": return f"<div class='nicegui-column items-center gap-1'><div style='margin-top:var(--sp-3)'>{nom}</div>{place(x, ou)}</div>"
         return f"<div class='nicegui-column items-center gap-1'>{place(x, ou)}{nom}</div>"
     def cote(x, ou):
-        return (f"<div class='main-cote'><div class='nom-cote'>{nom_html(noms.get(x, ''), deux_lignes=True, etat=etat(x), siege=x)}</div>"
+        return (f"<div class='main-cote'><div class='nom-cote'>{nom_html(noms.get(x, ''), deux_lignes=True, etat=etat(x), siege=x, bande=bande(x))}</div>"
                 f"{place(x, ou)}</div>")
     tapis = ("width:var(--table-cote);height:var(--table-cote);background:var(--bc-tapis-100);border:1px solid var(--bc-tapis-200);"
              "border-radius:var(--table-r);padding:var(--sp-3);justify-content:space-between;position:relative;box-sizing:border-box")

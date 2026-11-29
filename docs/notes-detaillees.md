@@ -34,6 +34,9 @@ Cartes vues and card play do it too; the height saved goes to bigger cards.
 Then (same day) each shown hand sits on a light panel (.zone-table.ouverte .emplacement), and in Jouer, once the auction
 is over with nothing to play (montrer), the bidding cards leave the table (the grid keeps them) and table(sans_cartons)
 shrinks it to five cards a side. Démo and Revoir keep their bidding cards: the auction is what they teach.
+A light shadow under every playing card (.carte, both apps). For the website: nom_html(bande=(vulnérable, donneur)) and
+table_html(bandes=True) write the seats like the board's bands (white on red or green, the dealer « NORD · DONNEUR » in
+colour on white), since the website's board leaves the table at the student's first call (the user, 2026-11-29).
 
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in
