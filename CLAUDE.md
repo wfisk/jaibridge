@@ -70,7 +70,7 @@ the rest import each other by flat names. The detailed notes name app.py functio
 
 Outside the folder, never in git: `bridge-coach.ini` (Mac `~/Library/Application Support/Bridge Coach`, Windows
 `%APPDATA%\Bridge Coach`) says where the Bridgemate `.bws` are read (never written) and where the user's files go
-(this Mac: `~/Documents/jebridge-files`, renamed by the user on 2026-11-22; members: `bridge-coach-files`, 2.0 installs `jebridge-fichiers`, new installs `jaibridge-fichiers`: `seances/AAAA-MM/<name>.jb.json`, `rapports/AAAA-MM/*.pdf`, `documents/`);
+(this Mac: `~/Documents/jaibridge-files`, renamed by the user on 2026-11-22 and 2026-11-29; members: `bridge-coach-files`, 2.0 installs `jebridge-fichiers`, new installs `jaibridge-fichiers`: `seances/AAAA-MM/<name>.jb.json`, `rapports/AAAA-MM/*.pdf`, `documents/`);
 `etat.json` beside it remembers the app's state.
 
 ## Rules that always apply
@@ -103,7 +103,7 @@ Outside the folder, never in git: `bridge-coach.ini` (Mac `~/Library/Application
 Read `docs/bridge-analysis/PROJECT-INSTRUCTIONS.md`, `INSTRUCTIONS.md` and `lecons-expert.md` (the pitfalls already
 caught) first; **each time the user catches a mistake in an expert analysis, add one line to `lecons-expert.md`**
 (« Préparer pour l'expert » sends it, with regles.yaml, to Claude on the web). The PDF is in French, SEF and IMP, with
-fixed layout rules; `~/Documents/jebridge-files/documents/exemple_analyse_2026-10-23.json` is the style reference.
+fixed layout rules; `~/Documents/jaibridge-files/documents/exemple_analyse_2026-10-23.json` is the style reference.
 Use the session's system in `systems/` (`systeme.md`, its conventions, `entames.md`, its `ffb/` documents); never rely on
 a line marked **(à confirmer)** without saying the treatment is uncertain.
 - `enc` and `notes`: each call chosen from that player's hand and the auction so far, as at the table; when two calls
