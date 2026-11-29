@@ -449,6 +449,28 @@ def sacrifice(e):
 def stayman(e): return e.seq[:3] == ["1SA", "passe", "2♣"]
 
 
+def reponse_sa(e, sa):
+    """L'ouverture à SA de notre camp et la première enchère du répondant, les adversaires silencieux : (enchère) ou None."""
+    a = e.actives()
+    if len(a) < 2 or a[0][2] != sa or SIEGES.index(a[1][1]) != (SIEGES.index(a[0][1]) + 2) % 4: return None
+    return a[1][2]
+
+
+def texas_mineur(e):
+    """Un texas mineur, faible ou de manche : 1SA – 2♠ / 3♣, 2SA – 3♠ / 4♣ (conventions/texas.md)."""
+    return reponse_sa(e, "1SA") in ("2♠", "3♣") or reponse_sa(e, "2SA") in ("3♠", "4♣")
+
+
+def apres_2sa(e):
+    """Sur 2SA, le répondant fait autre chose que conclure à 3SA ou passer : Stayman, texas, 4♦, 4SA…"""
+    return reponse_sa(e, "2SA") not in (None, "3SA")
+
+
+def misere_doree(e):
+    """La misère dorée jusqu'au bout : le Stayman, puis la majeure cinquième non forcing (deux enchères de ce nom)."""
+    return sum(1 for *_r, x in conventions(e) if x == "Misère dorée") >= 2
+
+
 def texas(e): return e.seq[:3] in (["1SA", "passe", "2♦"], ["1SA", "passe", "2♥"])
 
 
@@ -650,6 +672,10 @@ THEMES = {
     "Squeeze": squeeze_lisible,
     "Stayman": stayman,
     "Texas": texas,
+    "Texas mineur": texas_mineur,
+    "Convention 2012": lambda e: nommee(e, "Convention 2012"),
+    "Misère dorée": misere_doree,
+    "Après 2SA": apres_2sa,
     "Évaluer sa main": evaluer,
     "Soutien de la majeure": soutien_majeure,
     "Compter ses levées": lambda e: plan_compte(e),
@@ -686,7 +712,9 @@ META = {
     "Quatrième couleur forcing": ("encheres", 2), "Partielle disputée": ("encheres", 2), "Blackwood": ("encheres", 2),
     "Petit chelem": ("encheres", 2), "Drury": ("encheres", 2), "Défense contre 1SA": ("encheres", 2),
     "Défense contre les barrages": ("encheres", 2), "Enchères disputées": ("encheres", 2),
+    "Texas mineur": ("encheres", 2), "Misère dorée": ("encheres", 2), "Après 2SA": ("encheres", 2),
     "Chelem": ("encheres", 3), "Grand chelem": ("encheres", 3), "Roudi": ("encheres", 3), "Sacrifice": ("encheres", 3),
+    "Convention 2012": ("encheres", 3),
     "Compter ses levées": ("carte", 1), "L'impasse": ("carte", 1), "Entame décisive": ("carte", 1), "Jeu de la carte": ("carte", 1),
     "Hold-up": ("carte", 2),
     "Jeu de la carte avancé": ("carte", 3), "Mise en main": ("carte", 3), "Squeeze": ("carte", 3),
@@ -701,8 +729,20 @@ def test_theme(theme):
     return (lambda e: all(t(e) for t in tests)) if len(tests) > 1 else tests[0]
 
 
+# le thème -> la convention (regles.yaml « nom: ») sans laquelle il ne se trouve jamais
+CONVENTION_DU_THEME = {"Convention 2012": "Convention 2012", "Misère dorée": "Misère dorée", "Roudi": "Roudi",
+                       "Drury": "Drury", "Défense contre 1SA": "Landy", "Contre Spoutnik": "Spoutnik",
+                       "Michaels et bicolores": "Bicolores", "Quatrième couleur forcing": "4e couleur forcing"}
+
+
+def theme_possible(theme):
+    """Le système des robots joue-t-il la convention du thème ? (le SEF simplifié coupe Roudi, la Convention 2012…)"""
+    import encheres
+    return all(x not in CONVENTION_DU_THEME or encheres.convention_active(CONVENTION_DU_THEME[x]) for x in theme.split(COMBINE))
+
+
 def themes_de(famille, niveau):
-    return sorted((t for t, (f, n) in META.items() if f == famille and n == niveau),
+    return sorted((t for t, (f, n) in META.items() if f == famille and n == niveau and theme_possible(t)),
                   key=lambda x: unicodedata.normalize("NFD", x).lower())
 
 

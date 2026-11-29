@@ -64,17 +64,22 @@ dans `ffb/` avant de s'y fier.
   sinon il répète. Après 1♦–2♣–2♥ et 1♥–2♣–2♦, 2♠ reste naturel (4 piques).
 
 ## Après 1SA
-- 2♣ : Stayman (`../conventions/stayman.md`) ; 2SA en réponse = les deux majeures
-- 2♦ / 2♥ : texas ; 2♠ / 3♣ : texas mineurs (`../conventions/texas.md`)
-- 2SA 8–9, 3SA 10–15, 4SA quantitatif 16–17, 6SA 18–21
+- 2♣ : Stayman (`../conventions/stayman.md`) ; 2SA en réponse = les deux majeures ; la misère dorée (8–9 HL, majeure 5e,
+  irrégulier) ; sur 2♥ / 2♠, la Convention 2012 (`../conventions/convention-2012.md`)
+- 2♦ / 2♥ : texas ; 2♠ / 3♣ : texas mineurs, faibles ou de manche avec un singleton (`../conventions/texas.md`)
+- 3♦ / 3♥ / 3♠ : belle couleur 6e, espoir de chelem (14+ HL) ; 4♥ / 4♠ : majeure 6e, conclusion ; 4♦ : majeures 5-5
+- 2SA 8–9, 3SA 10–15, 4SA quantitatif 16–17, 6SA 18–19, 5SA 20–21 (proposition de grand chelem), 7SA 22+ (en H : le
+  compte en HL du livre perd au banc)
 
 ## Après une intervention sur notre 1SA
 - Contre d'appel : 8+ H, court dans leur couleur, une majeure 4e ; l'ouvreur laisse le contre avec quatre cartes et
   l'arrêt dans leur couleur, sinon nomme une majeure 4e, les SA avec l'arrêt, ou une mineure (SEF 2024).
 
 ## Après 2SA
-- 3♣ : Stayman, réponses un palier plus haut, 3SA = les deux majeures
-- 3♦ / 3♥ : texas ; 3♠ / 4♣ : texas trèfle / carreau, six cartes, espoir de chelem ; 4♦ : les deux majeures 5-5
+- 3♣ : Stayman (4+ H), réponses un palier plus haut, 3SA = les deux majeures ; le chassé-croisé sur 3♦ ; sur 3♥ / 3♠,
+  l'équivalent de la Convention 2012
+- 3♦ / 3♥ : texas, avec la rectification fittée (3SA avec deux cartes) ; 3♠ / 4♣ : texas trèfle / carreau, six
+  cartes, espoir de chelem ; 4♦ : les deux majeures 5-5 ; 4♥ / 4♠ : conclusion
 - 4SA quantitatif 11–12, 6SA 13–15, 5SA 16 (proposition de grand chelem)
 
 ## Roudi (après 1♣ / 1♦ – 1♥ / 1♠ – 1SA)

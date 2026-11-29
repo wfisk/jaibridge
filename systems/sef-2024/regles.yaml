@@ -87,15 +87,39 @@ ouverture:
 # Texas (../conventions/texas.md) et Stayman (../conventions/stayman.md), puis les SA selon
 # le total : 25 pour la manche, 31 pour le quantitatif, 33 pour le petit chelem, 37 pour le grand.
 "1SA":
-  # 5-4 en majeures et la manche : le Stayman d'abord (SEF 2024 p. 25), le chassé-croisé sur 2♦
-  - 2T:  { si: "H 10-15, (C 4, P 5 || C 5, P 4)", montre: "Stayman : une majeure 4e, 8+ H", nature: relais, nom: Stayman }
+  # 5-4 en majeures : le Stayman d'abord dès 8 HL (SEF 2024 p. 25 ; le livre, réponses à 1SA, 1.1.1 : « tout à fait
+  # prioritaire » avec une majeure cinquième annexe), puis le chassé-croisé ou la couleur cinquième au palier de 2
+  - 2T:  { si: "H 10-15, (C 4, P 5 || C 5, P 4)", montre: "Stayman : une majeure 4e, 8+ HL", nature: relais, nom: Stayman }
+  # la « misère dorée » (le livre, 1.1.1) : 8–9 HL, une majeure cinquième, main irrégulière ; le Stayman, puis la
+  # majeure au palier de 2, naturelle et non forcing (sur 2♠ avec cinq piques, le fit neuvième : la manche)
+  - 2T:  { si: "HL 8-9, irreg, (P 5, C 3- || C 5, P 3-)", montre: "Stayman : misère dorée possible (8–9 HL, majeure 5e, irrégulier)", nature: relais, nom: Misère dorée }
+  # une belle couleur sixième (deux des trois gros honneurs) et un espoir de chelem, dès 14 HL : le saut à 3, naturel
+  # (le livre, 1.3.2) ; à trèfle, 3♣ est le texas carreau : le texas trèfle, puis 4♣
+  - 3P:  { si: "P 6+, HL 14+, H(P) 5+, P >= C", montre: "belle couleur 6e à pique, espoir de chelem", nature: soutien_lent, atout: P, nom: Développements SA }
+  - 3C:  { si: "C 6+, HL 14+, H(C) 5+", montre: "belle couleur 6e à cœur, espoir de chelem", nature: soutien_lent, atout: C, nom: Développements SA }
+  - 3K:  { si: "K 6+, M 3-, HL 14+, H(K) 5+", montre: "belle couleur 6e à carreau, espoir de chelem", nature: soutien_lent, atout: K, nom: Développements SA }
+  - 2P:  { si: "T 6+, M 3-, HL 14+, H(T) 5+", montre: "texas trèfle : belle couleur 6e, espoir de chelem (4♣ ensuite)", nature: relais, alerte: oui, nom: Texas mineur fort }
+  # une majeure sixième et la manche sans chelem : le saut à 4, une conclusion qui coupe court à toute intervention
+  # (et protège les rois du répondant) ; il ne garantit rien dans la couleur (le livre, 1.3.2)
+  - 4P:  { si: "P 6+, P >= C, HL 10-15", montre: "6+ piques : la manche, pour jouer", nature: conclusion, nom: Développements SA }
+  - 4C:  { si: "C 6+, HL 10-15", montre: "6+ cœurs : la manche, pour jouer", nature: conclusion, nom: Développements SA }
+  # bicolore majeur 5-5 de manche, sans ambition de chelem : 4♦, l'ouvreur choisit (le livre, 1.3.3)
+  - 4K:  { si: "C 5+, P 5+, HL 10-15", montre: "5+ cœurs et 5+ piques, la manche : choisissez la majeure", nature: relais, alerte: oui, nom: Développements SA }
   - 2C:  { si: "P 5+, P >= C", montre: "texas : 5+ piques", nature: relais, nom: Texas }
   - 2K:  { si: "C 5+", montre: "texas : 5+ cœurs", nature: relais, nom: Texas }
   - 2T:  { si: "H 8+, M 4, non forme 4-3-3-3", montre: "Stayman : une majeure 4e, 8+ H", nature: relais, nom: Stayman }
   - 2P:  { si: "T 6+, T >= K, M 3-, H 0-7", montre: "texas mineur : 6+ trèfles, faible", nature: relais, alerte: oui, nom: Texas }
   - 3T:  { si: "K 6+, M 3-, H 0-7", montre: "texas mineur : 6+ carreaux, faible", nature: relais, alerte: oui, nom: Texas }
+  # le texas mineur de manche (le livre, 1.2.2) : dès 9 H, une mineure cinquième suffit avec un singleton (nommé ensuite)
+  # ou une ambition de chelem ; à partir de 10 HL, jamais sans l'un des deux (sinon 3SA). Aussi le 5-5 mineur.
+  - 2P:  { si: "T 5+, K 5+, H 9+", montre: "texas trèfle : 5-5 en mineures, la manche", nature: relais, alerte: oui, nom: Texas mineur fort }
+  - 2P:  { si: "T 5+, T >= K, M 3-, H 9+, (P 1- || C 1- || K 1-)", montre: "texas trèfle : 5+ trèfles et un singleton, la manche", nature: relais, alerte: oui, nom: Texas mineur fort }
+  - 3T:  { si: "K 5+, K > T, M 3-, H 9+, (P 1- || C 1- || T 1-)", montre: "texas carreau : 5+ carreaux et un singleton, la manche", nature: relais, alerte: oui, nom: Texas mineur fort }
+  # les enchères à SA, « au poids » (le livre, 1.3.1) ; 2SA, 4SA et 5SA demandent à l'ouvreur d'accepter s'il est maximum.
+  # Le livre compte en HL : essayé, −127 et −81 IMP ; les points d'honneur restent.
   - 7SA: { si: "H 22+", montre: "grand chelem : 37+ points ensemble", nature: conclusion }
-  - 6SA: { si: "H 18-21", montre: "petit chelem : 33+ points ensemble", nature: conclusion }
+  - 5SA: { si: "H 20-21", montre: "proposition de grand chelem (forcing) : 20–21 H", nature: invite, nom: Développements SA }
+  - 6SA: { si: "H 18-21", montre: "petit chelem : 33+ points ensemble", nature: conclusion }   # 20–21 : le 5SA d'abord, s'il est joué
   - 4SA: { si: "H 16-17", montre: "quantitatif : invite au chelem", nature: invite }
   - 3SA: { si: "H 10-15", montre: "manche", nature: conclusion }
   - 2SA: { si: "H 8-9", montre: "invitation à 3SA", nature: invite }
@@ -107,13 +131,22 @@ ouverture:
       - { main: "R75 D84 AX63 R92", attendu: 3SA }
       - { main: "8 954 V82 DX9763", attendu: 2P }                    # texas mineur, faible (SEF 2024 p. 26)
       - { main: "AV852 RD84 72 92", attendu: 2T }                    # 5-4 en majeures, 10 H : Stayman d'abord
+      - { main: "RX742 DV84 A5 73", attendu: 2T }                    # le livre : majeure 5e annexe, le fit cœur d'abord
+      - { main: "D973 8 R4 AVX876", attendu: 2T }                    # le livre : mineure longue annexe, le fit majeur d'abord
+      - { main: "AVX72 8 DX73 X84", attendu: 2T }                    # le livre : misère dorée (8 HL, irrégulier)
 
 "2SA":
   # SEF 2024 p. 35 : 4♦ = les deux majeures 5-5 (l'ouvreur choisit)
   - 4K:  { si: "C 5+, P 5+, H 5-12", montre: "5+ cœurs et 5+ piques : choisissez la majeure", nature: relais, alerte: oui }
+  # 4♥ / 4♠ : naturels, une conclusion (le livre, 2.1) ; une majeure sixième et la manche sans chelem
+  - 4P:  { si: "P 6+, P >= C, H 4-10", montre: "6+ piques : la manche, pour jouer", nature: conclusion, nom: Développements SA }
+  - 4C:  { si: "C 6+, H 4-10", montre: "6+ cœurs : la manche, pour jouer", nature: conclusion, nom: Développements SA }
+  # le Stayman implique la manche : 4–5 H au moins (le livre, réponses à 2SA) ; 5-4 en majeures : le Stayman, puis le
+  # chassé-croisé sur 3♦, comme sur 1SA
+  - 3T:  { si: "H 4+, (C 4, P 5 || C 5, P 4)", montre: "Stayman : une majeure 4e", nature: relais, nom: Stayman }
   - 3C:  { si: "P 5+, P >= C", montre: "texas : 5+ piques", nature: relais, nom: Texas }
   - 3K:  { si: "C 5+", montre: "texas : 5+ cœurs", nature: relais, nom: Texas }
-  - 3T:  { si: "H 3+, M 4, non forme 4-3-3-3", montre: "Stayman : une majeure 4e", nature: relais, nom: Stayman, source: à confirmer }
+  - 3T:  { si: "H 4+, M 4, non forme 4-3-3-3", montre: "Stayman : une majeure 4e", nature: relais, nom: Stayman }
   # SEF 2024 p. 35 : 3♠ texas trèfle et 4♣ texas carreau, avec un espoir de chelem
   - 3P:  { si: "T 6+, T >= K, H 9-12", montre: "texas trèfle : 6+ trèfles, espoir de chelem", nature: soutien_lent, atout: T, alerte: oui }
   - 4T:  { si: "K 6+, H 9-12", montre: "texas carreau : 6+ carreaux, espoir de chelem", nature: soutien_lent, atout: K, alerte: oui }
@@ -125,9 +158,18 @@ ouverture:
   - passe: { si: "H 4-", montre: "pas de manche possible" }
   - exemples:
       - { main: "V8752 84 X63 932", attendu: 3C }        # texas même faible
+      - { main: "2 RV2 642 AV8754", attendu: 3P }        # donne 20 du 01/11 (214059) : texas trèfle
       - { main: "R75 D84 X763 V92", attendu: 3SA }
 
 # Réponses de l'ouvreur au Stayman et aux texas
+"1SA - 5SA":
+  - 7SA: { si: "H 17", montre: "maximum : grand chelem", nature: conclusion }
+  - 6SA: { montre: "minimum : petit chelem", nature: conclusion }
+"1SA - 4K":
+  - 4C:  { si: "C > P", montre: "choisit les cœurs" }
+  - 4P:  { montre: "choisit les piques" }
+"1SA - 4K - 4C | 1SA - 4K - 4P":
+  - passe: { montre: "contrat atteint" }
 "1SA - 2T":
   - 2SA: { si: "C 4, P 4", montre: "réponse au Stayman : 4 cœurs et 4 piques", nom: Stayman }
   - 2C:  { si: "C 4+", montre: "réponse au Stayman : 4 cœurs, pas 4 piques" }
@@ -139,8 +181,40 @@ ouverture:
   - 3T:  { montre: "complète le texas mineur" }
 "1SA - 3T":
   - 3K:  { montre: "complète le texas mineur" }
+# le répondant après la rectification du texas mineur : le singleton (3♥ = singleton pique, 3♠ = singleton cœur, 3SA =
+# singleton dans l'autre mineure ; 3♥ et 3♠ sont artificiels, un texas mineur niant la majeure quatrième), 3♦ le 5-5
+# mineur, 4♣ une belle sixième et le chelem ; faible, il passe (le livre, 1.2.2)
 "1SA - 2P - 3T | 1SA - 3T - 3K":
+  - 4T:  { si: "T 6+, HL 14+, H(T) 5+", montre: "belle couleur 6e à trèfle, espoir de chelem", nature: soutien_lent, atout: T, nom: Texas mineur fort }
+  - 3K:  { si: "T 5+, K 5+, H 9+", montre: "5-5 en mineures : la manche", nature: forcing, nom: Texas mineur fort }
+  - 3C:  { si: "P 1-, H 9+", montre: "singleton (ou chicane) pique, la manche", nature: forcing, alerte: oui, nom: Texas mineur fort }
+  - 3P:  { si: "C 1-, H 9+", montre: "singleton (ou chicane) cœur, la manche", nature: forcing, alerte: oui, nom: Texas mineur fort }
+  - 3SA: { si: "(K 1- || T 1-), H 9+", montre: "singleton dans l'autre mineure, la manche", nature: forcing, alerte: oui, nom: Texas mineur fort }
   - passe: { montre: "faible : pour jouer" }
+# l'ouvreur après le singleton : 3SA avec l'arrêt dans la couleur courte, sinon la manche en mineure ; après le 5-5
+# mineur, 3SA avec les deux majeures arrêtées, sinon la mineure la plus longue
+"1SA - 2P - 3T - 3C":
+  - 3SA: { si: "arret P", montre: "l'arrêt pique : 3SA", nature: conclusion, source: à confirmer }
+  - 5T:  { montre: "pas d'arrêt pique : la manche à trèfle", nature: conclusion, source: à confirmer }
+"1SA - 2P - 3T - 3P":
+  - 3SA: { si: "arret C", montre: "l'arrêt cœur : 3SA", nature: conclusion, source: à confirmer }
+  - 5T:  { montre: "pas d'arrêt cœur : la manche à trèfle", nature: conclusion, source: à confirmer }
+"1SA - 3T - 3K - 3C":
+  - 3SA: { si: "arret P", montre: "l'arrêt pique : 3SA", nature: conclusion, source: à confirmer }
+  - 5K:  { montre: "pas d'arrêt pique : la manche à carreau", nature: conclusion, source: à confirmer }
+"1SA - 3T - 3K - 3P":
+  - 3SA: { si: "arret C", montre: "l'arrêt cœur : 3SA", nature: conclusion, source: à confirmer }
+  - 5K:  { montre: "pas d'arrêt cœur : la manche à carreau", nature: conclusion, source: à confirmer }
+"1SA - 2P - 3T - 3SA":
+  - passe: { si: "arret K", montre: "l'arrêt carreau : 3SA", source: à confirmer }
+  - 5T:  { montre: "pas d'arrêt carreau : la manche à trèfle", nature: conclusion, source: à confirmer }
+"1SA - 3T - 3K - 3SA":
+  - passe: { si: "arret T", montre: "l'arrêt trèfle : 3SA", source: à confirmer }
+  - 5K:  { montre: "pas d'arrêt trèfle : la manche à carreau", nature: conclusion, source: à confirmer }
+"1SA - 2P - 3T - 3K":
+  - 3SA: { si: "arret C, arret P", montre: "les majeures arrêtées : 3SA", nature: conclusion, source: à confirmer }
+  - 5K:  { si: "K > T", montre: "la manche à carreau", nature: conclusion, source: à confirmer }
+  - 5T:  { montre: "la manche à trèfle", nature: conclusion, source: à confirmer }
 "1SA - 2K":
   - 3C:  { si: "C 4+, H 16-17", montre: "rectification fittée : 4 cœurs et 16–17 H", nature: invite, source: à confirmer }
   - 2C:  { montre: "réponse au texas : complète le texas", nature: relais }
@@ -158,9 +232,19 @@ ouverture:
 "1SA - 2C - 3P":
   - 4P:  { si: "H 5-14 || HLD(P) 7-14", montre: "neuf atouts, 16–17 H en face : la manche", nature: conclusion }
   - passe: { si: "H 14-", montre: "trop faible même face à 16–17 H" }
-"2SA - 3P | 2SA - 4T":
+# l'ouvreur face au texas mineur de chelem (le livre, 2.2.3) : bien fitté (un gros honneur troisième au moins), il dit
+# la mineure au palier de 4 (d'accord pour le chelem) ; mal fitté, 3SA sur le texas trèfle, 4SA (coup de frein) sur le
+# texas carreau ; le répondant peut alors passer
+"2SA - 3P":
+  - 4T:  { si: "T 3+, H(T) 2+", montre: "bien fitté à trèfle : d'accord pour le chelem", nature: soutien_lent, atout: T }
+  - 3SA: { montre: "mal fitté à trèfle", nature: conclusion }
   - exemples:
-      - { main: "2 RV2 642 AV8754", apres: 2SA, attendu: 3P }     # donne 20 du 01/11 (214059) : texas trèfle
+      - { main: "AR5 RD4 AV72 D93", apres: 2SA - 3P, attendu: 4T }
+"2SA - 4T":
+  - 4K:  { si: "K 3+, H(K) 2+", montre: "bien fitté à carreau : d'accord pour le chelem", nature: soutien_lent, atout: K }
+  - 4SA: { montre: "mal fitté à carreau : coup de frein", nature: conclusion }
+"2SA - 3P - 3SA | 2SA - 4T - 4SA":
+  - passe: { montre: "l'ouvreur freine : on s'arrête" }
 "2SA - 4K":
   - 4C:  { si: "C >= P", montre: "choisit les cœurs" }
   - 4P:  { montre: "choisit les piques" }
@@ -184,10 +268,22 @@ ouverture:
   - 4P:  { montre: "complète le transfert" }
 "2SA - 3T - 3SA - 4T - 4C | 2SA - 3T - 3SA - 4K - 4P":
   - passe: { montre: "contrat atteint" }
+# La « rectification fittée » (le livre, 2.2.2 ; recommandée par les auteurs, pas encore du SEF officiel ; jouée par
+# défaut, l'utilisateur, 2026-11-29) : l'ouvreur ne rectifie le texas qu'avec trois cartes au moins, sinon 3SA. Pour la
+# couper : « sans: [Rectification fittée] » (l'ouvreur rectifie toujours).
 "2SA - 3K":
+  - 3SA: { si: "C 2-", montre: "rectification fittée : deux cœurs seulement, 3SA", nature: choix, alerte: oui, nom: Rectification fittée }
   - 3C:  { montre: "réponse au texas : complète le texas", nature: relais }
 "2SA - 3C":
+  - 3SA: { si: "P 2-", montre: "rectification fittée : deux piques seulement, 3SA", nature: choix, alerte: oui, nom: Rectification fittée }
   - 3P:  { montre: "réponse au texas : complète le texas", nature: relais }
+# après 3SA (pas de fit) : avec six cartes, la manche dans la majeure ; sinon on passe
+"2SA - 3K - 3SA":
+  - 4C:  { si: "C 6+, H 5+", montre: "six cœurs : la manche à cœur", nature: conclusion }
+  - passe: { montre: "pas de fit : 3SA" }
+"2SA - 3C - 3SA":
+  - 4P:  { si: "P 6+, H 5+", montre: "six piques : la manche à pique", nature: conclusion }
+  - passe: { montre: "pas de fit : 3SA" }
 
 # ------------------------------------------------------------------ redemande de l'ouvreur après 1T - 1SA, 1K - 1SA
 # Le répondant a 6–10 H sans majeure 4e : l'ouvreur passe avec une main minimum régulière
@@ -1297,39 +1393,75 @@ ouverture:
 # ------------------------------------------------------------------ 1.2 le répondant après le Stayman et les texas
 # U : la majeure de l'ouvreur (réponse au Stayman) ou celle du texas. Avec un fit et le
 # chelem en vue (18+ points), le moteur garde son Blackwood (étape 4 du plan).
-"1SA - 2T - 2C | 1SA - 2T - 2P":
-  - 4U:  { si: "U 4+, HLD(U) 10-17", montre: "fit : manche", nature: conclusion }
-  - 3U:  { si: "U 4+, HLD(U) 8-9", montre: "fit : invitation", nature: invite }
+# La Convention 2012 (le livre, réponses à 1SA, 1.1.3 ; recommandée, pas encore du SEF officiel) : le fit dans la
+# majeure de l'ouvreur et une main de chelem s'annoncent par l'autre majeure au palier de 3 (alertée), ce qui laisse
+# la place aux contrôles ; l'enchère ne promet rien dans la couleur nommée. Ainsi 4SA, sans fit, est quantitatif.
+# Pour la couper : « sans: [Convention 2012] » (le fit se montre alors par la manche, et le moteur cherche le chelem).
+"1SA - 2T - 2C":
+  # la misère dorée à pique, non forcing
+  - 2P:  { si: "P 5, non C 4+, HL 8-9", montre: "5 piques, 8–9 HL, main irrégulière : non forcing", nature: limite, nom: Misère dorée }
+  - 3P:  { si: "C 4+, HLD(C) 16+", montre: "Convention 2012 : fit cœur, main de chelem", nature: soutien_lent, atout: C, alerte: oui, nom: Convention 2012 }
+  - 4U:  { si: "U 4+, HLD(U) 11-15", montre: "fit : manche", nature: conclusion }
+  - 3U:  { si: "U 4+, HLD(U) 9-10", montre: "fit : invitation (9–10 HLD)", nature: invite }
+  - passe: { si: "U 4+, HLD(U) 8-", montre: "fit, mais pas de manche : pour jouer" }
+  # une mineure cinquième (au moins) et la majeure quatrième sans fit : forcing de manche, pour ne pas conclure à 3SA
+  # avec une main irrégulière (une courte) ou pour chercher le chelem (le livre, 1.1.3)
+  - 3K:  { si: "K 5+, K > T, M 4, H 10+, (P 1- || C 1- || T 1- || H 16+)", montre: "5+ carreaux et une majeure 4e : forcing de manche (une courte, ou le chelem en vue)", nature: forcing, nom: Développements SA }
+  - 3T:  { si: "T 5+, T >= K, M 4, H 10+, (P 1- || C 1- || K 1- || H 16+)", montre: "5+ trèfles et une majeure 4e : forcing de manche (une courte, ou le chelem en vue)", nature: forcing, nom: Développements SA }
   - 6SA: { si: "non U 4+, H 18+", montre: "pas de fit, 33+ points : petit chelem", nature: conclusion }
-  - 3SA: { si: "non U 4+, H 10-17", montre: "pas de fit : manche à SA", nature: conclusion }
+  - 4SA: { si: "non U 4+, H 16-17", montre: "pas de fit : quantitatif, invite au chelem", nature: invite }
+  - 3SA: { si: "non U 4+, H 10-15", montre: "pas de fit : manche à SA", nature: conclusion }
   - 2SA: { si: "non U 4+, H 8-9", montre: "pas de fit : invitation", nature: invite }
-# après 2SA (les deux majeures) : transferts, 3♣/3♦ proposent la manche à ♥/♠, 4♣/4♦ la manche
+"1SA - 2T - 2P":
+  - 3C:  { si: "P 4+, HLD(P) 16+", montre: "Convention 2012 : fit pique, main de chelem", nature: soutien_lent, atout: P, alerte: oui, nom: Convention 2012 }
+  - 4U:  { si: "U 4+, HLD(U) 11-15", montre: "fit : manche", nature: conclusion }
+  - 3U:  { si: "U 4+, HLD(U) 9-10", montre: "fit : invitation (9–10 HLD)", nature: invite }
+  - passe: { si: "U 4+, HLD(U) 8-", montre: "fit, mais pas de manche : pour jouer" }
+  # une mineure cinquième (au moins) et la majeure quatrième sans fit : forcing de manche, pour ne pas conclure à 3SA
+  # avec une main irrégulière (une courte) ou pour chercher le chelem (le livre, 1.1.3)
+  - 3K:  { si: "K 5+, K > T, M 4, H 10+, (P 1- || C 1- || T 1- || H 16+)", montre: "5+ carreaux et une majeure 4e : forcing de manche (une courte, ou le chelem en vue)", nature: forcing, nom: Développements SA }
+  - 3T:  { si: "T 5+, T >= K, M 4, H 10+, (P 1- || C 1- || K 1- || H 16+)", montre: "5+ trèfles et une majeure 4e : forcing de manche (une courte, ou le chelem en vue)", nature: forcing, nom: Développements SA }
+  - 6SA: { si: "non U 4+, H 18+", montre: "pas de fit, 33+ points : petit chelem", nature: conclusion }
+  - 4SA: { si: "non U 4+, H 16-17", montre: "pas de fit : quantitatif, invite au chelem", nature: invite }
+  - 3SA: { si: "non U 4+, H 10-15", montre: "pas de fit : manche à SA", nature: conclusion }
+  - 2SA: { si: "non U 4+, H 8-9", montre: "pas de fit : invitation", nature: invite }
+# après 2SA (les deux majeures) : 4♣/4♦ transferts pour la manche à ♥/♠ (l'ouvreur joue), 3♥/3♠ naturels proposent
+# la manche (le livre, 1.1.3 : non forcing, 9–10 HLD)
 "1SA - 2T - 2SA":
-  - 4T:  { si: "C 4+, C >= P, HLD(C) 10+", montre: "transfert : fit cœur, manche", nature: relais, alerte: oui, nom: Stayman }
-  - 4K:  { si: "P 4+, HLD(P) 10+", montre: "transfert : fit pique, manche", nature: relais, alerte: oui, nom: Stayman }
-  - 3T:  { si: "C 4+, C >= P", montre: "transfert : fit cœur, propose la manche", nature: relais, alerte: oui, nom: Stayman }
-  - 3K:  { si: "P 4+", montre: "transfert : fit pique, propose la manche", nature: relais, alerte: oui, nom: Stayman }
+  - 4T:  { si: "C 4+, C >= P, HLD(C) 11+", montre: "transfert : fit cœur, manche", nature: relais, alerte: oui, nom: Stayman }
+  - 4K:  { si: "P 4+, HLD(P) 11+", montre: "transfert : fit pique, manche", nature: relais, alerte: oui, nom: Stayman }
+  - 3C:  { si: "C 4+, C >= P", montre: "fit cœur : invitation (9–10 HLD)", nature: invite }
+  - 3P:  { si: "P 4+", montre: "fit pique : invitation (9–10 HLD)", nature: invite }
   - 3SA: { montre: "manche à SA" }
-"1SA - 2T - 2SA - 3T":
+"1SA - 2T - 2SA - 3C":
   - 4C:  { si: "H 16-17", montre: "accepte la manche à cœur" }
-  - 3C:  { montre: "minimum : 3 cœurs" }
-"1SA - 2T - 2SA - 3K":
+  - passe: { montre: "minimum : refuse" }
+"1SA - 2T - 2SA - 3P":
   - 4P:  { si: "H 16-17", montre: "accepte la manche à pique" }
-  - 3P:  { montre: "minimum : 3 piques" }
+  - passe: { montre: "minimum : refuse" }
 "1SA - 2T - 2SA - 4T":
   - 4C:  { montre: "complète le transfert" }
 "1SA - 2T - 2SA - 4K":
   - 4P:  { montre: "complète le transfert" }
-"1SA - 2T - 2SA - 3T - 3C | 1SA - 2T - 2SA - 3K - 3P | 1SA - 2T - 2SA - 3T - 4C | 1SA - 2T - 2SA - 3K - 4P | 1SA - 2T - 2SA - 4T - 4C | 1SA - 2T - 2SA - 4K - 4P":
+"1SA - 2T - 2SA - 3C - 4C | 1SA - 2T - 2SA - 3P - 4P | 1SA - 2T - 2SA - 4T - 4C | 1SA - 2T - 2SA - 4K - 4P":
   - passe: { montre: "contrat atteint" }
 "1SA - 2T - 2K":
+  # la misère dorée et le 5-4 faible : la majeure cinquième au palier de 2, naturelle, non forcing (le livre, 1.1.3)
+  - 2P:  { si: "P 5, HL 8-9", montre: "5 piques, 8–9 HL, main irrégulière : non forcing", nature: limite, nom: Misère dorée }
+  - 2C:  { si: "C 5, HL 8-9", montre: "5 cœurs, 8–9 HL, main irrégulière : non forcing", nature: limite, nom: Misère dorée }
   - 3C:  { si: "C 4, P 5, H 10+", montre: "chassé-croisé : 4 cœurs et 5 piques, forcing de manche", nature: forcing, alerte: oui, nom: Stayman }
   - 3P:  { si: "P 4, C 5, H 10+", montre: "chassé-croisé : 4 piques et 5 cœurs, forcing de manche", nature: forcing, alerte: oui, nom: Stayman }
+  # une mineure cinquième (au moins) et la majeure quatrième sans fit : forcing de manche, pour ne pas conclure à 3SA
+  # avec une main irrégulière (une courte) ou pour chercher le chelem (le livre, 1.1.3)
+  - 3K:  { si: "K 5+, K > T, M 4, H 10+, (P 1- || C 1- || T 1- || H 16+)", montre: "5+ carreaux et une majeure 4e : forcing de manche (une courte, ou le chelem en vue)", nature: forcing, nom: Développements SA }
+  - 3T:  { si: "T 5+, T >= K, M 4, H 10+, (P 1- || C 1- || K 1- || H 16+)", montre: "5+ trèfles et une majeure 4e : forcing de manche (une courte, ou le chelem en vue)", nature: forcing, nom: Développements SA }
   - 6SA: { si: "H 18+", montre: "33+ points : petit chelem", nature: conclusion }
-  - 3SA: { si: "H 10-17", montre: "manche à SA", nature: conclusion }
+  - 4SA: { si: "H 16-17", montre: "quantitatif : invite au chelem", nature: invite }
+  - 3SA: { si: "H 10-15", montre: "manche à SA", nature: conclusion }
   - 2SA: { si: "H 8-9", montre: "invitation", nature: invite }
   - exemples:
       - { main: "AV852 RD84 72 92", apres: 1SA - 2T - 2K, attendu: 3C }   # chassé-croisé (SEF 2024 p. 25)
+      - { main: "AVX72 8 DX73 X84", apres: 1SA - 2T - 2K, attendu: 2P }   # misère dorée : non forcing
 "1SA - 2T - 2K - 3C":
   - 4P:  { si: "P 3+", montre: "trois piques : la manche à pique", nature: conclusion }
   - 3SA: { montre: "pas trois piques : 3SA", nature: conclusion }
@@ -1338,9 +1470,30 @@ ouverture:
   - 3SA: { montre: "pas trois cœurs : 3SA", nature: conclusion }
 "1SA - 2T - 2K - 3C - 4P | 1SA - 2T - 2K - 3C - 3SA | 1SA - 2T - 2K - 3P - 4C | 1SA - 2T - 2K - 3P - 3SA":
   - passe: { montre: "contrat atteint" }
+# la mineure au palier de 3 après le Stayman (forcing de manche) : l'ouvreur soutient avec quatre cartes (le chelem
+# reste possible, les contrôles suivent), sinon 3SA
+"1SA - 2T - 2K - 3T | 1SA - 2T - 2C - 3T | 1SA - 2T - 2P - 3T":
+  - 4T:  { si: "T 4+", montre: "quatre trèfles : le fit", nature: soutien_lent, atout: T, source: à confirmer }
+  - 3SA: { montre: "pas de fit trèfle : 3SA", nature: choix, source: à confirmer }
+"1SA - 2T - 2K - 3K | 1SA - 2T - 2C - 3K | 1SA - 2T - 2P - 3K":
+  - 4K:  { si: "K 4+", montre: "quatre carreaux : le fit", nature: soutien_lent, atout: K, source: à confirmer }
+  - 3SA: { montre: "pas de fit carreau : 3SA", nature: choix, source: à confirmer }
+# la couleur cinquième non forcing après le Stayman (misère dorée) : l'ouvreur passe
+# non forcing ne veut pas dire « passe obligatoire » : avec trois atouts et le maximum, l'ouvreur dit la manche
+# (W serait ici le trèfle du Stayman : les couleurs s'écrivent en clair)
+"1SA - 2T - 2K - 2C":
+  - 4C:  { si: "C 3+, H 17", montre: "trois cœurs et le maximum : la manche", nature: conclusion, source: à confirmer }
+  - passe: { montre: "5 cœurs non forcing : pour jouer" }
+"1SA - 2T - 2K - 2P | 1SA - 2T - 2C - 2P":
+  - 4P:  { si: "P 3+, H 17", montre: "trois piques et le maximum : la manche", nature: conclusion, source: à confirmer }
+  - passe: { montre: "5 piques non forcing : pour jouer" }
 "1SA - 2K - 2C | 1SA - 2C - 2P":
   - 6U:  { si: "U 6+, H 18+", montre: "6+ cartes, 33+ points : petit chelem", nature: conclusion }
   - 4SA: { si: "H 16+", montre: "quantitatif : invite au chelem", nature: invite }
+  # une mineure quatrième avec la majeure cinquième, main irrégulière : naturelle et forcing de manche, plus
+  # économique que la manche directe (le livre, 1.2.1 : 1SA – 2♥ – 2♠ – 3♦)
+  - 3K:  { si: "U 5, K 4+, K >= T, irreg, H 10+", montre: "5 cartes et 4+ carreaux : forcing de manche", nature: forcing, nom: Développements SA }
+  - 3T:  { si: "U 5, T 4+, irreg, H 10+", montre: "5 cartes et 4+ trèfles : forcing de manche", nature: forcing, nom: Développements SA }
   - 4U:  { si: "H 10-15, (U 6+ || irreg)", montre: "manche dans la majeure", nature: conclusion }
   - 3SA: { si: "H 10-15", montre: "manche : choix entre 3SA et 4 dans la majeure (5 cartes)", nature: choix, atout: U }
   - 3U:  { si: "U 6+, H 8-9", montre: "6 cartes : invitation", nature: invite }
@@ -1350,13 +1503,42 @@ ouverture:
       - { main: "AV752 D84 X63 92", apres: 1SA - 2C - 2P, attendu: passe }
       - { main: "AV752 D84 V63 92", apres: 1SA - 2C - 2P, attendu: 2SA }
       - { main: "AV752 D84 R63 R2", apres: 1SA - 2C - 2P, attendu: 3SA }
-"2SA - 3T - 3C | 2SA - 3T - 3P":
-  - 4U:  { si: "U 4+, HLD(U) 5-12", montre: "fit : manche", nature: conclusion }
+# après la mineure du répondant : la manche dans la majeure avec trois cartes, sinon 3SA
+"1SA - 2K - 2C - 3T | 1SA - 2K - 2C - 3K | 1SA - 2C - 2P - 3T | 1SA - 2C - 2P - 3K":
+  - 4U:  { si: "U 3+", montre: "trois cartes : la manche dans la majeure", nature: conclusion, source: à confirmer }
+  - 3SA: { montre: "deux cartes : 3SA", nature: choix, source: à confirmer }
+# l'équivalent de la Convention 2012 sur 2SA (le livre, 2.3) : sur 3♥, 3♠ = le fit cœur fort ; sur 3♠, 4♥ = le fit
+# pique fort ; 4♣ et 4♦ restent naturels (sans fit) et non des contrôles
+"2SA - 3T - 3C":
+  - 3P:  { si: "C 4+, HLD(C) 11+", montre: "Convention 2012 : fit cœur, main de chelem", nature: soutien_lent, atout: C, alerte: oui, nom: Convention 2012 }
+  - 4U:  { si: "U 4+, HLD(U) 4-10", montre: "fit : manche", nature: conclusion }
+  # sans fit : une mineure cinquième au palier de 4, naturelle, ambition de chelem (le livre, 2.3) ; 4SA quantitatif
+  - 4K:  { si: "non U 4+, K 5+, K > T, H 11+", montre: "5+ carreaux, pas de fit : ambition de chelem", nature: forcing, nom: Développements SA }
+  - 4T:  { si: "non U 4+, T 5+, H 11+", montre: "5+ trèfles, pas de fit : ambition de chelem", nature: forcing, nom: Développements SA }
   - 6SA: { si: "non U 4+, H 13+", montre: "pas de fit : petit chelem", nature: conclusion }
-  - 3SA: { si: "non U 4+, H 5-12", montre: "pas de fit : manche à SA", nature: conclusion }
+  - 4SA: { si: "non U 4+, H 11-12", montre: "pas de fit : quantitatif", nature: invite }
+  - 3SA: { si: "non U 4+, H 4-10", montre: "pas de fit : manche à SA", nature: conclusion }
+"2SA - 3T - 3P":
+  - 4C:  { si: "P 4+, HLD(P) 11+", montre: "Convention 2012 : fit pique, main de chelem", nature: soutien_lent, atout: P, alerte: oui, nom: Convention 2012 }
+  - 4U:  { si: "U 4+, HLD(U) 4-10", montre: "fit : manche", nature: conclusion }
+  # sans fit : une mineure cinquième au palier de 4, naturelle, ambition de chelem (le livre, 2.3) ; 4SA quantitatif
+  - 4K:  { si: "non U 4+, K 5+, K > T, H 11+", montre: "5+ carreaux, pas de fit : ambition de chelem", nature: forcing, nom: Développements SA }
+  - 4T:  { si: "non U 4+, T 5+, H 11+", montre: "5+ trèfles, pas de fit : ambition de chelem", nature: forcing, nom: Développements SA }
+  - 6SA: { si: "non U 4+, H 13+", montre: "pas de fit : petit chelem", nature: conclusion }
+  - 4SA: { si: "non U 4+, H 11-12", montre: "pas de fit : quantitatif", nature: invite }
+  - 3SA: { si: "non U 4+, H 4-10", montre: "pas de fit : manche à SA", nature: conclusion }
 "2SA - 3T - 3K":
+  # le chassé-croisé : la majeure quatrième au palier de 3, pour que l'ouvreur joue la cinquième (le livre, 2.3)
+  - 3C:  { si: "C 4, P 5", montre: "chassé-croisé : 4 cœurs et 5 piques", nature: forcing, alerte: oui, nom: Stayman }
+  - 3P:  { si: "P 4, C 5", montre: "chassé-croisé : 4 piques et 5 cœurs", nature: forcing, alerte: oui, nom: Stayman }
   - 6SA: { si: "H 13+", montre: "petit chelem", nature: conclusion }
-  - 3SA: { si: "H 5-12", montre: "manche à SA", nature: conclusion }
+  - 3SA: { si: "H 4-12", montre: "manche à SA", nature: conclusion }   # le Stayman sur 2SA dès 4 H
+"2SA - 3T - 3K - 3C":
+  - 4P:  { si: "P 3+", montre: "trois piques : la manche à pique", nature: conclusion }
+  - 3SA: { montre: "pas trois piques : 3SA", nature: conclusion }
+"2SA - 3T - 3K - 3P":
+  - 4C:  { si: "C 3+", montre: "trois cœurs : la manche à cœur", nature: conclusion }
+  - 3SA: { montre: "pas trois cœurs : 3SA", nature: conclusion }
 "2SA - 3K - 3C | 2SA - 3C - 3P":
   - 6U:  { si: "U 6+, H 13+", montre: "6+ cartes : petit chelem", nature: conclusion }
   - 4SA: { si: "H 11+", montre: "quantitatif : invite au chelem", nature: invite }

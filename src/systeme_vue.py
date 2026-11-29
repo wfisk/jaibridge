@@ -523,12 +523,13 @@ def lire_doc(nom, systeme=SYSTEME, base=""):
 CONVENTIONS = (("stayman", "Stayman", "conventions/stayman.md"), ("texas", "Texas", "conventions/texas.md"),
                ("blackwood", "Blackwood 3041", "conventions/blackwood-3041.md"), ("drury", "Drury", "conventions/drury.md"),
                ("roudi", "Roudi", "conventions/roudi.md"), ("bicolores", "Bicolores (Michaels)", "conventions/bicolores.md"),
-               ("landy", "Défense contre 1SA", "conventions/landy.md"))
+               ("landy", "Défense contre 1SA", "conventions/landy.md"),
+               ("convention-2012", "Convention 2012", "conventions/convention-2012.md"))
 
 
 # le nom d'une page de convention → le « nom: » de ses règles dans regles.yaml (Blackwood : le code, pas de règle)
 NOM_REGLES = {"stayman": "Stayman", "texas": "Texas", "drury": "Drury", "roudi": "Roudi", "bicolores": "Bicolores",
-              "landy": "Landy"}
+              "landy": "Landy", "convention-2012": "Convention 2012"}
 
 
 def regles_convention(cle, s=None):

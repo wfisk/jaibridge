@@ -545,3 +545,38 @@ par couleur, HLD inchangé. SEF 2024 : +74 et +318 IMP (2 976 et 3 117 séquence
 palier : réécrits. Gardé. Avec ce compte, le 2♣ du SEF simplifié à 22 HL (le résumé) bat 21 HL : +27 et +27.
 Révélé par tests/test_lignes.py : 18 HL sautaient à 6SA sans arrêt dans la couleur de l'intervenant ; avant_3sa demande
 maintenant l'arrêt avant 6SA / 7SA comme avant 3SA (0 séquence changée sur 2 × 20 000 : rare, gardé).
+
+## Le livre : réponses à 1SA et à 2SA, avec la Convention 2012 (scan de l'utilisateur, 2026-11-29)
+Neuf pages du livre (réponses à l'ouverture de 1SA et de 2SA, privées dans ffb/) confrontées à regles.yaml. L'utilisateur :
+« le banc décide » (une convention neutre est gardée, un seuil de points qui perd ne l'est pas), la Convention 2012 et la
+rectification fittée jouées par défaut, coupées dans le SEF simplifié avec les autres ajouts. Chaque essai sur deux lots
+de 20 000 donnes (graines 11 et 12), contre le fichier qui garde les précédents ; en tout +285 et +409 IMP.
+Gardés :
+- La misère dorée (8–9 HL, majeure 5e, irrégulier : Stayman puis la majeure au palier de 2, non forcing ; l'ouvreur dit
+  la manche avec trois atouts et 17 H) : −25 et −3, neutre, gardée. Avec 16–17 H pour la manche : −37 et +12.
+- L'invitation après le Stayman à 9–10 HLD (8–9 avant), la manche dès 11 : −2 et +5.
+- Après 1SA – 2♣ – 2SA : 3♥ / 3♠ naturels, invitation (à la place des transferts 3♣ / 3♦) : +12 et −10.
+- La Convention 2012 (fit et chelem par l'autre majeure, nature soutien_lent : les contrôles du moteur suivent) et 4SA
+  quantitatif sans fit : +45 et +11.
+- La mineure au palier de 3 après le Stayman (5+ cartes, majeure 4e, forcing de manche, une courte ou le chelem) : +33
+  et +47.
+- 1SA – 4♦ : les majeures 5-5 de manche, l'ouvreur choisit : +6 et +24.
+- Une mineure 4e au palier de 3 après le texas majeur (irrégulier, forcing de manche) : −8 et +61.
+- Le texas mineur fort (singleton nommé, 5-5 mineur ; l'ouvreur 3SA avec l'arrêt, sinon la manche en mineure) : +53 et +72.
+- Les sauts à 3♦ / 3♥ / 3♠ et 2♠ puis 4♣ (belle sixième, 14+ HL, espoir de chelem) : +135 et +135.
+- 4♥ / 4♠ directs (majeure 6e, 10–15 HL, conclusion) : +40 et +23.
+- Sur 2SA : le Stayman dès 4 H, avec 5-4 en majeures puis le chassé-croisé sur 3♦ : −2 et +67 ; l'équivalent de la
+  Convention 2012, 4SA quantitatif, 4♣ / 4♦ naturels : −15 et 0 (10 séquences) ; l'ouvreur face au texas mineur (fitté :
+  la mineure à 4, sinon 3SA / 4SA) : 0 séquence ; la rectification fittée : +9 et −15 ; 4♥ / 4♠ directs : +4 et −7.
+- 5SA = 20–21 H sur 1SA : 0 séquence, gardé pour le livre.
+Essayés et retirés :
+- Le Stayman avec 5-4 en majeures dès 8 HL (10–15 H avant) : −33 et −36 ; dès 10 HL (16+ compris) : −10 et −18.
+- Le texas mineur faible à 0–8 HL (0–7 H avant) : −1 et −21.
+- Les réponses à SA comptées en HL (le livre) : −127 et −81.
+- Le Stayman avec une majeure 4e dès 8 HL (8 H avant) : −36 et +4.
+- Corrigé ensuite : sur 2SA le Stayman dès 4 H, mais 3SA et 4M ne partaient que de 5 H (2SA – 3♣ – 3♦ – passe) ; dès
+  4 H : +42 et +19.
+Thèmes d'entraînement ajoutés (donnes.py) : Convention 2012, Misère dorée, Texas mineur, Après 2SA ; un thème dont le
+système coupe la convention n'est plus proposé (donnes.theme_possible).
+Pas encore écrits : après le texas pique, 3♥ (5-5 et chelem, forcing) et 4♥ (5-5, ambition de chelem, non forcing) ;
+les suites de l'ouvreur après la Convention 2012 restent celles du moteur (contrôles, Blackwood).

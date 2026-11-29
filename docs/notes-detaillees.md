@@ -9,6 +9,16 @@ Bridge Coach became **Je bridge** in version 2.0 (2026-11-22, the user; jebridge
 **J'ai bridge** in 2.1 (2026-11-29, the user; jaibridge.fr; repo wfisk/jaibridge). The notes below keep the old names
 where they tell the history.
 
+## 1SA and 2SA responses from the book (2026-11-29)
+The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in
+systems/sef-2024/ffb/ (ignored). Everything written is in systems/sef-2024/regles.yaml, each change benched alone
+(a-faire.md, last section, +285 and +409 IMP in all). The user's choices: the bench decides (a neutral convention is
+kept, a losing point threshold is not); Convention 2012 and the 2SA « rectification fittée » are played by default and
+can be cut by `sans:`; SEF simplifié cuts them, the strong minor texas, the misère dorée and the other additions
+(`nom: Développements SA`), so its printable summary stays true. New convention page: systems/conventions/convention-2012.md
+(systeme_vue.CONVENTIONS). Pitfall met twice: in a sequence like 1SA – 2♣ – 2♦ – 2♥, W (the responder's suit) is the
+Stayman's clubs, and after a minor texas it may be the relay suit: write the suit itself (4C, 5T), not 4W / 5W.
+
 ## The 2.1 rename (J'ai bridge)
 
 - **Same pattern as 2.0**, one more former name. `identite.NOM = "J'ai bridge"` (one capital, straight apostrophe, like

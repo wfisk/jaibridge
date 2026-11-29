@@ -18,7 +18,11 @@ pret: oui
 # Première liste (2026-11-21, proposée par Claude, acceptée par l'utilisateur) : on garde Stayman, Texas et Blackwood
 # (le résumé) ; on coupe le reste. Le Spoutnik aussi (l'utilisateur : pas pour ce système ; le SIF le garde seulement
 # après 1m (1♠) : −141 / −79 IMP sur 2 × 20 000 donnes sans lui, négligeable).
-sans: [Roudi, Drury, Spoutnik, Bicolores, Landy, 4e couleur forcing]
+# 2026-11-29 : les ajouts du livre sur 1SA et 2SA (réponses à 1SA et 2SA, scan de l'utilisateur) restent au SEF 2024 : le
+# SEF simplifié suit son résumé (l'utilisateur : couper la Convention 2012 et le texas mineur fort ; le reste aussi, pour
+# que le résumé imprimé reste juste).
+sans: [Roudi, Drury, Spoutnik, Bicolores, Landy, 4e couleur forcing, Convention 2012, Texas mineur fort, Misère dorée,
+       Développements SA, Rectification fittée]
 
 # ------------------------------------------------------------------ après une intervention adverse : enchères naturelles, sans Spoutnik
 # (2026-11-21, l'utilisateur : « write natural bids ». Le résumé débutant ne dit rien des interventions : ces
