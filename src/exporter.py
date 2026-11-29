@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Fichier, Exporter : une séance Je bridge vers d'autres formats, écrits à côté de son .jb.json.
+"""Fichier, Exporter : une séance J'ai bridge vers d'autres formats, écrits à côté de son .jb.json.
 
   PBN    les donnes (Bridgemate : Fichier, Importer ; la plupart des logiciels de bridge) : <nom>.pbn
   CSV    un tableau (les résultats des tables, les donnes ou les paires), séparé par des points-virgules, en UTF-8

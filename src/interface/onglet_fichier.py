@@ -22,11 +22,11 @@ async def chercher_maj():
     except Exception:
         F.etat_maj.text = "GitHub ne répond pas : vérifiez la connexion à Internet, puis réessayez."; return
     if not v or maj.cle(v) <= maj.cle(maj.version_locale()):
-        F.etat_maj.text = f"Je bridge est à jour (version {maj.version_locale()})."; return
+        F.etat_maj.text = f"J'ai bridge est à jour (version {maj.version_locale()})."; return
     F.maj_vue["version"] = v
     refusee = lire_etat().get("maj_annulee") == v      # annulée une fois : proposée encore, mais on le rappelle
     F.etat_maj.text = ((f"Vous aviez annulé la version {v}. " if refusee else f"La version {v} est disponible. ") +
-                     "Je bridge va se fermer, se mettre à jour en une minute environ, "
+                     "J'ai bridge va se fermer, se mettre à jour en une minute environ, "
                      "puis se rouvrir. Vos séances, vos rapports et vos réglages ne changent pas.")
     F.bouton_maj.text = f"Mettre à jour vers {v}"; F.bouton_maj.set_visibility(True)
 
@@ -40,7 +40,7 @@ def lancer_maj():
     subprocess.Popen([sys.executable, "-I", "-X", "utf8", os.path.join(ICI, "maj.py"), "--appliquer", v,
                       "--attendre", str(os.getpid()), "--journal", rapport.RAPPORTS], cwd=rapport.RACINE,
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **opts)
-    F.etat_maj.text = "Je bridge se ferme pour la mise à jour, puis se rouvre tout seul."
+    F.etat_maj.text = "J'ai bridge se ferme pour la mise à jour, puis se rouvre tout seul."
     ui.timer(1.5, app.shutdown, once=True)
 
 
@@ -57,7 +57,7 @@ def annuler_maj():
     subprocess.Popen([sys.executable, "-I", "-X", "utf8", os.path.join(ICI, "maj.py"), "--appliquer", "annuler",
                       "--attendre", str(os.getpid()), "--journal", rapport.RAPPORTS], cwd=rapport.RACINE,
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **opts)
-    F.etat_maj.text = f"Je bridge se ferme, revient à la version {a['avant']}, puis se rouvre tout seul."
+    F.etat_maj.text = f"J'ai bridge se ferme, revient à la version {a['avant']}, puis se rouvre tout seul."
     ui.timer(1.5, app.shutdown, once=True)
 
 
@@ -230,7 +230,7 @@ def mettre_a_la_corbeille():
 
 
 def demander_vider(n):
-    F.vider_texte.text = (f"Vider la corbeille de Je bridge ? {'Ses ' + str(n) + ' séances' if n > 1 else 'La séance qu’elle contient'}, "
+    F.vider_texte.text = (f"Vider la corbeille de J'ai bridge ? {'Ses ' + str(n) + ' séances' if n > 1 else 'La séance qu’elle contient'}, "
                         f"avec leurs rapports et leurs parties jouées, iront dans la {CORBEILLE_SYSTEME}. Vous pourrez encore "
                         "les y reprendre, jusqu'à ce que vous la vidiez.")
     F.vider_d.open()
@@ -675,12 +675,12 @@ def pages_ouvrir_nouveau():
             if F.faute_o["texte"]: ui.label(F.faute_o["texte"]).classes("text-base text-red-800")
         F.liste = liste
         F.liste()
-        ui.label("Ou une séance Je bridge (.jb.json, ou .bc.json d'avant la 2.0) ailleurs sur l'ordinateur :").classes("text-base mt-2")
+        ui.label("Ou une séance J'ai bridge (.jb.json, ou .bc.json d'avant la 2.0) ailleurs sur l'ordinateur :").classes("text-base mt-2")
         F.envoi = ui.upload(on_upload=lambda e: F.recu(e), auto_upload=True, max_files=1).props('accept=".json"').classes("hidden")
         ui.button("Choisir un fichier…", on_click=lambda: F.parcourir()).props("outline")
 
     with F.pages_ui["nouveau"], ui.column().classes("w-full gap-2") as F.sections_n["bws"]:   # Nouveau, depuis un tournoi Bridgemate
-        ui.html("Choisissez un tournoi : Je bridge en reprend les donnes, les joueurs, les enchères et les résultats dans "
+        ui.html("Choisissez un tournoi : J'ai bridge en reprend les donnes, les joueurs, les enchères et les résultats dans "
                 "une nouvelle séance, sous le titre que vous voulez. Le tournoi de Bridgemate reste tel quel.",
                 sanitize=False).classes("text-base text-gray-700")
         ui.label("Les tournois du dossier de Bridgemate, les plus récents d'abord :").classes("text-base mt-1")
@@ -716,7 +716,7 @@ def pages_ouvrir_nouveau():
 
     with F.pages_ui["nouveau"], ui.column().classes("w-full gap-2") as F.sections_n["pbn"]:   # Nouveau, depuis un fichier PBN
         ui.html("Un fichier .pbn (Portable Bridge Notation) : les donnes d'un tournoi, de BBO, de Funbridge ou d'un autre "
-                "logiciel. Je bridge <b>importe</b> les mains, le donneur et la vulnérabilité, et, quand le fichier les donne, "
+                "logiciel. J'ai bridge <b>importe</b> les mains, le donneur et la vulnérabilité, et, quand le fichier les donne, "
                 "le contrat, les enchères, l'entame et le résultat d'une table, dans une nouvelle séance. Le fichier .pbn reste "
                 "tel quel.",
                 sanitize=False).classes("text-base text-gray-700")
@@ -772,7 +772,7 @@ def pages_exporter_infos():
         titre_page("Infos sur la séance", "infos")
         F.infos_ui = {"copie": False, "faute": "", "fait": ""}
         def bloc_ordre(c, data):
-            """Fichier, Infos : « Donneur et vulnérabilité selon le numéro », pour les séances faites dans Je bridge ; une
+            """Fichier, Infos : « Donneur et vulnérabilité selon le numéro », pour les séances faites dans J'ai bridge ; une
             séance importée garde ceux qui ont été joués (la dupliquer d'abord)."""
             ok_, pourquoi = edition.modifiable(c)
             if not ok_: return                              # une séance importée : rien à régler ici (l'utilisateur, 2026-11-17)
@@ -843,7 +843,7 @@ def pages_exporter_infos():
             prop = None if est_b else fichiers.proposer_pour(c)   # une séance d'avant les titres : titre et nom proposés
             if prop:
                 with ui.column().classes("w-full gap-1 p-3").style("border-radius:10px;background:var(--bc-pique-50)"):
-                    ui.label("Ce fichier date d'avant les titres. Je bridge propose :").classes("text-base")
+                    ui.label("Ce fichier date d'avant les titres. J'ai bridge propose :").classes("text-base")
                     ui.html(f"le titre <b>{html_.escape(prop[0])}</b><br/>et le nom <b>{html_.escape(prop[1])}.jb.json</b>",
                             sanitize=False).classes("text-base")
                     ui.button("Utiliser ces propositions", icon="auto_fix_high", on_click=lambda: F.adopter_(c, *prop)).props("unelevated").classes("self-start mt-1")
@@ -863,7 +863,7 @@ def pages_exporter_infos():
                 with ui.expansion("Détails du fichier", icon="description").classes("w-full text-base mt-4") \
                         .props("dense header-class='text-base text-gray-700'"):                       # séance avant le fichier)
                     bloc("Le fichier", [("Nom", os.path.basename(c)), ("Dossier", os.path.dirname(c)), ("Créé le", quand_iso(cree)),
-                                        ("Avec Je bridge", f.get("cree_avec")),
+                                        ("Avec J'ai bridge", f.get("cree_avec")),
                                         ("Versions gardées", len([v for v in lies_["versions"] if v.endswith(rapport.BC)]) or ""),
                                         ("Modifié le", quand_iso(f.get("modifie_le") or datetime.datetime.fromtimestamp(os.path.getmtime(c)).isoformat(timespec="seconds")))])
                     bloc("D'où elle vient", [("Source", SOURCES.get(src.get("type"), src.get("type"))),

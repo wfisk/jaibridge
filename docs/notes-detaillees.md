@@ -5,8 +5,36 @@ shortened to a map on 2026-11-19. Read the part about a file before changing it;
 Since 2026-11-19 the app.py functions named below live in src/interface/ (see CLAUDE.md, Layout), and the developer
 tools in src/outils/.
 
-Bridge Coach became **Je bridge** in version 2.0 (2026-11-22, the user; jebridge.fr; « Entrain de bridge » dropped). The
-notes below keep the old name where they tell the history.
+Bridge Coach became **Je bridge** in version 2.0 (2026-11-22, the user; jebridge.fr; « Entrain de bridge » dropped), then
+**J'ai bridge** in 2.1 (2026-11-29, the user; jaibridge.fr; repo wfisk/jaibridge). The notes below keep the old names
+where they tell the history.
+
+## The 2.1 rename (J'ai bridge)
+
+- **Same pattern as 2.0**, one more former name. `identite.NOM = "J'ai bridge"` (one capital, straight apostrophe, like
+  the rest of the help), `ANCIENS_NOMS = ("Je bridge", "Bridge Coach")` (replaces ANCIEN_NOM; newest first),
+  `ARCHIVES = ("jaibridge", "jebridge", "bridge-coach")`, DEPOT `wfisk/jaibridge`, SITE `https://jaibridge.fr`. Every
+  file name and address is lowercase `jaibridge`. Hidden names unchanged (bridge-coach.ini, the « Bridge Coach »
+  settings folders, bridge-coach.sh / .bat, BRIDGE_COACH_*, the pkg identifier, the Inno AppId).
+- **Release files three times.** The 2.0.x maj.py installed on members' computers runs the update to 2.1: it looks
+  only for `jebridge-X.Y.zip` at wfisk/jebridge (GitHub redirects every former name of a renamed repo, as long as no new
+  repo takes it: never create a repo named jebridge or bridge-coach). So the workflow publishes jaibridge-X.Y.zip,
+  jaibridge-setup.exe, jaibridge.pkg, copies under jebridge-* (2.0.1), Je-bridge-* (2.0.0) and Bridge-Coach-* /
+  bridge-coach-X.Y.zip (1.x): eleven files and SHA256SUMS. maj.archive_verifiee and both installers take the first of
+  jaibridge-, jebridge-, bridge-coach-. The windows and mac jobs now also update 2.0.1 (from its Release) with the
+  jebridge- zip through 2.0.1's own maj.poser, as they did for 1.19.
+- **Shortcuts.** raccourcis.windows renames « Je bridge.lnk » and « Bridge Coach.lnk » (when both exist, the one renamed
+  first wins and the other is removed), and the « Applications » entry when its name is a former one. raccourcis.mac
+  runs `raccourci-mac.sh --remplacer` when either old app exists; the script loops over both former names (Dock tile,
+  Desktop link, the app once it isn't running). The apostrophe: in the shell the name is always in double quotes, and
+  the Dock's Python gets the names from the environment, not inside its single-quoted program; the Dock URL is
+  `J'ai%20bridge.app` (an apostrophe needs no percent-encoding). Inno Pascal strings double it (`J''ai`), as does
+  installer.bat's PowerShell `Description`. New Windows installs go to `Programs\J'ai bridge`; the CI install test
+  uses that path, so a quoting problem shows there. The pkg's postinstall removes both old apps and Desktop links.
+- **Data folder.** New installs `~/Documents/jaibridge-fichiers`; rapport.DEFAUT_DONNEES keeps `bridge-coach-files` or
+  `jebridge-fichiers` when one exists.
+- tests/test_identite.py now also flags « Je bridge » and « jebridge » in what members see, except where a line names
+  the former names.
 
 ## The 2.0 rename (Je bridge)
 

@@ -1,6 +1,6 @@
-# Je bridge (bridge-coach)
+# J'ai bridge (bridge-coach)
 
-Je bridge (Bridge Coach until 2.0, 2026-11-22; jebridge.fr) : « le compagnon du cours de bridge au club ». A Python program for a French bridge club: it imports club
+J'ai bridge (Bridge Coach until 2.0, Je bridge in 2.0.x, J'ai bridge since 2.1, 2026-11-29; jaibridge.fr) : « le compagnon du cours de bridge au club ». A Python program for a French bridge club: it imports club
 tournaments (Bridgemate `.bws`, FFB pages, PBN), analyses each deal, writes PDF reports, lets members replay and practise
 against bidding and card-playing robots (SEF 2024), and helps a teacher in class (Démo, quiz). Users are mostly seniors;
 the app may be shown on a classroom TV.
@@ -48,13 +48,13 @@ The code comes from earlier sessions: build on it rather than rewriting it.
                                    modele, coups, signaux, coach, jeu); session files (fichiers, edition, brouillon,
                                    exporter); donnes (training deals), jouer, demo, quiz, classement, moi, maj (updates),
                                    palette, systeme_vue, fiche_conventions, resume_systeme (the printable system summary, from systems/*/resume.yaml), question_expert, regles, entames;
-                                   identite (the name « Je bridge », one capital, and the repo), raccourcis (2.0: renames
-                                   members' 1.x shortcuts and Mac app at launch); icone.svg / icone-petite.svg → outils/icones.py
+                                   identite (the name « J'ai bridge », one capital, the former names, the repo), raccourcis (renames
+                                   members' older shortcuts and Mac app at launch); icone.svg / icone-petite.svg → outils/icones.py
 
-The 2.0 rename changed only what members see. Hidden names keep « Bridge Coach » so 1.x updates and members' files keep
+The renames (2.0 Je bridge, 2.1 J'ai bridge) changed only what members see. Hidden names keep « Bridge Coach » so 1.x updates and members' files keep
 working: bridge-coach.ini, the settings / program folders, bridge-coach.sh / .bat, BRIDGE_COACH_* variables, "format":
-"bridge-coach". Releases carry every file under both names (jebridge-X.Y.zip and bridge-coach-X.Y.zip, the installers too):
-1.x updaters only look for bridge-coach-X.Y.zip. Session files are `.jb.json`; `.bc.json` ones are renamed at launch
+"bridge-coach". Releases carry every file under all three names (jaibridge-, jebridge- and bridge-coach-X.Y.zip, the installers too):
+2.0.x updaters only look for jebridge-X.Y.zip, 1.x ones for bridge-coach-X.Y.zip. Session files are `.jb.json`; `.bc.json` ones are renamed at launch
 (rapport.migrer) and back before « Annuler la mise à jour » to a 1.x.
 
 Bidding systems: a regles.yaml may say `base: sef-2024` and write only its differences, `sans: [Roudi, …]` switches
@@ -70,7 +70,7 @@ the rest import each other by flat names. The detailed notes name app.py functio
 
 Outside the folder, never in git: `bridge-coach.ini` (Mac `~/Library/Application Support/Bridge Coach`, Windows
 `%APPDATA%\Bridge Coach`) says where the Bridgemate `.bws` are read (never written) and where the user's files go
-(this Mac: `~/Documents/jebridge-files`, renamed by the user on 2026-11-22; members: `bridge-coach-files`, new installs `jebridge-fichiers`: `seances/AAAA-MM/<name>.jb.json`, `rapports/AAAA-MM/*.pdf`, `documents/`);
+(this Mac: `~/Documents/jebridge-files`, renamed by the user on 2026-11-22; members: `bridge-coach-files`, 2.0 installs `jebridge-fichiers`, new installs `jaibridge-fichiers`: `seances/AAAA-MM/<name>.jb.json`, `rapports/AAAA-MM/*.pdf`, `documents/`);
 `etat.json` beside it remembers the app's state.
 
 ## Rules that always apply
@@ -78,7 +78,7 @@ Outside the folder, never in git: `bridge-coach.ini` (Mac `~/Library/Application
 - **Privacy.** Players appear by initials (pairs « AB/CD »). Full names and FFB licence numbers stay in the `.jb.json`
   and never leave the computer: not in reports (except `--avec-noms`), not in files for Claude, not in git. No club
   name. Never commit `.bws`, session JSON or reports (`.gitignore` covers them). The repository is public: before a
-  push, `git diff origin/main | grep -ci "fisk\|reygner\|boscardin"` must find only `wfisk/jebridge` or `wfisk/bridge-coach`. Never push
+  push, `git diff origin/main | grep -ci "fisk\|reygner\|boscardin"` must find only `wfisk/jaibridge`, `wfisk/jebridge` or `wfisk/bridge-coach`. Never push
   the branch `historique-prive` or the bundle in Documents.
 - **Publishing.** Members get only `vX.Y` tags (publier.sh), never main; publish only when the user asks, with a
   « Quoi de neuf » section in help/nouveautes.html. Regenerate reports only when asked.

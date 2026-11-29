@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">
-  <!-- L'icône de Je bridge (choisie le 2026-11-21) : deux cartes tenues en main, J♥ derrière et B♠ devant, inclinées de
+  <!-- L'icône de J'ai bridge (choisie le 2026-11-21) : deux cartes tenues en main, J♥ derrière et B♠ devant, inclinées de
        12° de part et d'autre autour du point où on les tient ; carte 2:3 comme sur la table (palette.py), sur un tapis
        vert billard, une ombre sous la carte J seulement (celle du B retirée par l'utilisateur), descendues de 10 pour montrer moins de blanc. Les petites tailles (16, 32 px) : icone-petite.svg, lettres seules.
        Les fichiers .ico, .icns et .png en sont tirés par src/outils/icones.py. -->

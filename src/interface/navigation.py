@@ -151,7 +151,7 @@ def etapes_expert(c):
              "conversation par séance ; pour 24 donnes, Claude peut répondre en plusieurs fois.").classes("text-base text-gray-700")
     etape = lambda k, texte: ui.html(f"<div style='font-size:16px'><b>{k}.</b> {texte}</div>", sanitize=False)
     with ui.column().classes("gap-3 max-w-2xl"):
-        etape(1, "Préparez le fichier : Je bridge met dans un seul fichier tout ce dont Claude a besoin (la séance, "
+        etape(1, "Préparez le fichier : J'ai bridge met dans un seul fichier tout ce dont Claude a besoin (la séance, "
                  "l'analyse du coach, le système, un exemple et la consigne), puis ouvre son dossier. Les joueurs n'y "
                  "sont que par leurs initiales : les noms complets ne quittent pas l'ordinateur.")
         ui.button("Préparer le fichier pour Claude", icon="folder_open", on_click=lambda: F.preparer_expert(c)).props("outline")

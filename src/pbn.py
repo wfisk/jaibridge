@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Lit un fichier PBN (Portable Bridge Notation) et en fait une séance Je bridge, comme un entraînement : les mains,
+"""Lit un fichier PBN (Portable Bridge Notation) et en fait une séance J'ai bridge, comme un entraînement : les mains,
 le donneur et la vulnérabilité de chaque donne ; le double mort, les points et le par sont calculés (donnes.donne_complete).
 Quand le fichier donne aussi le contrat, le déclarant et le résultat (et les enchères, l'entame), la donne garde cette
 table jouée, avec son score et son écart au par.

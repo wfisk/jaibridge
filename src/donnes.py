@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Crée des donnes par thème, pour l'entraînement : un fichier Je bridge (<nom>.jb.json) que rapport.py lit tel quel.
+"""Crée des donnes par thème, pour l'entraînement : un fichier J'ai bridge (<nom>.jb.json) que rapport.py lit tel quel.
 
     .venv/bin/python -I src/donnes.py <nombre> <thème 1> <thème 2> <thème 3> [graine]
     .venv/bin/python -I src/donnes.py --texte <fichier.txt>      (donnes saisies : une par ligne, voir lire_texte)
@@ -107,11 +107,11 @@ def he_de(dm, hcp):
 def pbn(data):
     """Le fichier .pbn : un bloc par donne, mains dans l'ordre N E S O, à partir de Nord, et le double mort
     quand la séance l'a (DoubleDummyTricks). Sert à l'export de toute séance (Fichier, Exporter)."""
-    out = ['% PBN 2.1', '% Je bridge', '']
+    out = ['% PBN 2.1', "% J'ai bridge", '']
     jour = "/".join(reversed(data["session"]["date"].split("/"))).replace("/", ".")
     for d in data["donnes"]:
         mains = " ".join(".".join("" if x == "-" else x.translate(RANG_EN) for x in d["mains"][s].split()) for s in SIEGES)
-        event = unicodedata.normalize("NFD", d.get("theme") or "Je bridge").encode("ascii", "ignore").decode()   # le PBN n'est pas en UTF-8
+        event = unicodedata.normalize("NFD", d.get("theme") or "J'ai bridge").encode("ascii", "ignore").decode()   # le PBN n'est pas en UTF-8
         out += [f'[Event "{event}"]', f'[Date "{jour}"]', f'[Board "{d["n"]}"]', f'[Dealer "{EN[d["donneur"]]}"]',
                 f'[Vulnerable "{VUL_PBN[d["vul"]]}"]', f'[Deal "N:{mains}"]']
         if d.get("dm"):                                   # levées au double mort : N, S, E, O ; SA ♠ ♥ ♦ ♣ en hexadécimal
@@ -857,7 +857,7 @@ def nom_entrainement(dossier, now, themes=()):
 
 
 def ecrire(donnes, themes, dossier=None):
-    """Le fichier Je bridge (.jb.json) et le .pbn à côté ; renvoie le chemin du .jb.json."""
+    """Le fichier J'ai bridge (.jb.json) et le .pbn à côté ; renvoie le chemin du .jb.json."""
     import rapport
     now = datetime.datetime.now()
     data = dict(session=dict(date=now.strftime("%d/%m/%Y"), tables=0, sections=["A"], mitchell=False, themes=list(themes),

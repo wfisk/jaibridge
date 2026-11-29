@@ -425,7 +425,7 @@ SECTIONS_OUVERTURES = _ouvertures()
 TOUTES = SECTIONS + SECTIONS_OUVERTURES
 
 # Des choix à l'écran plutôt qu'un texte à taper (l'utilisateur, 2026-11-14 : « easy to fill in on the screen with all
-# standard defaults already selected »). clé : (le choix du SEF / de Je bridge, [(libellé court, texte sur la carte)]).
+# standard defaults already selected »). clé : (le choix du SEF / de J'ai bridge, [(libellé court, texte sur la carte)]).
 # « Autre… » reste toujours possible : un texte à soi. Une case vide sur la carte devient « Rien de particulier ».
 RIEN = "Rien de particulier"
 PREF = "Préférence : dans une couleur dont on ne veut pas ; haute = la plus chère des deux autres, basse = la moins chère"
@@ -598,7 +598,7 @@ def _choix():
 
 
 # le flanc : on peut cocher plusieurs choix sur chaque ligne (l'utilisateur, 2026-11-14 : « can we check more than one ») ;
-# le choix de Je bridge reste le seul coché au départ
+# le choix de J'ai bridge reste le seul coché au départ
 PLUSIEURS = {"flanc_sa_entame", "sig_entame", "defausse_sa", "flanc_couleur_entame", "sig_entame_couleur", "sig_defausse"}
 _choix()
 ITEMS = {i["cle"]: dict(i, section=s) for s, _, _, ls in TOUTES for i in ls}
@@ -613,7 +613,7 @@ NIVEAUX = ["Club / Challenge", "Espérance", "Promotion", "Honneur", "Excellence
 
 def separer_nom(complet):
     """« MARTIN Anne » ou « DE LA TOUR Marie-Claire » -> (nom, prénom) : le nom de famille en capitales d'abord, comme
-    dans Je bridge ; sans capitales, le dernier mot est le nom."""
+    dans J'ai bridge ; sans capitales, le dernier mot est le nom."""
     mots = (complet or "").split()
     if not mots: return "", ""
     i = 0
@@ -624,7 +624,7 @@ def separer_nom(complet):
 
 
 def proposer_joueurs(moi_nom=None, partenaire=None):
-    """Remplit les noms encore vides : vous (« Votre nom ») et votre partenaire, quand Je bridge les connaît.
+    """Remplit les noms encore vides : vous (« Votre nom ») et votre partenaire, quand J'ai bridge les connaît.
     Ce qui est déjà écrit ne change pas ; l'IV se tape à la main."""
     x = lire(); change = False
     for n, (nm, pr) in ((1, separer_nom(moi_nom)), (2, separer_nom(partenaire))):

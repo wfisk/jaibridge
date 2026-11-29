@@ -11,7 +11,7 @@ Il attend que l'application soit fermée (sous Windows, un programme ouvert gard
 l'archive de la version et vérifie son empreinte SHA-256 contre le SHA256SUMS publié avec elle (archive_verifiee ;
 les versions d'avant les installateurs n'en ont pas : l'archive de l'étiquette, sans empreinte), met l'ancien programme de côté dans .ancien-programme/, pose le nouveau, réinstalle les
 bibliothèques seulement si requirements.txt a changé (pip vérifie leurs empreintes, écrites dans ce fichier), vérifie que le nouveau programme se charge, sinon remet
-l'ancien, puis rouvre Je bridge. Les dossiers .venv/, .python/ (le Python des installateurs), .installeur/ et les fichiers de l'utilisateur (ailleurs) ne sont jamais
+l'ancien, puis rouvre J'ai bridge. Les dossiers .venv/, .python/ (le Python des installateurs), .installeur/ et les fichiers de l'utilisateur (ailleurs) ne sont jamais
 touchés. Un dossier qui est un dépôt Git ne se met pas à jour ici : c'est git pull.
 
 Annuler (l'utilisateur, 2026-11-18) : après une mise à jour réussie, l'ancien programme reste dans .ancien-programme/ (une
@@ -25,7 +25,7 @@ import hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, time, urlli
 import identite                                          # le nom et le dépôt (bibliothèque standard seulement, lui aussi)
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEPOT = identite.DEPOT                                       # wfisk/jebridge ; l'ancien wfisk/bridge-coach y renvoie
+DEPOT = identite.DEPOT                                       # wfisk/jaibridge ; wfisk/jebridge et wfisk/bridge-coach y renvoient
 GARDER = {".venv", ".python", ".installeur", ".git", ".claude", ".ancien-programme"}   # jamais remplacés
 JOURNAL = "derniere-mise-a-jour.txt"
 ANNULABLE = ".annulable.json"                             # dans .ancien-programme/ : la mise à jour peut être annulée
@@ -74,17 +74,17 @@ def verifier(donnees, attendu, nom):
 
 
 def archive_verifiee(version, journal=print):
-    """L'archive de la version, vérifiée par son empreinte quand la version publiée en a une (jebridge-X.Y.zip, ou
-    bridge-coach-X.Y.zip avant la 2.0, et SHA256SUMS joints par GitHub Actions) ; sinon l'archive de l'étiquette, comme
-    avant les installateurs. Depuis la 2.0 la même archive est publiée sous les deux noms : les versions 1.x, qui ne
-    connaissent que bridge-coach-X.Y.zip, se mettent à jour aussi."""
+    """L'archive de la version, vérifiée par son empreinte quand la version publiée en a une (jaibridge-X.Y.zip,
+    jebridge-X.Y.zip en 2.0, bridge-coach-X.Y.zip avant, et SHA256SUMS joints par GitHub Actions) ; sinon l'archive de
+    l'étiquette, comme avant les installateurs. La même archive est publiée sous les trois noms : les versions 2.0.x, qui
+    ne connaissent que jebridge-X.Y.zip, et 1.x (bridge-coach-X.Y.zip) se mettent à jour aussi."""
     try:
         publiee = json.loads(lire(f"https://api.github.com/repos/{DEPOT}/releases/tags/v{version}"))
     except urllib.error.HTTPError as ex:
         if ex.code != 404: raise
         publiee = {}
     fichiers = {a["name"]: a["browser_download_url"] for a in publiee.get("assets", [])}
-    nom = next((n for n in (f"jebridge-{version}.zip", f"bridge-coach-{version}.zip") if n in fichiers), "")
+    nom = next((n for n in (f"{a}-{version}.zip" for a in identite.ARCHIVES) if n in fichiers), "")
     if nom and "SHA256SUMS" in fichiers:
         attendu = empreinte_de(lire(fichiers["SHA256SUMS"]).decode("utf-8", "replace"), nom)
         if not attendu: raise ValueError(f"{nom} n'a pas d'empreinte publiée")
@@ -201,16 +201,17 @@ def annuler(racine=RACINE, python=None, journal=print):
 
 
 def application_mac(dossier="/Applications"):
-    """L'application Mac qui ouvre le programme : « Je bridge.app », ou « Bridge Coach.app » tant que le premier
-    lancement de la 2.0 ne l'a pas renommée (raccourcis.py) ; None sans application (un dossier de développement)."""
-    for nom in (identite.NOM, identite.ANCIEN_NOM):
+    """L'application Mac qui ouvre le programme : « J'ai bridge.app », ou « Je bridge.app » / « Bridge Coach.app » tant
+    que le premier lancement de la 2.1 ne l'a pas renommée (raccourcis.py) ; None sans application (un dossier de
+    développement)."""
+    for nom in (identite.NOM, *identite.ANCIENS_NOMS):
         a = os.path.join(dossier, nom + ".app")
         if os.path.isdir(a): return a
     return None
 
 
 def rouvrir(racine=RACINE):
-    """Rouvre Je bridge comme le fait son raccourci."""
+    """Rouvre J'ai bridge comme le fait son raccourci."""
     if os.name == "nt":
         subprocess.Popen(["cmd", "/c", "start", "", "/min", os.path.join(racine, "bridge-coach.bat")],
                          creationflags=0x00000008 | 0x00000200)   # DETACHED_PROCESS, NEW_PROCESS_GROUP

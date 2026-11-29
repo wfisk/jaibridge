@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Les séances créées et modifiées dans Je bridge : .venv/bin/python -I tests/test_edition.py"""
+"""Les séances créées et modifiées dans J'ai bridge : .venv/bin/python -I tests/test_edition.py"""
 import json, os, random, sys, tempfile
 ESSAI = tempfile.mkdtemp()
 os.environ["BRIDGE_COACH_DONNEES"] = ESSAI

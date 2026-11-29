@@ -1,5 +1,5 @@
 #!/bin/sh
-# Fait jebridge.pkg : ./installer/mac/construire.sh [version] [dossier de sortie]   (GitHub Actions, ou ici)
+# Fait jaibridge.pkg : ./installer/mac/construire.sh [version] [dossier de sortie]   (GitHub Actions, ou ici)
 # Un paquet sans fichiers : seulement le script postinstall, qui télécharge et vérifie tout.
 set -e
 V="${1:-1.0}"
@@ -8,6 +8,6 @@ mkdir -p "$SORTIE"; SORTIE="$(cd "$SORTIE" && pwd)"
 cd "$(dirname "$0")"
 T="$(mktemp -d)"
 pkgbuild --nopayload --scripts scripts --identifier fr.bridgecoach.installateur --version "$V" "$T/composant.pkg"
-productbuild --distribution distribution.xml --resources ressources --package-path "$T" "$SORTIE/jebridge.pkg"
+productbuild --distribution distribution.xml --resources ressources --package-path "$T" "$SORTIE/jaibridge.pkg"
 rm -rf "$T"
-echo "$SORTIE/jebridge.pkg"
+echo "$SORTIE/jaibridge.pkg"

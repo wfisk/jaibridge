@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Bridge Coach devient Je bridge (2.0) : les raccourcis Windows renommés, l'icône remplacée ; rien dans un dossier de
+"""Bridge Coach devenu Je bridge (2.0), puis J'ai bridge (2.1) : les raccourcis Windows renommés, l'icône remplacée ; rien dans un dossier de
 développement ; les séances .bc.json renommées .jb.json une fois, et l'inverse pour revenir à une version 1.x."""
 import os, sys, tempfile
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -15,13 +15,15 @@ prog, menu, bureau = (os.path.join(ESSAI, x) for x in ("prog", "menu", "bureau")
 for x in (os.path.join(prog, ".installeur"), os.path.join(prog, "src"), menu, bureau): os.makedirs(x)
 open(os.path.join(prog, ".installeur", "icone.ico"), "wb").write(b"ancienne")
 open(os.path.join(prog, "src", "icone.ico"), "wb").write(b"neuve")
-open(os.path.join(menu, "Bridge Coach.lnk"), "wb").write(b"m"); open(os.path.join(bureau, "Bridge Coach.lnk"), "wb").write(b"b")
+open(os.path.join(menu, "Bridge Coach.lnk"), "wb").write(b"m"); open(os.path.join(bureau, "Je bridge.lnk"), "wb").write(b"b")
+open(os.path.join(bureau, "Bridge Coach.lnk"), "wb").write(b"vieux")       # les deux anciens : le plus récent reste
 fait = raccourcis.windows(prog, menu=menu, dossiers_bureau=[bureau])
 assert open(os.path.join(prog, ".installeur", "icone.ico"), "rb").read() == b"neuve"
-assert sorted(os.listdir(menu)) == ["Je bridge.lnk"] and open(os.path.join(bureau, "Je bridge.lnk"), "rb").read() == b"b"
+assert sorted(os.listdir(menu)) == ["J'ai bridge.lnk"] and os.listdir(bureau) == ["J'ai bridge.lnk"]
+assert open(os.path.join(bureau, "J'ai bridge.lnk"), "rb").read() == b"b"
 assert raccourcis.windows(prog, menu=menu, dossiers_bureau=[bureau]) == []   # une deuxième fois : plus rien à faire
 assert fait
-# Mac : sans « Bridge Coach.app », rien
+# Mac : sans « Je bridge.app » ni « Bridge Coach.app », rien
 assert raccourcis.mac(prog, applications=os.path.join(ESSAI, "Applications")) == []
 
 # les séances : .bc.json devient .jb.json (versions/ et corbeille comprises), sauf si le nom est pris ; puis l'inverse

@@ -62,7 +62,7 @@ rp = app.rapports_de(c)
 assert sorted(rp) == ["analyse", "comparaison", "donnes", "resume", "resume-donnes"] and rp["analyse"][0][1] == "AB/CD", rp
 assert rp["donnes"][0][1] == "3, 17, 5" and rp["resume-donnes"][0][1] == "12" and rp["resume"][0][1] == "AB/CD"   # -releve : l'ancien nom
 assert app.args_rapports("choisir", [3, 5])[-1] == "--donnes=3,5" and "--a-revoir" in app.args_rapports("revoir")
-assert app.titre_fenetre(c) == "Je bridge – Tournoi du jeudi"
+assert app.titre_fenetre(c) == "J'ai bridge – Tournoi du jeudi"
 
 # renommer : tout suit
 n = F.renommer(c, "Jeudi au club")
@@ -151,7 +151,7 @@ vrai = F.vers_corbeille_systeme
 F.vers_corbeille_systeme = lambda p: (envoyes.append(p), shutil.rmtree(p))
 n_ = len(os.listdir(F.corbeille_dossier()))
 assert F.vider_corbeille() == n_ >= 1 and len(envoyes) == n_ and F.dans_la_corbeille() == []
-# un refus : rien n'est effacé, ce qui reste reste dans la corbeille de Je bridge
+# un refus : rien n'est effacé, ce qui reste reste dans la corbeille de J'ai bridge
 F.corbeille(os.path.join(dossier, "double" + rapport.BC)) if os.path.exists(os.path.join(dossier, "double" + rapport.BC)) else None
 def refus(p): raise OSError("non")
 F.vers_corbeille_systeme = refus

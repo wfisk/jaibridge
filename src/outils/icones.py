@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Tire les icônes de Je bridge de leurs dessins, src/icone.svg (et src/icone-petite.svg pour 16, 24 et 32 px) :
+"""Tire les icônes de J'ai bridge de leurs dessins, src/icone.svg (et src/icone-petite.svg pour 16, 24 et 32 px) :
 
     .venv/bin/python -I -X utf8 src/outils/icones.py
 

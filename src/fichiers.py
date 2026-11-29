@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Le fichier d'une séance Je bridge (.jb.json) : son nom, son titre, ce qu'on sait de lui, et ce qu'on en fait.
+"""Le fichier d'une séance J'ai bridge (.jb.json) : son nom, son titre, ce qu'on sait de lui, et ce qu'on en fait.
 
 Le nom proposé commence par la date de la séance, puis quelques mots : 2026-11-05-tournoi-jeudi-apres-midi.jb.json.
 Le titre est gardé dans le fichier (session.titre) : « Tournoi du jeudi 5 novembre 2026, après-midi ». Le fichier garde
@@ -470,9 +470,9 @@ def vers_corbeille_systeme(chemin):
 
 
 def vider_corbeille():
-    """Vide la corbeille de Je bridge dans la Corbeille de l'ordinateur, séance par séance (chacune reste un dossier
+    """Vide la corbeille de J'ai bridge dans la Corbeille de l'ordinateur, séance par séance (chacune reste un dossier
     à son nom, qu'on peut encore y reprendre). Rien n'est effacé pour de bon. Renvoie le nombre de séances envoyées ;
-    OSError à la première qui ne part pas (les autres restent dans la corbeille de Je bridge)."""
+    OSError à la première qui ne part pas (les autres restent dans la corbeille de J'ai bridge)."""
     racine = corbeille_dossier()
     n = 0
     for f in sorted(os.listdir(racine)) if os.path.isdir(racine) else []:
@@ -522,7 +522,7 @@ def nom_sauvegarde():
 
 def sauvegarder(cible):
     """Un .zip de vos séances (seances/, sans les copies de versions/ ni les originaux), et du dossier documents/ :
-    ce que Je bridge ne peut pas refaire (l'analyse de l'expert surtout). Les PDF se refont : ils n'y sont pas.
+    ce que J'ai bridge ne peut pas refaire (l'analyse de l'expert surtout). Les PDF se refont : ils n'y sont pas.
     Renvoie le nombre de séances sauvegardées."""
     import zipfile
     n = 0

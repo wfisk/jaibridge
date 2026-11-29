@@ -23,7 +23,7 @@ def panneau():
                 F.choix_systeme_robots()
                 F.bouton_resume()
                 n_seq, n_enc, n_ex = systeme_vue.compter(SYSTEME_DATA)
-                ui.html(f"<div class='syst'><p>Les robots de Je bridge jouent le <b>{html_.escape(SYSTEME_DATA['titre'])}</b>, tel qu'il est écrit "
+                ui.html(f"<div class='syst'><p>Les robots de J'ai bridge jouent le <b>{html_.escape(SYSTEME_DATA['titre'])}</b>, tel qu'il est écrit "
                         f"dans son fichier de règles : <b>{n_seq}</b> séquences, <b>{n_enc}</b> enchères décrites, "
                         f"<b>{n_ex}</b> mains d'exemple vérifiées à chaque lancement. Les pages à gauche les montrent "
                         "famille par famille, en lecture seule. Ce qui n'y est pas décrit, les robots le jouent avec "
@@ -93,7 +93,7 @@ def choix_systeme_robots():
 
 
 def changer_systeme_robots(nom):
-    """Les robots jouent ce système dès la donne suivante, et aux prochaines ouvertures de Je bridge."""
+    """Les robots jouent ce système dès la donne suivante, et aux prochaines ouvertures de J'ai bridge."""
     import threading, encheres
     encheres.choisir_systeme(nom); ecrire_etat(systeme_robots=nom)
     threading.Thread(target=encheres.systeme, daemon=True).start()    # ses règles lues d'avance (2 à 3 secondes)

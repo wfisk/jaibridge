@@ -62,7 +62,7 @@ PAGES_EN_PLUS = (("noms", "Liste des joueurs", "les noms complets, en première 
                  ("comparaison", "Le Coach face à l'Expert", "un rapport à part, quand l'expert a analysé la séance"))
 PAGES_DEFAUT = ["champ", "parcours", "synthese", "comparaison"]
 TYPES_FICHIERS = ("Tournois (*.bws;*.pdf;*.pbn;*.json)", "Tous les fichiers (*.*)")
-TYPES_SEANCES = ("Séances Je bridge (*.jb.json;*.bc.json;*.json)", "Tous les fichiers (*.*)")
+TYPES_SEANCES = ("Séances (*.jb.json;*.bc.json;*.json)", "Tous les fichiers (*.*)")   # pywebview : lettres et espaces seulement avant la parenthèse (pas d'apostrophe)
 TYPES_BWS = ("Bridgemate feuille de route ou pages du site de la FFB (*.bws;*.pdf;*.html)", "Tous les fichiers (*.*)")
 TYPES_PBN = ("PBN (*.pbn)", "Tous les fichiers (*.*)")
 TYPES_EXPERT = ("Analyse expert (*.json)", "Tous les fichiers (*.*)")   # pywebview : lettres et espaces seulement, pas d'apostrophe
@@ -727,7 +727,7 @@ def noter_temps(quoi, secondes, detail=False):
         os.makedirs(rapport.RAPPORTS, exist_ok=True)
         lignes = open(f_, encoding="utf-8").read().splitlines() if os.path.exists(f_) else []
         machine = f"{platform.system()} {platform.release()}, {os.cpu_count() or '?'} cœurs"
-        if not lignes or not lignes[0].startswith((identite.NOM, identite.ANCIEN_NOM)):
+        if not lignes or not lignes[0].startswith((identite.NOM, *identite.ANCIENS_NOMS)):
             lignes = [f"{identite.NOM} {maj.version_locale()} · {machine}"] + lignes
         else:
             lignes[0] = f"{identite.NOM} {maj.version_locale()} · {machine}"
@@ -796,7 +796,7 @@ def lancer_import(chemin, nom=None, titre=None):
 
 
 def seances_bc():
-    """Les séances Je bridge (.jb.json), les plus récentes d'abord : date de la séance, puis création du fichier."""
+    """Les séances J'ai bridge (.jb.json), les plus récentes d'abord : date de la séance, puis création du fichier."""
     def cle(c):
         j, m, a = (infos_seance(c)[0].split("/") + ["", "", ""])[:3]
         return (a + m + j, creation(c))
@@ -1092,7 +1092,7 @@ def place_jouer():
 
 
 def titre_fenetre(c):
-    """« Je bridge – Tournoi du jeudi 5 novembre 2026 » : le titre de la séance, son nom de fichier quand elle n'en a
+    """« J'ai bridge – Tournoi du jeudi 5 novembre 2026 » : le titre de la séance, son nom de fichier quand elle n'en a
     pas ; sans séance, le nom du programme."""
     if not c: return TITRE
     t = fichiers.entete(c).get("session", {}).get("titre") if os.path.isfile(c) else None
@@ -1152,7 +1152,7 @@ _SEANCE = {}
 
 
 def lire_seance(c):
-    """Le contenu d'un fichier Je bridge (relu s'il a changé), ou None."""
+    """Le contenu d'un fichier J'ai bridge (relu s'il a changé), ou None."""
     if not c or not c.endswith((rapport.BC, rapport.ANCIEN_BC, rapport.ANCIEN)) or not os.path.isfile(c): return None
     try:
         cle = (c, os.path.getmtime(c))
@@ -1614,7 +1614,7 @@ POUR_CLAUDE = [("systems/sef-2024/systeme.md", "systeme.md"), ("systems/sef-2024
                ("systems/sef-2024/entames.yaml", "entames.yaml"), ("systems/technique/jeu-de-la-carte.md", "jeu-de-la-carte.md"),
                ("systems/sef-2024/regles.yaml", "regles.yaml"), ("docs/bridge-analysis/lecons-expert.md", "lecons-expert.md")]
 
-CONSIGNE = """Tu es l'expert de Je bridge, un programme qui analyse les séances de bridge d'un club français.
+CONSIGNE = """Tu es l'expert de J'ai bridge, un programme qui analyse les séances de bridge d'un club français.
 Écris l'analyse experte de la séance du fichier joint, {nom}.ai.json, et rends-la dans un seul fichier
 JSON à télécharger, nommé {nom}-expert.json. Réponds en français.
 

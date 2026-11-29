@@ -31,8 +31,8 @@ def panneau():
 
     with ui.column().classes("w-full gap-3") as F.pages_ui["nom"]:
       titre_page("Votre nom", "votre-table")
-      ui.label("Qui utilise Je bridge sur cet ordinateur : choisissez votre nom tel que la FFB l'écrit, dans la liste "
-               "des joueurs de vos tournois. Je bridge vous reconnaît ensuite par votre numéro de licence, même si "
+      ui.label("Qui utilise J'ai bridge sur cet ordinateur : choisissez votre nom tel que la FFB l'écrit, dans la liste "
+               "des joueurs de vos tournois. J'ai bridge vous reconnaît ensuite par votre numéro de licence, même si "
                "votre nom est écrit autrement d'un tournoi à l'autre.").classes("text-base text-gray-700")
 
       def choisir_mon_nom(e):
@@ -51,7 +51,7 @@ def panneau():
           n_ = lire_etat().get("mon_nom")
           if not n_:                              # facultatif : sans nom, l'utilisateur est « inconnu »
               ui.html("<div style='font-size:16px'>Vous êtes : <b>inconnu</b>.</div>", sanitize=False)
-              ui.label("C'est facultatif. Sans nom, Je bridge marche aussi : vos tables ne sont simplement pas "
+              ui.label("C'est facultatif. Sans nom, J'ai bridge marche aussi : vos tables ne sont simplement pas "
                        "surlignées.").classes("text-base text-gray-700"); return
           lic_ = moi.licence_de(n_)
           ui.html(f"<div style='font-size:16px'>Vous êtes <b>{html_.escape(n_)}</b>" +
@@ -68,7 +68,7 @@ def panneau():
       titre_page("Dossiers", "reglages")
       for F.titre, F.chemin in (("Dossier de Bridgemate : les fichiers .bws, lus sans être modifiés", F.dossier),
                             ("Dossier de travail : vos séances et vos rapports", rapport.DONNEES),
-                            ("Programme Je bridge : là où il est installé", rapport.RACINE)):
+                            ("Programme J'ai bridge : là où il est installé", rapport.RACINE)):
           with ui.row().classes("w-full items-center justify-between no-wrap"):
               with ui.column().classes("gap-0"):
                   ui.label(F.titre).classes("text-base")
@@ -78,7 +78,7 @@ def panneau():
               else:
                   ui.label("Dossier introuvable").classes("text-base text-red-800 shrink-0")
       ui.button("Modifier les réglages", on_click=ouvrir_reglages).classes("w-full text-base py-3")
-      ui.label("Après une modification : enregistrez, puis fermez et rouvrez Je bridge.").classes("text-base text-gray-700")
+      ui.label("Après une modification : enregistrez, puis fermez et rouvrez J'ai bridge.").classes("text-base text-gray-700")
 
     with ui.column().classes("w-full gap-2") as F.pages_ui["systeme"]:   # Réglages, Votre système : la carte de conventions
       titre_page("Votre fiche de conventions", "systeme")
@@ -174,7 +174,7 @@ def panneau():
                       av = ui.label("à vérifier").classes("text-base").style("color:var(--bc-jaune-700)") \
                           .tooltip(fiche_conventions.POURQUOI.get(it["incertain"], ""))
                       ch = ui.label("changé").classes("text-base text-primary font-bold") \
-                          .tooltip("Je bridge : " + (fiche_conventions.texte(cle_, defaut=True) or
+                          .tooltip("J'ai bridge : " + (fiche_conventions.texte(cle_, defaut=True) or
                                                         fiche_conventions.RIEN))
                       rt = ui.button("Revenir au système des robots", icon="undo").props("flat dense no-caps")
               def montrer(cle=cle_, av=av, ch=ch, rt=rt):
@@ -297,7 +297,7 @@ def panneau():
 
     with ui.column().classes("w-full gap-3") as F.pages_ui["contact"]:   # Réglages, Un problème, une idée ?
       titre_page("Un problème, une idée ?", "signaler")
-      ui.label("Je bridge se discute sur GitHub, le site où vit son programme. Il faut un compte GitHub, gratuit, "
+      ui.label("J'ai bridge se discute sur GitHub, le site où vit son programme. Il faut un compte GitHub, gratuit, "
                "pour écrire ; tout le monde peut lire. Écrivez en français.").classes("text-base text-gray-700")
       for F.titre_, F.texte_, F.lien_, F.icone_ in (
               ("Signaler un problème", "Quelque chose ne marche pas, un message d'erreur, un résultat faux : dites ce que "
@@ -317,7 +317,7 @@ def panneau():
       def fichier_erreur():
           f_ = os.path.join(rapport.RAPPORTS, "derniere-erreur.txt")
           if not os.path.exists(f_):
-              ui.label("Quand un calcul échoue, Je bridge en écrit le détail dans le fichier derniere-erreur.txt "
+              ui.label("Quand un calcul échoue, J'ai bridge en écrit le détail dans le fichier derniere-erreur.txt "
                        "du dossier des rapports. Il n'y en a pas pour l'instant.").classes("text-base text-gray-700"); return
           le_ = datetime.datetime.fromtimestamp(os.path.getmtime(f_)).strftime("%d/%m/%Y à %H:%M")
           ui.html(f"<b>La dernière erreur</b> (le {le_}) est dans le fichier <b>derniere-erreur.txt</b>. Joignez-le à "
@@ -331,7 +331,7 @@ def panneau():
       F.fichier_erreur()
       F.f_t = os.path.join(rapport.RAPPORTS, TEMPS)       # le temps des calculs sur cet ordinateur (2026-11-18)
       if os.path.exists(F.f_t):
-          ui.html("<b>Je bridge vous semble lent ?</b> Il note le temps de ses calculs dans le fichier "
+          ui.html("<b>J'ai bridge vous semble lent ?</b> Il note le temps de ses calculs dans le fichier "
                   "<b>temps-de-calcul.txt</b> : seulement des durées et le type d'ordinateur, aucune main ni aucun "
                   "nom. Joignez-le à votre message, il nous aide à le rendre plus rapide.", sanitize=False) \
               .classes("text-base text-gray-700")
@@ -349,22 +349,22 @@ def panneau():
 
     with ui.column().classes("w-full gap-3") as F.pages_ui["maj"]:
       titre_page("Mise à jour et nouveautés", "mise-a-jour")
-      ui.label(f"Je bridge, version {maj.version_locale()}").classes("text-base font-bold")
+      ui.label(f"J'ai bridge, version {maj.version_locale()}").classes("text-base font-bold")
       with ui.row().classes("items-center gap-3"):
           ui.button("Rechercher une mise à jour", on_click=lambda: F.chercher_maj()).props("outline")
           F.bouton_maj = ui.button("", on_click=lambda: F.lancer_maj()).props("unelevated")
           F.bouton_maj.set_visibility(False)
-      F.etat_maj = ui.label("Je bridge ne contacte GitHub que si vous cliquez ; il n'envoie rien.").classes("text-base text-gray-700")
+      F.etat_maj = ui.label("J'ai bridge ne contacte GitHub que si vous cliquez ; il n'envoie rien.").classes("text-base text-gray-700")
       F.a_maj = maj.annulable()
       if F.a_maj:                                         # juste après une mise à jour : on peut revenir en arrière, une fois
           with ui.column().classes("w-full gap-2 p-3 mt-1").style(
                   "border:1px solid var(--bc-tapis-300);border-radius:10px;background:var(--bc-tapis-50)"):
-              ui.label(f"Je bridge est passé de la version {F.a_maj['avant']} à la {F.a_maj['apres']}. Si quelque chose ne va "
+              ui.label(f"J'ai bridge est passé de la version {F.a_maj['avant']} à la {F.a_maj['apres']}. Si quelque chose ne va "
                        f"pas, vous pouvez revenir à la {F.a_maj['avant']}, telle que vous l'aviez.").classes("text-base")
               def confirmer_annulation(a_maj=F.a_maj):
                   with ui.dialog() as dlg, ui.card().classes("max-w-md"):
                       ui.label(f"Revenir à la version {a_maj['avant']} ?").classes("text-lg font-bold")
-                      ui.label("Je bridge se ferme, remet la version d'avant et se rouvre. Vos séances, vos "
+                      ui.label("J'ai bridge se ferme, remet la version d'avant et se rouvre. Vos séances, vos "
                                "rapports et vos réglages restent ; ce que la nouvelle version a ajouté peut ne "
                                "pas s'afficher dans l'ancienne.").classes("text-base")
                       with ui.row().classes("justify-end w-full gap-2"):

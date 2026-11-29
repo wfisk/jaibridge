@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Bridge Coach devient Je bridge (2.0) : au lancement, les raccourcis des versions 1.x prennent le nouveau nom et la
-nouvelle icône, sans rien demander. Chaque étape regarde ce qui existe : refaite à chaque lancement, elle ne fait rien
-une fois tout renommé (rien à retenir dans etat.json).
+"""Bridge Coach devenu Je bridge (2.0), puis J'ai bridge (2.1) : au lancement, les raccourcis des versions d'avant prennent
+le nouveau nom et la nouvelle icône, sans rien demander. Chaque étape regarde ce qui existe : refaite à chaque lancement,
+elle ne fait rien une fois tout renommé (rien à retenir dans etat.json).
 
-Windows : les raccourcis « Bridge Coach.lnk » du Bureau et du menu Démarrer deviennent « Je bridge.lnk » (même cible,
-bridge-coach.bat) ; l'icône copiée par l'installateur dans .installeur\\icone.ico est remplacée (les mises à jour ne
-touchent jamais .installeur) ; le nom dans Paramètres, Applications aussi.
-Mac : raccourci-mac.sh --remplacer crée « Je bridge.app » et son lien sur le Bureau, met la nouvelle dans le Dock à la
-place de l'ancienne, et retire « Bridge Coach.app » quand elle ne tourne plus (au lancement suivant sinon : c'est elle
-qui a ouvert le programme).
+Windows : les raccourcis « Je bridge.lnk » et « Bridge Coach.lnk » du Bureau et du menu Démarrer deviennent
+« J'ai bridge.lnk » (même cible, bridge-coach.bat) ; l'icône copiée par l'installateur dans .installeur\\icone.ico est
+remplacée (les mises à jour ne touchent jamais .installeur) ; le nom dans Paramètres, Applications aussi.
+Mac : raccourci-mac.sh --remplacer crée « J'ai bridge.app » et son lien sur le Bureau, met la nouvelle dans le Dock à la
+place de l'ancienne, et retire « Je bridge.app » ou « Bridge Coach.app » quand elle ne tourne plus (au lancement suivant
+sinon : c'est elle qui a ouvert le programme).
 
 Pas dans un dossier de développement (dépôt Git) ni dans une instance d'essai (BRIDGE_COACH_DONNEES) : rien n'y est
 installé pour les membres. Une erreur ne gêne jamais l'ouverture : elle est écrite dans le journal, c'est tout.
@@ -40,17 +40,18 @@ def windows(racine=RACINE, menu=None, dossiers_bureau=None):
         shutil.copyfile(neuve, icone); fait.append("icône")
     menu = menu or os.path.join(os.environ.get("APPDATA", ""), "Microsoft", "Windows", "Start Menu", "Programs")
     for d in [menu] + (dossiers_bureau if dossiers_bureau is not None else bureaux()):
-        vieux, neuf = (os.path.join(d, n + ".lnk") for n in (identite.ANCIEN_NOM, identite.NOM))
-        if os.path.isfile(vieux):
-            if os.path.exists(neuf): os.remove(vieux)
-            else: os.replace(vieux, neuf)
-            fait.append(neuf)
+        neuf = os.path.join(d, identite.NOM + ".lnk")
+        for vieux in (os.path.join(d, n + ".lnk") for n in identite.ANCIENS_NOMS):
+            if os.path.isfile(vieux):
+                if os.path.exists(neuf): os.remove(vieux)
+                else: os.replace(vieux, neuf)
+                fait.append(neuf)
     if sys.platform == "win32":
         try:
             import winreg
             with winreg.OpenKey(winreg.HKEY_CURRENT_USER, rf"Software\Microsoft\Windows\CurrentVersion\Uninstall\{ID_WINDOWS}",
                                 0, winreg.KEY_READ | winreg.KEY_SET_VALUE) as k:
-                if winreg.QueryValueEx(k, "DisplayName")[0] == identite.ANCIEN_NOM:
+                if winreg.QueryValueEx(k, "DisplayName")[0] in identite.ANCIENS_NOMS:
                     winreg.SetValueEx(k, "DisplayName", 0, winreg.REG_SZ, identite.NOM); fait.append("Applications")
         except OSError:
             pass                                           # installé à la main (installer.bat) : pas d'entrée
@@ -58,9 +59,9 @@ def windows(racine=RACINE, menu=None, dossiers_bureau=None):
 
 
 def mac(racine=RACINE, applications="/Applications"):
-    """L'application « Je bridge » à la place de « Bridge Coach » ; renvoie ce qui a été fait."""
-    vieille, neuve = (os.path.join(applications, n + ".app") for n in (identite.ANCIEN_NOM, identite.NOM))
-    if not os.path.isdir(vieille): return []
+    """L'application « J'ai bridge » à la place de « Je bridge » ou « Bridge Coach » ; renvoie ce qui a été fait."""
+    neuve = os.path.join(applications, identite.NOM + ".app")
+    if not any(os.path.isdir(os.path.join(applications, n + ".app")) for n in identite.ANCIENS_NOMS): return []
     subprocess.run([os.path.join(racine, "raccourci-mac.sh"), "--remplacer"], check=True, capture_output=True,
                    stdin=subprocess.DEVNULL, timeout=120)
     return [neuve]

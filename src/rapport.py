@@ -2,12 +2,12 @@
 """Produit les PDF d'une séance en une seule commande.
 
 Usage : ./rapport.sh [séance.bws] [--sans-analyse] [--avec-noms] [--importer]
---importer : seulement le fichier Je bridge (.jb.json), sans analyse ni rapport.
+--importer : seulement le fichier J'ai bridge (.jb.json), sans analyse ni rapport.
 --nom=… --titre=… : le nom du fichier et le titre de la séance importée (sinon ceux que propose fichiers.py).
 --rapports : seulement les PDF, depuis les analyses déjà enregistrées (après l'import d'une analyse de l'expert).
 --analyse-seule : l'analyse standard, enregistrée dans la séance, sans les PDF (l'onglet Analyse ; les PDF se font
 dans l'onglet Rapports, avec --rapports).
-Toute séance devient d'abord un fichier Je bridge, <nom>.jb.json : tout ce que les rapports demandent
+Toute séance devient d'abord un fichier J'ai bridge, <nom>.jb.json : tout ce que les rapports demandent
 (la séance, les joueurs, les donnes, les résultats de chaque table). Il s'importe d'un .bws, d'une feuille
 de route PDF de FFBClubNet (feuille_route.py : mains, contrats, entames et résultats, sans enchères ; le
 double mort est calculé), d'un .pbn (pbn.py : les donnes, et une table jouée quand il la donne) ou d'une séance simulée ; un .jb.json se relit tel quel (l'ancien -donnes.json aussi).
@@ -67,10 +67,11 @@ def reglage(cle, defaut):
 # Les fichiers de l'utilisateur vivent hors du programme : jamais dans le dépôt git.
 # Sans réglage (le tout premier lancement : bridge-coach.ini n'est copié qu'après) : le dossier d'avant la 2.0 s'il existe,
 # sinon celui de bridge-coach.exemple.ini, pour que le premier lancement et les suivants rangent au même endroit.
-DEFAUT_DONNEES = next((d for d in ("~/Documents/bridge-coach-files",) if os.path.isdir(os.path.expanduser(d))), "~/Documents/jebridge-fichiers")
+DEFAUT_DONNEES = next((d for d in ("~/Documents/bridge-coach-files", "~/Documents/jebridge-fichiers")   # 1.x, 2.0 : gardés
+                       if os.path.isdir(os.path.expanduser(d))), "~/Documents/jaibridge-fichiers")
 DONNEES = os.environ.get("BRIDGE_COACH_DONNEES") or reglage("fichiers", DEFAUT_DONNEES)
 RAPPORTS = os.path.join(DONNEES, "rapports")
-BC = ".jb.json"                                           # le fichier Je bridge d'une séance (depuis la 2.0)
+BC = ".jb.json"                                           # le fichier J'ai bridge d'une séance (depuis la 2.0)
 ANCIEN_BC = ".bc.json"                                    # celui des versions 1.x (Bridge Coach) : renommé une fois (migrer)
 ANCIEN = "-donnes.json"                                   # son ancien nom, encore lu
 VERSION = 1
@@ -290,7 +291,7 @@ def entete(data, source, fichier):
 
 
 def ecrire_bc(data, chemin):
-    """Le fichier Je bridge, champs d'en-tête en premier, les analyses à la fin. Écrit sous un nom provisoire puis
+    """Le fichier J'ai bridge, champs d'en-tête en premier, les analyses à la fin. Écrit sous un nom provisoire puis
     mis à sa place d'un coup : une coupure en cours d'écriture ne laisse jamais un fichier à moitié écrit."""
     import datetime
     if isinstance(data.get("fichier"), dict): data["fichier"]["modifie_le"] = datetime.datetime.now().isoformat(timespec="seconds")
@@ -476,7 +477,7 @@ def joueurs_bws(data, complets, licences=None):
 
 
 def donnes_pretes(chemin):
-    """Le contenu d'un fichier Je bridge (.jb.json, ou l'ancien -donnes.json), ou None pour un autre fichier. Une séance simulée est
+    """Le contenu d'un fichier J'ai bridge (.jb.json, ou l'ancien -donnes.json), ou None pour un autre fichier. Une séance simulée est
     aussi un .json, mais sans "donnes" : ce sont les tables d'un .bws."""
     if not chemin.lower().endswith(".json"): return None
     try:
@@ -618,7 +619,7 @@ def main():
     os.makedirs(DATA, exist_ok=True); os.makedirs(SORTIE, exist_ok=True)
     fichier = lambda suite: os.path.join(DATA, nom + suite)   # seances : le nom choisi (la date d'abord)
     donnes = seance = fichier(BC)                          # donnes peut devenir une copie provisoire ; seance reste le fichier
-    if not pret:                                           # importée : le fichier Je bridge se fait ici
+    if not pret:                                           # importée : le fichier J'ai bridge se fait ici
         data["joueurs"] = joueurs_bws(data, {str(k): v for k, v in JOUEURS.items()}, {str(k): v for k, v in LICENCES.items()})
         entete(data, source, origine)
         fichiers.nouvel_entete(data, source, originel, titre)
@@ -658,7 +659,7 @@ def main():
     # l'original n'est pas copié : une fois importé, la séance n'en a plus besoin (l'utilisateur, 2026-11-12)
     print(f"Séance : {donnes}")
     ecrire_bc(data, donnes)
-    if importer:                                           # --importer : le fichier Je bridge seulement
+    if importer:                                           # --importer : le fichier J'ai bridge seulement
         print(f"Fichier prêt : {donnes}", flush=True)
         return
     a_finir = [d["n"] for d in data["donnes"] if d.get("a_completer")]

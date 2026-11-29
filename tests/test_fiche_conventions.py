@@ -46,7 +46,7 @@ assert F.valeur("ouv_1sa_desc") == ("15–17 H", False) and F.texte("ouv_1sa_des
 assert F.valeur("texas_1sa") == (["2♦", "2♥", "2♠"], False) and F.texte("texas_1sa") == "2♦, 2♥, 2♠"
 assert F.valeur("sig_entame")[0] == F.valeur("sig_entame_couleur")[0] == ["SEF 2024"]   # les signaux des robots (2026-11-20)
 assert F.valeur("sig_defausse")[0] == ["SEF 2024"]       # défausse : parité, appel direct en urgence (src/signaux.py)
-# le flanc : plusieurs cases sur chaque ligne, le choix de Je bridge seul coché au départ, et « Autre… »
+# le flanc : plusieurs cases sur chaque ligne, le choix de J'ai bridge seul coché au départ, et « Autre… »
 for c in F.PLUSIEURS:
     assert F.ITEMS[c]["type"] == "cases" and F.ITEMS[c]["autre"] and len(F.ITEMS[c]["defaut"]) == 1, c
 assert F.valeur("sig_entame_couleur", {"valeurs": {"sig_entame_couleur": "Appel direct"}}) == (["Appel direct"], True)
@@ -66,7 +66,7 @@ assert all(c in F.SUR_FEUILLE for c in ("rectif_1sa", "ouv_2m_suite", "soutien_3
 # 4SA sans fit (2026-11-17) : Blackwood 3041 après une couleur naturelle, à vérifier (« à confirmer » dans le système)
 assert F.valeur("bw_sans_fit") == ("Blackwood", False) and F.a_verifier("bw_sans_fit") and "bw_sans_fit" in F.SUR_FEUILLE
 assert "dernière couleur nommée" in F.texte("bw_sans_fit") and F.ITEMS["bw_sans_fit"]["section"] == "chelem"
-# les bicolores, une ligne par enchère, comme les joue Je bridge (regles.yaml, à confirmer)
+# les bicolores, une ligne par enchère, comme les joue J'ai bridge (regles.yaml, à confirmer)
 assert "michaels" not in F.ITEMS and "bicolores" not in F.ITEMS
 assert [F.valeur(c)[0] for c in ("bic_min_2k", "bic_min_2sa", "bic_maj_cue", "bic_maj_2sa", "bic_maj_3t")] == \
     ["Les deux majeures", "Les deux plus basses", "♣ et l'autre majeure", "Les mineures", "♦ et l'autre majeure"]
@@ -91,7 +91,7 @@ assert F.libre_de("sig_defausse") == "Défausse paire : appel" and F.autre("sig_
 f_ = F.cases_de("sig_defausse", F.lire(), str)
 assert f_.count("backColor") == 1 and "Pair-impair ☐" in f_ and "<b>Défausse paire : appel</b>" in f_   # « Autre » : gras seul
 assert "<b>&nbsp;Lavinthal ☒&nbsp;</b>" in F.coches_texte("sig_defausse", F.lire(), str)
-F.changer("sig_defausse", ["SEF 2024"]); assert "valeurs" not in F.lire()   # revenu au choix de Je bridge
+F.changer("sig_defausse", ["SEF 2024"]); assert "valeurs" not in F.lire()   # revenu au choix de J'ai bridge
 
 # le fichier de la version 1.13 se lit : « joueurs » sur une ligne, « conventions » à part, des Oui / Non devenus des choix
 os.makedirs(os.path.dirname(F.chemin()), exist_ok=True)
@@ -103,7 +103,7 @@ x = F.lire()
 assert (x["nom1"], x["prenom1"], x["nom2"], x["prenom2"]) == ("MARTIN", "Anne", "BERNARD", "Henri")
 assert "joueurs" not in x and "joueur1" not in x and "conventions" not in x
 assert x["valeurs"] == {"sig_atout": "Parité", "systeme": "SEF 2024, 1SA 14–16 H", "drury": False,
-                        "majeures5": "Majeure 4e", "sig_defausse": ["Lavinthal"]}, x["valeurs"]   # Landy (2026-11-19) ; la préférence n'est plus le choix de Je bridge (2026-11-20)
+                        "majeures5": "Majeure 4e", "sig_defausse": ["Lavinthal"]}, x["valeurs"]   # Landy (2026-11-19) ; la préférence n'est plus le choix de J'ai bridge (2026-11-20)
 assert F.valeur("def_sa_2t")[0] == "Landy" and not F.a_verifier("drury")    # changé : plus « à vérifier »
 F.changer("drury", True)                                  # la première écriture range tout dans « valeurs »
 y = json.load(open(F.chemin(), encoding="utf-8"))
@@ -136,8 +136,8 @@ assert len(pypdfium2.PdfDocument(e)) == 1
 feuille = pypdfium2.PdfDocument(e)[0].get_textpage().get_text_range()
 assert "pages 2 et 3" not in feuille
 for f_, txt_ in ((f, recto + verso), (e, feuille)):       # les adversaires voient ces feuilles : ni le programme ni l'auteur
-    assert "Je bridge" not in txt_ and "Établie le" in txt_
-    assert "Je bridge" not in (pypdfium2.PdfDocument(f_).get_metadata_dict().get("Author") or "")
+    assert "J'ai bridge" not in txt_ and "Établie le" in txt_
+    assert "J'ai bridge" not in (pypdfium2.PdfDocument(f_).get_metadata_dict().get("Author") or "")
 for mot in ("FEUILLE DE PRÉVISIONS", "INTERVENTIONS", "FLANC", "NOM : MARTIN", "PRÉNOM : Anne", "IV : 45", "IV : 38",
             "Méthode de base : SEF 2024", "Compétition : Promotion", "Landy ☒", "14–16 H ☒", "SEF 2024 ☒",
             "NOS ACCORDS PARTICULIERS", "Landy sur 1SA", "Roudi ☒", "Michael's Cue-bid", "précisés ☒",
@@ -158,7 +158,7 @@ for mot in ("Enchères de bicolore sur 1♣ / 1♦", "Enchères de bicolore sur 
             "14–16 H", "Nos choix hors SEF standard", "SEF standard : 15–17 H, régulier", "À vérifier ensemble",
             "Landy sur 1SA", "Pair-impair ☒", "Lavinthal ☒"):
     assert mot in texte, mot
-assert "Je bridge" not in texte and "Je bridge" not in (pypdfium2.PdfDocument(g).get_metadata_dict().get("Author") or "")
+assert "J'ai bridge" not in texte and "J'ai bridge" not in (pypdfium2.PdfDocument(g).get_metadata_dict().get("Author") or "")
 assert texte.index("Ouvertures") < texte.index("Interventions") < texte.index("Flanc")
 assert F.pdf().endswith("carte-de-conventions-ffb.pdf")  # l'ancien appel : les deux PDF
 

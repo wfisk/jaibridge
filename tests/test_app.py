@@ -58,7 +58,7 @@ assert app.ETAT.startswith(ESSAI) and app.seance_active() is None
 f = os.path.join(ESSAI, "s.jb.json"); open(f, "w").close()
 app.retenir(f); assert app.seance_active() == f
 os.remove(f); assert app.seance_active() is None             # fichier disparu : rien
-assert app.titre_fenetre("/a/b/s.jb.json") == "Je bridge – s.jb.json" and app.titre_fenetre(None) == "Je bridge"
+assert app.titre_fenetre("/a/b/s.jb.json") == "J'ai bridge – s.jb.json" and app.titre_fenetre(None) == "J'ai bridge"
 # l'analyse de l'expert par Claude sur le web : le dossier préparé, puis l'import vérifié et fondu donne par donne
 sc = os.path.join(rapport.SEANCES, "2026-10", "club.jb.json")
 json.dump({"format": "bridge-coach", "source": {"type": "bws", "fichier": "6000010CLUB23102026A.bws"},
@@ -166,7 +166,7 @@ assert '[Dealer "W"]' in pbn and '[Vulnerable "NS"]' in pbn and '[Deal "N:AKQJ.T
 assert open(rapport.CONFIG, encoding="utf-8").read().count("~/Documents/") == 2 and rapport.reglage("bridgemate", "").endswith("bridgemate-files")
 # le tournoi proposé est le dernier fichier créé, pas le nom le plus récent
 assert os.path.isfile(app.AIDE)
-assert "Aide de Je bridge</h1>" in app.texte_aide() and "<style>" not in app.texte_aide()   # l'aide s'affiche dans la fenêtre
+assert "Aide de J'ai bridge</h1>" in app.texte_aide() and "<style>" not in app.texte_aide()   # l'aide s'affiche dans la fenêtre
 with open(rapport.CONFIG, "w") as f: f.write("[dossiers]\nbridgemate = seances\n")
 for nom in ("ancien-01012026.bws", "nouveau-31122026.bws"): open(os.path.join(rapport.SEANCES, nom), "w").close()
 import interface.commun
@@ -245,7 +245,7 @@ assert {e[1:] for e in etiquettes if e.startswith("v")} <= {v for v, _, _ in tou
 # le journal des temps de calcul : des durées seulement, une ligne d'en-tête (version, ordinateur), 300 lignes au plus
 for i in range(305): app.noter_temps("Essai", 1.5)
 lignes = open(os.path.join(rapport.RAPPORTS, app.TEMPS), encoding="utf-8").read().splitlines()
-assert lignes[0].startswith("Je bridge") and len(lignes) == 301 and lignes[-1].endswith("Essai · 1,5 s"), lignes[-1]
+assert lignes[0].startswith("J'ai bridge") and len(lignes) == 301 and lignes[-1].endswith("Essai · 1,5 s"), lignes[-1]
 
 # Jouer : le sens d'une enchère d'un joueur dont on ne voit pas les cartes, sans sa main (l'utilisateur, 2026-11-18)
 assert app.sens_public("11 H, quatre piques, singleton cœur, quatre trèfles : 13+ points, fit différé ; HLD 14 = 11 H + 2 (courtes)") == "13+ points, fit différé"

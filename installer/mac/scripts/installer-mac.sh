@@ -1,29 +1,30 @@
 #!/bin/bash
-# Installe Je bridge dans un dossier, au nom de l'utilisateur : lancé par le postinstall de jebridge.pkg.
+# Installe J'ai bridge dans un dossier, au nom de l'utilisateur : lancé par le postinstall de jaibridge.pkg.
 # Rien du programme n'est dans le .pkg : la dernière version publiée sur GitHub, chaque téléchargement vérifié par
 # son empreinte SHA-256 :
-#   1. l'archive du programme (jebridge-X.Y.zip), contre le SHA256SUMS publié avec elle ;
+#   1. l'archive du programme (jaibridge-X.Y.zip), contre le SHA256SUMS publié avec elle ;
 #   2. Python, contre l'empreinte écrite dans installer/python.txt de l'archive vérifiée ;
 #   3. les bibliothèques, contre les empreintes de requirements.txt (pip --require-hashes).
 # Usage : installer-mac.sh <dossier> [archive.zip SHA256SUMS]   (les deux derniers : essai sans GitHub)
 set -euo pipefail
 D="$1"; ZIP="${2:-}"; SOMMES="${3:-}"
-DEPOT="wfisk/jebridge"
+DEPOT="wfisk/jaibridge"
 T="$(mktemp -d -t bridge-coach)"
 trap 'rm -rf "$T"' EXIT
 etape() { echo; echo "$1"; }
 echec() { echo; echo "L'installation a échoué : $1"; exit 1; }
-telecharger() { curl -fsSL --retry 3 -A "JeBridge" -o "$2" "$1" || echec "téléchargement impossible : $1"; }
+telecharger() { curl -fsSL --retry 3 -A "JaiBridge" -o "$2" "$1" || echec "téléchargement impossible : $1"; }
 verifier() {
     [ "$(shasum -a 256 "$1" | cut -d' ' -f1)" = "$2" ] \
         || echec "empreinte incorrecte pour $(basename "$1") : le fichier téléchargé n'est pas celui qui a été publié. Rien n'a été installé."
 }
 adresse() { grep -o "\"browser_download_url\": *\"[^\"]*$1\"" "$T/version.json" | head -1 | sed 's/.*"\(https[^"]*\)"$/\1/'; }
 
-etape "1/5  Dernière version de Je bridge"
+etape "1/5  Dernière version de J'ai bridge"
 if [ -z "$ZIP" ]; then
     telecharger "https://api.github.com/repos/$DEPOT/releases/latest" "$T/version.json"
-    url_zip="$(adresse '/jebridge-[0-9.]*\.zip')"
+    url_zip="$(adresse '/jaibridge-[0-9.]*\.zip')"
+    [ -n "$url_zip" ] || url_zip="$(adresse '/jebridge-[0-9.]*\.zip')"       # 2.0
     [ -n "$url_zip" ] || url_zip="$(adresse '/bridge-coach-[0-9.]*\.zip')"   # avant la 2.0
     url_sommes="$(adresse '/SHA256SUMS')"
     [ -n "$url_zip" ] && [ -n "$url_sommes" ] || echec "la dernière version n'a pas d'archive vérifiable sur GitHub."
