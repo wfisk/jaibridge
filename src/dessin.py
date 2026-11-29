@@ -108,8 +108,14 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .main-cote > .nom-cote { position: absolute; bottom: calc(100% + var(--sp-1)); left: 0; }
 .emplacement.haut { align-items: flex-end; } .emplacement.bas { align-items: flex-start; }
 .emplacement.gauche, .emplacement.droite { min-width: 60px; align-items: center; }
+/* les mains des côtés montrées : leurs couleurs se chevauchent de haut en bas, chaque rangée laisse voir le rang et la
+   couleur de ses cartes et un peu plus (--vu-rangee sur la hauteur d'une carte, bordure comprise ; l'utilisateur,
+   2026-11-29 : la place gagnée revient aux cartes) */
+.zone-table.ouverte { --vu-rangee: 66px; --carte-pleine: calc(var(--carte-h) + 6px); }
 .zone-table.ouverte .emplacement.gauche, .zone-table.ouverte .emplacement.droite {
-  min-height: calc(4 * var(--carte-h) + 3 * var(--sp-1)); min-width: calc(4 * var(--carte-l)); }
+  min-height: calc(var(--carte-pleine) + 3 * var(--vu-rangee)); min-width: calc(4 * var(--carte-l)); }
+.zone-table.ouverte .emplacement.gauche > .nicegui-column > * + *,
+.zone-table.ouverte .emplacement.droite > .nicegui-column > * + * { margin-top: calc(var(--vu-rangee) - var(--carte-pleine) - var(--sp-1)); }
 ::-webkit-scrollbar { width: 14px; height: 14px; background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--bc-tapis-300); border-radius: 7px; border: 2px solid transparent; background-clip: padding-box; }
 ::-webkit-scrollbar-thumb:hover { background-color: var(--bc-tapis-400); }

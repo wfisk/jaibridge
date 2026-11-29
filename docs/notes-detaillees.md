@@ -28,6 +28,9 @@ it. The website follows jeu_annonce's rules: the Alert first on partner's conven
 a needless Alert.
 The website's table (same day, comparing with BBO): dessin.tapis_encheres(avec_etui=False) leaves the board off the table;
 the website draws it (dessin.etui) at the top of its right bar with the deal number, and shrinks its table (web CSS only).
+Side hands overlapping (same day, the user): when the four hands are shown (.zone-table.ouverte), the side hands' suit
+rows overlap from top to bottom, each showing --vu-rangee (66 px) of the card, in CSS_CARTES, so the desktop's Revoir,
+Cartes vues and card play do it too; the height saved goes to bigger cards.
 
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in
