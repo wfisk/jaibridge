@@ -51,6 +51,9 @@ The table is billiard-green felt (2026-11-30, the user: « so that it looks more
 « feutre » #13694a (feutre-700, role --bc-table), bluer and darker than the clubs' green so PASS and the non-vulnerable
 bands stand out; PASS, X and XX cards get a white edge and a shadow; the faded board during card play is drawn in felt
 shades (ETUI_PALE). The off-white background stays.
+A bidding card on the table can carry its meaning (tapis_encheres sens={rang: texte}, data-sens): JS_CARTONS shows it in an
+upright bubble on hover, or on a tap (2026-11-30, the website, whose bar no longer shows the auction grid during the
+auction). The desktop does not pass it yet: its grid stays in the bar.
 
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in

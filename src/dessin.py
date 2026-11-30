@@ -315,6 +315,10 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .carton.surcontre .face { background: var(--bc-pique-700); } .carton.stop .face { background: var(--bc-coeur-600); }
 .carton.alerte .face { background: var(--bc-pique-700); }
 .carton:not(.derniere) .face { filter: saturate(.75) brightness(1.04) contrast(.88); }   /* les précédentes un peu effacées, sans cadre */
+.carton[data-sens] { cursor: help; }
+.bulle-carton { position: fixed; z-index: 50; display: none; max-width: 320px; padding: 8px 12px; border-radius: 8px;
+  background: var(--bc-blanc); color: var(--bc-tapis-900); border: 1px solid var(--bc-tapis-200); font-size: 16px; line-height: 1.35;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; }   /* le sens d'un carton, à l'endroit, au-dessus de la table */
 .cadre .a-part { margin-right: 14px; }      /* Stop et Alerte : posés à gauche de la rangée, pas parmi les enchères */
 /* droites (l'utilisateur, 2026-11-30) : les cartons du haut et du bas à l'endroit pour qui regarde l'écran, de gauche à
    droite ; l'indice (le niveau et la couleur ; PASS, X, XX écrits en travers) passe à gauche, la part qui reste visible
@@ -369,6 +373,32 @@ document.addEventListener('click', function (e) {
   document.querySelectorAll('.enc-sens.ouverte, .carte-sens.ouverte').forEach(function (x) { if (x !== td) x.classList.remove('ouverte'); });
   if (td) td.classList.toggle('ouverte');
 });
+</script>"""
+
+JS_CARTONS = """<script>
+// Le sens d'un carton posé sur la table (data-sens) : une bulle au survol, toujours à l'endroit, même pour un carton tourné ;
+// au doigt, un toucher l'ouvre, un autre (ailleurs) la ferme (l'utilisateur, 2026-11-30).
+(function () {
+  var b = null, tenue = false;
+  function montre(el) {
+    if (!b) { b = document.createElement('div'); b.className = 'bulle-carton'; document.body.appendChild(b); }
+    b.textContent = el.getAttribute('data-sens');
+    var r = el.getBoundingClientRect();
+    b.style.display = 'block';
+    var x = Math.max(8, Math.min(innerWidth - b.offsetWidth - 8, r.left + r.width / 2 - b.offsetWidth / 2));
+    var y = r.top - b.offsetHeight - 8; if (y < 8) y = r.bottom + 8;
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+  }
+  function cache() { if (b) b.style.display = 'none'; tenue = false; }
+  document.addEventListener('mouseover', function (e) {
+    var el = e.target.closest && e.target.closest('[data-sens]');
+    if (el) montre(el); else if (!tenue) cache();
+  });
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-sens]');
+    if (el) { montre(el); tenue = true; } else cache();
+  });
+})();
 </script>"""
 
 JS_GLISSE = r"""<script>
@@ -533,7 +563,8 @@ def etui(d, places, petit=False, pale=False, pense=None):
             f"{bande(haut)}{bande(gauche)}{bande(droite)}{bande(bas)}</div>")
 
 
-def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=None, avec_etui=True, centrer=False, droites=False):
+def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=None, avec_etui=True, centrer=False, droites=False,
+                   sens=None):
     """Les enchères posées devant chaque joueur, comme les cartons d'une boîte à enchères ; la dernière ressort, l'étui
     au centre. vues : les enchères à montrer, depuis le donneur ; recent : (le dernier carton vient d'être posé, depuis
     combien de secondes) pour son glissement ; stop : le siège qui a posé le Stop ; alertes : les sièges qui ont posé
@@ -541,13 +572,19 @@ def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=No
     (l'utilisateur, 2026-11-29). centrer : chaque rangée centrée devant son joueur (elle s'élargit des deux côtés), au lieu
     de partir de la moitié de l'étui (l'utilisateur, 2026-11-30 : « plus centrés »). droites : les cartons du haut et du
     bas à l'endroit pour qui regarde l'écran, leurs rangées de gauche à droite ; ceux des côtés restent tournés d'un quart
-    de tour (l'utilisateur, 2026-11-30 : ce qui se lit le mieux à l'écran, plutôt que la vraie table)."""
+    de tour (l'utilisateur, 2026-11-30 : ce qui se lit le mieux à l'écran, plutôt que la vraie table). sens : {rang dans
+    la séquence: texte} : ce que montre chaque enchère, dans une bulle au survol du carton (JS_CARTONS ; l'utilisateur,
+    2026-11-30 : la grille n'est plus là pendant les enchères)."""
+    import html as h_
     devant = {x: [] for x in "NESO"}
+    rangs = {x: [] for x in "NESO"}
     i0 = "NESO".index(d["donneur"])
-    for k, b in enumerate(vues): devant["NESO"[(i0 + k) % 4]].append(b)
+    for k, b in enumerate(vues):
+        devant["NESO"[(i0 + k) % 4]].append(b); rangs["NESO"[(i0 + k) % 4]].append(k)
+    sens = sens or {}
     dernier = "NESO"[(i0 + len(vues) - 1) % 4] if vues else None
     nouveau, ecoule = recent or (False, 0)
-    def carton(b, recent, k, derniere=False, avant=None):
+    def carton(b, recent, k, derniere=False, avant=None, rang=None):
         """Un carton, dessiné à l'endroit pour qui le lit en face : la bande de droite (le niveau et la couleur, ou le
         nom) reste visible sous le carton suivant ; Passe, X et XX sont presque carrés, avec leur onglet."""
         cls = " derniere" * derniere + " recent" * recent
@@ -567,7 +604,8 @@ def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=No
                     f"<i class='{'sa' if den == 'SA' else ''}'>{den}</i></span>")
             cls = f" bid {c}" + cls
         marge = f";margin-left:-{LARGEUR_CARTON[avant] - VU_CARTON[avant]}px" if avant else ""   # le carton d'avant en dépasse de VU_CARTON
-        return f"<div class='carton{cls}' style='z-index:{k + 1}{marge}{retard}'><div class='face'>{face}</div></div>"
+        bulle = f" data-sens='{h_.escape(sens[rang], quote=True)}'" if rang in sens else ""
+        return f"<div class='carton{cls}'{bulle} style='z-index:{k + 1}{marge}{retard}'><div class='face'>{face}</div></div>"
     def a_part(x):
         """Stop et Alerte : posés devant le joueur, à gauche de sa rangée, pas parmi les enchères."""
         out = ""
@@ -583,8 +621,8 @@ def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=No
         comme pour le joueur du bas, puis tourné vers la place du joueur (origine : le coin bas-gauche de la rangée)."""
         bs = devant[x]
         forme = lambda b: "carre" if b in ("passe", "contre", "surcontre") else "bid"
-        cartons = "".join(carton(b, x == dernier and k == len(bs) - 1, k, k == len(bs) - 1, forme(bs[k - 1]) if k else None)
-                          for k, b in enumerate(bs))
+        cartons = "".join(carton(b, x == dernier and k == len(bs) - 1, k, k == len(bs) - 1, forme(bs[k - 1]) if k else None,
+                                 rangs[x][k]) for k, b in enumerate(bs))
         sep = a_part(x)
         if centrer:                                      # la moitié de la rangée : les cartons recouverts n'en montrent qu'une part
             large = sum(VU_CARTON[forme(b)] for b in bs[:-1]) + (LARGEUR_CARTON[forme(bs[-1])] if bs else 0)
