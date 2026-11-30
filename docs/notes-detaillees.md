@@ -58,6 +58,8 @@ For the website's card play (2026-11-30): carte_html(attrs) and main_html(jouabl
 playable ones « jouable », the others « terne »); the desktop's drawing is unchanged (None by default).
 The suit under a card's rank is a little smaller than the rank: .enseigne at 87.5 %, Bootstrap's « small » (2026-11-30,
 the user chose it over 75 %, a real card's ratio, for older eyes); every card drawing wraps its suit in span.enseigne.
+The light panels behind the four shown hands (2026-11-29) were removed the next day (the user asked why they were
+there): the space between the hands, their overlap and the cards' shadows group them well enough, and the look stays plain.
 
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in

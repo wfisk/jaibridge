@@ -114,10 +114,9 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .zone-table.ouverte { --vu-rangee: 66px; --carte-pleine: calc(var(--carte-h) + 6px); }
 .zone-table.ouverte .emplacement.gauche, .zone-table.ouverte .emplacement.droite {
   min-height: calc(var(--carte-pleine) + 3 * var(--vu-rangee)); min-width: calc(4 * var(--carte-l)); }
-/* les quatre mains montrées : chacune sur son panneau clair, quatre groupes de treize cartes à suivre d'un coup d'œil ;
+/* les quatre mains montrées : sans panneau derrière (essayés le 2026-11-29, retirés le 2026-11-30 : la place entre les
+   mains, leur chevauchement et l'ombre des cartes suffisent à les séparer, et l'on garde un dessin sobre) ;
    la table garde sa taille du début à la fin (l'utilisateur, 2026-11-30 : les mêmes proportions partout) */
-.zone-table.ouverte .emplacement { background: rgba(255,255,255,.6); border: 1px solid var(--bc-tapis-200);
-  border-radius: 14px; padding: 8px 10px; box-sizing: border-box; }
 .zone-table.ouverte .emplacement.gauche > .nicegui-column > * + *,
 .zone-table.ouverte .emplacement.droite > .nicegui-column > * + * { margin-top: calc(var(--vu-rangee) - var(--carte-pleine) - var(--sp-1)); }
 ::-webkit-scrollbar { width: 14px; height: 14px; background: transparent; }
