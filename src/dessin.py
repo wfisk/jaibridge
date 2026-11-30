@@ -281,6 +281,12 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .mort-table.pose > :nth-child(3) { animation-delay: 1.5s; } .mort-table.pose > :nth-child(4) { animation-delay: 1.85s; }
 @keyframes pose-mort { from { opacity: 0; transform: translateY(-36px); } to { opacity: 1; transform: none; } }
 @keyframes pose-mort-cote { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+/* le mort sur la table, une couleur toute jouée : sa place reste, de la taille d'une carte, un contour léger et la couleur
+   (l'utilisateur, 2026-11-30 : le contour vert doit avoir la taille d'une carte) */
+.mort-table .carte.vide { width: var(--carte-l); height: var(--carte-h); margin-right: 0; padding: 2px 4px; box-sizing: border-box;
+  border: 1px dashed color-mix(in srgb, var(--bc-blanc) 45%, transparent); border-radius: 6px; background: none; box-shadow: none;
+  color: color-mix(in srgb, var(--bc-blanc) 55%, transparent); }
+.mort-table .carte.vide .rang-vide { visibility: hidden; }
 .main-grande.a-vous { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--bc-jaune-300) 90%, transparent)); }
 .mort-table.a-vous { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--bc-trefle-200) 95%, transparent)); }   /* sur le feutre, une lueur vert clair (l'utilisateur, 2026-11-30) */
 /* à qui le tour (vous ou un joueur du programme) : un petit triangle sur le bord de la table, tourné vers ce joueur */
