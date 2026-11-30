@@ -11,9 +11,9 @@ import re  # noqa: F401 — gardé pour les fonctions déplacées
 SIEGE = {"N": "Nord", "E": "Est", "S": "Sud", "O": "Ouest"}
 COUL_BOITE = {"SA": "sa", "♠": "pique", "♥": "coeur", "♦": "carreau", "♣": "trefle"}   # les couleurs des cartons
 ETUI = (135, 240, 30, 14)          # les côtés de l'étui (9:16), l'épaisseur des bandes, le texte
-# l'étui en filigrane pendant le jeu de la carte : quelques nuances de la table (tapis-100), sans rouge ni vert
-ETUI_PALE = {"fond": "var(--bc-tapis-200)", "bord": "var(--bc-tapis-300)", "rouge": "var(--bc-tapis-300)",
-             "vert": "var(--bc-tapis-300)", "encre": "var(--bc-tapis-500)"}
+# l'étui en filigrane pendant le jeu de la carte : quelques nuances du feutre de la table, sans rouge ni vert
+ETUI_PALE = {"fond": "var(--bc-feutre-600)", "bord": "var(--bc-feutre-500)", "rouge": "var(--bc-feutre-500)",
+             "vert": "var(--bc-feutre-500)", "encre": "var(--bc-feutre-200)"}
 LARGEUR_CARTON = {"bid": 89, "carre": 50}                  # .carton.bid, .carton.carre
 VU_CARTON = {"bid": 58, "carre": 36}                       # ce qui dépasse d'un carton recouvert : son indice, ou son onglet
 ORDRE_MAIN = "♠♥♣♦"                                        # noir, rouge, noir, rouge
@@ -302,9 +302,9 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .carton.bid.sa .grand { color: var(--bc-tapis-900); } .carton.bid.pique .grand { color: var(--bc-pique-800); }
 .carton.bid.coeur .grand { color: var(--bc-coeur-600); } .carton.bid.carreau .grand { color: var(--bc-carreau-500); }
 .carton.bid.trefle .grand { color: var(--bc-trefle-600); }
-.carton.carre { width: 50px; height: 50px; }   /* carrés, avec leur onglet (l'utilisateur, 2026-11-16) */ .carton.carre .face { color: var(--bc-blanc); border: 2px solid var(--bc-tapis-100); }   /* le bord presque blanc sépare deux cartons pareils */
+.carton.carre { width: 50px; height: 50px; }   /* carrés, avec leur onglet (l'utilisateur, 2026-11-16) */ .carton.carre .face { color: var(--bc-blanc); border: 2px solid var(--bc-blanc); box-shadow: 0 1px 4px rgba(0,0,0,.45); }   /* le bord blanc sépare deux cartons pareils, et le PASS vert du feutre vert (2026-11-30) */
 .carton .tab { position: absolute; left: -10px; top: 6px; width: 10px; min-height: 20px;
-  border-radius: 3px 0 0 3px; background: inherit; border: 2px solid var(--bc-tapis-100); border-right: 0; }
+  border-radius: 3px 0 0 3px; background: inherit; border: 2px solid var(--bc-blanc); border-right: 0; }
 .carton .tab.gauche { top: auto; bottom: 6px; }
 .carton .base { position: absolute; right: 3px; top: 3px; bottom: 3px; width: 22px; display: flex; flex-direction: column;
   align-items: center; justify-content: space-between; font-weight: 800; line-height: 1; }
@@ -324,7 +324,7 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .cadre.droit .carton .base { right: auto; left: 4px; top: auto; bottom: 6px; width: auto; flex-direction: row; gap: 0; }
 .cadre.droit .carton .base b { writing-mode: horizontal-tb; }
 .cadre.droit .carton .base.croix { bottom: 10px; }
-.cadre.droit .carton .tab { left: auto; right: -10px; border-radius: 0 3px 3px 0; border-right: 2px solid var(--bc-tapis-100); border-left: 0; }
+.cadre.droit .carton .tab { left: auto; right: -10px; border-radius: 0 3px 3px 0; border-right: 2px solid var(--bc-blanc); border-left: 0; }
 .cadre.droit .carton .tab.gauche { top: 6px; bottom: auto; }
 .cadre.droit.haut .carton.arrive-bas { animation-name: arrive-haut; }
 @keyframes tourne { from { transform: rotate(180deg); } to { transform: none; } }   /* la table, d'un demi-tour (TOURNE) */
@@ -715,7 +715,7 @@ def table_html(d, places, mains, centre="", tour=None, ouvert=False, noms=None, 
     def cote(x, ou):
         return (f"<div class='main-cote'><div class='nom-cote'>{nom_html(noms.get(x, ''), deux_lignes=True, etat=etat(x), siege=x, bande=bande(x))}</div>"
                 f"{place(x, ou)}</div>")
-    tapis = ("width:var(--table-cote);height:var(--table-cote);background:var(--bc-tapis-100);border:1px solid var(--bc-tapis-200);"
+    tapis = ("width:var(--table-cote);height:var(--table-cote);background:var(--bc-table);border:1px solid var(--bc-feutre-800);"
              "border-radius:var(--table-r);padding:var(--sp-3);justify-content:space-between;position:relative;box-sizing:border-box")
     return (f"<div class='w-full zone-table{' ouverte' if ouvert else ''}'><div class='cadre-table'>"
             f"<div class='ajuste' data-donne='{d['n']}-{bas}'><div class='grille-table'>"

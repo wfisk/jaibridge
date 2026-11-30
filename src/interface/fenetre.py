@@ -64,7 +64,6 @@ def construire():
 
     F.ETUI = dessin.ETUI           # les côtés de l'étui (9:16), l'épaisseur des bandes, le texte
     F.TOURNE = 1.4                 # secondes : la table tourne d'un demi-tour quand le déclarant que vous jouez passe devant vous
-    # l'étui en filigrane pendant le jeu de la carte : quelques nuances de la table (tapis-100), sans rouge ni vert
     F.ETUI_PALE = dessin.ETUI_PALE                           # l'étui en filigrane pendant le jeu de la carte
 
     F.LARGEUR_CARTON = dessin.LARGEUR_CARTON                # .carton.bid, .carton.carre

@@ -28,7 +28,10 @@ BASES = (
     ("pique", "#1f3fa0", "Pique", "♠ de la boîte à enchères, cartons XX et ALERT"),
     ("carreau", "#c86a00", "Carreau", "♦ de la boîte à enchères"),
     ("jaune", "#f2b705", "Jaune", "« À vous » : le joueur qui doit jouer, vos cartes à jouer"),
-    ("tapis", "#f3efe7", "Tapis", "le tapis de la table, les barres, l'étui : le seul gris, chaud"),
+    ("tapis", "#f3efe7", "Tapis", "le fond, les barres, l'étui : le seul gris, chaud"),
+    # la table de jeu, vert billard (l'utilisateur, 2026-11-30 : « pour qu'elle ressemble à une table de jeu ») : plus
+    # bleu et plus sombre que le vert du trèfle, pour que les cartons PASS et les camps non vulnérables s'en détachent
+    ("feutre", "#13694a", "Feutre", "le tapis vert de la table de jeu"),
 )
 NEUTRE = "tapis"
 CHROMA_NEUTRE = .012                 # le gris chaud : un soupçon de la teinte du tapis, à tous les pas
@@ -159,6 +162,7 @@ def variables():
     v["--bc-dark"] = f"var(--bc-{NEUTRE}-900)"
     v["--bc-body-color"] = f"var(--bc-{NEUTRE}-900)"
     v["--bc-border-color"] = f"var(--bc-{NEUTRE}-200)"
+    v["--bc-table"] = f"var(--bc-feutre-{pas_de_base(dict((n, b) for n, b, *_ in BASES)['feutre'])})"   # la table de jeu
     for nom, px, *_ in TEXTE: v[nom] = f"{px}px"
     return v
 

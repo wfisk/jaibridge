@@ -47,6 +47,10 @@ Then (same day, the user: what reads best on screen rather than the real table) 
 rows are upright for the viewer and run left to right (tapis_encheres droites=True, frames .cadre.droit: the index on
 the left, PASS/X/XX written across); the side players' cards stay turned a quarter turn, as the user asked. Tried and
 not kept: the side cards upright, stacked down the side.
+The table is billiard-green felt (2026-11-30, the user: « so that it looks more like a card table »): palette base
+« feutre » #13694a (feutre-700, role --bc-table), bluer and darker than the clubs' green so PASS and the non-vulnerable
+bands stand out; PASS, X and XX cards get a white edge and a shadow; the faded board during card play is drawn in felt
+shades (ETUI_PALE). The off-white background stays.
 
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in

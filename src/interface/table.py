@@ -298,7 +298,7 @@ def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True,
                 else: ui.html(nom_html(noms.get(gauche, ""), deux_lignes=True, droite=True, siege=gauche, bande=bande(gauche),
                                        etat=" a-jouer" if tour == gauche else ""), sanitize=False)
             with ui.column().classes("items-center gap-4 tapis").style(       # la table, carrée comme une vraie, à la taille de la fenêtre
-                    f"{forme}background:var(--bc-tapis-100);border:1px solid var(--bc-tapis-200);border-radius:var(--table-r);padding:var(--sp-3);"
+                    f"{forme}background:var(--bc-table);border:1px solid var(--bc-feutre-800);border-radius:var(--table-r);padding:var(--sp-3);"   # le feutre vert billard (2026-11-30)
                     "justify-content:space-between;position:relative;box-sizing:border-box"
                     + (";cursor:pointer" if clic else "")) as tapis_:
                 if clic: tapis_.on("click.self", lambda: clic())   # le tapis seul : jamais une carte qu'on joue
