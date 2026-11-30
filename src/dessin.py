@@ -78,7 +78,7 @@ CSS_CARTES = """
    main sur un côté quatre cartes de large, son coin quatre coins de carte. */
 :root { --sp-1: .25rem; --sp-2: .5rem; --sp-3: 1rem; --sp-4: 1.5rem; --sp-5: 3rem;
   --carte-l: 55px; --carte-h: calc(var(--carte-l) * 3 / 2); --carte-r: 6px;   /* 2:3 (l'utilisateur, 2026-11-16) */
-  --table-cote: calc(8 * var(--carte-l)); --table-large: calc(var(--table-cote) + 84px); --haut-mort: 100px;
+  --table-cote: calc(5 * var(--carte-h)); --table-large: calc(var(--table-cote) + 84px); --haut-mort: 100px;   /* la table : cinq hauteurs de carte de côté, carrée pendant les enchères (l'utilisateur, 2026-11-30, l'essai C) */
   --table-r: calc(4 * var(--carte-r)); }
 /* La table de Jouer, Démo et Revoir : une boîte de taille fixe (--W × --H : le tapis le plus large, deux côtés, le tapis le
    plus haut, une rangée de cartes en haut et en bas), mise à l'échelle par le CSS seul de la place que lui laisse la
@@ -115,11 +115,9 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .zone-table.ouverte .emplacement.gauche, .zone-table.ouverte .emplacement.droite {
   min-height: calc(var(--carte-pleine) + 3 * var(--vu-rangee)); min-width: calc(4 * var(--carte-l)); }
 /* les quatre mains montrées : chacune sur son panneau clair, quatre groupes de treize cartes à suivre d'un coup d'œil ;
-   sans-cartons (les enchères finies, rien à jouer : les cartons quittent la table, la grille les garde) : la table, l'étui
-   seul, rétrécit et rapproche les mains (l'utilisateur, 2026-11-29 : « pas facile de suivre toutes les cartes ») */
+   la table garde sa taille du début à la fin (l'utilisateur, 2026-11-30 : les mêmes proportions partout) */
 .zone-table.ouverte .emplacement { background: rgba(255,255,255,.6); border: 1px solid var(--bc-tapis-200);
   border-radius: 14px; padding: 8px 10px; box-sizing: border-box; }
-.zone-table.sans-cartons { --table-cote: calc(5 * var(--carte-l)); --table-large: calc(5 * var(--carte-l) + 84px); }
 .zone-table.ouverte .emplacement.gauche > .nicegui-column > * + *,
 .zone-table.ouverte .emplacement.droite > .nicegui-column > * + * { margin-top: calc(var(--vu-rangee) - var(--carte-pleine) - var(--sp-1)); }
 ::-webkit-scrollbar { width: 14px; height: 14px; background: transparent; }

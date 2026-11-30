@@ -327,10 +327,10 @@ def vue_jouer():
                                  a_vous=x == s and not fini and not attente and not F.jeu.get("attend"))
                     else: F.dos(ou, 13)
                 # les enchères finies et rien à jouer : les quatre mains, l'étui seul au centre (les enchères restent dans
-                # la grille de droite), la table plus petite (l'utilisateur, 2026-11-29)
+                # la grille de droite) (l'utilisateur, 2026-11-29)
                 F.table(d, places, contenu, lambda: ui.html(F.tapis_encheres(d, places, [] if montrer else None), sanitize=False),
                       tour=None if F.jeu.get("attend") else F.jeu["pense"] if attente else (s if not fini else None),
-                      ouvert=bool(montrer), sans_cartons=bool(montrer))
+                      ouvert=bool(montrer))
         expert_ici = {"fait": False}                  # « Demander à l'expert » placé sur la ligne de l'Indice ?
         with F.panneau_droit():                                                         # la barre de droite : l'essentiel
             F.appliquer_plein()

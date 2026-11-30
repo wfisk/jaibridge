@@ -39,6 +39,10 @@ table_html(bandes=True) write the seats like the board's bands (white on red or 
 colour on white), since the website's board leaves the table at the student's first call (the user, 2026-11-29).
 Then the desktop too: table.table writes every seat as a band (Jouer, Démo, Revoir, card play), and in Jouer the board
 leaves the table at your first call (table.tapis_encheres, avec_etui); Démo and Revoir keep it.
+The table's proportions (2026-11-30, the user chose « C » on a comparison page): the table is five card heights a side
+(--table-cote: 5 × --carte-h, 412 px), square during the auction, the same size from the start to the finished deal
+(the « sans-cartons » shrinking is gone), and each row of bidding cards is centred in front of its player
+(tapis_encheres centrer=True), on both apps. The dealer's seat label says just « Donneur ».
 
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in
