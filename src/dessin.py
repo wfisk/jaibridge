@@ -268,12 +268,13 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .main-grande .groupe:last-child { margin-right: 22px; }   /* juste ce que dépasse la dernière carte : le trait s'arrête avec elle */
 /* à vous d'enchérir ou de jouer : les cartes à jouer (votre main, ou le mort quand vous en jouez) luisent en jaune ;
    ni les noms ni les mains des robots (l'utilisateur, 2026-11-11) */
-/* le mort s'étale (l'utilisateur, 2026-11-30) : la table grandit d'abord jusqu'à sa forme du jeu de la carte, puis le mort
+/* le mort s'étale (l'utilisateur, 2026-11-30) : la table grandit d'abord jusqu'à sa taille du jeu de la carte (depuis
+   --table-cote-encheres, sa taille pendant les enchères, quand la page la donne), puis le mort
    pose ses couleurs une à une, l'atout d'abord, comme à la table */
 .tapis.grandit-h { animation: tapis-grandit-h .7s ease-out; }
 .tapis.grandit-l { animation: tapis-grandit-l .7s ease-out; }
-@keyframes tapis-grandit-h { from { height: var(--table-cote); } }
-@keyframes tapis-grandit-l { from { width: var(--table-cote); } }
+@keyframes tapis-grandit-h { from { height: var(--table-cote-encheres, var(--table-cote)); width: var(--table-cote-encheres, var(--table-cote)); } }
+@keyframes tapis-grandit-l { from { width: var(--table-cote-encheres, var(--table-cote)); height: var(--table-cote-encheres, var(--table-cote)); } }
 .mort-table.pose > * { animation: pose-mort .45s ease-out both; }
 .mort-table.pose-gauche > *, .mort-table.pose-droite > * { animation-name: pose-mort-cote; }
 .mort-table.pose > :nth-child(1) { animation-delay: .8s; } .mort-table.pose > :nth-child(2) { animation-delay: 1.15s; }
