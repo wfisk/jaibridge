@@ -274,7 +274,7 @@ def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True,
                 with ui.column().classes("items-center gap-1 w-full" + qui):   # son nom sur une ligne hors du tapis (nom_mort ;
                     contenu(x, ou)                                            # sous ses cartes, essayé et refusé le 2026-11-13)
             elif ou in ("haut", "bas"):               # « SUD Prénom NOM » sur une ligne, du côté extérieur : au-dessus des
-                with ui.column().classes("items-center gap-1" + qui):   # cartes en haut (un peu d'espace sous le titre de la
+                with ui.column().classes("items-center gap-2" + qui):   # cartes en haut (un peu d'espace sous le titre de la
                     if ou == "haut":                                    # page : il appartient à la table), dessous en bas
                         ui.html(nom_html(nom_x, etat=etat, siege=x, une_ligne=True, bande=bande(x)), sanitize=False).style("margin-top:var(--sp-3)")
                     emplacement(x, ou)

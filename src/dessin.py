@@ -105,7 +105,7 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
    les mains des côtés sont visibles ; vide, elle garde sa taille */
 .emplacement { display: flex; min-height: var(--carte-h); }
 .main-cote { position: relative; }                       /* un côté : la main centrée sur la table, son nom au-dessus */
-.main-cote > .nom-cote { position: absolute; bottom: calc(100% + var(--sp-1)); left: 0; }
+.main-cote > .nom-cote { position: absolute; bottom: calc(100% + var(--sp-2)); left: 0; }   /* le nom et la main : liés (2) */
 .emplacement.haut { align-items: flex-end; } .emplacement.bas { align-items: flex-start; }
 .emplacement.gauche, .emplacement.droite { min-width: 60px; align-items: center; }
 /* les mains des côtés montrées : leurs couleurs se chevauchent de haut en bas, chaque rangée laisse voir le rang et la
@@ -668,7 +668,7 @@ CSS_NICEGUI = """
 .nicegui-row { display: flex; flex-direction: row; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
 .nicegui-column { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
 .nicegui-row.no-wrap { flex-wrap: nowrap; }
-.gap-0 { gap: 0 !important; } .gap-1 { gap: .25rem !important; } .gap-4 { gap: 1rem !important; }
+.gap-0 { gap: 0 !important; } .gap-1 { gap: .25rem !important; } .gap-2 { gap: .5rem !important; } .gap-4 { gap: 1rem !important; }
 .items-center { align-items: center !important; } .items-end { align-items: flex-end !important; }
 .items-start { align-items: flex-start !important; } .justify-center { justify-content: center !important; }
 .w-full { width: 100%; }
@@ -756,8 +756,9 @@ def table_html(d, places, mains, centre="", tour=None, ouvert=False, noms=None, 
     place = lambda x, ou: f"<div class='emplacement {ou}'>{mains.get(x, '')}</div>"
     def ligne(x, ou):
         nom = nom_html(noms.get(x, ""), etat=etat(x), siege=x, une_ligne=True, bande=bande(x))
-        if ou == "haut": return f"<div class='nicegui-column items-center gap-1'><div style='margin-top:var(--sp-3)'>{nom}</div>{place(x, ou)}</div>"
-        return f"<div class='nicegui-column items-center gap-1'>{place(x, ou)}{nom}</div>"
+        # la place et sa main : deux choses liées, l'espace 2 (l'utilisateur, 2026-11-30 : 1 la même chose, 2 liées, 3 distinctes)
+        if ou == "haut": return f"<div class='nicegui-column items-center gap-2'><div style='margin-top:var(--sp-3)'>{nom}</div>{place(x, ou)}</div>"
+        return f"<div class='nicegui-column items-center gap-2'>{place(x, ou)}{nom}</div>"
     def cote(x, ou):
         return (f"<div class='main-cote'><div class='nom-cote'>{nom_html(noms.get(x, ''), deux_lignes=True, etat=etat(x), siege=x, bande=bande(x))}</div>"
                 f"{place(x, ou)}</div>")
