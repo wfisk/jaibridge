@@ -106,6 +106,7 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .emplacement { display: flex; min-height: var(--carte-h); }
 .main-cote { position: relative; }                       /* un côté : la main centrée sur la table, son nom au-dessus */
 .main-cote > .nom-cote { position: absolute; bottom: calc(100% + var(--sp-2)); left: 0; }   /* le nom et la main : liés (2) */
+.items-end > .main-cote > .nom-cote { left: auto; right: 0; text-align: right; }   /* à gauche de la table : le nom finit au bord de la main, il ne passe pas sous la table (« Donneur ») */
 .emplacement.haut { align-items: flex-end; } .emplacement.bas { align-items: flex-start; }
 .emplacement.gauche, .emplacement.droite { min-width: 60px; align-items: center; }
 /* les mains des côtés montrées : leurs couleurs se chevauchent de haut en bas, chaque rangée laisse voir le rang et la
