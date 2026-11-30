@@ -89,14 +89,15 @@ def boutons_pas(debut, recul, avance=None, ok_debut=True, ok_recul=True, ok_avan
 
 def magneto(c, d):
     """En haut de la barre de droite : ⏮ au début de la donne, ‹ reprendre votre dernière enchère ou carte ; une donne
-    qui attend a « Commencer les enchères » (elles ne partent pas toutes seules : l'utilisateur, 2026-11-11)."""
+    qui attend se commence d'un clic sur la table (elles ne partent pas toutes seules : l'utilisateur, 2026-11-11 ;
+    plus de bouton depuis le 2026-11-30)."""
     p = F.jeu["partie"]
     occupe = bool(F.jeu.get("pense") or F.jeu.get("pli_vu") or F.jeu["affiche"] < len(F.jeu["seq"]))
     rien = F.jeu.get("attend") and not p
     F.boutons_pas(lambda: F.jeu_au_debut(c, d), lambda: F.jeu_reculer(c, d), ok_debut=not rien and not occupe,
                 ok_recul=not rien and not occupe, aide_recul="Reprendre votre dernière enchère ou votre dernière carte")
-    if rien:                                       # la donne attend : un vrai bouton, pas un ▶ seul (l'utilisateur, 2026-11-18)
-        ui.button("Commencer les enchères", icon="gavel", on_click=F.jeu_commencer).props("unelevated no-caps").classes("w-full")
+    if rien:                                       # la donne attend : un clic sur la table la commence (l'utilisateur, 2026-11-30)
+        ui.label("Cliquez sur la table pour commencer les enchères.").classes("text-base")
 
 
 def jeu_reprendre(c, d, x):

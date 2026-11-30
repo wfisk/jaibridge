@@ -141,7 +141,8 @@ async def c_jouer(c, demo):
     await ouvrir(c, demo, {"onglet": "Jouer", "entree": "d2"}, seance=seance_demo(demo), mode_jouer="jouer",
                  place_jouer="declarant", liste_cachee=False, attente=4)
     await capture(c, "jouer-depart")
-    await cliquer(c, "Commencer les enchères", attente=9)  # les robots enchérissent jusqu'à vous (plus de ▶ seul, 2026-11-18)
+    await c.js("document.querySelector('.tapis').click()")   # un clic sur la table commence les enchères (2026-11-30)
+    await asyncio.sleep(9)                                  # les robots enchérissent jusqu'à vous
     await capture(c, "jouer-encheres")
 
 

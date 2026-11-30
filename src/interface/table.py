@@ -239,7 +239,7 @@ def dos(ou, n):
     ui.html(dessin.dos_html(ou, n), sanitize=False)
 
 
-def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True, clic=None):
+def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True, clic=None, clic_partout=False):
     """La table, une grande surface vert clair : l'étui, les cartons, le pli et le mort posé dessus ; les mains des
     joueurs autour. contenu(siège, position) dessine une place ; sur_table : les positions posées sur la table (le mort) ;
     tour : le siège qui doit enchérir ou jouer. ouvert : des mains visibles sur les côtés (Démo, Revoir, les mains
@@ -301,7 +301,8 @@ def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True,
                     f"{forme}background:var(--bc-table);border:1px solid var(--bc-feutre-800);border-radius:var(--table-r);padding:var(--sp-3);"   # le feutre vert billard (2026-11-30)
                     "justify-content:space-between;position:relative;box-sizing:border-box"
                     + (";cursor:pointer" if clic else "")) as tapis_:
-                if clic: tapis_.on("click.self", lambda: clic())   # le tapis seul : jamais une carte qu'on joue
+                if clic: tapis_.on("click" if clic_partout else "click.self", lambda: clic())   # le tapis seul : jamais une carte
+                # qu'on joue ; clic_partout : n'importe où sur la table, l'étui compris (« commencer les enchères »)
                 if "haut" in sur_table: place(haut, "haut")
                 for ou, x in (("gauche", gauche), ("droite", droite)):   # le mort d'un côté : sur la table, contre son bord
                     if ou in sur_table:

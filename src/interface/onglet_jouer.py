@@ -330,7 +330,9 @@ def vue_jouer():
                 # la grille de droite) (l'utilisateur, 2026-11-29)
                 F.table(d, places, contenu, lambda: ui.html(F.tapis_encheres(d, places, [] if montrer else None), sanitize=False),
                       tour=None if F.jeu.get("attend") else F.jeu["pense"] if attente else (s if not fini else None),
-                      ouvert=bool(montrer))
+                      ouvert=bool(montrer),
+                      # la donne attend : un clic sur la table commence les enchères (l'utilisateur, 2026-11-30 : plus de bouton)
+                      clic=F.jeu_commencer if F.jeu.get("attend") else None, clic_partout=bool(F.jeu.get("attend")))
         expert_ici = {"fait": False}                  # « Demander à l'expert » placé sur la ligne de l'Indice ?
         with F.panneau_droit():                                                         # la barre de droite : l'essentiel
             F.appliquer_plein()
@@ -357,7 +359,7 @@ def vue_jouer():
                 # pas de pensées des robots pendant le jeu : à la table, on n'entend pas les autres réfléchir (et elles
                 # disent ce qu'ils croient des mains cachées ; l'utilisateur, 2026-11-11). Elles restent pour « Revoir la
                 # donne avec les pensées », après la donne, et pour la Démo
-            elif F.jeu.get("attend"):                         # « Commencer les enchères » est en haut : rien à redire ici
+            elif F.jeu.get("attend"):                         # « Cliquez sur la table » est en haut : rien à redire ici
                 pass
             elif not fini and attente:                      # les autres enchérissent : la boîte reste, grisée
                 F.boite_encheres(d, actif=False)
