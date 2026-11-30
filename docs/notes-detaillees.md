@@ -56,6 +56,8 @@ upright bubble on hover, or on a tap (2026-11-30, the website, whose bar no long
 auction). The desktop does not pass it yet: its grid stays in the bar.
 For the website's card play (2026-11-30): carte_html(attrs) and main_html(jouables, attrs) draw clickable cards (the
 playable ones « jouable », the others « terne »); the desktop's drawing is unchanged (None by default).
+The suit under a card's rank is a little smaller than the rank: .enseigne at 87.5 %, Bootstrap's « small » (2026-11-30,
+the user chose it over 75 %, a real card's ratio, for older eyes); every card drawing wraps its suit in span.enseigne.
 
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in

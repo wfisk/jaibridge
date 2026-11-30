@@ -63,7 +63,7 @@ def carte_posee(c, r, ou=None, ecoule=None, premiere=False, bulle="", cote="", e
     elif F.jeu.get("gagnante") == (c, r): anim += " gagnante"           # la carte qui gagne le pli
     retard = f";animation-delay:-{ecoule:.2f}s" if ou else ""
     h = (f"<div data-c='{c}{r}' class='carte{' r' if c in '♥♦' else ''}{f' premiere p-{cote}' if premiere and cote else ''}{anim}' "
-         f"style='margin:0{retard}'>{F.face(r)}<br/>{c}</div>")
+         f"style='margin:0{retard}'>{F.face(r)}<br/><span class='enseigne'>{c}</span></div>")
     if etiquette:                                   # le signal du robot, du côté extérieur de la croix (option voir_signaux)
         h += f"<span class='etiquette-signal e-{cote or 'bas'}'>{etiquette}</span>"
         if not bulle: h = f"<div style='position:relative'>{h}</div>"
@@ -163,7 +163,7 @@ def carte_el(coul, r, jouables, sur_clic):
     m = F.marques_dm.get((coul, r))
     badge = f"<span class='dm {'mieux' if m[1] else 'moins'}'>{m[0]}</span>" if m else ""
     tremble = " secoue" if F.jeu.get("secoue") == (coul, r) else ""
-    el = ui.html(f"<div data-c='{coul}{r}' class='carte{rouge_}{' jouable' if ok else ' terne' if jouables is not None else ''}{tremble}'>{F.face(r)}<br/>{coul}{badge}</div>",
+    el = ui.html(f"<div data-c='{coul}{r}' class='carte{rouge_}{' jouable' if ok else ' terne' if jouables is not None else ''}{tremble}'>{F.face(r)}<br/><span class='enseigne'>{coul}</span>{badge}</div>",
                  sanitize=False)
     if ok: el.on("click", lambda x=(coul, r): sur_clic(x))
 
@@ -188,7 +188,7 @@ def mort_etale(cartes, jouables, sur_clic, atout, cote="haut", posee="", a_vous=
                         rangs = list(cartes.get(coul, "")) or [None]
                         if cote == "droite": rangs = rangs[::-1]    # à droite, la plus forte contre le bord
                         for r in rangs:
-                            if r is None: ui.html(f"<div class='carte vide'><span class='rang-vide'>A</span><br/>{coul}</div>", sanitize=False)
+                            if r is None: ui.html(f"<div class='carte vide'><span class='rang-vide'>A</span><br/><span class='enseigne'>{coul}</span></div>", sanitize=False)
                             else: F.carte_el(coul, r, jouables, sur_clic)
             if cote == "gauche" and posee: ui.html(posee, sanitize=False)
         return
@@ -198,7 +198,7 @@ def mort_etale(cartes, jouables, sur_clic, atout, cote="haut", posee="", a_vous=
             for coul in ordre:
                 with ui.column().classes("gap-0 colonne-mort"):
                     if not cartes.get(coul):
-                        ui.html(f"<div class='carte vide'><span class='rang-vide'>A</span><br/>{coul}</div>", sanitize=False)
+                        ui.html(f"<div class='carte vide'><span class='rang-vide'>A</span><br/><span class='enseigne'>{coul}</span></div>", sanitize=False)
                     for r in cartes.get(coul, ""):
                         F.carte_el(coul, r, jouables, sur_clic)
         if posee and cote != "bas": ui.html(posee, sanitize=False)
@@ -224,7 +224,7 @@ def eventail(cartes, jouables=None, sur_clic=None, colonnes=False, grande=False,
             rangs = cartes.get(coul, "")
             if colonnes and not rangs:
                 with ui.row().classes("no-wrap gap-0").style(f"width:{LARGEUR_LIGNE}px;{contre}"):
-                    ui.html(f"<div class='carte vide'><span class='rang-vide'>A</span><br/>{coul}</div>", sanitize=False)
+                    ui.html(f"<div class='carte vide'><span class='rang-vide'>A</span><br/><span class='enseigne'>{coul}</span></div>", sanitize=False)
                 continue
             if not rangs: continue                         # une chicane en ligne : rien, pas même une marge
             style, serre = F.serrer(len(rangs)) if colonnes else ("", "")

@@ -101,7 +101,7 @@ def construire():
             def case(s_, ou):
                 cc, r = cartes_.get(s_, ("", ""))
                 h = (f"<div data-c='' class='carte{' r' if cc in '♥♦' else ''}{' gagnante' if s_ == g else ''}"
-                     f"{f' premiere p-{ou}' if s_ == premier else ''}' style='margin:0'>{F.face(r)}<br/>{cc}</div>") if cc else ""
+                     f"{f' premiere p-{ou}' if s_ == premier else ''}' style='margin:0'>{F.face(r)}<br/><span class='enseigne'>{cc}</span></div>") if cc else ""
                 return (f"<div style='display:flex;flex-direction:column;align-items:center;gap:4px'>"
                         f"<div style='font-size:var(--fs-texte);color:var(--bc-tapis-800)'>{nom(s_)}</div>{h}</div>")
             ui.label("Le dernier pli").classes("text-lg font-bold")

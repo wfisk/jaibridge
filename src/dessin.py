@@ -132,7 +132,10 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .entree-barre.aide-sujet { height: auto; min-height: 32px; padding-top: 6px; padding-bottom: 6px; flex-shrink: 0; }   /* un sujet sur deux lignes ne déborde pas */
 .carte { width: var(--carte-l); height: var(--carte-h); margin-right: -22px; padding: 2px 4px; background: var(--bc-blanc); border: 1px solid var(--bc-tapis-300);
   border-radius: 6px; font-size: 26px; line-height: 1; font-weight: 700; color: var(--bc-tapis-900);
-  box-shadow: 0 1px 3px rgba(0,0,0,.25); }   /* une ombre légère : chaque carte se détache (l'utilisateur, 2026-11-29) */   /* une seule taille partout :
+  box-shadow: 0 1px 3px rgba(0,0,0,.25); }   /* une ombre légère : chaque carte se détache (l'utilisateur, 2026-11-29) */
+/* la couleur sous le rang, un peu plus petite que lui : 87,5 %, le « small » de Bootstrap (l'utilisateur, 2026-11-30 ;
+   75 %, la proportion d'une vraie carte, essayé d'abord) */
+.carte .enseigne { font-size: .875em; }   /* une seule taille partout :
    les mains, le mort, le pli (l'utilisateur, 2026-11-11) ; le bloc de la table grandit avec la fenêtre (.cadre-table).
    Le rang et la couleur en 26 px (20 avant), toujours en haut à gauche, dans la part visible d'une carte recouverte
    (33 px) : lisibles à plus de 70 ans (l'utilisateur, 2026-11-29) */
@@ -681,7 +684,7 @@ def mains_cartes(texte):
 def carte_html(coul, r, classe="", attrs=""):
     """Une carte à jouer, comme table.carte_el : le rang en haut, la couleur dessous. attrs : ce qui la rend cliquable
     (hx-post… sur le site)."""
-    return f"<div data-c='{coul}{r}' class='carte{' r' if coul in '♥♦' else ''}{classe}'{' ' + attrs if attrs else ''}>{face(r)}<br/>{coul}</div>"
+    return f"<div data-c='{coul}{r}' class='carte{' r' if coul in '♥♦' else ''}{classe}'{' ' + attrs if attrs else ''}>{face(r)}<br/><span class='enseigne'>{coul}</span></div>"
 
 
 def main_html(cartes, grande=False, a_vous=False, colonnes=False, depart=None, jouables=None, attrs=None):
@@ -700,7 +703,7 @@ def main_html(cartes, grande=False, a_vous=False, colonnes=False, depart=None, j
         rangs = cartes.get(coul, "")
         if colonnes and not rangs:
             out.append(f"<div class='nicegui-row no-wrap gap-0' style='width:{LARGEUR_LIGNE}px;'>"
-                       f"<div class='carte vide'><span class='rang-vide'>A</span><br/>{coul}</div></div>")
+                       f"<div class='carte vide'><span class='rang-vide'>A</span><br/><span class='enseigne'>{coul}</span></div></div>")
             continue
         if not rangs: continue
         style, serre = serrer(len(rangs)) if colonnes else ("", "")
