@@ -54,6 +54,8 @@ shades (ETUI_PALE). The off-white background stays.
 A bidding card on the table can carry its meaning (tapis_encheres sens={rang: texte}, data-sens): JS_CARTONS shows it in an
 upright bubble on hover, or on a tap (2026-11-30, the website, whose bar no longer shows the auction grid during the
 auction). The desktop does not pass it yet: its grid stays in the bar.
+For the website's card play (2026-11-30): carte_html(attrs) and main_html(jouables, attrs) draw clickable cards (the
+playable ones « jouable », the others « terne »); the desktop's drawing is unchanged (None by default).
 
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in

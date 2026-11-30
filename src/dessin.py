@@ -678,16 +678,22 @@ def mains_cartes(texte):
     return {c: ("" if p == "-" else p) for c, p in zip("♠♥♦♣", texte.split())}
 
 
-def carte_html(coul, r, classe=""):
-    """Une carte à jouer, comme table.carte_el (sans clic) : le rang en haut, la couleur dessous."""
-    return f"<div data-c='{coul}{r}' class='carte{' r' if coul in '♥♦' else ''}{classe}'>{face(r)}<br/>{coul}</div>"
+def carte_html(coul, r, classe="", attrs=""):
+    """Une carte à jouer, comme table.carte_el : le rang en haut, la couleur dessous. attrs : ce qui la rend cliquable
+    (hx-post… sur le site)."""
+    return f"<div data-c='{coul}{r}' class='carte{' r' if coul in '♥♦' else ''}{classe}'{' ' + attrs if attrs else ''}>{face(r)}<br/>{coul}</div>"
 
 
-def main_html(cartes, grande=False, a_vous=False, colonnes=False, depart=None):
-    """Une main en cartes, comme table.eventail sans clic : {couleur: rangs}. En ligne, un petit espace entre les
-    couleurs ; en colonnes (une main sur le côté), une couleur par ligne, chaque ligne de la largeur de six cartes.
-    grande : la main du joueur, plus grande, qui luit quand c'est à lui (a_vous)."""
+def main_html(cartes, grande=False, a_vous=False, colonnes=False, depart=None, jouables=None, attrs=None):
+    """Une main en cartes, comme table.eventail : {couleur: rangs}. En ligne, un petit espace entre les couleurs ; en
+    colonnes (une main sur le côté), une couleur par ligne, chaque ligne de la largeur de six cartes. grande : la main
+    du joueur, plus grande, qui luit quand c'est à lui (a_vous). jouables : les cartes (couleur, rang) qu'on peut jouer,
+    cliquables (attrs(couleur, rang) : leurs attributs), les autres ternes ; None : aucune carte à jouer."""
     cls = " main-grande" * grande + " a-vous" * (grande and a_vous)
+    def carte(coul, r):
+        if jouables is None: return carte_html(coul, r)
+        if (coul, r) in jouables: return carte_html(coul, r, " jouable", attrs(coul, r) if attrs else "")
+        return carte_html(coul, r, " terne")
     out = ["<div class='nicegui-column gap-1'>" if colonnes else
            f"<div class='nicegui-row no-wrap items-end gap-0 eventail{cls}' style='min-width:{largeur_main(depart or cartes, grande)}px'>"]
     for coul in ORDRE_MAIN:
@@ -700,7 +706,7 @@ def main_html(cartes, grande=False, a_vous=False, colonnes=False, depart=None):
         style, serre = serrer(len(rangs)) if colonnes else ("", "")
         out.append(f"<div class='nicegui-row no-wrap gap-0 groupe{' colonne' if colonnes else ''}{serre}'"
                    + (f" style='width:{LARGEUR_LIGNE}px;{style}'" if colonnes else "") + ">"
-                   + "".join(carte_html(coul, r) for r in rangs) + "</div>")
+                   + "".join(carte(coul, r) for r in rangs) + "</div>")
     return "".join(out) + "</div>"
 
 
