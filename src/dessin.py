@@ -180,7 +180,7 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .colonne-mort > * + * { margin-top: calc(26px - var(--carte-h)); }   /* chaque carte montre 26 px de la précédente (PAS_COLONNE) */
 .ligne-mort > :last-child .carte { margin-right: 0; }   /* le mort sur un côté : une ligne par couleur, chevauchée comme une main
    (chaque carte est seule dans son enveloppe : c'est la dernière enveloppe de la ligne qui compte) */
-.nom-joueur { display: flex; align-items: center; gap: 6px; font-size: calc(15px / max(var(--echelle, 1), .75)); color: var(--bc-tapis-800);
+.nom-joueur { display: flex; align-items: center; gap: 6px; font-size: calc(18px / max(var(--echelle, 1), .75)); color: var(--bc-tapis-800);
   white-space: nowrap; }   /* la table rapetisse (--echelle) : le nom grandit d'autant, d'un tiers au plus, pour rester lisible */
 .nom-joueur.tour { color: var(--bc-tapis-900); font-weight: 700; text-decoration: underline 3px var(--bc-trefle-700); text-underline-offset: 5px; }
 .nom-joueur.tour.pense-doux { text-decoration: none; animation: doux 1.4s ease-in-out infinite; }   /* un robot réfléchit */
