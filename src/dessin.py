@@ -187,13 +187,12 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 @keyframes doux { 50% { opacity: .45; } }
 .nom-joueur .siege-lbl { font-weight: 800; letter-spacing: .5px; color: var(--bc-tapis-900); }
 /* la place écrite comme sur l'étui (le site, l'utilisateur 2026-11-29 : l'étui quitte la table au premier carton) : en
-   capitales, blanc sur rouge si son camp est vulnérable, sur vert sinon ; le donneur en couleur sur blanc, « DONNEUR » */
+   capitales, blanc sur rouge si son camp est vulnérable, sur vert sinon ; le donneur « Donneur », en couleur sur blanc */
 .siege-lbl.bande { display: inline-block; padding: 1px 10px; border-radius: 5px; color: var(--bc-blanc) !important;
   background: var(--bc-success); border: 2px solid var(--bc-success); }
 .siege-lbl.bande.vul { background: var(--bc-danger); border-color: var(--bc-danger); }
 .siege-lbl.bande.donneur { background: var(--bc-blanc); color: var(--bc-success) !important; }
 .siege-lbl.bande.donneur.vul { color: var(--bc-danger) !important; }
-.siege-lbl.bande .mot-donneur { font-weight: 700; margin-left: 6px; }
 /* à qui le tour : sa place et son nom ensemble sur un fond jaune plein, sans halo (le texte reste net ; l'utilisateur,
    2026-11-14). Le fond déborde de 8 px de chaque côté (marge négative) : le texte ne bouge pas quand il s'allume */
 .nom-joueur { padding: 2px 8px; margin: 0 -8px; border-radius: 6px; transition: background .2s; }
@@ -436,7 +435,8 @@ def nom_html(nom, deux_lignes=False, droite=False, etat="", siege="", une_ligne=
     ligne en gris foncé. bande : (vulnérable, donneur) : la place écrite comme sur l'étui (le site)."""
     import html as h_
     cls = "siege-lbl" + (" bande" + " vul" * bande[0] + " donneur" * bande[1] if bande else "")
-    lbl = (SIEGE[siege].upper() + ("<span class='mot-donneur'>· DONNEUR</span>" if bande and bande[1] else "")) if siege else ""
+    # le donneur : « Donneur » seul, comme sur l'étui (l'utilisateur, 2026-11-30 : pas « SUD · DONNEUR »)
+    lbl = ("Donneur" if bande and bande[1] else SIEGE[siege].upper()) if siege else ""
     tete = f"<div class='{cls}'>{lbl}</div>" if siege else ""   # la place, en gras, au-dessus du nom
     if une_ligne:                                        # le mort étalé en haut ou en bas : « OUEST Prénom NOM » sur une ligne,
         mots = (nom or "").split()                       # ses cartes centrées dessous ; le prénom d'abord, comme sur deux lignes
@@ -524,12 +524,13 @@ def etui(d, places, petit=False, pale=False, pense=None):
             f"{bande(haut)}{bande(gauche)}{bande(droite)}{bande(bas)}</div>")
 
 
-def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=None, avec_etui=True):
+def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=None, avec_etui=True, centrer=False):
     """Les enchères posées devant chaque joueur, comme les cartons d'une boîte à enchères ; la dernière ressort, l'étui
     au centre. vues : les enchères à montrer, depuis le donneur ; recent : (le dernier carton vient d'être posé, depuis
     combien de secondes) pour son glissement ; stop : le siège qui a posé le Stop ; alertes : les sièges qui ont posé
-    l'Alerte ; pense : le joueur qui réfléchit (son nom clignote sur l'étui). avec_etui : faux sur le site, où l'étui est
-    dans la barre de droite (l'utilisateur, 2026-11-29)."""
+    l'Alerte ; pense : le joueur qui réfléchit (son nom clignote sur l'étui). avec_etui : faux pour une table sans étui
+    (l'utilisateur, 2026-11-29). centrer : chaque rangée centrée devant son joueur (elle s'élargit des deux côtés), au lieu
+    de partir de la moitié de l'étui (l'utilisateur, 2026-11-30 : « plus centrés »)."""
     devant = {x: [] for x in "NESO"}
     i0 = "NESO".index(d["donneur"])
     for k, b in enumerate(vues): devant["NESO"[(i0 + k) % 4]].append(b)
@@ -574,7 +575,11 @@ def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=No
         cartons = "".join(carton(b, x == dernier and k == len(bs) - 1, k, k == len(bs) - 1, forme(bs[k - 1]) if k else None)
                           for k, b in enumerate(bs))
         sep = a_part(x)
-        dec = 120 + (86 if sep else 0)                   # Stop ou Alerte posé : la rangée commence un peu plus à gauche
+        if centrer:                                      # la moitié de la rangée : les cartons recouverts n'en montrent qu'une part
+            large = sum(VU_CARTON[forme(b)] for b in bs[:-1]) + (LARGEUR_CARTON[forme(bs[-1])] if bs else 0)
+            dec = (large + (86 if sep else 0)) / 2
+        else:
+            dec = 120 + (86 if sep else 0)               # Stop ou Alerte posé : la rangée commence un peu plus à gauche
         pos = {"bas": f"left:calc(50% - {dec}px);bottom:{bord}px",
                "haut": f"left:calc(50% + {dec}px);bottom:calc(100% - {bord}px);transform:rotate(180deg)",
                "gauche": f"left:{bord}px;bottom:calc(50% + {dec}px);transform:rotate(90deg)",
