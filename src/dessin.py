@@ -281,7 +281,8 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .mort-table.pose > :nth-child(3) { animation-delay: 1.5s; } .mort-table.pose > :nth-child(4) { animation-delay: 1.85s; }
 @keyframes pose-mort { from { opacity: 0; transform: translateY(-36px); } to { opacity: 1; transform: none; } }
 @keyframes pose-mort-cote { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
-.main-grande.a-vous, .mort-table.a-vous { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--bc-jaune-300) 90%, transparent)); }
+.main-grande.a-vous { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--bc-jaune-300) 90%, transparent)); }
+.mort-table.a-vous { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--bc-trefle-200) 95%, transparent)); }   /* sur le feutre, une lueur vert clair (l'utilisateur, 2026-11-30) */
 /* à qui le tour (vous ou un joueur du programme) : un petit triangle sur le bord de la table, tourné vers ce joueur */
 .fleche-tour { position: absolute; width: 0; height: 0; z-index: 4; pointer-events: none; }
 .fleche-tour.bas { bottom: -10px; left: 50%; transform: translateX(-50%); border: 9px solid transparent; border-bottom: 0;
