@@ -698,16 +698,17 @@ def carte_html(coul, r, classe="", attrs=""):
     return f"<div data-c='{coul}{r}' class='carte{' r' if coul in '♥♦' else ''}{classe}'{' ' + attrs if attrs else ''}>{face(r)}<br/><span class='enseigne'>{coul}</span></div>"
 
 
-def main_html(cartes, grande=False, a_vous=False, colonnes=False, depart=None, jouables=None, attrs=None):
+def main_html(cartes, grande=False, a_vous=False, colonnes=False, depart=None, jouables=None, attrs=None, interdite=None):
     """Une main en cartes, comme table.eventail : {couleur: rangs}. En ligne, un petit espace entre les couleurs ; en
     colonnes (une main sur le côté), une couleur par ligne, chaque ligne de la largeur de six cartes. grande : la main
     du joueur, plus grande, qui luit quand c'est à lui (a_vous). jouables : les cartes (couleur, rang) qu'on peut jouer,
-    cliquables (attrs(couleur, rang) : leurs attributs), les autres ternes ; None : aucune carte à jouer."""
+    cliquables (attrs(couleur, rang) : leurs attributs), les autres ternes ; None : aucune carte à jouer. interdite :
+    les attributs des autres, qui restent normales et tremblent au clic (le site, l'utilisateur 2026-11-30)."""
     cls = " main-grande" * grande + " a-vous" * (grande and a_vous)
     def carte(coul, r):
         if jouables is None: return carte_html(coul, r)
         if (coul, r) in jouables: return carte_html(coul, r, " jouable", attrs(coul, r) if attrs else "")
-        return carte_html(coul, r, " terne")
+        return carte_html(coul, r, "", interdite(coul, r)) if interdite else carte_html(coul, r, " terne")
     out = ["<div class='nicegui-column gap-1'>" if colonnes else
            f"<div class='nicegui-row no-wrap items-end gap-0 eventail{cls}' style='min-width:{largeur_main(depart or cartes, grande)}px'>"]
     for coul in ORDRE_MAIN:
@@ -724,7 +725,7 @@ def main_html(cartes, grande=False, a_vous=False, colonnes=False, depart=None, j
     return "".join(out) + "</div>"
 
 
-def mort_html(cartes, atout, cote="haut", jouables=None, attrs=None, a_vous=False, poser=False):
+def mort_html(cartes, atout, cote="haut", jouables=None, attrs=None, a_vous=False, poser=False, interdite=None):
     """Le mort étalé sur la table, comme table.mort_etale du bureau, en HTML : en haut (ou en bas), une colonne par
     couleur, la plus forte carte en haut, chacune montrant 26 px de la précédente ; l'atout à gauche (à la droite du mort),
     puis les couleurs en alternant noir et rouge. Sur un côté, une ligne par couleur, la plus forte vers le mort, l'atout
@@ -733,7 +734,7 @@ def mort_html(cartes, atout, cote="haut", jouables=None, attrs=None, a_vous=Fals
     def carte(coul, r):
         if jouables is None: return carte_html(coul, r)
         if (coul, r) in jouables: return carte_html(coul, r, " jouable", attrs(coul, r) if attrs else "")
-        return carte_html(coul, r, " terne")
+        return carte_html(coul, r, "", interdite(coul, r)) if interdite else carte_html(coul, r, " terne")
     vide = lambda coul: f"<div class='carte vide'><span class='rang-vide'>A</span><br/><span class='enseigne'>{coul}</span></div>"
     ordre = ([atout] if atout in ORDRE_MAIN else []) + [c for c in ORDRE_MAIN if c != atout]
     luit = " a-vous" * a_vous + f" pose pose-{cote}" * poser
