@@ -153,7 +153,8 @@ def tapis_encheres(d, places, vues=None):
     i0 = "NESO".index(d["donneur"])
     etui_ = demo_ or not any("NESO"[(i0 + k) % 4] == F.jeu.get("siege") for k in range(len(vues)))
     return dessin.tapis_encheres(d, places, vues, (nouveau, ecoule), stop, alertes, pense=F.jeu.get("pense"), avec_etui=etui_,
-                                 centrer=True)   # chaque rangée centrée devant son joueur (2026-11-30)
+                                 centrer=True, droites=True)   # chaque rangée centrée devant son joueur ; le haut et le bas à
+                                                               # l'endroit, de gauche à droite (l'utilisateur, 2026-11-30)
 
 
 def carte_el(coul, r, jouables, sur_clic):

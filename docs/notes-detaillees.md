@@ -43,6 +43,10 @@ The table's proportions (2026-11-30, the user chose « C » on a comparison page
 (--table-cote: 5 × --carte-h, 412 px), square during the auction, the same size from the start to the finished deal
 (the « sans-cartons » shrinking is gone), and each row of bidding cards is centred in front of its player
 (tapis_encheres centrer=True), on both apps. The dealer's seat label says just « Donneur ».
+Then (same day, the user: what reads best on screen rather than the real table) the bidding cards of the top and bottom
+rows are upright for the viewer and run left to right (tapis_encheres droites=True, frames .cadre.droit: the index on
+the left, PASS/X/XX written across); the side players' cards stay turned a quarter turn, as the user asked. Tried and
+not kept: the side cards upright, stacked down the side.
 
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in

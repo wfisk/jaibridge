@@ -316,6 +316,17 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .carton.alerte .face { background: var(--bc-pique-700); }
 .carton:not(.derniere) .face { filter: saturate(.75) brightness(1.04) contrast(.88); }   /* les précédentes un peu effacées, sans cadre */
 .cadre .a-part { margin-right: 14px; }      /* Stop et Alerte : posés à gauche de la rangée, pas parmi les enchères */
+/* droites (l'utilisateur, 2026-11-30) : les cartons du haut et du bas à l'endroit pour qui regarde l'écran, de gauche à
+   droite ; l'indice (le niveau et la couleur ; PASS, X, XX écrits en travers) passe à gauche, la part qui reste visible
+   sous le carton suivant, l'onglet à droite. Ceux des côtés restent tournés d'un quart de tour */
+.cadre.droit .carton .face { transform: none; }
+.cadre.droit .carton.bid .grand { right: auto; left: 6px; }
+.cadre.droit .carton .base { right: auto; left: 4px; top: auto; bottom: 6px; width: auto; flex-direction: row; gap: 0; }
+.cadre.droit .carton .base b { writing-mode: horizontal-tb; }
+.cadre.droit .carton .base.croix { bottom: 10px; }
+.cadre.droit .carton .tab { left: auto; right: -10px; border-radius: 0 3px 3px 0; border-right: 2px solid var(--bc-tapis-100); border-left: 0; }
+.cadre.droit .carton .tab.gauche { top: 6px; bottom: auto; }
+.cadre.droit.haut .carton.arrive-bas { animation-name: arrive-haut; }
 @keyframes tourne { from { transform: rotate(180deg); } to { transform: none; } }   /* la table, d'un demi-tour (TOURNE) */
 .carton.arrive-bas, .carte.arrive-bas { animation: arrive-bas .5s ease-out; }
 .carton.arrive-haut, .carte.arrive-haut { animation: arrive-haut .5s ease-out; }
@@ -522,13 +533,15 @@ def etui(d, places, petit=False, pale=False, pense=None):
             f"{bande(haut)}{bande(gauche)}{bande(droite)}{bande(bas)}</div>")
 
 
-def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=None, avec_etui=True, centrer=False):
+def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=None, avec_etui=True, centrer=False, droites=False):
     """Les enchères posées devant chaque joueur, comme les cartons d'une boîte à enchères ; la dernière ressort, l'étui
     au centre. vues : les enchères à montrer, depuis le donneur ; recent : (le dernier carton vient d'être posé, depuis
     combien de secondes) pour son glissement ; stop : le siège qui a posé le Stop ; alertes : les sièges qui ont posé
     l'Alerte ; pense : le joueur qui réfléchit (son nom clignote sur l'étui). avec_etui : faux pour une table sans étui
     (l'utilisateur, 2026-11-29). centrer : chaque rangée centrée devant son joueur (elle s'élargit des deux côtés), au lieu
-    de partir de la moitié de l'étui (l'utilisateur, 2026-11-30 : « plus centrés »)."""
+    de partir de la moitié de l'étui (l'utilisateur, 2026-11-30 : « plus centrés »). droites : les cartons du haut et du
+    bas à l'endroit pour qui regarde l'écran, leurs rangées de gauche à droite ; ceux des côtés restent tournés d'un quart
+    de tour (l'utilisateur, 2026-11-30 : ce qui se lit le mieux à l'écran, plutôt que la vraie table)."""
     devant = {x: [] for x in "NESO"}
     i0 = "NESO".index(d["donneur"])
     for k, b in enumerate(vues): devant["NESO"[(i0 + k) % 4]].append(b)
@@ -579,10 +592,12 @@ def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=No
         else:
             dec = 120 + (86 if sep else 0)               # Stop ou Alerte posé : la rangée commence un peu plus à gauche
         pos = {"bas": f"left:calc(50% - {dec}px);bottom:{bord}px",
-               "haut": f"left:calc(50% + {dec}px);bottom:calc(100% - {bord}px);transform:rotate(180deg)",
+               "haut": (f"left:calc(50% - {dec}px);top:{bord}px" if droites else
+                        f"left:calc(50% + {dec}px);bottom:calc(100% - {bord}px);transform:rotate(180deg)"),
                "gauche": f"left:{bord}px;bottom:calc(50% + {dec}px);transform:rotate(90deg)",
                "droite": f"left:calc(100% - {bord}px);bottom:calc(50% - {dec}px);transform:rotate(-90deg)"}[ou]
-        return f"<div class='cadre' style='{pos}'>{sep}<div class='pile'>{cartons}</div></div>"
+        droit = " droit " + ou if droites and ou in ("haut", "bas") else ""   # à l'endroit pour l'écran (le haut : glisse d'en haut)
+        return f"<div class='cadre{droit}' style='{pos}'>{sep}<div class='pile'>{cartons}</div></div>"
     haut, gauche, droite, bas = places
     bord = 24                                          # la distance au bord de la table (l'onglet dépasse un peu)
     return (f"<div style='position:absolute;inset:0'>"
