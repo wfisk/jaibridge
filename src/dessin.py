@@ -518,31 +518,34 @@ def nom_html(nom, deux_lignes=False, droite=False, etat="", siege="", une_ligne=
     return f"<div class='nom-joueur {etat}'>{h_.escape(nom or '')}</div>"
 
 
-def grille_html(enc, vul=None, qui=None, sens=None):
+def grille_html(enc, vul=None, qui=None, sens=None, joueur=None):
     """Une grille d'enchères Ouest Nord Est Sud (lignes d'une analyse, standard ou expert). vul : la vulnérabilité de
     la donne ; chaque place est alors soulignée d'un trait épais, rouge si vulnérable, vert sinon. qui : "coach" ou
     "expert", l'en-tête au fond de qui recommande ces enchères (build_pdf.AVIS), comme dans le PDF.
     sens : {rang dans la séquence: (siège, texte, alertée)} ; une enchère qui a un sens s'ouvre en bulle au survol, et
     reste ouverte d'un clic (JS_SENS) ; une enchère alertée porte un petit « A » bleu (l'utilisateur, 2026-11-11 : le sens
-    sur l'enchère elle-même, plutôt qu'une liste à part)."""
+    sur l'enchère elle-même, plutôt qu'une liste à part). joueur : la place de l'élève, sa colonne teintée de vert pâle
+    (le site, l'utilisateur, 2026-11-30)."""
+    teinte = lambda k: ";background:var(--bc-trefle-100)" if joueur and "ONES"[k] == joueur else ""
     trait = lambda s: "" if vul is None else \
         f";width:25%;border-bottom:6px solid {'var(--bc-coeur-600)' if vul == 'Tous' or vul == ('N-S' if s in 'NS' else 'E-O') else 'var(--bc-trefle-600)'}"
     fond = ""
     if qui:                                       # "reco" : vert pâle, les enchères recommandées ; "autre" : gris, celles du coach
         from build_pdf import GRILLE
         fond = f";background:{GRILLE[qui][0]}"
-    tete = "".join(f"<th style='padding:2px 10px;text-align:center{trait(s)}{fond}'>{SIEGE[s]}</th>" for s in "ONES")
+    tete = "".join(f"<th style='padding:2px 10px;text-align:center{trait(s)}{fond or teinte(k)}'>{SIEGE[s]}</th>"
+                   for k, s in enumerate("ONES"))
     import html as h_
     debut = sum(1 for c in (enc[0] if enc else []) if c == "–")      # les cases avant le donneur
     def case(i, c):
         x = (sens or {}).get(i - debut) if c not in ("", "–", "?") else None
         if not x or not (x[1] or x[2]):
-            return f"<td style='padding:1px 10px;text-align:center'>{rouge(c)}</td>"
+            return f"<td style='padding:1px 10px;text-align:center{teinte(i % 4)}'>{rouge(c)}</td>"
         siege, texte, alerte = x
         a = ""                                    # pas de « A » : le carton Alerte ne reste pas sur la table (l'utilisateur, 2026-11-18)
         bulle = (f"<b>{'Alerte — ' if alerte else ''}{SIEGE[siege]} {rouge(c)}</b>" + (f" : {rouge(h_.escape(texte))}" if texte else ""))
         cote = f" c{i % 4}"                                     # la colonne : la bulle reste dans la grille
-        return (f"<td class='enc-sens{cote}' style='padding:1px 10px;text-align:center'>{rouge(c)}{a}"
+        return (f"<td class='enc-sens{cote}' style='padding:1px 10px;text-align:center{teinte(i % 4)}'>{rouge(c)}{a}"
                 f"<span class='bulle'>{bulle}</span></td>")
     corps = "".join("<tr>" + "".join(case(ri * 4 + ci, c) for ci, c in enumerate(r)) + "</tr>" for ri, r in enumerate(enc))
     large = "" if vul is None else ";width:100%;table-layout:fixed"          # quatre colonnes égales
