@@ -62,6 +62,10 @@ The light panels behind the four shown hands (2026-11-29) were removed the next 
 there): the space between the hands, their overlap and the cards' shadows group them well enough, and the look stays plain.
 Spacing by meaning (the user, 2026-11-30, as with Bootstrap 1/2/3): --sp-1 the same thing, --sp-2 two linked things,
 --sp-3 two distinct things. A seat label and its hand are linked: --sp-2 (gap-2 on the desktop and in CSS_NICEGUI).
+The dummy laid out on the table for the website (2026-11-30): dessin.mort_html (table.mort_etale in HTML: columns per suit,
+trumps on dummy's right, highest card nearest the dummy; rows on a side) and table_html(sur_table, mort): the table 2:3 tall
+with the dummy at the top, 3:2 wide with it on a side. grandir / poser: when the dummy goes down, the table grows to its
+play shape and the dummy's suits are laid one at a time (CSS animations tapis-grandit-*, pose-mort).
 
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in

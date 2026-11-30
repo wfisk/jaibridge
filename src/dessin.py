@@ -268,6 +268,18 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .main-grande .groupe:last-child { margin-right: 22px; }   /* juste ce que dépasse la dernière carte : le trait s'arrête avec elle */
 /* à vous d'enchérir ou de jouer : les cartes à jouer (votre main, ou le mort quand vous en jouez) luisent en jaune ;
    ni les noms ni les mains des robots (l'utilisateur, 2026-11-11) */
+/* le mort s'étale (l'utilisateur, 2026-11-30) : la table grandit d'abord jusqu'à sa forme du jeu de la carte, puis le mort
+   pose ses couleurs une à une, l'atout d'abord, comme à la table */
+.tapis.grandit-h { animation: tapis-grandit-h .7s ease-out; }
+.tapis.grandit-l { animation: tapis-grandit-l .7s ease-out; }
+@keyframes tapis-grandit-h { from { height: var(--table-cote); } }
+@keyframes tapis-grandit-l { from { width: var(--table-cote); } }
+.mort-table.pose > * { animation: pose-mort .45s ease-out both; }
+.mort-table.pose-gauche > *, .mort-table.pose-droite > * { animation-name: pose-mort-cote; }
+.mort-table.pose > :nth-child(1) { animation-delay: .8s; } .mort-table.pose > :nth-child(2) { animation-delay: 1.15s; }
+.mort-table.pose > :nth-child(3) { animation-delay: 1.5s; } .mort-table.pose > :nth-child(4) { animation-delay: 1.85s; }
+@keyframes pose-mort { from { opacity: 0; transform: translateY(-36px); } to { opacity: 1; transform: none; } }
+@keyframes pose-mort-cote { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
 .main-grande.a-vous, .mort-table.a-vous { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--bc-jaune-300) 90%, transparent)); }
 /* à qui le tour (vous ou un joueur du programme) : un petit triangle sur le bord de la table, tourné vers ce joueur */
 .fleche-tour { position: absolute; width: 0; height: 0; z-index: 4; pointer-events: none; }
@@ -668,7 +680,7 @@ CSS_NICEGUI = """
 .nicegui-row { display: flex; flex-direction: row; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
 .nicegui-column { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
 .nicegui-row.no-wrap { flex-wrap: nowrap; }
-.gap-0 { gap: 0 !important; } .gap-1 { gap: .25rem !important; } .gap-2 { gap: .5rem !important; } .gap-4 { gap: 1rem !important; }
+.gap-0 { gap: 0 !important; } .gap-1 { gap: .25rem !important; } .gap-2 { gap: .5rem !important; } .gap-3 { gap: .75rem !important; } .gap-4 { gap: 1rem !important; }
 .items-center { align-items: center !important; } .items-end { align-items: flex-end !important; }
 .items-start { align-items: flex-start !important; } .justify-center { justify-content: center !important; }
 .w-full { width: 100%; }
@@ -712,6 +724,37 @@ def main_html(cartes, grande=False, a_vous=False, colonnes=False, depart=None, j
     return "".join(out) + "</div>"
 
 
+def mort_html(cartes, atout, cote="haut", jouables=None, attrs=None, a_vous=False, poser=False):
+    """Le mort étalé sur la table, comme table.mort_etale du bureau, en HTML : en haut (ou en bas), une colonne par
+    couleur, la plus forte carte en haut, chacune montrant 26 px de la précédente ; l'atout à gauche (à la droite du mort),
+    puis les couleurs en alternant noir et rouge. Sur un côté, une ligne par couleur, la plus forte vers le mort, l'atout
+    à sa droite. jouables, attrs : comme main_html (le site, l'utilisateur 2026-11-30). poser : le mort vient d'être
+    étalé, ses couleurs sont posées une à une (l'animation pose-mort)."""
+    def carte(coul, r):
+        if jouables is None: return carte_html(coul, r)
+        if (coul, r) in jouables: return carte_html(coul, r, " jouable", attrs(coul, r) if attrs else "")
+        return carte_html(coul, r, " terne")
+    vide = lambda coul: f"<div class='carte vide'><span class='rang-vide'>A</span><br/><span class='enseigne'>{coul}</span></div>"
+    ordre = ([atout] if atout in ORDRE_MAIN else []) + [c for c in ORDRE_MAIN if c != atout]
+    luit = " a-vous" * a_vous + f" pose pose-{cote}" * poser
+    if cote in ("gauche", "droite"):
+        if cote == "gauche": ordre = ordre[::-1]          # le mort à gauche regarde vers la droite : sa droite est en bas
+        out = [f"<div class='nicegui-column gap-1 mort-table mort-cote {'items-start' if cote == 'gauche' else 'items-end'}{luit}'>"]
+        for coul in ordre:
+            rangs = list(cartes.get(coul, "")) or [None]
+            if cote == "droite": rangs = rangs[::-1]      # à droite, la plus forte contre le bord
+            style, serre = serrer(len(cartes.get(coul, "")))
+            out.append(f"<div class='nicegui-row no-wrap gap-0 ligne-mort{serre}' style='{style}'>"
+                       + "".join(vide(coul) if r is None else carte(coul, r) for r in rangs) + "</div>")
+        return "".join(out) + "</div>"
+    out = [f"<div class='nicegui-row no-wrap items-start gap-3 mort-table{luit}'>"]
+    for coul in ordre:
+        rangs = cartes.get(coul, "")
+        out.append("<div class='nicegui-column gap-0 colonne-mort'>"
+                   + ("".join(carte(coul, r) for r in rangs) if rangs else vide(coul)) + "</div>")
+    return "".join(out) + "</div>"
+
+
 def boite_html(rangees, tout, ok, attrs=lambda b: "", actif=True, stop=None, alerte=None):
     """La boîte à enchères, comme jouer_encheres.boite_encheres : rangees, tout = contenu_boite(…) ; attrs(enchère) :
     les attributs qui la rendent cliquable (hx-post… sur le site), « autres » pour « … les autres enchères », « stop »
@@ -743,32 +786,46 @@ def places_depuis(bas):
     return "NESO"[(i + 2) % 4], "NESO"[(i + 1) % 4], "NESO"[(i + 3) % 4], bas
 
 
-def table_html(d, places, mains, centre="", tour=None, ouvert=False, noms=None, bandes=False):
+def table_html(d, places, mains, centre="", tour=None, ouvert=False, noms=None, bandes=False, sur_table=None, mort="",
+               grandir=False):
     """La table, comme table.table sans mort étalé (les enchères, ou les quatre mains montrées) : le tapis carré au
     centre (centre : l'étui et les cartons, tapis_encheres), les mains autour (mains : {siège: HTML}), le nom et la place
     de chacun, en jaune pour celui qui doit parler (tour). La boîte se met à l'échelle de sa place par le CSS seul.
-    bandes : les places écrites comme sur l'étui (vulnérabilité, donneur)."""
+    bandes : les places écrites comme sur l'étui (vulnérabilité, donneur). sur_table : la position (« haut », « gauche »…)
+    du mort étalé sur la table (mort : son HTML, mort_html) ; la table est alors plus haute que large (le mort en haut ou
+    en bas) ou plus large que haute (sur un côté), comme dans table.table du bureau ; son nom reste hors du tapis.
+    grandir : la table passe de carrée à sa forme du jeu de la carte (au moment où le mort s'étale)."""
     haut, gauche, droite, bas = places
     noms = noms or {}
     v = d["vul"]
     bande = lambda x: (v == "Tous" or v == ("N-S" if x in "NS" else "E-O"), x == d["donneur"]) if bandes else None
     etat = lambda x: " a-jouer" if tour == x else ""
-    place = lambda x, ou: f"<div class='emplacement {ou}'>{mains.get(x, '')}</div>"
+    place = lambda x, ou: "" if ou == sur_table else f"<div class='emplacement {ou}'>{mains.get(x, '')}</div>"
     def ligne(x, ou):
         nom = nom_html(noms.get(x, ""), etat=etat(x), siege=x, une_ligne=True, bande=bande(x))
         # la place et sa main : deux choses liées, l'espace 2 (l'utilisateur, 2026-11-30 : 1 la même chose, 2 liées, 3 distinctes)
         if ou == "haut": return f"<div class='nicegui-column items-center gap-2'><div style='margin-top:var(--sp-3)'>{nom}</div>{place(x, ou)}</div>"
         return f"<div class='nicegui-column items-center gap-2'>{place(x, ou)}{nom}</div>"
     def cote(x, ou):
+        if ou == sur_table:                                  # le mort sur ce côté : son nom seul, hors du tapis
+            return nom_html(noms.get(x, ''), deux_lignes=True, droite=ou == "gauche", etat=etat(x), siege=x, bande=bande(x))
         return (f"<div class='main-cote'><div class='nom-cote'>{nom_html(noms.get(x, ''), deux_lignes=True, etat=etat(x), siege=x, bande=bande(x))}</div>"
                 f"{place(x, ou)}</div>")
-    tapis = ("width:var(--table-cote);height:var(--table-cote);background:var(--bc-table);border:1px solid var(--bc-feutre-800);"
+    forme = ("width:var(--table-large);height:var(--table-cote);" if sur_table in ("gauche", "droite") else
+             "width:var(--table-cote);height:calc(var(--table-cote) + var(--haut-mort));" if sur_table in ("haut", "bas") else
+             "width:var(--table-cote);height:var(--table-cote);")
+    if sur_table == "haut": centre = f"<div style='position:absolute;left:0;right:0;top:var(--sp-3);display:flex;justify-content:center;z-index:2'>{mort}</div>" + centre
+    elif sur_table == "bas": centre += f"<div style='position:absolute;left:0;right:0;bottom:var(--sp-3);display:flex;justify-content:center;z-index:2'>{mort}</div>"
+    elif sur_table in ("gauche", "droite"):
+        centre += (f"<div style='position:absolute;{'left' if sur_table == 'gauche' else 'right'}:var(--sp-3);top:50%;"
+                   f"transform:translateY(-50%);z-index:2'>{mort}</div>")
+    tapis = (forme + "background:var(--bc-table);border:1px solid var(--bc-feutre-800);"
              "border-radius:var(--table-r);padding:var(--sp-3);justify-content:space-between;position:relative;box-sizing:border-box")
     return (f"<div class='w-full zone-table{' ouverte' if ouvert else ''}'><div class='cadre-table'>"
             f"<div class='ajuste' data-donne='{d['n']}-{bas}'><div class='grille-table'>"
             f"<div class='nicegui-column items-center rang-haut'>{ligne(haut, 'haut')}</div>"
             f"<div class='nicegui-column items-end'>{cote(gauche, 'gauche')}</div>"
-            f"<div class='nicegui-column items-center gap-4 tapis' style='{tapis}'>{centre}</div>"
+            f"<div class='nicegui-column items-center gap-4 tapis{(' grandit-' + ('l' if sur_table in ('gauche', 'droite') else 'h')) if grandir and sur_table else ''}' style='{tapis}'>{centre}</div>"
             f"<div class='nicegui-column items-start'>{cote(droite, 'droite')}</div>"
             f"<div class='nicegui-column items-center rang-bas en-retrait'>{ligne(bas, 'bas')}</div>"
             "</div></div></div></div>")
