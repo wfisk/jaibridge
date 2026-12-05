@@ -658,7 +658,9 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         voir (each deal readable, tables, double mort, par, the coach's analysis, and for the coach's contract
                         the declarer's tricks after every lead; the title shows the session's system and the conventions it
                         switches off), dd (a double-dummy position after given cards: the side to move's best cards and
-                        tricks), construire seance.ai.json texte.py [sortie.json] (texte.py defines D = {n: dict(enc, notes,
+                        tricks), encheres seance.ai.json n [calls…] (the robots' auction in the session's system after the given calls,
+                        each call with its reason: how the system reads a sequence the expert wants to recommend; added on the
+                        27-deal SEF simplifié session of 04/12/2026), construire seance.ai.json texte.py [sortie.json] (texte.py defines D = {n: dict(enc, notes,
                         entame=("E", "♣4"), defense, plan, comm)} with the expert's words only; the tool copies the hands,
                         puts the coach's defense / plan before « <br/><b>Avis de l'expert :</b> », takes title and
                         "systeme" from the coach's analysis (sef-simplifie → « Système SEF simplifié »), and checks each deal:
@@ -666,7 +668,7 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         with a card of that hand (as importer_expert does), the lead against entames.yaml's rule, cards
                         written without their suit symbol, program file names in member text, conventions the system's
                         « sans: » list switches off (a note to reread), and the double-dummy tricks after the lead. Any
-                        fault writes nothing; otherwise <séance>-expert.json beside the .ai.json. Why the system check: the
+                        fault writes nothing; a passed-out deal with no defense / plan text gets no empty « Avis de l'expert »; otherwise <séance>-expert.json beside the .ai.json. Why the system check: the
                         03/12/2026 session was SEF simplifié, the pasted prompt said SEF, and the first analysis named Landy
                         and the strong minor transfer (both off there). tests/test_expert.py.
       edition.py        sessions made in Bridge Coach (source "saisie"/"entrainement") are edited in the Donnes tab, deal by

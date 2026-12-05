@@ -64,4 +64,11 @@ with tempfile.TemporaryDirectory() as tmp:
     json.dump({"7": dict(TEXTE[7], entame=["O", "♠2"])}, open(p, "w", encoding="utf-8"), ensure_ascii=False)
     assert X.lire_texte(p)["7"]["entame"] == ["O", "♠2"]
 assert X.sortie_par_defaut("/a/b/seance-du-2026-12-03.ai.json") == "/a/b/seance-du-2026-12-03-expert.json"
+# une donne passée : pas d'avis de l'expert vide
+assert X.avec_avis("", "") == "" and X.avec_avis("coach", "") == "coach"
+assert X.avec_avis("coach", "avis") == "coach" + X.AVIS + "avis"
+
+# les enchères des robots dans le système de la séance, après des enchères imposées
+seq, contrat = X.encheres_robots(DONNE, "sef-simplifie", ["1SA", "passe", "3SA"])
+assert [b for _, b, _ in seq[:4]] == ["1SA", "passe", "3SA", "passe"] and contrat == "3SA S", (seq, contrat)
 print("test_expert : ok")

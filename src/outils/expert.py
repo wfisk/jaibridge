@@ -9,7 +9,10 @@ L'expert n'écrit que son propre texte, dans un fichier Python court ; l'outil f
         .venv/bin/python -I -X utf8 src/outils/expert.py voir seance.ai.json [donne…]
   2. dd : une position au double mort, les meilleures cartes du joueur qui a la main et ses levées à venir :
         … expert.py dd seance.ai.json 7 3SA S ♠2 ♠3 ♠D ♠A
-  3. construire : lit le texte de l'expert, vérifie chaque donne et écrit <séance>-expert.json à côté du .ai.json :
+  3. encheres : les enchères des robots dans le système de la séance, avec la raison de chacune, après les enchères
+     données (depuis le donneur), pour voir ce que le système fait d'une séquence :
+        … expert.py encheres seance.ai.json 3 1♠ passe 2♥
+  4. construire : lit le texte de l'expert, vérifie chaque donne et écrit <séance>-expert.json à côté du .ai.json :
         … expert.py construire seance.ai.json texte.py [sortie.json]
 
 Le système de la séance est celui de l'analyse du coach (« sef-simplifie » : SEF simplifié) ; voir le rappelle en
@@ -176,6 +179,11 @@ def lire_texte(chemin):
     return {str(k): v for k, v in D.items()}
 
 
+def avec_avis(coach, expert):
+    """Le conseil du coach puis l'avis de l'expert ; sans avis (une donne passée), le conseil seul."""
+    return (coach or "") + (AVIS + expert if expert else "")
+
+
 def construire(seance, coach, D, coupees=()):
     """(le fichier de l'expert, {n: (contrat, déclarant, notes, fautes)}, donnes sans texte)."""
     dn = donnes(seance); cd = coach.get("donnes", {}); systeme = coach.get("systeme") or "sef-2024"
@@ -191,8 +199,8 @@ def construire(seance, coach, D, coupees=()):
         if isinstance(e, (list, tuple)): e = {"joueur": e[0], "carte": e[1]}
         c = cd.get(n, {})
         out["donnes"][n] = {"mains": dn[n]["mains"], "enc": x.get("enc"), "notes": x.get("notes", ""), "entame": e,
-                            "defense": (c.get("defense") or "") + AVIS + x.get("defense", ""),
-                            "plan": (c.get("plan") or "") + AVIS + x.get("plan", ""),
+                            "defense": avec_avis(c.get("defense"), x.get("defense")),
+                            "plan": avec_avis(c.get("plan"), x.get("plan")),
                             "comm": x.get("comm", "")}
     manquent = sorted(set(dn) - set(D), key=int)
     return out, rapport, manquent
@@ -251,12 +259,30 @@ def dd(d, contrat, decl, jouees):
     return [(str(c).translate(fr), t) for c, t in solve_board(jeu)], qui
 
 
+def encheres_robots(d, systeme, imposees=()):
+    """Les enchères des robots dans le système de la séance, après les enchères imposées (depuis le donneur) :
+    [(siège, enchère, raison)] et le contrat."""
+    import encheres
+    r = encheres.encherir(dict(d, systeme=systeme), imposees=list(imposees))
+    i0 = ROT.index(d["donneur"])
+    raison = lambda e: e[2] if isinstance(e, (list, tuple)) else e
+    return ([(ROT[(i0 + k) % 4], b, raison(e)) for k, (b, e) in enumerate(zip(r["encheres"], r["explications"]))],
+            f"{r.get('contrat')} {r.get('declarant') or ''}".strip())
+
+
 def main(argv):
-    if len(argv) < 3 or argv[1] not in ("voir", "dd", "construire"):
+    if len(argv) < 3 or argv[1] not in ("voir", "dd", "construire", "encheres"):
         print(__doc__); return 2
     seance, coach, coupees = lire(argv[2])
     if argv[1] == "voir":
         print(voir(seance, coach, set(argv[3:]) or None, coupees)); return 0
+    if argv[1] == "encheres":
+        systeme = coach.get("systeme") or "sef-2024"
+        seq, contrat = encheres_robots(donnes(seance)[argv[3]], systeme, argv[4:])
+        for k, (qui, b, e) in enumerate(seq):
+            print(f"  {'*' if k < len(argv) - 4 else ' '} {qui} {b:8} {e}")
+        print(f"  contrat : {contrat}   ({systeme} ; * : enchère imposée)")
+        return 0
     if argv[1] == "dd":
         n, contrat, decl, jouees = argv[3], argv[4], argv[5], argv[6:]
         cartes, qui = dd(donnes(seance)[n], contrat, decl, jouees)
