@@ -42,7 +42,7 @@ The code comes from earlier sessions: build on it rather than rewriting it.
         jouer_encheres.py, jouer_carte.py, table.py, onglet_jouer.py, demo_quiz.py      the Jouer tab
         editeur.py, navigation.py, onglet_fichier.py, onglet_rapports.py, onglet_systeme.py, onglet_reglages.py
       encheres/                    the bidding engine: encherir(), rules first (regles.py reads regles.yaml), then sef2024.py
-      outils/                      developer tools run by hand: banc_encheres, essai_*, simuler, bilan, captures_aide
+      outils/                      developer tools run by hand: banc_encheres, essai_*, simuler, bilan, captures_aide, expert
       flat modules                 importers (jet4, bws_extract, pbn, ffb_html, ffb_pdf, feuille_route); rapport (import,
                                    analysis, PDFs), build_pdf, comparer, couts, commentaires; card play (carte, lignes,
                                    modele, coups, signaux, coach, jeu); session files (fichiers, edition, brouillon,
@@ -103,7 +103,9 @@ Outside the folder, never in git: `bridge-coach.ini` (Mac `~/Library/Application
 
 Read `docs/bridge-analysis/PROJECT-INSTRUCTIONS.md`, `INSTRUCTIONS.md` and `lecons-expert.md` (the pitfalls already
 caught) first; **each time the user catches a mistake in an expert analysis, add one line to `lecons-expert.md`**
-(« Préparer pour l'expert » sends it, with regles.yaml, to Claude on the web). The PDF is in French, SEF and IMP, with
+(« Préparer pour l'expert » sends it, with regles.yaml, to Claude on the web). In Claude Code, `src/outils/expert.py` does the rest: `voir` the
+<séance>.ai.json, then write only the expert's text (texte.py, D = {n: dict(enc, notes, entame, defense, plan, comm)})
+and `construire`, which adds the hands and the coach's text and checks grid, lead, symbols and the session's system. The PDF is in French, SEF and IMP, with
 fixed layout rules; `~/Documents/jaibridge-files/documents/exemple_analyse_2026-10-23.json` is the style reference.
 Use the session's system in `systems/` (`systeme.md`, its conventions, `entames.md`, its `ffb/` documents); never rely on
 a line marked **(à confirmer)** without saying the treatment is uncertain.

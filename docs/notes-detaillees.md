@@ -652,6 +652,23 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         session, by kind (missed slam, game too many…) and by the stage where the auctions part
                         (opening, response, rebid…), then every differing deal, costliest first:
                         .venv/bin/python -I src/outils/bilan.py
+      expert.py         (src/outils/, 2026-12-05) a developer's tool for writing the expert analysis in Claude Code from the
+                        « Préparer pour l'expert » file (<séance>.ai.json), so the expert writes only its own text. Before it,
+                        each session rebuilt throwaway scripts in the scratchpad (the user asked why). Three commands:
+                        voir (each deal readable, tables, double mort, par, the coach's analysis, and for the coach's contract
+                        the declarer's tricks after every lead; the title shows the session's system and the conventions it
+                        switches off), dd (a double-dummy position after given cards: the side to move's best cards and
+                        tricks), construire seance.ai.json texte.py [sortie.json] (texte.py defines D = {n: dict(enc, notes,
+                        entame=("E", "♣4"), defense, plan, comm)} with the expert's words only; the tool copies the hands,
+                        puts the coach's defense / plan before « <br/><b>Avis de l'expert :</b> », takes title and
+                        "systeme" from the coach's analysis (sef-simplifie → « Système SEF simplifié »), and checks each deal:
+                        the grid (dashes before the dealer, rising bids, doubles, final passes), the lead from declarer's left
+                        with a card of that hand (as importer_expert does), the lead against entames.yaml's rule, cards
+                        written without their suit symbol, program file names in member text, conventions the system's
+                        « sans: » list switches off (a note to reread), and the double-dummy tricks after the lead. Any
+                        fault writes nothing; otherwise <séance>-expert.json beside the .ai.json. Why the system check: the
+                        03/12/2026 session was SEF simplifié, the pasted prompt said SEF, and the first analysis named Landy
+                        and the strong minor transfer (both off there). tests/test_expert.py.
       edition.py        sessions made in Bridge Coach (source "saisie"/"entrainement") are edited in the Donnes tab, deal by
                         deal: a deal shows as a page with "Modifier la donne" (editor; "Terminer" goes back), new or unfinished
                         deals open in the editor; a deal with an expert analysis asks first (a_analyse_expert), and changing it
