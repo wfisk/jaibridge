@@ -842,7 +842,13 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         partner after our 1SA overcall; overcalls of weak twos and pre-empts; Drury (a passed hand's 2♣ over 1M in
                         3rd/4th seat: every rule now gets the seat, S 1-2 in a response = passed hand; SEF 2024 p. 20 since 2026-11-19: 3 trumps
                         or 4 without shortness, 11+ HLD; opener 2M weak, 2♦ ambiguous game hope, 3M slam try, 4M to play; after 2♦ responder
-                        2M / 3M by trump count; +177 / +76 IMP; conventions/drury.md);
+                        2M / 3M by trump count; +177 / +76 IMP; conventions/drury.md; 2026-12-06, the user's scan of « Les 20
+                        conventions essentielles » ch. 9 (2022) against SEF 2024 pp. 19–20, the user: SEF wins, the book fills
+                        gaps: a passed hand's 1SA to 11 H and no forcing 2-over-1, non-forcing new suit, 2SA four trumps + short
+                        with the 3♣ relay, fit jumps, opener's natural GF suits after Drury, opener after XX and after an
+                        overcall of 2♣; SEF's 3M pre-empt lost and was dropped; +100 / +87 IMP, a-faire.md; new noms « 2SA après
+                        Passe », « Rencontre après Passe », « Couleur non forcing après Passe », cut in SEF simplifié; the
+                        Drury theme (donnes.drury) also takes the 2SA and the fit jumps);
                         2♣ – 2♦ – 2♥ – 2♠ (four spades) and opener's 3♥; responder after opener's 2SA answer to the 4th suit;
                         cue-bids showing support and strength (nature cue, atout = the fit; follow-ups in
                         encheres/__init__.py: reponse_cue, reponse_cue_intervenant, apres_mon_cue).

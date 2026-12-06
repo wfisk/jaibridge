@@ -91,7 +91,7 @@ assert D.chercher((4, "Sacrifice", 1, 120))[3] is False    # la donne 4 est « T
 for th, nom in (("Drury", "Drury"), ("Roudi", "Roudi"), ("Défense contre 1SA", "Landy")):
     n, _t, mains, ok, _c = D.chercher((2, th, 15, 60))
     e = D.Essai(dict(n=n, donneur=D.SIEGES[(n - 1) % 4], vul=D.VUL16[(n - 1) % 16], mains=mains))
-    assert ok and (D.nommee(e, nom) or th == "Défense contre 1SA" and D.landy(e)), (th, e.seq)
+    assert ok and (D.nommee(e, nom) or th == "Défense contre 1SA" and D.landy(e) or th == "Drury" and D.drury(e)), (th, e.seq)
 # les thèmes des réponses à 1SA et 2SA (2026-11-29) : la séquence voulue, et pas de thème d'une convention coupée
 for th, test in (("Convention 2012", lambda e: D.nommee(e, "Convention 2012")), ("Misère dorée", D.misere_doree),
                  ("Texas mineur", D.texas_mineur), ("Après 2SA", D.apres_2sa)):

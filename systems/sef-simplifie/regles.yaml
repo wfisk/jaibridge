@@ -21,8 +21,10 @@ pret: oui
 # 2026-11-29 : les ajouts du livre sur 1SA et 2SA (réponses à 1SA et 2SA, scan de l'utilisateur) restent au SEF 2024 : le
 # SEF simplifié suit son résumé (l'utilisateur : couper la Convention 2012 et le texas mineur fort ; le reste aussi, pour
 # que le résumé imprimé reste juste).
+# 2026-12-06 : les réponses d'une main passée ajoutées au SEF 2024 (2SA, enchère de rencontre, couleur non forcing)
+# restent coupées : ce système a sa propre section « 1M » (l'utilisateur n'a pas encore choisi).
 sans: [Roudi, Drury, Spoutnik, Bicolores, Landy, 4e couleur forcing, Convention 2012, Texas mineur fort, Misère dorée,
-       Développements SA, Rectification fittée]
+       Développements SA, Rectification fittée, 2SA après Passe, Rencontre après Passe, Couleur non forcing après Passe]
 
 # ------------------------------------------------------------------ après une intervention adverse : enchères naturelles, sans Spoutnik
 # (2026-11-21, l'utilisateur : « write natural bids ». Le résumé débutant ne dit rien des interventions : ces

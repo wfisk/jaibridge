@@ -274,8 +274,9 @@ def spoutnik(e):
 
 
 def drury(e):
-    """Le moteur dit 2♣ Drury : un partenaire qui a passé, sur 1♥ / 1♠ en 3e ou 4e (SEF 2024 p. 20, conventions/drury.md)."""
-    return nommee(e, "Drury")
+    """Le moteur dit 2♣ Drury, ou une autre réponse fittée d'une main passée sur 1♥ / 1♠ en 3e ou 4e : 2SA (quatre atouts
+    et une courte) ou l'enchère de rencontre (SEF 2024 p. 19–20, conventions/drury.md)."""
+    return any(nommee(e, x) for x in ("Drury", "2SA après Passe", "Rencontre après Passe"))
 
 
 def roudi(e):

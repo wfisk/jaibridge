@@ -34,6 +34,17 @@ dans `ffb/` avant de s'y fier.
   avec un jeu forcing de manche, la couleur la plus longue d'abord
   (ex. 1♦ – 2♣ – … – 2♠).
 
+## Réponses d'une main passée à 1♥ / 1♠ (SEF 2024 p. 19–20)
+- 2♣ Drury : fitté, 11+ HLD (trois atouts, ou quatre sans courte) ; l'ouvreur 2M (faible), 2♦ (espoir de manche),
+  3M (chelem), 4M, ou une couleur naturelle forcing de manche avec 15+ HL.
+- 2SA : quatre atouts et un singleton ou une chicane, 11+ HLD ; 3♣ demande la courte (la majeure d'ouverture : courte à
+  trèfle).
+- Une couleur à saut : enchère de rencontre (cinq belles cartes, quatre atouts, 8–11 H).
+- Une couleur sans saut : non forcing (six cartes ou cinq très belles, 8–10 H) ; 1SA jusqu'à 11 H.
+- 3M barrage (SEF 2024) : pas joué par les robots (il perdait au banc, 2026-12-06).
+- Contre du 2e joueur : le surcontre contient le Drury ; une intervention sur le 2♣ : l'ouvreur ne parle qu'avec une
+  bonne nouvelle. Le détail : `../conventions/drury.md`.
+
 ## Redemande de l'ouvreur
 - Deuxième couleur moins chère avec 18+ HL : saut dans cette couleur, forcing (SEF 2024 : 20–23 HL après une réponse
   au palier de 1).

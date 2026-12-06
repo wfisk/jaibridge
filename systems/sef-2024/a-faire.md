@@ -580,3 +580,31 @@ Thèmes d'entraînement ajoutés (donnes.py) : Convention 2012, Misère dorée, 
 système coupe la convention n'est plus proposé (donnes.theme_possible).
 Pas encore écrits : après le texas pique, 3♥ (5-5 et chelem, forcing) et 4♥ (5-5, ambition de chelem, non forcing) ;
 les suites de l'ouvreur après la Convention 2012 restent celles du moteur (contrôles, Blackwood).
+
+## Drury et les réponses d'une main passée (scan de l'utilisateur, 2026-12-06)
+Dix pages du livre « Les 20 conventions essentielles » (FFB, 2022, chapitre 9 « Le 2♣ Drury », privées dans ffb/)
+confrontées au SEF 2024 (p. 19–20) et à regles.yaml. L'utilisateur : le livre date de 2022, le SEF 2024 l'emporte sur
+les petites différences et les conflits ; le livre complète là où le SEF ne dit rien. Le SEF 2024 décrivait déjà presque
+tout (2SA, enchère de rencontre, couleur non forcing, 1SA jusqu'à 11 H) : les robots ne le jouaient pas. Chaque essai
+sur deux lots de 20 000 donnes (graines 11 et 12), contre le fichier qui garde les précédents ; en tout +100 et +87 IMP.
+Gardés :
+- 1SA jusqu'à 11 H pour une main passée, plus de 2 sur 1 forcing (le 2♣ naturel d'une main passée de 11 H était lu comme
+  un Drury par l'ouvreur) : +92 et +10.
+- La couleur sans saut non forcing (6 cartes ou 5 très belles, 8–10 H ; l'ouvreur passe jusqu'à 15 HL) : +4 et +2 placée
+  après le 1SA 6–10 (elle ne servait qu'à 11 H), puis −4 et +75 placée avant.
+- 2SA (quatre atouts, une courte, 11+ HLD) et le relais 3♣ (à la place du soutien limite 3M) : −24 et −24 aussi après
+  un contre (le SEF y joue le 2SA Truscott) ; réservé au silence adverse : 0 et +3.
+- L'enchère de rencontre (5 belles cartes, 4 atouts, 8–11 H ; l'ouvreur 4M dès 14 HLD) : 0 et −9 ; dès 15 HLD : 0 et −3.
+- Après Drury, les couleurs naturelles de l'ouvreur (2♠ sur 1♥, 3♣ / 3♦ ; 15+ HL, forcing de manche, le livre) : −3 et 0.
+- L'ouvreur après 1M (contre) surcontre (passe avec une vraie ouverture, 2M sans, le livre) : 0 séquence, gardé.
+- L'ouvreur après une intervention sur le 2♣ (passe minimum, contre régulier, 2M bonne nouvelle, 4M 15+ HL, le livre) :
+  +10 et 0 (2 séquences).
+Essayé et retiré :
+- 3M barrage d'une main passée (quatre atouts, irrégulier, SEF 2024 p. 19) : 4–9 H, sur le soutien limite : −52 et −19 ;
+  avec l'ouvreur qui passe sauf 17+ HL : −60 et −76 ; 4–7 H, sans contre adverse, l'ouvreur la manche à 16+ : −13 et −14
+  (aucune donne gagnée). Les robots disent 2M.
+Non faits : les Splinters après Passe (cinq atouts, SEF 2024) et le 2SA Truscott après un contre (SEF 2024 p. 21, toutes
+les mains, pas seulement passées) ; les sauts d'une main passée après une intervention (le livre : fittés ; le SEF : un
+barrage) : le moteur ne joue ni l'un ni l'autre. Le SEF simplifié garde ses réponses (sans: 2SA après Passe, Rencontre
+après Passe, Couleur non forcing après Passe) : 0 séquence changée sur 2 × 20 000. Le thème Drury prend aussi le 2SA et
+l'enchère de rencontre.

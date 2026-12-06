@@ -313,7 +313,15 @@ ouverture:
   # 13 H : jamais le fit différé (forcing de manche). Quatre atouts et une courte : le soutien limite à 3 (le SEF réserve
   # le Splinter aux cinq atouts après Passe).
   - 2T:  { si: "S 1-2, HLD(U) 11+, (U 3 || U 4+, TKCP !1-)", montre: "Drury : main passée, 3 atouts (ou 4 sans courte), 11+ points", nature: drury, nom: Drury, source: SEF 2024, apres: 1C | 1P, alerte: oui }
-  - 3U:  { si: "S 1-2, U 4+, HLD(U) 11+", montre: "main passée : 4+ atouts, une courte, 11+ points", nature: limite, source: à confirmer }
+  # SEF 2024 p. 20 : après Passe, une couleur à saut est une « enchère de rencontre » : cinq belles cartes, quatre atouts,
+  # 8–11 H (non forcing : l'ouvreur dit 3M ou 4M)
+  - 2P:  { si: "S 1-2, U 4+, P 5+, bonne P, H 8-11", montre: "main passée, rencontre : 5 beaux piques, 4+ cœurs, 8–11 H", nature: invite, atout: U, apres: 1C, nom: Rencontre après Passe }
+  - 3C:  { si: "S 1-2, U 4+, C 5+, bonne C, H 8-11", montre: "main passée, rencontre : 5 beaux cœurs, 4+ piques, 8–11 H", nature: invite, atout: U, apres: 1P, nom: Rencontre après Passe }
+  - 3K:  { si: "S 1-2, U 4+, K 5+, bonne K, H 8-11", montre: "main passée, rencontre : 5 beaux carreaux, 4+ atouts, 8–11 H", nature: invite, atout: U, apres: 1C | 1P, nom: Rencontre après Passe }
+  - 3T:  { si: "S 1-2, U 4+, T 5+, bonne T, H 8-11", montre: "main passée, rencontre : 5 beaux trèfles, 4+ atouts, 8–11 H", nature: invite, atout: U, apres: 1C | 1P, nom: Rencontre après Passe }
+  # SEF 2024 p. 19–20 : après Passe, 2SA = quatre atouts, un singleton ou une chicane, 11+ HLD ; l'ouvreur demande la
+  # courte par 3♣ (réponse naturelle, la majeure d'ouverture pour la courte à trèfle)
+  - 2SA: { si: "S 1-2, U 4+, HLD(U) 11+, (T 1- || K 1- || C 1- || P 1-)", montre: "main passée : 4+ atouts, un singleton ou une chicane, 11+ points", nature: relais, atout: U, alerte: oui, nom: 2SA après Passe, apres: 1C | 1P }
   - 2U:  { si: "U 3+, HLD 6-10", montre: "soutien simple, 6–10 points, 3+ cartes" }
   - 3U:  { si: "U 3+, HLD 11-12, (U 4+ || non P 5+)", montre: "soutien limite, 11–12 points ; avec trois atouts et cinq piques, 1♠ d'abord", source: à confirmer }
   - 2C:  { si: "S 3-4, U 3+, HLD 13+, C 5+, C > K, C > T", montre: "13+ points, fit différé", apres: 1P }
@@ -323,7 +331,14 @@ ouverture:
   - 2T:  { si: "S 3-4, U 3+, HLD 13+", montre: "13+ points, fit différé" }
   - passe: { si: "H 5-", montre: "moins de 6 H" }
   - 1P:  { si: "H 6+, P 4+", montre: "6+ H, 4+ piques" }
+  # une couleur sans saut, non forcing : six cartes ou cinq très belles, 8–10 H, pas de fit (après un contre, 2♣ aussi)
+  - 2C:  { si: "S 1-2, H 8-11, U 2-, (C 6+ || C 5, bonne C)", montre: "main passée : 6 cœurs (ou 5 très beaux), 8–10 H, non forcing", nature: limite, nom: Couleur non forcing après Passe, apres: 1P | 1P (contre) }
+  - 2K:  { si: "S 1-2, H 8-11, U 2-, (K 6+ || K 5, bonne K)", montre: "main passée : 6 carreaux (ou 5 très beaux), 8–10 H, non forcing", nature: limite, nom: Couleur non forcing après Passe }
+  - 2T:  { si: "S 1-2, H 8-11, U 2-, (T 6+ || T 5, bonne T)", montre: "main passée : 6 trèfles (ou 5 très beaux), 8–10 H, non forcing", nature: limite, nom: Couleur non forcing après Passe, apres: 1C (contre) | 1P (contre) }
   - 1SA: { si: "H 6-10", montre: "6–10 H, sans fit" }
+  # main passée (SEF 2024 p. 20) : 1SA « poubelle » jusqu'à 11 H, avec un unicolore trèfle aussi ; jamais de 2 sur 1
+  # forcing (le 2♣ d'une main passée est toujours Drury)
+  - 1SA: { si: "S 1-2, H 11-12", montre: "main passée : 1SA jusqu'à 11 H, sans fit", nature: limite }
   - 2C:  { si: "H 11+, C 5+, C > K, C > T", montre: "11+ H, 5+ cœurs, forcing", apres: 1P }
   - 2K:  { si: "H 11+, K 4+, K > T", montre: "11+ H, 4+ carreaux, forcing" }
   - 2T:  { si: "H 11+, T 4+", montre: "11+ H, 4+ trèfles, forcing" }
@@ -338,6 +353,10 @@ ouverture:
       - { main: "754 D5 ARV63 V94", apres: 1P, position: 2, attendu: 2T }   # main passée, 3 atouts, HLD 12 : Drury
       - { main: "754 X5 ARV63 V94", apres: 1P, position: 2, attendu: 2U }   # HLD 10 : le SEF 2024 veut 11 pour Drury
       - { main: "754 X5 ARV63 V94", apres: 1P, attendu: 2U }                # la même, pas passée : soutien simple
+      - { main: "A87 V2 D53 RV987", apres: 1C, position: 2, attendu: 1SA }   # main passée, 11 H sans fit
+      - { main: "8 DX32 R985 RV76", apres: 1C, position: 2, attendu: 2SA }   # main passée : 4 atouts et un singleton
+      - { main: "92 54 ADX732 R92", apres: 1C, position: 2, attendu: 2K }    # main passée : 6 carreaux, non forcing
+      - { main: "7 DX32 ARX94 V72", apres: 1C, position: 2, attendu: 3K }    # main passée : enchère de rencontre
 
 # ------------------------------------------------------------------ réponses à 1♣ (adversaires silencieux)
 "1T | 1T (contre)":
@@ -464,9 +483,16 @@ ouverture:
   # SEF 2024 p. 20 : 2M ouverture faible (on s'arrête), 2♦ ambigu avec un espoir de manche, 3M enchère de chelem,
   # 4M conclusion ; les zones de points sont les nôtres (à confirmer)
   - 3U:  { si: "S 3-4, HL 18+", montre: "Drury : enchère de chelem", nature: forcing, apres: 1C - 2T | 1P - 2T, source: à confirmer, nom: Drury }
+  # « Autre : enchère naturelle promettant au moins l'ouverture » (SEF 2024) ; le livre « Les 20 conventions essentielles »
+  # (2022) les détaille : une couleur naturelle, forcing de manche, chelem possible ; nos zones : 15+ HL
+  - 2P:  { si: "S 3-4, HL 15+, P 4+", montre: "Drury : 4+ piques, forcing de manche", nature: forcing, apres: 1C - 2T, nom: Drury }
+  - 3K:  { si: "S 3-4, HL 15+, K 4+, K >= T", montre: "Drury : 4+ carreaux, forcing de manche", nature: forcing, apres: 1C - 2T | 1P - 2T, nom: Drury }
+  - 3T:  { si: "S 3-4, HL 15+, T 4+", montre: "Drury : 4+ trèfles, forcing de manche", nature: forcing, apres: 1C - 2T | 1P - 2T, nom: Drury }
   - 4U:  { si: "S 3-4, HL 15+", montre: "Drury : manche, pour la jouer", nature: conclusion, apres: 1C - 2T | 1P - 2T, source: SEF 2024, nom: Drury }
   - 2K:  { si: "S 3-4, HL 13-14", montre: "Drury : ambigu, un espoir de manche", nature: relais, apres: 1C - 2T | 1P - 2T, alerte: oui, source: SEF 2024, nom: Drury }
   - 2U:  { si: "S 3-4", montre: "Drury : ouverture faible, on s'arrête", nature: conclusion, apres: 1C - 2T | 1P - 2T, source: SEF 2024, nom: Drury }
+  # la couleur non forcing d'une main passée (SEF 2024 p. 20) : on s'arrête sans de quoi jouer la manche
+  - passe: { si: "S 3-4, HL 15-", montre: "face à une main passée, non forcing : on s'arrête", apres: 1C - 2K | 1P - 2K, nom: Couleur non forcing après Passe }
   - 3W:  { si: "W 4+, H 11-21", montre: "fit dans la mineure du répondant", nature: forcing }
   # SEF 2024 p. 41 : après 1M et une réponse au palier de 2, 2SA = 15–17 H régulier, 3SA = 18–19
   - 2SA: { si: "reg, H 15-17", montre: "15–17 H, régulier", nature: forcing }
@@ -477,7 +503,10 @@ ouverture:
   - 3U:  { si: "U 6+, HL 16-18", montre: "16–18, 6+ cartes" }
   - 2U:  { si: "HL 11-15, U 5+", montre: "12–15, couleur répétée (5+)" }
   - 2U:  { montre: "couleur répétée" }
+  - exemples:
+      - { main: "ADX95 8 D8 AR95", apres: 1P - 2T, position: 3, attendu: 3T }   # Drury : 4+ trèfles, forcing de manche
 "1P - 2C":
+  - passe: { si: "S 3-4, HL 15-", montre: "face à une main passée, non forcing : on s'arrête", nom: Couleur non forcing après Passe }
   - 3C:  { si: "C 3+, H 11-21", montre: "fit cœur", nature: forcing }
   - 2SA: { si: "reg, H 11-14", montre: "12–14 H, régulier", nature: limite }
   - 3SA: { si: "reg, H 15-17", montre: "15–17 H, régulier", nature: conclusion, source: SA }
@@ -496,6 +525,12 @@ ouverture:
 
 # ------------------------------------------------------------------ après 2SA ou 3SA du répondant
 "1M - 2SA":
+  # le 2SA d'une main passée (SEF 2024 p. 20) : 3♣ demande la courte ; 3M pour s'arrêter, 4M pour la jouer
+  - 3T:  { si: "S 3-4, HL 13+", montre: "relais : où est votre courte ?", nature: relais, alerte: oui, nom: 2SA après Passe }
+  - 3U:  { si: "S 3-4", montre: "minimum : on s'arrête à 3", nature: conclusion, nom: 2SA après Passe }
+  - exemples:
+      - { main: "A97 RV954 32 D85", apres: 1C - 2SA, position: 3, attendu: 3U }   # minimum : 3M
+      - { main: "AV7 RV954 D2 D85", apres: 1C - 2SA, position: 3, attendu: 3T }
   - 3SA: { si: "H 14+ || H 13, (bonne T || bonne K || bonne C || bonne P)", montre: "accepte", nature: conclusion }
   - passe: { montre: "minimum" }
 "1N - 2SA":
@@ -503,6 +538,52 @@ ouverture:
   - passe: { montre: "minimum" }
 "1M - 3SA":
   - passe: { montre: "contrat atteint" }
+# l'ouvreur face à l'enchère de rencontre d'une main passée : la manche dès 15 HLD (sa couleur, celle du partenaire)
+"1C - 2P | 1P - 3C | 1M - 3K | 1M - 3T":
+  - 4U:  { si: "S 3-4, HLD(U) 15+", montre: "fit, la manche", nature: conclusion, nom: Rencontre après Passe }
+  - 3U:  { si: "S 3-4", montre: "minimum : on s'arrête", nature: conclusion, nom: Rencontre après Passe }
+  - 4U:  { si: "S 3-4", montre: "minimum, mais 3M n'est plus possible", nature: conclusion, nom: Rencontre après Passe }
+"1M - 2T - 3T":
+  - 4U:  { si: "S 1-2", montre: "Drury : la manche dans la majeure de l'ouvreur", nature: conclusion, nom: Drury }
+# le surcontre d'une main passée sur le contre adverse (10–11 H, fitté ou non : avec le fit, il contient le Drury) ;
+# l'ouvreur en 3e ou 4e (le livre « Les 20 conventions essentielles », 2022 ; le SEF 2024 n'en dit rien) : passe avec
+# une vraie ouverture (prêt à contrer), 2M sans l'ouverture
+"1M (contre) surcontre":
+  - 2U:  { si: "S 3-4, H 10-", montre: "pas de vraie ouverture : on s'arrête", nature: conclusion, nom: Drury }
+  - passe: { si: "S 3-4", montre: "une vraie ouverture : prêt à contrer leur fuite", nom: Drury }
+# une intervention sur le Drury (le livre « Les 20 conventions essentielles », 2022 ; le SEF 2024 n'en dit rien) :
+# l'ouvreur n'est plus obligé de parler ; une enchère libre est une bonne nouvelle
+"1M - 2T (2x)":
+  - 4U:  { si: "S 3-4, HL 15+", montre: "Drury : la manche", nature: conclusion, nom: Drury }
+  - contre: { si: "S 3-4, H 12+, reg, Z 3+", montre: "Drury : une vraie ouverture, régulière", nature: punitif, nom: Drury }
+  - "*U": { si: "S 3-4, (H 12+ || Z 1- || U 6+), palier(U) 2-", montre: "Drury : une bonne nouvelle (l'ouverture, une courte dans leur couleur ou un 6e atout)", nature: limite, nom: Drury }
+  - passe: { si: "S 3-4", montre: "Drury : minimum, pas d'ouverture", nom: Drury }
+  - exemples:
+      - { main: "AV765 9 RDX5 942", apres: 1P - 2T (2C), position: 3, attendu: 2P }   # minimum, singleton dans leur couleur (livre, 2022)
+      - { main: "RD987 DX3 964 R4", apres: 1P - 2T (2C), position: 3, attendu: passe }
+"1M - 2SA - 3T":
+  - 3K:  { si: "S 1-2, K 1-", montre: "courte à carreau", nature: relais, atout: U, nom: 2SA après Passe }
+  - 3C:  { si: "S 1-2, T 1-", montre: "courte à trèfle", nature: relais, atout: U, apres: 1C - 2SA - 3T, nom: 2SA après Passe }
+  - 3P:  { si: "S 1-2, P 1-", montre: "courte à pique", nature: relais, atout: U, apres: 1C - 2SA - 3T, nom: 2SA après Passe }
+  - 3C:  { si: "S 1-2, C 1-", montre: "courte à cœur", nature: relais, atout: U, apres: 1P - 2SA - 3T, nom: 2SA après Passe }
+  - 3P:  { si: "S 1-2, T 1-", montre: "courte à trèfle", nature: relais, atout: U, apres: 1P - 2SA - 3T, nom: 2SA après Passe }
+# l'ouvreur connaît la courte : la manche si ses honneurs n'y sont pas perdus (ou avec 15+), sinon 3M
+"1M - 2SA - 3T - 3K":
+  - 4U:  { si: "S 3-4, (HL 15+ || H(K) 1-)", montre: "la manche : peu d'honneurs en face de la courte", nature: conclusion, nom: 2SA après Passe }
+  - 3U:  { si: "S 3-4", montre: "des honneurs perdus en face de la courte : on s'arrête", nature: conclusion, nom: 2SA après Passe }
+"1M - 2SA - 3U | 1M - 2SA - 3T - 3K - 3U | 1P - 2SA - 3T - 3C - 3P":
+  - passe: { si: "S 1-2", montre: "main passée : l'ouvreur s'arrête", nom: 2SA après Passe }
+"1C - 2SA - 3T - 3C":
+  - 4C:  { si: "S 3-4, (HL 15+ || H(T) 1-)", montre: "la manche : peu d'honneurs en face de la courte", nature: conclusion, nom: 2SA après Passe }
+  - passe: { si: "S 3-4", montre: "des honneurs perdus en face de la courte : on s'arrête", nom: 2SA après Passe }
+"1C - 2SA - 3T - 3P":
+  - 4C:  { si: "S 3-4", montre: "la manche", nature: conclusion, nom: 2SA après Passe }
+"1P - 2SA - 3T - 3C":
+  - 4P:  { si: "S 3-4, (HL 15+ || H(C) 1-)", montre: "la manche : peu d'honneurs en face de la courte", nature: conclusion, nom: 2SA après Passe }
+  - 3P:  { si: "S 3-4", montre: "des honneurs perdus en face de la courte : on s'arrête", nature: conclusion, nom: 2SA après Passe }
+"1P - 2SA - 3T - 3P":
+  - 4P:  { si: "S 3-4, (HL 15+ || H(T) 1-)", montre: "la manche : peu d'honneurs en face de la courte", nature: conclusion, nom: 2SA après Passe }
+  - passe: { si: "S 3-4", montre: "des honneurs perdus en face de la courte : on s'arrête", nom: 2SA après Passe }
 "1N - 3SA":
   - passe: { montre: "contrat atteint" }
 
@@ -1788,6 +1869,7 @@ ouverture:
   - exemples:
       - { main: "ARV52 X3 AD4 852", attendu: 3T }
 "1C - 2T - 2P":
+  - 4U:  { si: "S 1-2", montre: "Drury : la manche dans la majeure de l'ouvreur", nature: conclusion, nom: Drury }
   - 3K:  { si: "H 11+, non arret K, P 3-, C 2-", montre: "4e couleur forcing : 11+ H, souvent sans arrêt carreau", nature: forcing, alerte: oui, source: à confirmer, nom: 4e couleur forcing }
   - exemples:
       - { main: "A93 V6 652 ARV85", attendu: 3K }
@@ -1816,10 +1898,12 @@ ouverture:
   - exemples:
       - { main: "V6 652 ARV85 A93", attendu: 3C }
 "1C - 2T - 3K":
+  - 4U:  { si: "S 1-2", montre: "Drury : la manche dans la majeure de l'ouvreur", nature: conclusion, nom: Drury }
   - 3P:  { si: "H 11+, non arret P, K 3-, C 2-", montre: "4e couleur forcing : 11+ H, souvent sans arrêt pique", nature: forcing, alerte: oui, source: à confirmer, nom: 4e couleur forcing }
   - exemples:
       - { main: "652 V6 A93 ARV85", attendu: 3P }
 "1P - 2T - 3K":
+  - 4U:  { si: "S 1-2", montre: "Drury : la manche dans la majeure de l'ouvreur", nature: conclusion, nom: Drury }
   - 3C:  { si: "H 11+, non arret C, K 3-, P 2-", montre: "4e couleur forcing : 11+ H, souvent sans arrêt cœur", nature: forcing, alerte: oui, source: à confirmer, nom: 4e couleur forcing }
   - exemples:
       - { main: "V6 652 A93 ARV85", attendu: 3C }
