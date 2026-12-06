@@ -29,7 +29,7 @@ def construire():
                ".q-table th { font-size: var(--fs-petit) !important; padding: 4px 6px !important; font-weight: 700; }"
                ".classement th, .classement td { font-size: var(--fs-titre) !important; padding: 6px 10px !important; }" + CSS_AIDE + CSS_CARTES
                + systeme_vue.CSS)
-    ui.add_head_html(palette.css() + JS_GLISSE + JS_SENS + JS_SUR_PAGE + JS_SYSTEME)   # les couleurs : --bc-… (palette.py)
+    ui.add_head_html(palette.css() + JS_ECHELLE + JS_GLISSE + JS_SENS + JS_SUR_PAGE + JS_SYSTEME)   # les couleurs : --bc-… (palette.py)
     F.z = taille_texte()
     ui.add_head_html(f"<style>:root {{ zoom: {F.z}; --zoom: {F.z}; }}</style>")   # la taille du texte choisie dans Réglages
     F.seances, F.dossier = reglages()

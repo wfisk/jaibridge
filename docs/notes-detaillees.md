@@ -67,6 +67,16 @@ trumps on dummy's right, highest card nearest the dummy; rows on a side) and tab
 with the dummy at the top, 3:2 wide with it on a side. grandir / poser: when the dummy goes down, the table grows to its
 play shape and the dummy's suits are laid one at a time (CSS animations tapis-grandit-*, pose-mort).
 
+The table's scale when the CSS gets it wrong (2026-12-06): the user's son, Safari 26.6 on a Mac (window 1376 × 714),
+saw the table and cards at half size, the window half empty; Safari 27.2 and Chrome compute --echelle right (a test page:
+0.857 expected, 0.857 found). The likely cause is WebKit's container-unit regression in Safari 26 (bugs.webkit.org 300089,
+« Container queries length unit wrong values », fixed later), not confirmed on 26.6 itself. dessin.JS_ECHELLE (loaded by
+fenetre.py and the website's moteur.css_table) measures .zone-table and .ajuste and sets --echelle inline only when the
+CSS value is more than 2 % off (floor 0.45, 0.3 for a sideways phone on .page-jeu; ceiling 2.4); a MutationObserver,
+a ResizeObserver and resize keep it current. Checked by forcing --echelle: .45 in Chrome (corrected to 0.8808, CSS 0.8814).
+The user's feeling: the tan(atan2(100cqw, …)) trick is too clever; a later, cleaner fix would size the table in a unit
+that follows the space (font-size from min(cqw, cqh) lengths, card sizes in em), no length-to-number cast.
+
 ## 1SA and 2SA responses from the book (2026-11-29)
 The user scanned nine book pages (responses to 1SA and 2SA, including the « Convention 2012 »); the scan is in
 systems/sef-2024/ffb/ (ignored). Everything written is in systems/sef-2024/regles.yaml, each change benched alone

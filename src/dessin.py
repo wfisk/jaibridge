@@ -388,6 +388,35 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .pense { animation: pense 1s ease-in-out infinite; }
 """
 
+JS_ECHELLE = """<script>
+// L'échelle de la table quand le CSS se trompe (2026-12-06 : Safari 26.6 sur un Mac de 1376 × 714 dessinait la table à
+// moitié de sa taille, la fenêtre à moitié vide ; Safari 27 et Chrome calculent juste). Le script mesure la place (.zone-table)
+// et la boîte de la table (.ajuste : --W × --H) et ne touche à rien quand --echelle est déjà la bonne valeur, à 2 % près.
+(function () {
+  var vues = new WeakSet(), prevu = false;
+  function regle(c) {
+    var z = c.closest('.zone-table'), a = c.querySelector('.ajuste');
+    if (!z || !a) return;
+    c.style.removeProperty('--echelle');
+    var W = a.offsetWidth, H = a.offsetHeight;
+    if (!W || !H || !z.clientWidth || !z.clientHeight) return;
+    var bas = c.closest('.page-jeu') && matchMedia('(orientation: landscape) and (max-height: 500px)').matches ? .3 : .45;
+    var voulu = Math.max(bas, Math.min(z.clientWidth / W, z.clientHeight / H, 2.4));
+    var css = parseFloat(getComputedStyle(c).getPropertyValue('--echelle'));
+    if (!(Math.abs(css - voulu) < .02 * voulu)) c.style.setProperty('--echelle', voulu.toFixed(4));
+    if (window.ResizeObserver && !vues.has(z)) { vues.add(z); new ResizeObserver(plus_tard).observe(z); }
+  }
+  function tout() { prevu = false; document.querySelectorAll('.cadre-table').forEach(regle); }
+  function plus_tard() { if (!prevu) { prevu = true; requestAnimationFrame(tout); } }
+  function debut() {
+    tout();
+    new MutationObserver(plus_tard).observe(document.body, {childList: true, subtree: true});   // htmx, NiceGUI
+    addEventListener('resize', plus_tard);
+  }
+  if (document.body) debut(); else document.addEventListener('DOMContentLoaded', debut);
+})();
+</script>"""
+
 JS_SENS = """<script>
 // Le sens d'une enchère de la grille : la bulle s'ouvre au survol (CSS) ; un clic la garde ouverte, un autre clic (sur elle
 // ou ailleurs) la ferme. Utile au doigt, à la télécommande, et pour les mains moins sûres.

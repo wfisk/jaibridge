@@ -10,7 +10,7 @@ import dds_verrou                                         # noqa: F401 — un se
 import brouillon, carte, classement, quiz, donnes, edition, exporter, fichiers, fiche_conventions, jouer, maj, identite, moi, palette, question_expert, rapport, systeme_vue
 # le dessin de la table (CSS, étui, cartons, grille, noms) : dans dessin.py depuis le 2026-11-29, le site s'en sert aussi
 import dessin
-from dessin import CSS_CARTES, JS_GLISSE, JS_SENS, SIEGE, grille_html, nom_html, rouge
+from dessin import CSS_CARTES, JS_ECHELLE, JS_GLISSE, JS_SENS, SIEGE, grille_html, nom_html, rouge
 from nicegui import app, background_tasks, run, ui
 
 TITRE = identite.NOM
