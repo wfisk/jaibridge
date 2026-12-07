@@ -477,6 +477,12 @@ JS_GLISSE = r"""<script>
     prevu = false;
     var t = document.querySelector('.ajuste[data-donne]'), d = t ? t.getAttribute('data-donne') : null;
     if (d !== donne) { places.clear(); donne = d; }
+    // la table tourne (le demi-tour du début du jeu de la carte) : les places vues sont à l'envers ; notées, toutes les
+    // cartes volaient ensuite par le centre jusqu'à leur vraie place (l'utilisateur, 2026-12-07). On les note à la fin du tour.
+    var g = t && t.querySelector('.grille-table');
+    if (g && g.getAnimations && g.getAnimations().some(function (a) { return a.animationName === 'tourne' && a.playState !== 'finished'; })) {
+      places.clear(); g.addEventListener('animationend', plusTard, {once: true}); return;
+    }
     var vues = new Map(), vols = [];
     document.querySelectorAll('[data-c]').forEach(function (el) {
       var k = el.getAttribute('data-c');
