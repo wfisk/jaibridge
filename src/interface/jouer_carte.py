@@ -138,6 +138,10 @@ async def carte_jouer(x, force=False):
         F.vue_jouer.refresh()
         await asyncio.sleep(.7); F.jeu["secoue"] = None
         return
+    reste = F.TOURNE - (time.monotonic() - F.jeu.get("tourne", -99))   # la table tourne encore (l'entame est déjà là) :
+    if reste > 0:                                   # la carte attend la fin du demi-tour ; jouée pendant, le redessin
+        await asyncio.sleep(reste)                  # tombait au milieu du tour (l'utilisateur, 2026-12-07)
+        if F.jeu.get("partie") is not p or p.fini() or not p.au_joueur() or x not in p.legales(): return
     F.jeu["msg"] = ""; F.jeu["avis_coach"] = None
     if not force and coach_arrete():                    # pas la carte du coach : il vous arrête et dit pourquoi
         F.coach_prevoir(p)
