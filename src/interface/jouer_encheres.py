@@ -82,19 +82,21 @@ def jeu_reculer(c, d):
 def boutons_pas(debut, recul, avance=None, ok_debut=True, ok_recul=True, ok_avance=True, aide_recul="Un pas en arrière (←)",
                 aide_avance="Un pas en avant (→)", lire=None, fin=None, ok_lire=True, en_lecture=False, aide_lire="",
                 aide_fin=""):
-    """Les mêmes trois boutons dans Jouer, Revoir et Démo (l'utilisateur, 2026-11-18 : un ▶ veut dire « lire tout
-    seul », or rien ne joue tout seul ici) : ⏮ au début, ‹ un pas en arrière, › un pas en avant (une carte, une
-    enchère). avance None : pas de ›."""
+    """Les mêmes boutons dans Jouer, Revoir et Démo : ⏮ au début, ‹ un pas en arrière, › un pas en avant (une carte,
+    une enchère). avance None : pas de ›. Revoir et Démo n'en ont que trois (rien n'y joue tout seul : l'utilisateur,
+    2026-11-18). Jouer en a quatre, comme un magnétoscope (l'utilisateur, 2026-12-08 : « only four buttons… rewind,
+    step back, play and step forward ») : ⏮ ‹ ▶ › ; ▶ lit tout seul et devient ⏸, et pendant la lecture › devient ⏩,
+    qui va directement où vous en étiez (« to fast forward click play and then fast forward »)."""
     with ui.row().classes("gap-2 items-center no-wrap"):
         ui.button(icon="skip_previous", on_click=debut).props("outline").tooltip("Au début").set_enabled(ok_debut)
         ui.button(icon="chevron_left", on_click=recul).props("outline").tooltip(aide_recul).set_enabled(ok_recul)
-        if avance is not None:
-            ui.button(icon="chevron_right", on_click=avance).props("unelevated").tooltip(aide_avance).set_enabled(ok_avance)
-        if lire is not None:                           # Jouer : ▶ lit tout seul jusqu'où vous en étiez, ⏸ l'arrête ;
+        if lire is not None:                           # Jouer : ▶ lit tout seul jusqu'où vous en étiez, ⏸ l'arrête
             ui.button(icon="pause" if en_lecture else "play_arrow", on_click=lire).props("outline") \
-                .tooltip("Arrêter" if en_lecture else aide_lire).set_enabled(ok_lire or en_lecture)   # ⏭ y va d'un coup
-        if fin is not None:
-            ui.button(icon="skip_next", on_click=fin).props("outline").tooltip(aide_fin).set_enabled(ok_lire)
+                .tooltip("Arrêter" if en_lecture else aide_lire).set_enabled(ok_lire or en_lecture)
+        if lire is not None and en_lecture and fin is not None:   # pendant la lecture : ⏩ d'un coup où vous en étiez
+            ui.button(icon="fast_forward", on_click=fin).props("unelevated").tooltip(aide_fin)
+        elif avance is not None:
+            ui.button(icon="chevron_right", on_click=avance).props("unelevated").tooltip(aide_avance).set_enabled(ok_avance)
 
 
 def magneto(c, d):
@@ -105,13 +107,14 @@ def magneto(c, d):
     occupe = bool(F.jeu.get("pense") or F.jeu.get("pli_vu") or F.jeu["affiche"] < len(F.jeu["seq"]))
     rien = F.jeu.get("attend") and not p
     lecture = bool(F.jeu.get("lecture"))
-    suite = F.futur_reste() and not occupe and not lecture   # où vous en étiez, plus loin : › ▶ ⏭ y mènent (2026-12-07)
+    suite = F.futur_reste() and not occupe and not lecture   # où vous en étiez, plus loin : › ▶ ⏩ y mènent (2026-12-07)
     F.boutons_pas(lambda: F.jeu_au_debut(c, d), lambda: F.jeu_reculer(c, d), avance=lambda: F.jeu_un_pas(c, d),
                 ok_debut=not rien and not occupe and not lecture, ok_recul=not rien and not occupe and not lecture,
                 aide_recul="Reprendre votre dernière enchère ou votre dernière carte",
-                ok_avance=suite, aide_avance="Un pas en avant : votre enchère ou votre carte suivante",
+                ok_avance=suite, aide_avance="Un pas en avant : votre enchère ou votre carte suivante (→)",
                 lire=lambda: F.jeu_lire(c, d), fin=lambda: F.jeu_a_la_fin(c, d), ok_lire=suite, en_lecture=lecture,
-                aide_lire="Rejouer tout seul jusqu'où vous en étiez", aide_fin="Aller directement où vous en étiez")
+                aide_lire="Rejouer tout seul jusqu'où vous en étiez",
+                aide_fin="Avance rapide : directement où vous en étiez")
     if rien:                                       # la donne attend : un clic sur la table la commence (l'utilisateur, 2026-11-30)
         ui.label("Cliquez sur la table pour commencer les enchères.").classes("text-base")
 
@@ -153,8 +156,8 @@ def jeu_garder():
 
 # ---------------------------------------------------------------- en avant : là où vous en étiez
 # ⏮ et ‹ gardent d'abord la donne telle qu'elle était (jeu["futur"] : enchères, cartes, pensées) ; › la refait d'un pas
-# (votre enchère ou votre carte suivante, puis celles des robots, comme pendant le jeu), ▶ pas à pas toute seule, ⏭ d'un
-# coup. Une autre enchère ou une autre carte que celle gardée l'oublie (jeu_garder). L'utilisateur, 2026-12-07 : « we
+# (votre enchère ou votre carte suivante, puis celles des robots, comme pendant le jeu ; la flèche →), ▶ pas à pas toute
+# seule, ⏩ (› pendant la lecture) d'un coup. Une autre enchère ou une autre carte que celle gardée l'oublie (jeu_garder). L'utilisateur, 2026-12-07 : « we
 # should be able to step back, rewind, step forward, play and fast forward on a deal ».
 def dans_futur(seq, cartes, fu):
     """La donne (seq, cartes) est-elle un début de la suite gardée fu ?"""
@@ -248,7 +251,7 @@ async def jeu_lire(c, d):
 
 
 def jeu_a_la_fin(c, d):
-    """⏭ : directement où vous en étiez."""
+    """⏩ (› pendant la lecture) : directement où vous en étiez."""
     fu = F.jeu.get("futur")
     if not F.futur_reste(): return
     F.jeu["lecture"] = False

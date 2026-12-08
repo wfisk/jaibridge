@@ -336,7 +336,13 @@ async def demo_touche(e):
         k, n = F.jeu.get("revoir", 0), F.jeu["revoir_n"]
         if cle in ("ArrowRight", "PageDown") and maj_: await F.revoir_pli(k, n); return
         F.revoir_aller(k + (1 if cle in ("ArrowRight", "PageDown") else -1)); return
-    if F.jeu.get("mode") != "demo": return await F.encheres_clavier(cle)
+    if F.jeu.get("mode") != "demo":
+        if cle == "ArrowRight" and F.jeu.get("cle") and F.jeu.get("d") and not F.jeu.get("lecture") and F.futur_reste() \
+                and F.mode_de(F.jeu["cle"][0], F.jeu["d"]) == "jouer":   # Jouer : → un pas vers où vous en étiez
+            occupe = F.jeu.get("pense") or F.jeu.get("pli_vu") or F.jeu.get("revele") or F.jeu["affiche"] < len(F.jeu["seq"])
+            if not occupe: await F.jeu_un_pas(F.jeu["cle"][0], F.jeu["d"])
+            return
+        return await F.encheres_clavier(cle)
     if not F.jeu.get("demo"): return
     if cle in ("ArrowRight", "PageDown") and maj_: await F.demo_pli(F.jeu.get("pas", 0)); return
     if F.jeu.get("demo_suite"): return
