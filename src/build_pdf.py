@@ -76,8 +76,40 @@ MARQUE_COACH = "<br/><b>Le conseil du coach :</b>"       # celui du programme (J
 # l'avis de l'expert seul est mis en valeur : ✦, fond vert pâle, trait vert ; le conseil du coach est du texte ordinaire,
 # sa casquette et son titre en tête (fond None)
 AVIS = {"coach": (MARQUE_COACH, "#1f5f3a", None), "expert": (MARQUE_AVIS, "#1f5f3a", "#e6efe9")}
+# le texte écrit par l'IA (2026-12-13, l'utilisateur : « mettre en valeur le commentaire de l'IA ») : « Pour aller plus
+# loin » (rapport des membres) et « Pour les membres » (rapport du développeur) dans un bloc surligné, jaune pâle, trait
+# jaune foncé (palette.py, la teinte « jaune » : 100 et 700)
+import palette as _palette
+_JAUNE = _palette.echelle("jaune", dict((n, b) for n, b, *_ in _palette.BASES)["jaune"])
+IA = (_JAUNE[700], _JAUNE[100])
+MARQUE_IA = re.compile(r"<br/><b>(Pour aller plus loin|Pour les membres[^<]*?) :</b>\s*")
 GRILLE = {"reco": ("#e6efe9", "#9fb5a8"), "autre": ("#eef0f2", "#c3c8ce")}   # en-tête, cadre : les enchères recommandées
                                                                             # en vert ; celles du coach à côté, en gris
+
+
+def separer_ia(texte):
+    """(le texte sans les passages de l'IA, [(titre, passage)…]) : les passages marqués « Pour aller plus loin » ou
+    « Pour les membres (…) », qui vont à la fin du texte (rapport.coach_pour_membres, rapport.avec_texte_membres)."""
+    morceaux = MARQUE_IA.split(texte or "")
+    return morceaux[0], [(morceaux[i], morceaux[i + 1].strip()) for i in range(1, len(morceaux) - 1, 2) if morceaux[i + 1].strip()]
+
+
+def blocs_ia(passages, largeur, style=None):
+    """Chaque passage de l'IA dans son bloc surligné (IA) : ✦ et son titre, puis le texte."""
+    trait, fond = IA
+    out = []
+    for titre, t in passages:
+        if style is None:
+            el = [Paragraph(f"<font color='{trait}'>✦</font> {titre}", S_titre_avis)] + [Paragraph(txt(p_), S_avis) for p_ in paragraphes(majuscule(t))]
+        else:
+            el = [Paragraph(f"<font color='{trait}'>✦</font> <b>{titre} :</b> " + txt(t), style)]
+        tb = Table([[el]], colWidths=[largeur])
+        tb.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor(fond)),
+                                ("LINEBEFORE", (0, 0), (0, -1), 2, colors.HexColor(trait)), ("LEFTPADDING", (0, 0), (-1, -1), 7),
+                                ("RIGHTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]))
+        tb.hAlign = "LEFT"
+        out += [Spacer(1, 3), tb]
+    return out
 
 
 def decouper_avis(texte):
@@ -806,11 +838,11 @@ def bloc_avis(texte, largeur, style, qui="expert"):
     """Un avis dans son bloc (AVIS) : son signe et le titre, fond pâle, trait à gauche dans sa couleur ; la casquette
     pour le coach, ✦ pour l'expert. qui : "coach" ou "expert"."""
     marque, trait, fond = AVIS[qui]
-    signe = (f"<img src='{CASQUETTE}' width='17' height='10.6' valign='-1.5'/>" if qui == "coach" and os.path.exists(CASQUETTE)
-             else f"<font color='{trait}'>✦</font>")
-    if fond is None:                               # le coach : du texte ordinaire, sans fond ni trait
-        return Paragraph(signe + " " + txt(marque[5:] + " " + texte.strip()), style)
-    tb = Table([[Paragraph(signe + " " + txt(marque[5:] + " " + texte.strip()), style)]], colWidths=[largeur])
+    texte, ia = separer_ia(texte)
+    if fond is None:                               # le coach : du texte ordinaire, sans titre (l'utilisateur, 2026-12-13 :
+        return [Paragraph(txt(texte.strip()), style)] + blocs_ia(ia, largeur, style)   # « pas besoin de dire le conseil du coach »)
+    signe = f"<font color='{trait}'>✦</font>"
+    tb = Table([[[Paragraph(signe + " " + txt(marque[5:] + " " + texte.strip()), style)] + blocs_ia(ia, largeur - 10, style)]], colWidths=[largeur])
     tb.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor(fond)),
                             ("LINEBEFORE", (0, 0), (0, -1), 2 if qui == "expert" else 0, colors.HexColor(trait if qui == "expert" else fond)), ("LEFTPADDING", (0, 0), (-1, -1), 6),
                             ("RIGHTPADDING", (0, 0), (-1, -1), 4), ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]))
@@ -854,10 +886,10 @@ def majuscule(texte):
 def colonne_avis(qui, texte, largeur):
     """Un avis, son titre seul sur sa ligne puis ses paragraphes, première ligne en retrait ; l'expert dans son bloc vert."""
     marque, trait, fond = AVIS[qui]
-    signe = (f"<img src='{CASQUETTE}' width='17' height='10.6' valign='-1.5'/>" if qui == "coach" and os.path.exists(CASQUETTE)
-             else f"<font color='{trait}'>✦</font>")
-    el = [Paragraph(signe + " " + marque[5:].replace(" :", ""), S_titre_avis)]
-    el += [Paragraph(txt(p_), S_avis) for p_ in paragraphes(majuscule(texte))]
+    texte, ia = separer_ia(texte)
+    el = [] if qui == "coach" else [Paragraph(f"<font color='{trait}'>✦</font> " + marque[5:].replace(" :", ""), S_titre_avis)]
+    el += [Paragraph(txt(p_), S_avis) for p_ in paragraphes(majuscule(texte))]   # le coach sans titre (l'utilisateur, 2026-12-13)
+    el += blocs_ia(ia, largeur - (13 if fond else 0))
     if fond is None: return el
     tb = Table([[el]], colWidths=[largeur])
     tb.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor(fond)),
@@ -1045,7 +1077,8 @@ def page(d, a, date, expliquer=True):
         expert = not (a.get("auto") or not notes or MARQUE_COACH in notes)
         if not expert:                                     # le programme : ses explications, puis le conseil du coach
             prog, coach, _ = decouper_avis(notes)
-            droite = [Paragraph(txt(prog), S_notes)] + ([Spacer(1, 3), bloc_avis(coach, 8.4*cm, S_notes, "coach")] if coach else [])
+            prog, ia = separer_ia(prog)
+            droite = [Paragraph(txt(prog), S_notes)] + blocs_ia(ia, 8.4*cm, S_notes) + ([Spacer(1, 3)] + bloc_avis(coach, 8.4*cm, S_notes, "coach") if coach else [])
         else: droite = colonne_avis("expert", notes, 8.4*cm)[0]        # l'expert : tout est son avis
         gauche = bidding(a["enc"], 2.1*cm)
         if expert and a.get("enc_coach") and a["enc_coach"] != a["enc"]:   # le coach enchérit autrement : ses enchères aussi

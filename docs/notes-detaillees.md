@@ -1428,3 +1428,8 @@ layout stays as a developer option. So:
 3. **The AI**: CONSIGNE rule 10 and the JSON format (interface/commun.py), importer_expert checks the block's shape;
    outils/expert.py passes `membres` through and verifier_membres refuses texts that name l'expert or judge the coach.
 Tested on a copy of the 12/12 finale séance 2 (deals 1, 10, 13 with hand-written `membres`): both PDFs correct.
+4. **Look** (the user, the same evening, on the 12/12 séance 1 reports): no « Le conseil du coach » heading in the PDFs
+   (the coach's text stands alone, no cap either; colonne_avis and bloc_avis); the AI's text highlighted: build_pdf.separer_ia
+   cuts « Pour aller plus loin » / « Pour les membres (…) » off the text and blocs_ia draws each in a pale yellow block
+   with a dark yellow line (IA, palette « jaune » 100 / 700), in both reports, inside the expert's green block in the
+   developer one. The app's own view (interface/commun.py avis_html) still shows the heading.
