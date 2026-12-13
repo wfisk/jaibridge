@@ -88,10 +88,18 @@ assert all(D.VUL16[i % 16] != "Tous" for i, x in enumerate(t) if x == "Sacrifice
 assert D.chercher((4, "Sacrifice", 1, 120))[3] is False    # la donne 4 est « Tous » : rendue tout de suite, au hasard
 
 # les conventions des thèmes : le moteur les emploie vraiment (regles.yaml « nom: »), pas seulement la forme des mains
-for th, nom in (("Drury", "Drury"), ("Roudi", "Roudi"), ("Défense contre 1SA", "Landy")):
+for th, nom in (("Drury", "Drury"), ("Roudi", "Roudi"), ("Défense contre 1SA", "Landy"),
+                ("Troisième couleur forcing", "3e couleur forcing")):
     n, _t, mains, ok, _c = D.chercher((2, th, 15, 60))
     e = D.Essai(dict(n=n, donneur=D.SIEGES[(n - 1) % 4], vul=D.VUL16[(n - 1) % 16], mains=mains))
-    assert ok and (D.nommee(e, nom) or th == "Défense contre 1SA" and D.landy(e) or th == "Drury" and D.drury(e)), (th, e.seq)
+    assert ok and (D.nommee(e, nom) or th == "Défense contre 1SA" and D.landy(e) or th == "Drury" and D.drury_tout(e)), (th, e.seq)
+# le thème Drury suit ses cas à tour de rôle (le numéro de la donne) : 2M, 2♦, 2SA, la manche, la rencontre, forcing
+assert len(D.CAS_DRURY) == 6
+for n in (1, 3, 5):
+    n, _t, mains, ok, _c = D.chercher((n, "Drury", 15, 60))
+    e = D.Essai(dict(n=n, donneur=D.SIEGES[(n - 1) % 4], vul=D.VUL16[(n - 1) % 16], mains=mains))
+    assert ok and D.drury(e), (n, D.CAS_DRURY[(n - 1) % 6][0], e.seq)
+assert {1: D.reponse_au_drury(e) is None}[1]          # n = 5 : l'enchère de rencontre, pas de 2♣
 # les thèmes des réponses à 1SA et 2SA (2026-11-29) : la séquence voulue, et pas de thème d'une convention coupée
 for th, test in (("Convention 2012", lambda e: D.nommee(e, "Convention 2012")), ("Misère dorée", D.misere_doree),
                  ("Texas mineur", D.texas_mineur), ("Après 2SA", D.apres_2sa)):
@@ -101,8 +109,8 @@ for th, test in (("Convention 2012", lambda e: D.nommee(e, "Convention 2012")), 
 import encheres
 encheres.choisir_systeme("sef-simplifie")
 assert "Convention 2012" not in D.themes_de("encheres", 3) and "Roudi" not in D.themes_de("encheres", 3)
-assert "Texas mineur" in D.themes_de("encheres", 2)
+assert "Texas mineur" in D.themes_de("encheres", 2) and "Troisième couleur forcing" not in D.themes_de("encheres", 2)
 encheres.choisir_systeme("sef-2024")
-assert "Convention 2012" in D.themes_de("encheres", 3)
+assert "Convention 2012" in D.themes_de("encheres", 3) and "Troisième couleur forcing" in D.themes_de("encheres", 2)
 for th in ("Michaels et bicolores", "Défense contre les barrages", "Enchères disputées"):
     assert D.chercher((3, th, 16, 60))[3], th

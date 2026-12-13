@@ -34,6 +34,10 @@ class ErreurFFB(ValueError):
     pass
 
 
+class SansDate(ErreurFFB):
+    """Les pages ne donnent pas la date du tournoi (les finales nationales) : le formulaire d'import la demande."""
+
+
 # ---------------------------------------------------------------- un petit arbre HTML (bibliothèque standard)
 class Noeud:
     __slots__ = ("tag", "attrs", "enfants", "parent")
@@ -324,13 +328,14 @@ def _mitchell(donnes, num):
     return par_tour, npos
 
 
-def convertir(chemin, pages=None):
+def convertir(chemin, pages=None, date=None):
     """(tables Bridgemate, infos) : infos = {reference, club, titre, date, moment, paires, alertes}. pages : déjà lues
-    ailleurs, comme lire_pages les rend (une page imprimée en PDF : ffb_pdf.lire)."""
+    ailleurs, comme lire_pages les rend (une page imprimée en PDF : ffb_pdf.lire). date (AAAA-MM-JJ) : quand les pages
+    ne la donnent pas (les finales nationales de 2026 : « Finale nationale - … - Séance 2 », sans date)."""
     from feuille_route import double_mort, verifier
     ref, club, titre, donnes, paires = pages or lire_pages(chemin)
-    date = _date(titre)
-    if not date: raise ErreurFFB("La date du tournoi n'est pas sur les pages.")
+    date = _date(titre) or date
+    if not date: raise SansDate("La date du tournoi n'est pas sur les pages.")
     alertes = []
     num = _positions(donnes, paires)
     mitch = _mitchell(donnes, num)
@@ -397,11 +402,11 @@ def convertir(chemin, pages=None):
                    donnes=donnes, alertes=alertes, mitchell=bool(mitch))
 
 
-def seance(chemin, pages=None):
+def seance(chemin, pages=None, date=None):
     """La séance (session, donnes, paires, alertes) des pages de la FFB, pour rapport.py ; les noms complets sont dans
-    bws_extract.JOUEURS, comme pour un .bws. pages : voir convertir."""
+    bws_extract.JOUEURS, comme pour un .bws. pages, date : voir convertir."""
     from bws_extract import construire
-    T, info = convertir(chemin, pages)
+    T, info = convertir(chemin, pages, date)
     T["Session"][0]["Date"] = datetime.datetime.fromisoformat(T["Session"][0]["Date"])
     data = construire(T)
     s = data["session"]

@@ -120,25 +120,39 @@ Là où le moteur garde autre chose que le SEF, c'est que le SEF perdait au banc
   naturel (SEF 2024)
 - Saut faible : 6 cartes, 6–10 H (sauf 2♦ sur 1♣ et 3♣ sur une majeure : bicolores, ci-dessous) ; le SEF veut sept
   cartes au palier de 3
-- Bicolores 5-5 (au moins), 8–18 H, alertés (les enchères sont celles du SEF 2024 ; le SEF les limite en perdantes :
-  7 en vulnérabilité favorable, 6 à égalité, 5 en défavorable) :
+- Bicolores 5-5 (au moins), alertés, sans maximum : six perdantes au plus (une de moins vulnérable contre non
+  vulnérable) ; le bicolore majeur (2♦ sur une mineure) dès sept perdantes, non vulnérable. Pas de bicolore avec une majeure 6e (on la nomme), ni 2SA mineur avec
+  trois cartes dans l'autre majeure (le livre FFB « L'intervention », 1.4) :
   - sur 1♣ ou 1♦ : 2♦ = les deux majeures (le cue-bid sur 1♦) ; 2SA = les deux couleurs libres les plus basses
     (carreau et cœur sur 1♣, trèfle et cœur sur 1♦) ;
   - sur 1♥ ou 1♠ : le cue-bid (2♥, 2♠) = trèfle et l'autre majeure (Michaels) ; 2SA = les mineures ;
     3♣ = carreau et l'autre majeure.
-  Le partenaire choisit une des deux couleurs : au plus bas avec 0–8 H, avec un saut (invitation) avec 9–11 H quand
-  il y a la place, la manche avec plus ; l'intervenant ne relance qu'avec le haut de sa zone.
+  Face au bicolore majeur (2♦), le partenaire choisit au plus bas avec 0–8 H, avec un saut avec 9–11 H, la manche
+  avec plus. Face aux autres, il compte ses « couvrantes » (A, R, D dans les deux couleurs de l'intervenant, les As
+  ailleurs) : la manche en majeure avec trois, 4♣/4♦ avec un fit de cinq cartes ou deux couvrantes, 3SA en misfit avec
+  les arrêts (le livre FFB l'explique ; ses pages sur les couvrantes sont des avis de l'auteur). L'intervenant relance
+  d'après ses perdantes : trois, la manche ; quatre, une invitation.
   Mesuré le 2026-11-08 sur 20 000 donnes tirées au hasard (331 interventions bicolores) : +0,61 IMP par donne pour
   le camp de l'intervenant, contre les interventions naturelles d'avant ; chacune des cinq enchères gagne.
-- Contre d'appel : 12+ H, court dans la couleur adverse, 3+ cartes dans les majeures non nommées ;
-  ou 17+ H quelle que soit la forme (puis on nomme sa couleur)
-  (le SEF : 12–18 HL sans courte hors de leur couleur, 4-3 ou 4-4 en majeures sur une mineure ; 19+ HL toute forme)
+- Contre d'appel : 19+ HL quelle que soit la forme ; sinon l'ouverture, court dans leur couleur (deux cartes au plus ;
+  15+ H permettent trois cartes), sur une mineure sept cartes en majeures (4-3 ou 4-4), sur une majeure quatre cartes
+  dans l'autre (trois avec un singleton, ou une courte et 14+ H) ; 11 H suffisent avec une 4-4-4-1 courte dans leur
+  couleur. Avec moins de 19 HL, l'intervention en couleur passe avant quand elle est possible ; le contre passe avant
+  une intervention à 2 avec cinq cartes en mineure. Sur 1♠, 2♥ avec cinq beaux cœurs ou deux piques, sinon le contre
+  (le livre FFB « L'intervention », 1.3).
 - Réveil (après 1x – passe – passe) : mêmes enchères avec 3 points de moins ; 1SA 10–13 HL sans arrêt garanti,
   2SA 17–19 HL avec arrêt (SEF 2024 p. 81) ; contre dès 7 H avec un tricolore court dans leur couleur, sinon dès 9 H
 - Pas d'intervention au palier de 4, ni de réveil au-dessus du palier de 2 ; au palier de 3, 3 points de plus
-- Sur 1SA (SEF 2024 p. 77) : 2♣ Landy, les deux majeures 5-4 au moins ; 2SA les mineures 5-5 ; 3♣ naturel ; tout dès
-  9 H. Couleur 6e naturelle au palier de 2 (8+ H) ; contre = 15+ H, punitif (le SEF joue le contre « mineure-majeure »,
-  qui perdait au banc). Sur Landy, 2♦ demande la majeure la plus longue (2♥ à égalité).
+- Sur 1SA (SEF 2024 p. 77) : contre « mineure-majeure » (une mineure 5+, une majeure exactement 4 ; aussi un unicolore
+  trop fort) ; 2♣ Landy, les deux majeures 5-4 au moins, au plus 6 perdantes en 5-4 et 7 en 5-5 ; 2SA les mineures 5-5 ;
+  3♣ naturel sur une main irrégulière ; couleur 6e naturelle au palier de 2 (ou 5-5 avec une mineure) ; à 3, barrage
+  avec sept cartes. Sur Landy, 2♦ demande la majeure la plus longue (2♥ à égalité). Sur le contre, 2♣ « passe ou
+  corrige », 2♦ demande la majeure, 2♥/2♠ naturels, 2SA fort.
+- Après notre 1SA en intervention (16–18) : sur une mineure, comme après une ouverture de 1SA ; sur une majeure, texas
+  dès 2♣, le texas dans leur majeure sert de Stayman. 1SA sur une majeure demande un arrêt et demi (AVx, RDx).
+- Intervention à 1 : 9–12 HL avec une belle couleur ou une main irrégulière, 13–18 HL toujours. Sauts : barrages,
+  six cartes à 2 (sans autre couleur 5e), sept à 3 (SEF 2024 p. 66) ; vert contre rouge, six cartes et une 4e
+  comptent comme sept ; huit cartes : le palier de 4.
 
 ### Partenaire de l'intervenant
 - Sur une intervention en majeure : soutien 7–10 DH au palier le plus bas, saut = barrage (4+ atouts),
@@ -146,9 +160,22 @@ Là où le moteur garde autre chose que le SEF, c'est que le SEF perdait au banc
 - Sur une intervention en mineure : soutien 7–10 DH, saut = invitation (11–12), 13+ fit forcing
 - Sans fit : SA avec arrêt (1SA 8–12 HL, 2SA 13–14 HL, 3SA 15+) ou couleur 5e (SEF 2024 ; le SEF ne garantit pas
   l'arrêt pour 1SA)
-- Sur un contre d'appel (SEF 2024 p. 75) : meilleure couleur (majeure 4e d'abord) au palier le plus bas (0–7 H),
-  saut avec 8–11 H (quatre cartes en majeure, cinq en mineure), manche avec 12+ ; 1SA 7–10 H, 2SA 10–11 H, avec un
-  arrêt ; obligé de parler sauf si l'adversaire a enchéri
+- Sur un contre d'appel (SEF 2024 p. 75, le livre FFB « L'intervention », 1.3.2) : au palier le plus bas avec 0–7 H
+  (une majeure 4e d'abord, même avec une mineure 5e ; à égalité, la moins chère ; trois piques au palier de 1
+  plutôt qu'une mineure au palier de 2) ; saut avec 8–10 H (quatre cartes en majeure au palier de 2, cinq au palier
+  de 3, cinq en mineure) ; 4♥/4♠ avec cinq cartes et 12+ HLD (au plus 12 H) ; 1SA 8–10 H avec un arrêt, sans majeure
+  4e ; 2SA 10–11 H et 3SA 12–14 H réguliers avec un arrêt et demi ; le cue-bid avec 11+ H quand plusieurs manches
+  sont possibles (aussi 8–10 H avec les deux majeures sur une mineure), 4♣/4♦ avec 5-5 en majeures ; passe avec trois
+  levées d'atout naturelles. Obligé de parler sauf si l'adversaire a enchéri.
+- Le contreur ensuite : passe avec 12–17 HLD ; soutien simple 18–20 HLD, à saut 21–23 (cinq atouts ; avec quatre :
+  le cue-bid), 4M avec 24+ ; nouvelle couleur 19+ HL et cinq cartes, à saut 20–23 HL et six cartes ; 1SA 19–20 HL,
+  2SA 21–22 ; le cue-bid avec 18+ H sans enchère naturelle, ou 22+ H avant sa couleur. Après le cue-bid du partenaire :
+  sa majeure 4e la plus économique (cœur d'abord), un saut avec cinq cartes et 19+ HL, SA avec un arrêt et demi,
+  sinon le cue-bid à son tour. Après une réponse à saut ou 1SA : la manche ou une proposition.
+- Le partenaire du contreur ensuite : sur le soutien, la manche dès 5 H (dès 4 H sur le soutien à saut) ; sur la
+  nouvelle couleur, il reparle avec 5–7 H (fit à saut avec trois cartes) ; sur le cue-bid, répète sa couleur avec 0–4
+  H, sinon un saut avec cinq cartes, un bicolore cher, SA avec l'arrêt ou le cue-bid ; avec les deux majeures : piques
+  puis cœurs.
 
 ### Camp de l'ouvreur après une intervention
 - Soutien : 6–10 DH au palier le plus bas, saut = invitation (11–12), manche en majeure avec 13+ et 3 cartes

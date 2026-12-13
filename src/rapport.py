@@ -173,6 +173,70 @@ def coach_pour_expert(d, a_exp, a_std):
     return out
 
 
+MARQUE_PLUS = "<br/><b>Pour aller plus loin :</b> "    # le paragraphe que l'IA ajoute au conseil du coach (rapport des membres)
+
+
+def texte_membres(m, k):
+    """(texte, mode) du bloc « membres » de l'expert pour k (encheres, plan, defense) : mode « ajout » (après le conseil du
+    coach) ou « remplace » (à sa place) ; ("", "ajout") s'il n'y en a pas."""
+    v = (m or {}).get(k)
+    if isinstance(v, dict): return (v.get("texte") or "").strip(), "remplace" if v.get("mode") == "remplace" else "ajout"
+    return (v or "").strip() if isinstance(v, str) else "", "ajout"
+
+
+def coach_pour_membres(d, a_std, a_exp, vues=None):
+    """Le rapport des membres (2026-12-13) : l'analyse du coach, sans l'expert, avec ce que l'IA a écrit pour les membres
+    (le bloc « membres » de l'analyse de l'expert) : un paragraphe « Pour aller plus loin » après le conseil du coach, ou
+    un texte à sa place quand le coach se trompe. Quand l'expert recommande d'autres enchères, ce sont les siennes, avec
+    son texte pour les membres ; un autre contrat ou une autre entame : son plan et sa défense. Sans bloc « membres »
+    (analyses d'avant), ou s'il manque un texte que le contrat rend nécessaire : le coach seul. vues : les cartes vues
+    du contrat de l'expert. Renvoie (analyse de la donne, True si l'IA y a ajouté quelque chose)."""
+    from build_pdf import MARQUE_COACH, decouper_avis
+    from comparer import final
+    m = (a_exp or {}).get("membres")
+    if not (a_std and a_exp and isinstance(m, dict) and a_exp.get("enc") and a_std.get("enc")): return a_std, False
+    norm = lambda g: [[x for x in r] for r in g if any(x for x in r)]
+    meme_enc = norm(a_exp["enc"]) == norm(a_std["enc"])
+    ce, cs = final(a_exp["enc"], d["donneur"]), final(a_std["enc"], d["donneur"])
+    autre = (ce[0][1:], ce[1]) != (cs[0][1:], cs[1])       # une autre dénomination ou un autre déclarant (le palier seul
+    autre_entame = autre or (a_exp.get("entame") != a_std.get("entame"))   # ne change ni le plan ni la défense)
+    te, me = texte_membres(m, "encheres"); tp, mp = texte_membres(m, "plan"); td, md = texte_membres(m, "defense")
+    if (not meme_enc and not te) or (autre and not tp) or (autre_entame and not td and (a_exp.get("defense") or a_std.get("defense"))):
+        return a_std, False                                # il manque ce qui irait avec les enchères de l'expert
+    out = dict(a_std, auto=True)
+    def avec(texte_std, t, mode, forcer):
+        prog, coach, _ = decouper_avis(texte_std or "")
+        if not t: return texte_std
+        if forcer or mode == "remplace": return (prog if not forcer else "") + MARQUE_COACH + " " + t
+        return (texte_std or "") + MARQUE_PLUS + t
+    if not meme_enc: out["enc"] = a_exp["enc"]
+    out["notes"] = avec(a_std.get("notes"), te, me, not meme_enc)
+    out["plan"] = avec(a_std.get("plan"), tp, mp, autre)
+    if a_exp.get("entame"): out["entame"] = a_exp["entame"]
+    out["defense"] = avec(a_std.get("defense"), td, md, autre_entame)
+    if a_exp.get("comm"):                                  # le commentaire de l'expert, sans les phrases qui parlent du coach
+        phrases = re.split(r"(?<=[.!?])\s+", a_exp["comm"])  # ou de l'expert (ses enchères ne sont pas dans ce rapport)
+        garde = " ".join(p for p in phrases if not re.search(r"\b(coach|l'expert)\b", re.sub(r"<[^>]+>", "", p), re.I))
+        if garde.strip(): out["comm"] = garde
+    if autre and vues: out["vues"] = vues
+    return out, bool(te or tp or td)
+
+
+def avec_texte_membres(x, a_exp):
+    """Le rapport du développeur : à la fin de chaque avis de l'expert, ce que l'IA a écrit pour les membres (à relire)."""
+    from build_pdf import MARQUE_AVIS
+    m = (a_exp or {}).get("membres")
+    if not isinstance(m, dict): return x
+    x = dict(x)
+    for k, cle in (("encheres", "notes"), ("plan", "plan"), ("defense", "defense")):
+        t, mode = texte_membres(m, k)
+        if not t: continue
+        quoi = "à la place du conseil du coach" if mode == "remplace" else "après le conseil du coach"
+        ajout = f"<br/><b>Pour les membres ({quoi}) :</b> {t}"
+        x[cle] = (x.get(cle) or "") + (ajout if cle == "notes" or MARQUE_AVIS in (x.get(cle) or "") else MARQUE_AVIS + ajout)
+    return x
+
+
 def joindre(*textes):
     """Les textes non vides, sans répéter une phrase déjà dite."""
     out = []
@@ -536,7 +600,7 @@ def main():
     lignes.PARALLELE = True                                # le déclarant simulé, sur tous les cœurs
     preparer_donnees()
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    choisi = {k: a.split("=", 1)[1] for a in sys.argv[1:] for k in ("--nom", "--titre", "--donne", "--donnes", "--niveau", "--pages") if a.startswith(k + "=")}
+    choisi = {k: a.split("=", 1)[1] for a in sys.argv[1:] for k in ("--nom", "--titre", "--date", "--donne", "--donnes", "--niveau", "--pages") if a.startswith(k + "=")}
     seule = int(choisi["--donne"]) if choisi.get("--donne", "").isdigit() else None   # avec --rapports : une seule donne, à imprimer
     sans = "--sans-analyse" in sys.argv; avec_noms = "--avec-noms" in sys.argv; importer = "--importer" in sys.argv
     rapports_seuls = "--rapports" in sys.argv; analyse_seule = "--analyse-seule" in sys.argv
@@ -577,13 +641,13 @@ def main():
     if source == "ffb-pdf":                                # la même page, imprimée en PDF (ffb_pdf.py)
         import ffb_pdf
         try:
-            pret, data = None, ffb_pdf.seance(bws)
+            pret, data = None, ffb_pdf.seance(bws, date=choisi.get("--date"))
         except ffb_pdf.ErreurFFB as ex:
             raise SystemExit(str(ex))
     elif source == "ffb-html":                             # les pages de résultats du site de la FFB
         import ffb_html
         try:
-            pret, data = None, ffb_html.seance(bws)
+            pret, data = None, ffb_html.seance(bws, date=choisi.get("--date"))   # --date=AAAA-MM-JJ : pages sans date
         except ffb_html.ErreurFFB as ex:
             raise SystemExit(str(ex))
         nom = ffb_html.reference(bws) or nom
@@ -736,6 +800,26 @@ def main():
     def anciens():                                         # avant la 1.4 : -standard et -expert, que -analyse remplace, et le
         for q in ("standard", "expert", "archive"):        # relevé des donnes (-archive), abandonné : l'analyse contient tout
             if os.path.exists(pdf(q)): os.remove(pdf(q))
+    if sans and redigee and niveau == "coach":             # le rapport des membres : le coach, et ce que l'IA a écrit pour
+        from comparer import final                         # les membres (2026-12-13) ; l'expert n'y paraît pas
+        std_d = auto.get("donnes") or {}; vu = {}; ajoutees = 0
+        for d in data["donnes"]:
+            n = str(d["n"]); a = an["donnes"].get(n) or {}; vues = None
+            if a.get("enc") and isinstance(a.get("entame"), dict):
+                c, decl, dbl = final(a["enc"], d["donneur"])
+                if c != "passe": vues = joindre(cartes_vues(d, c + "X" * dbl, decl, a["entame"]), tables[n])
+            x, plus = coach_pour_membres(d, std_d.get(n), a, vues)
+            if x: vu[n] = dict(x, auto=True); ajoutees += plus   # auto : le coach parle, jamais « l'avis de l'expert »
+        if ajoutees:
+            print(f"Rapport des membres : le coach, avec les paragraphes de l'IA pour {ajoutees} donne(s).")
+            pied = f"Analyse des donnes – séance du {data['session']['date']} – SEF, marque IMP · « Pour aller plus loin » : écrit avec une IA"
+            membres = dict(auto, donnes=vu, titre_pied=pied)
+            if choix_n or a_revoir:
+                construire_pdf(donnes, dict(membres, **extra), membres, pdf(nom_pdf("analyse")))
+                chrono.etape("rapport des donnes choisies"); chrono.ecrire(len(data["donnes"])); return
+            construire_pdf(donnes, dict(membres, **extra), membres, pdf("analyse")); anciens()
+            chrono.etape("rapport des membres"); chrono.ecrire(len(data["donnes"])); return
+        print("L'analyse de l'expert n'a pas encore de textes pour les membres : le rapport des membres est celui du coach.")
     if sans or not redigee:                                # l'analyse du programme et le conseil du coach
         print("Sans l'avis de l'expert (--sans-analyse)" if sans and redigee
               else "Pas d'analyse de l'expert", ": l'analyse du programme seulement.")
@@ -757,10 +841,13 @@ def main():
         std_d = auto.get("donnes") or {}
         an = dict(an, donnes={n: coach_pour_expert(next((d for d in data["donnes"] if str(d["n"]) == n), {"donneur": "N"}), x,
                                                    std_d.get(n)) for n, x in an["donnes"].items()})
+        # le rapport du développeur (« Avec les notes du développeur », 2026-12-13) : le coach et l'expert côte à côte, les
+        # deux séquences quand elles diffèrent, et ce que l'IA a écrit pour les membres ; à part du rapport des membres
+        an = dict(an, donnes={n: avec_texte_membres(x, an["donnes"].get(n)) for n, x in an["donnes"].items()})
         if choix_n or a_revoir:
-            construire_pdf(donnes, dict(an, **extra), auto, pdf(nom_pdf("analyse")))
+            construire_pdf(donnes, dict(an, **extra), auto, pdf("developpeur-" + nom_pdf("analyse")))
             chrono.etape("rapport des donnes choisies"); chrono.ecrire(len(data["donnes"])); return
-        construire_pdf(donnes, dict(an, **extra), auto, pdf("analyse")); anciens()
+        construire_pdf(donnes, dict(an, **extra), auto, pdf("developpeur"))
         if "comparaison" not in pages:
             chrono.etape("rapport d'analyse"); chrono.ecrire(len(data["donnes"])); return
     chrono.etape("rapport d'analyse"); atexit.register(chrono.ecrire, len(data["donnes"]))

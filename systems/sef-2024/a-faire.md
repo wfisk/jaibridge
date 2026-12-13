@@ -608,3 +608,184 @@ les mains, pas seulement passées) ; les sauts d'une main passée après une int
 barrage) : le moteur ne joue ni l'un ni l'autre. Le SEF simplifié garde ses réponses (sans: 2SA après Passe, Rencontre
 après Passe, Couleur non forcing après Passe) : 0 séquence changée sur 2 × 20 000. Le thème Drury prend aussi le 2SA et
 l'enchère de rencontre.
+
+## Le Roudi, compléments du livre (scan de l'utilisateur, 2026-12-07)
+Le scan (ffb/roudi-scan-2026-12-07.pdf) reprend les pages déjà transcrites (« Les 20 conventions essentielles », FFB
+2022, Convention 03 « Le 2♣ Roudi », p. 33–42). Le SEF 2024 ne décrit que le 2♣ et les trois réponses ; le livre
+complète les autres enchères du répondant. Chaque essai sur deux lots de 20 000 donnes (graines 11 et 12), contre le
+fichier qui garde les précédents ; en tout +15 et +10 IMP (27 et 21 séquences).
+Gardés :
+- Les bicolores à saut 5-5 (3♦ après 1♣, 3♣ après 1♦, forcing de manche ; 3♥ 5-5 majeur fort, 4♥ 5-5 majeur la
+  manche ; l'ouvreur donne d'abord le fit) au lieu de 3♥ = 5 piques et 4 cœurs (qui passe par le Roudi) : +13 et +6.
+- 3M direct sur 1SA : six cartes et le chelem en vue, forcing (3SA avec deux cartes, 4M avec trois), au lieu de
+  l'invitation (qui passe par le Roudi) : −2 et 0.
+- 2♦ faible : 5-5 majeure-carreaux après 1♣, et le canapé quatre piques – six carreaux après 1♥ – 1♠ – 1SA : +4 et +4.
+- Le soutien à saut de la mineure (4 cartes dans la majeure, 5 dans la mineure, une courte, forcing) : avec les deux
+  arrêts pour 3SA (le livre), −12 et −2 (5m au lieu de 3SA) ; avec un arrêt, 0 et 0 : gardé, « à confirmer ».
+- Après 2♣ – 2♦ : 2M non forcing avec cinq cartes, irrégulier, 9–10 H : 0 séquence, gardé pour le livre.
+Essayé et retiré :
+- Le Roudi après un contre d'appel (le livre p. 41 : maintenu intégralement), en recopiant les suites sous
+  1m (contre) 1M – 1SA : −22 et −38 ; la redemande à 1SA du moteur après le contre n'est pas la même main.
+Non fait : le cue-bid à la place du Roudi après une intervention à la couleur (2♣ naturel et faible) : le moteur ne
+décrit pas ces séquences. Le SEF simplifié (sans Roudi) : 0 séquence changée sur 2 × 20 000, après avoir remis en
+repli, derrière les règles du Roudi, l'invitation 3M six cartes et 3♥ = 5 piques et 4 cœurs forcing (sinon −14 IMP).
+
+## La troisième couleur forcing (scan de l'utilisateur, 2026-12-07)
+Le scan (ffb/troisieme-couleur-forcing-scan-2026-12-07.pdf, transcrit dans ffb/) est le chapitre 04 de « Les 20
+conventions essentielles » (FFB 2022, p. 43–56). Le SEF 2024 la décrit p. 61 (les réponses de l'ouvreur, dans le même
+ordre) : elle était listée « pas encore écrite » (pp. 50–65 ci-dessus). Les robots ne disaient jamais la couleur collée
+(2SA, 3SA, répétition ou passe). Écrite d'un bloc (le 2♦ / 2♥ artificiel du répondant, les réponses de l'ouvreur, la
+suite du répondant), `nom: 3e couleur forcing` : +70 et +43 IMP (87 et 86 séquences), gardée. Le SEF simplifié la
+coupe (`sans:`), comme la 4e couleur forcing : 0 séquence changée sur 2 × 20 000.
+Non faits : la nouvelle couleur à saut 5-5 forcing de manche (1♦ – 1♠ – 2♦ – 3♥), le splinter 4♣ de l'ouvreur
+(1♦ – 1♠ – 2♦ – 2♥ – 4♣), les déclics de chelem et le 2SA d'essai du répondant (exercices du livre) ; avec six cartes
+dans la majeure et la manche, le robot dit 4M au lieu de passer par la 3e couleur (le livre).
+
+## Le coach face aux brochures de la FFB (2026-12-13)
+`src/outils/comparer_ffb.py` compare les robots aux enchères recommandées par l'Université du Bridge (séance 1 de la
+finale Espérance hiver 2026, 18 donnes ; systems/sef-2024/ffb/donnes-ffb/). Départ : contrats 8/18, enchères 142/168.
+Gardés :
+- `ZONE_DU_TEXTE` : une règle dont la condition n'a pas de maximum (H 8+) montre le maximum écrit dans son texte
+  (« 8–11 H ») ; le saut après le contre d'appel du partenaire était lu 8–40 : +77 et +2.
+- `INVITE_MINEURE_3SA` : sur l'invitation en mineure qui répond à mon contre d'appel, 3SA avec l'arrêt dans leur
+  couleur et 25 points ensemble (donne 1 : 1♠ X – 3♦ – 3SA) : +20 et +34 ; d'abord pour toute invitation en mineure
+  (l'ouvreur après 1m (1x) 3m) : −22 et +15, retiré. Les deux ensemble : +104 et +41 (189 et 194 séquences).
+  Après : contrats 9/18, enchères 143/168.
+Essayés et retirés :
+- 4M avec dix atouts après 2M (contre) (donne 18 : 2♥ X 4♥) : −91 et −21 ; non vulnérable seulement : −48 et −38 ;
+  avec `CONTRE_SACRIFICE_POINTS` (ne pas contrer leur 5m au-dessus d'une manche de barrage sans 18 points ensemble) :
+  −26 et +17, puis non vulnérable −8 et −17. Le drapeau reste, à 0 (éteint).
+- `INVITE_VUL = 0` (donne 4 : passer 2SA de réveil, 20–22, avec 4 H, vulnérable) : −191 et −181. À l'IMP, la manche
+  vulnérable à 24–25 points se demande ; la brochure est écrite pour un tournoi par paires.
+Séance 2 de la même finale (18 donnes jamais vues, transcrites le 2026-12-13) : contrats 9/18, enchères 144/175,
+entames 10/18, avant comme après les deux changements gardés (aucune de ces donnes ne passe par eux). Écarts à
+regarder : la manche refusée alors que le tableau du camp dit « manche » (donnes 1 et 16 : 25–26 points avec le fit ;
+le réveil à 1♠ 8–13 de la FFB) ; l'ouvreur qui recontre seul à 3♠ en concurrence (donne 2) ; le 1SA de l'ouvreur
+plutôt que 1♠ après 1♦ X 1♥ (donne 3) ; pas de soutien 4♣ ni de 5♣ en barrage (donne 5) ; le contre fort puis le
+saut à 2♠ (donne 6) ; 4♠ du contreur avec trois cartes au lieu de 2SA 20–22 (donne 7) ; le contre et le surcontre
+sur l'intervention (donne 8) ; 3♦ d'essai (donne 11) ; le cue-bid 2♠ après le Landy (donne 12) ; le 2SA fitté
+après l'intervention (donne 13) ; le contre en intervention avec cinq carreaux (donne 15) ; après 2♥ – 2SA (Ogust),
+la réponse 3♣ et le 4♥ qui dit « pas de manche » (donne 18 : le texte contredit l'enchère).
+
+**Décision de l'utilisateur (2026-12-13) : la FFB décide, le banc garde.** Une enchère que la FFB enseigne (les
+brochures de l'Université du Bridge, comparer_ffb) est adoptée même si le banc la juge un peu coûteuse ; le banc sert à
+attraper ce qu'elle casse ailleurs (les enchères qui suivent), et la règle le dit dans sa `note:` (le coach la lit au
+joueur). Premier cas : le 4M avec dix atouts après 2M (contre) remis, avec `CONTRE_SACRIFICE_POINTS = 18` (ne pas
+contrer leur 5m au-dessus de notre manche de barrage sans 18 points ensemble) : −26 et +17 IMP. Le double mort joue
+les deux contrats (l'ancien et le nouveau) parfaitement des deux côtés : il ne voit pas la gêne d'un barrage.
+Suite du 2026-12-13 (la FFB décide, le banc garde) :
+- `INVITE_PRECIS = 3` : sur une invitation, quand le partenaire a dit sa zone à trois points près et la mienne est
+  large (5+), on compte ensemble (mes points + son minimum) au lieu de se situer dans sa propre zone (séance 2 donne
+  1 : 1♣ 1♥ 1♠ 3♠, 14 + 11 : 4♠). D'abord sans condition sur ma zone : l'ouvreur de 1SA et le répondant 6–10
+  changeaient aussi (deux contrats FFB perdus) ; avec : +267 et +307 IMP (235 et 219 séquences), gardé.
+- Le 2SA fitté après l'intervention sur une majeure (SEF 2024 p. 21 : trois atouts ; le saut dans la majeure : quatre
+  atouts), limité à 11–12 HLD (avec 13+, 4M : l'ouvreur n'a pas de suite écrite) ; le 2SA naturel reste derrière lui,
+  alors que le SEF le remplace par le Spoutnik (p. 22) : à faire. +5 et +26 IMP, gardé.
+Les deux séances : contrats 19/36, enchères 293/343.
+- 3SA sur un deux faible (SEF p. 78 : pour jouer, souvent avec une mineure longue) : l'arrêt, 18+ HL, une mineure
+  cinquième, pas trois cartes dans l'autre majeure (séance 1 donne 7) ; et le barrage 4♠ / 4♥ avec huit cartes aussi
+  vulnérable contre non vulnérable sous 8 H (séance 1 donne 5 ; la limite était du banc, pas du SEF ; le 7-4 la garde).
+  Les deux ensemble : +59 et +23 IMP (25 et 23 séquences), gardés.
+- `CONTREUR_SA` : le contreur direct, régulier avec l'arrêt, redemande 1SA (19–20 HL) ou 2SA (21–22 HL) sur la réponse
+  sans saut (SEF p. 77 ; séance 2 donne 7). Au réveil, pas (la FFB, séance 1 donne 4 : d'autres zones). +6 et +14, gardé.
+  Reste du p. 77 : le soutien à saut du contreur promet cinq cartes (le moteur dit 4M avec trois, 21+ HLD).
+- La brochure contre le SEF : séance 1 donne 3, la FFB intervient à 2♠ sur 2♥ avec A8742 et 15 H ; le SEF veut cinq
+  belles cartes et donne 2SA (16–18 HL, régulier, l'arrêt), ce que dit le coach : laissé.
+Les deux séances : contrats 21/36, enchères 295/343.
+Les écarts compétitifs de la séance 2 (2026-12-13), chacun mesuré seul contre la base d'avant :
+- Le Spoutnik avec cinq cœurs et 8–10 H sur 1m (1♠) (SEF p. 13 ; donne 8) : +23 et +52, gardé.
+- Le surcontre du partenaire de l'intervenant après le contre du n° 3 (SEF p. 73, 7/8+ H, deux cartes dans la couleur
+  d'intervention ; donne 8) : −118 et −197, retiré. Sans doute la suite (l'intervenant après le surcontre) : à écrire.
+- `DEJA_PASSE` : le partenaire du contreur qui a déjà passé sur leur enchère ne revient pas au palier de 3 avec moins
+  de 10 H (donne 2 : 1♠ X 2♠ – 3♠ – – 4♥ avec 7 H et trois cœurs) : +140 et +77, gardé.
+- Le contre du n° 4 après 1x – 1y : 12–18 HL, quatre cartes dans les deux couleurs restantes, avant la couleur au palier
+  de 2 (SEF p. 68 ; donne 15) : +39 et −52, gardé (la FFB décide, le banc ne le dit pas perdant).
+- `PASSE_LIMITE = 3` (placer, en concurrence) : le partenaire qui a passé sur leur enchère alors qu'il pouvait parler a
+  au plus son minimum + 3 points (donne 15 : l'ouvreur ne réinvite plus à 3♥ avec 13 H). 3 : +420 et +361 ; 4 et 5 :
+  +356 et +269. Gardé à 3.
+- Après leur contre, l'ouvreur nomme ses quatre piques sur 1♥ comme sans le contre, et le répondant suit la section
+  « 1N - 1C - 1P » (donne 3) : +20 et +18, gardé.
+- Laissés : donne 2, l'ouvreur invite à 3♠ avec 15 HL (14 H dont AR sec) sur 1♠ X 2♠ : la zone du SEF (15–17) le dit,
+  la FFB passe (jugement). Donne 5 : 6♣ contré en sacrifice après 5♥ : un choix de la FFB qu'on ne copie pas.
+Les deux séances : contrats 23/36, enchères 302/343.
+- Le surcontre de la p. 73, repris (2026-12-13) : seul il perdait (−118 / −197) parce que (1) sans maximum, l'intervenant
+  le lisait comme 7–40 H et montait ; (2) notre camp, après leur surcontre, ne trouvait plus ses sections (« 1x (1x)
+  contre » suivi d'un passe) et s'arrêtait bas ; (3) il se faisait avec cinq cartes à nommer. Corrigé : 7–11 H, pas de
+  couleur cinquième hors de la leur ; `SURCONTRE_TRANSPARENT` (cle_regles : quand nous avons ouvert, leur surcontre se
+  lit comme un passe) ; une section pour l'intervenant après le surcontre (six cartes : on dispute, sinon passe).
+  Étapes : −67 / −63, −60 / −6, puis −1 / +3 : gardé (la FFB décide). Séance 2 donne 8 : 10 enchères sur 11.
+Défense contre les barrages (2026-12-13), d'après le SEF 2024 p. 78–80 complété par un livre d'enseignement (scan et
+transcription dans ffb/, defense-contre-barrages-*) ; ses 36 exemples et exercices vérifiés par un script (les autres
+mains au hasard) : 13/36 avant, 31/36 après.
+- Réponses au contre de 2♥/2♠ : manche directe (5 cartes, 11+ H), 3SA naturel, cue-bid forcing de manche sans quatre
+  cartes dans l'autre majeure (demande d'arrêt), 3♠ sur 2♥ (5 cartes, 7–10 H), 2SA « mini cue-bid » (8–11 H, ou manche
+  avec l'autre majeure 4e) ; le contreur (minimum : sa mineure la plus longue ; 16+ HL : la manche) ; le partenaire
+  ensuite (cue-bid / 3SA avec l'autre majeure, une couleur 8–10 H, passe) ; le contreur sur 3SA (4M avec quatre cartes).
+- Palier de 3 : 3SA souple (16+ H, l'arrêt, sans singleton) et le 3SA des huit levées sans majeure 5e à nommer ; le
+  contre « toutes distributions » (20+ HL) avant la couleur ; 4SA mineur selon la vulnérabilité avant la couleur ; le
+  contre d'appel d'une main plate demande 13 HL (12 avec un singleton).
+- Palier de 4 : sections « (4C) » et « (4P) » (4SA bicolore, 4♠ naturel sur 4♥, contre d'appel) et les suites de 4♠ 4SA.
+- Le cue-bid bicolore mineur sur 2M demande cinq perdantes au plus ; face à lui, 3SA avec l'arrêt sans fit.
+  Ensemble : +112 et +33 IMP (123 et 127 séquences), gardé.
+- 2♠ sur 2♥ avec cinq piques ordinaires et 14–18 HL, avant 2SA (le livre et la FFB, séance 1 donne 3 ; le SEF dit
+  « belles ») ; l'intervenant accepte le soutien simple (proposition de manche, SEF p. 79) avec 15+ HL : +76 et +31, gardé.
+- Restent du livre : 3SA avec un singleton d'honneur (♠D ♥RV4 ♦ARV987 ♣DV6 sur 3♥) ; le cue-bid fort avec quatre
+  cœurs (15 H) ; la couleur la moins chère sans quatre cartes (3♣ plutôt que 3♥ avec 4-3-3-3) ; les texas après 2SA
+  sur un deux faible (SEF p. 79 aussi) ; 4♣ bicolore jugé trop faible sans les valets noirs.
+Les deux séances : contrats 24/36, enchères 306/343.
+
+## Défense contre 1SA, d'après le livre scanné (2026-12-13)
+Le livre (pp. 96–104, ffb/defense-contre-1sa-*) : Landy avec des perdantes comptées (7 en 5-5, 6 en 5-4 : `levees`),
+2♥/2♠ avec 5 cartes et une mineure 5e (6 perdantes NV, 5 V), barrages à 3 avec 7 cartes (vulnérable : 3 honneurs),
+3♣ seulement sur une main irrégulière, contre = unicolore trop fort, Landy : manche ou invitation au HLD avec quatre
+atouts, 1SA 2♣ – 2♦ / – 2♥ – 2♠ = préférence pique forte (4♠ avec cinq piques). Exemples du livre : 9/16 → 16/16
+(20/20 avec les 4 cas du contre mineure-majeure, que le livre croit hors SEF mais que le SEF 2024 p. 77 joue).
+- Tout, avec le contre mineure-majeure du SEF 2024 à la place du contre punitif 15+ H : −223 / −41.
+  Le détail : contre punitif → passe −188 / −80 (main régulière forte : le livre passe), Landy plus strict −59 / −33,
+  3♣ irrégulier −13 / −24, les interventions naturelles et les barrages +80 / +130 environ.
+- Tout sauf le contre (le contre punitif 15+ H gardé) : +6 / +81.
+- Décision de l'utilisateur (2026-12-13) : le contre de 1SA montre une mineure 5+ et une majeure 4 (SEF 2024) : gardé.
+
+## Intervention sur une ouverture de 1 à la couleur, partie 1, d'après le livre (2026-12-13)
+Exemples du livre (ffb/defense-contre-ouverture-1-couleur-*) : 13/34 → 34/34. Ensemble :
+1SA sur une majeure avec un arrêt et demi (sinon le contre avec une main régulière 16–18 ; 1SA aussi avec cinq cartes
+dans l'autre majeure) ; réponses au 1SA : sur une mineure comme sur une ouverture de 1SA (encheres.SA_SUR_MINEURE), sur
+une majeure texas dès 2♣ et texas impossible = Stayman ; intervention à 1 : 9–12 HL avec H(couleur) 5+ ou une main
+irrégulière, jusqu'à 18 HL ; 2♦/2♣ avec cinq cartes de très belle qualité et 13+ HL ; sauts à 3 avec sept cartes
+(non vulnérable contre vulnérables dès 3 H, sinon trois honneurs), les barrages avant les interventions simples.
+- Tout ensemble, face à la défense contre 1SA ci-dessus : +560 / +65. Le détail : le saut à 3♦ avec six cartes
+  disparu −90 / −150 (le double mort préfère le saut faible à six cartes ; le SEF 2024 p. 66 et le livre en veulent
+  sept : l'FFB décide), les sauts à 2♥/2♠ avant 1♥/1♠ +121 +131 / +117 −44.
+Pas faits (avis surlignés de l'auteur, au-delà du SEF) : 1SA avec un seul arrêt ; six cartes à 3 vert contre rouge ;
+une 4e couleur comptée comme une carte de plus ; la rectification du texas impossible (arrêt fragile).
+
+## Le contre d'appel, d'après le livre (partie 2, pp. 40–73, 2026-12-13)
+Exemples du livre (ffb/defense-contre-ouverture-1-couleur-partie2-*) : 32/81 → 81/81. Le contre d'appel (19+ HL, ou
+l'ouverture courte dans leur couleur avec les majeures ; 11 H avec une 4-4-4-1 ; avant une intervention à 2 avec cinq
+cartes en mineure ; sur 1♠, 2♥ avec cinq beaux cœurs ou deux piques), les réponses (zones 0–7 / 8–10, majeure 4e
+d'abord, 4M avec cinq cartes et 12+ HLD, 1SA 8–10 avec l'arrêt, 2SA/3SA avec un arrêt et demi, cue-bid 11+ H, passe
+avec trois levées d'atout), la redemande du contreur et la suite du répondant : 14 sections écrites par un
+générateur (scratchpad gen_contre.py), avec les lettres de rôle U Z Y.
+- Tout ensemble, face à la partie 1 : +295 / +59, gardé.
+Pas faits (avis surlignés) : 2♥ à saut avec cinq cartes et 6 H ; le cue-bid sur la redemande à 1SA (fit 5-3).
+
+## Les bicolores, d'après le livre (partie 3, pp. 74–95, 2026-12-13)
+Exemples : 22/39 → 35/35 (et 5 avis sur 10). Six perdantes au plus (`levees 7+`, une de moins vulnérable contre non
+vulnérable), le bicolore majeur dès sept perdantes non vulnérable, pas de bicolore avec une majeure 6e, pas de 2SA
+mineur avec trois cartes dans l'autre majeure ; 2♥ sur 1♠ avec cinq beaux cœurs ou deux piques ; le saut faible sans
+autre couleur 5e ; vert contre rouge, six cartes et une 4e = un barrage à 3 ; huit cartes : le palier de 4 ; les
+réponses aux bicolores mineurs avec les « couvrantes » (nouvelle condition `couvrantes(XY) N+` : A R D dans ses deux
+couleurs, les As ailleurs), 3SA en misfit, 4♣/4♦ de compétition, 5m et 4SA (double fit) quand ils soutiennent ;
+l'intervenant relance d'après ses perdantes.
+- Tel quel (avec l'« antipathie » : six perdantes seulement avec trois honneurs dans une couleur, ou vert contre
+  rouge ; et les couvrantes face au bicolore majeur) : +9 / −29.
+- Sans l'antipathie (une approximation à moi du « coefficient » de l'auteur) : +39 / −29.
+- Sans l'antipathie et avec les points (0–8, 9–11, 12+) face au bicolore majeur : +68 / +29, gardé. Les pages des
+  couvrantes (pp. 80–84) sont surlignées : un avis de l'auteur. Le double mort aime les couvrantes face au 2♦ moins
+  que les points (−58 ensemble).
+Pas faits : RV874 D5 AD743 5 sur 1♥ (1♠ pour l'antipathie : texte du livre, non surligné, mais la mesure n'est pas
+une règle) ; 3♣ sur 1♣ pique-carreau fort ; 3♥ cue-bid à saut avec une mineure affranchie (demande d'arrêt) ; neuf
+atouts : la loi des levées ; le cue-bid fort face au bicolore.
+- Le réveil sur un deux faible (« (2x) passe contre ») partageait la section du contre d'appel : le 3SA plus strict
+  du livre le cassait (tests/test_jouer, donne 5 du 12/11) ; il retrouve son ancienne section (+13 / +20).
+- Parties 2 et 3 ensemble, face à la partie 1 : +369 / +115.

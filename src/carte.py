@@ -613,6 +613,8 @@ def _texte_pensee(pz, decl):
     mort = PART[decl]
     qui = "Le déclarant, au mort," if pz["siege"] == mort else NOMS[pz["siege"]]
     titre = f"{qui} joue {pz['carte']}"
+    if pz.get("recommande"):                           # Démo : le jeu recommandé par l'expert (demo.jeu_recommande), sa note du pli
+        return dict(titre=titre, raison=pz.get("texte") or "Le jeu recommandé par l'expert.", croyance=[])
     if pz["humain"]:
         titre = f"Vous jouez {pz['carte']}" + (" au mort" if pz["siege"] == mort else "")
         a = pz.get("avis")

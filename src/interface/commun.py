@@ -50,14 +50,15 @@ document.addEventListener('click', function (e) {
 LARGEUR_BARRE = 220                                        # la barre de gauche (Donnes, Jouer, Analyse) : « Donne 24 » et la barre de défilement
 PART_ANALYSE = .85                                         # la part de la barre pour l'analyse, le reste pour les PDF
 NB_PDF = 2                                                 # l'analyse, la comparaison
-RAPPORTS = (("analyse", "Analyse", "enchères, entame, plan de jeu, conseil du coach et, si vous l'incluez, avis de l'expert"),
+RAPPORTS = (("analyse", "Analyse", "enchères, entame, plan de jeu et conseil du coach, avec « Pour aller plus loin » quand l'IA l'a écrit"),
+            ("developpeur", "Notes du développeur", "le coach et l'expert côte à côte, leurs deux séquences quand elles diffèrent"),
             ("a-revoir", "Donnes à revoir", "seulement les donnes où vous pouviez faire mieux, la plus coûteuse d'abord"),
             ("donnes", "Donnes", "les donnes choisies"),
             ("resume", "Version courte", "sans commentaires : résultats, enchères aux tables, enchères recommandées, double mort et par"),
             ("resume-a-revoir", "Version courte des donnes à revoir", "sans commentaires"),
             ("resume-donnes", "Version courte des donnes choisies", "sans commentaires"),
             ("comparaison", "Comparaison", "le Coach face à l'Expert"))
-NIVEAUX = {"faits": "Version courte (sans commentaires)", "coach": "Le coach", "expert": "Le coach et l'expert"}   # Rapports, l'analyse
+NIVEAUX = {"faits": "Version courte (sans commentaires)", "coach": "Le coach", "expert": "Avec les notes du développeur"}   # Rapports, l'analyse
 PAGES_EN_PLUS = (("noms", "Liste des joueurs", "les noms complets, en première page"),   # dans l'ordre du rapport (l'utilisateur,
                  ("champ", "Vous face au champ", "votre % donne par donne face aux autres tables, et où vous pouviez faire mieux"),   # 2026-11-13)
                  ("parcours", "Votre parcours", "tour par tour : la table, les donnes, les adversaires"),
@@ -136,12 +137,15 @@ def rapports_de(chemin):
     debut = f"{d.isoformat()}-{rapport.nom_court(rapport.nom_seance(chemin))}-"
     trouves = {}
     for f in fichiers.pdfs(chemin):
-        m = re.match(r"((?:releve|resume)-a-revoir|(?:(?:releve|resume)-)?donnes?-[\d-]+|analyse|a-revoir|releve|resume|comparaison"
+        m = re.match(r"(developpeur(?:-[a-z0-9-]+)?|(?:releve|resume)-a-revoir|(?:(?:releve|resume)-)?donnes?-[\d-]+|analyse|a-revoir|releve|resume|comparaison"
                      r"|standard|expert|diff)(?:-(.+))?\.pdf$", os.path.basename(f)[len(debut):])
         if not m or ".provisoire" in f: continue           # (« analyse 2.pdf » : une copie d'iCloud, pas un rapport)
         m = [m[0], m[1].replace("releve", "resume"), m[2]] # « -releve » : l'ancien nom de la version courte (avant le 14/11)
         d_ = re.match(r"(resume-)?donnes?-([\d-]+)$", m[1])
-        if d_:                                             # des donnes choisies : leurs numéros à la place des initiales
+        if m[1].startswith("developpeur"):                 # le rapport du développeur, entier ou des donnes choisies
+            trouves.setdefault("developpeur", []).append((f, m[1][len("developpeur-"):].replace("donnes-", "donnes ")
+                                                          .replace("donne-", "donne ").replace("-", ", ")))
+        elif d_:                                             # des donnes choisies : leurs numéros à la place des initiales
             trouves.setdefault((d_[1] or "") + "donnes", []).append((f, ", ".join(d_[2].strip("-").split("-"))))
         else:
             trouves.setdefault(m[1], []).append((f, (m[2] or "").replace("-", "/")))
@@ -430,9 +434,11 @@ def niveau_rapport():
     """Rapports, « L'analyse » (etat.json rapport_niveau) : faits, coach ou expert. Avant la 1.11, la case « Inclure
     l'avis de l'expert » (avec_expert) : décochée, c'était le coach."""
     e = lire_etat()
-    # depuis le 13/11 : une seule case, « Sans l'analyse du coach ni de l'expert » ; sinon l'analyse la plus complète
-    # (rapport.py prend le coach seul quand l'expert n'a rien écrit). Un ancien choix « coach » devient l'analyse.
-    return "faits" if e.get("rapport_niveau") == "faits" else "expert"
+    # depuis le 13/11 : une case, « Version courte » ; depuis le 13/12, une seconde, « Avec les notes du développeur »
+    # (rapport_niveau "developpeur" : le rapport à deux colonnes, coach et expert). Sinon le rapport des membres : le coach,
+    # avec les paragraphes de l'IA quand l'expert les a écrits (rapport.py prend le coach seul sinon).
+    n = e.get("rapport_niveau")
+    return "faits" if n == "faits" else "expert" if n == "developpeur" else "coach"
 
 
 def avec_expert():
@@ -461,11 +467,12 @@ def lancer_rapports(chemin, quelles="toutes", nums=()):
     demarrer_travail(T, [os.path.join(ICI, "rapport.py"), chemin, "--rapports"] + args_rapports(quelles, nums))
 
 
-def lancer_import(chemin, nom=None, titre=None):
-    """L'import seul (rapport.py --importer), sous le nom et le titre choisis (--nom=, --titre=)."""
+def lancer_import(chemin, nom=None, titre=None, date=None):
+    """L'import seul (rapport.py --importer), sous le nom et le titre choisis (--nom=, --titre=) ; date : pour des pages
+    de la FFB qui ne la donnent pas (--date=AAAA-MM-JJ)."""
     I.__init__(1.0, "Import"); I.seance = chemin; I.texte = f"Import de {os.path.basename(chemin)}"
     demarrer_travail(I, [os.path.join(ICI, "rapport.py"), chemin, "--importer"] + ([f"--nom={nom}"] if nom else [])
-                     + ([f"--titre={titre}"] if titre else []))
+                     + ([f"--titre={titre}"] if titre else []) + ([f"--date={date}"] if date else []))
 
 
 def seances_bc():
@@ -1327,6 +1334,32 @@ Les règles, à suivre strictement :
 8. Les joueurs : par leurs initiales seulement (« AB/CD »), jamais leur nom ; aucun nom de club. Les cartes en
    français : A R D V X ; les couleurs ♠ ♥ ♦ ♣, toujours devant les cartes (« ♣AR », « ♠R », jamais « AR♣ ») ;
    les sièges N, S, E, O.
+9. Le jeu de la carte recommandé (« jeu ») : les cartes de la donne pli par pli, dans l'ordre joué ; le premier pli
+   part de l'entameur (sa première carte est l'entame), chaque pli suivant du joueur qui a gagné le précédent.
+   Chaque joueur choisit sa carte comme à la table, avec ce qu'il voit seulement : sa main, le mort une fois étalé,
+   les enchères et les cartes déjà jouées (le déclarant ses deux mains ; un défenseur sa main et le mort, jamais
+   celle de son partenaire) ; jamais le double mort. Le jeu suit « plan » et « defense » : la même ligne, les mêmes
+   signaux. Quand la suite est évidente (le déclarant réclame), tu peux t'arrêter : les robots la finissent.
+   « jeu_notes » : pour les plis qui comptent, une phrase qui dit pourquoi cette carte (la clé est le numéro du pli,
+   « 1 » pour l'entame).
+10. Deux rapports sortent de ton analyse. Le rapport du développeur montre tout ce qui précède : le coach et ton avis
+   côte à côte. Le rapport des membres ne montre pas l'expert : seulement le coach, et ce que tu écris dans « membres »,
+   un texte par partie, dans la voix du coach qui s'adresse aux joueurs :
+   « membres » : {{"encheres": {{"texte": "…", "mode": "ajout"}}, "plan": {{…}}, "defense": {{…}}}}.
+   - « mode » : « ajout » (le texte vient après le conseil du coach, sous le titre « Pour aller plus loin ») ou
+     « remplace » (il prend sa place, quand le conseil du coach est faux ou trompeur). Le texte se lit seul, sans
+     ton avis à côté : jamais « l'expert », « le coach a raison », « le coach oublie » ; dis directement ce qu'il faut
+     faire et pourquoi, comme un professeur à ses élèves (« Le point délicat : … », « Pensez à … »).
+   - Quand tes enchères ne sont pas celles du coach, « encheres » est forcément « remplace » : le rapport des membres
+     montre tes enchères, et ton texte les explique enchère par enchère, simplement (le rapport ne montre alors pas les
+     explications du coach). Quand ton contrat ou ton entame n'est pas celui du coach, « plan » ou « defense » est
+     « remplace » et donne le plan ou la défense de ton contrat, entier mais court.
+   - Quand le coach a raison et que tu n'as rien d'utile à ajouter pour un joueur de club, laisse « texte » vide.
+   - « comm » paraît dans les deux rapports : n'y nomme le coach ou l'expert que dans une phrase à part (le rapport
+     des membres retire ces phrases).
+   - Court : deux à cinq phrases, ce qu'un joueur doit retenir de la donne (la décision qui compte, la carte
+     difficile) ; garde le détail technique pour « notes », « plan » et « defense ». Mêmes règles qu'ailleurs : à la
+     table, sans double mort, sans les mains cachées.
 
 Le format du fichier rendu (celui de « exemple_analyse ») :
 {{"titre_pied": "Analyse des donnes – séance du {date} – Système SEF, marque {marque}",
@@ -1334,7 +1367,10 @@ Le format du fichier rendu (celui de « exemple_analyse ») :
  "note_encheres": "Enchères recommandées choisies à la table (sans double mort).",
  "donnes": {{"1": {{"mains": {{"N": "…", "E": "…", "S": "…", "O": "…"}},
                    "enc": [["–", "1♠", "passe", "2♦"], ["passe", "…", "…", "…"]],
-                   "notes": "…", "entame": {{"joueur": "E", "carte": "♣R"}}, "defense": "…", "plan": "…", "comm": "…"}},
+                   "notes": "…", "entame": {{"joueur": "E", "carte": "♣R"}}, "defense": "…", "plan": "…", "comm": "…",
+                   "jeu": [["♣R", "♣2", "♣9", "♣A"], ["♠3", "…", "…", "…"]], "jeu_notes": {{"1": "…", "4": "…"}},
+                   "membres": {{"encheres": {{"texte": "…", "mode": "ajout"}}, "plan": {{"texte": "…", "mode": "ajout"}},
+                               "defense": {{"texte": "", "mode": "ajout"}}}}}},
             "2": {{…}}}}}}
 « mains » : les quatre mains de la donne, recopiées telles quelles de « seance » : l'import vérifie que l'analyse va
 bien sur la donne qui a ces cartes (une séance du même tournoi, créée depuis un autre fichier, peut numéroter autrement).
@@ -1342,6 +1378,8 @@ bien sur la donne qui a ces cartes (une séance du même tournoi, créée depuis
 « contre », « surcontre », « 1SA »… ; « entame.joueur » : N, E, S ou O. Une clé par donne, toutes les donnes.
 L'entame part toujours du joueur à gauche du déclarant de « enc » (le premier de son camp à avoir nommé la dénomination
 du contrat), et sa carte est dans la main de ce joueur : vérifie-le pour chaque donne, l'import refuse sinon.
+« jeu » : chaque carte doit pouvoir être jouée (dans la main du joueur qui a la main, en fournissant la couleur
+demandée) : l'import refuse un jeu qui ne se rejoue pas.
 
 Si la réponse est trop longue pour un seul message, fais les donnes par groupes (par exemple 1 à 8, puis 9 à 16…),
 chaque groupe dans un fichier JSON complet au même format : ils s'importent l'un après l'autre.
@@ -1434,6 +1472,13 @@ def importer_expert(c, chemin):
         enc = a.get("enc") if isinstance(a, dict) else None
         if not (isinstance(enc, list) and enc and all(isinstance(r, list) and len(r) == 4 for r in enc)):
             raise ValueError(f"Donne {k} : les enchères (« enc ») ne sont pas une grille de quatre colonnes.")
+        mb = a.get("membres")                              # les textes du rapport des membres (2026-12-13)
+        if mb is not None and not (isinstance(mb, dict) and all(
+                isinstance(v, str) or (isinstance(v, dict) and isinstance(v.get("texte", ""), str)
+                                       and v.get("mode", "ajout") in ("ajout", "remplace"))
+                for x, v in mb.items() if x in ("encheres", "plan", "defense"))):
+            raise ValueError(f"Donne {k} : « membres » doit donner, pour encheres, plan et defense, un texte et un mode "
+                             "(« ajout » ou « remplace »). Demandez à Claude de corriger cette donne : rien n'a été importé.")
         e = a.get("entame")
         contrat, decl, _ = final(enc, seance[k].get("donneur", "N")) if isinstance(e, dict) else ("passe", None, 0)
         if contrat != "passe":                             # l'entame part de la gauche du déclarant, avec une carte de sa main
@@ -1442,6 +1487,16 @@ def importer_expert(c, chemin):
                 raise ValueError(f"Donne {k} : d'après les enchères, {contrat} est joué par {SIEGE[decl]} et c'est "
                                  f"{SIEGE[bon]} qui entame, avec une carte de sa main ; l'analyse donne l'entame "
                                  f"{e.get('carte')} à {SIEGE.get(e.get('joueur'), e.get('joueur'))}. Demandez à Claude de corriger cette donne.")
+            if a.get("jeu"):                                # le jeu recommandé se rejoue-t-il ? (2026-12-08)
+                import demo
+                cartes_, faute_ = demo.jeu_recommande(seance[k], contrat, decl, jouer.sequence(enc, seance[k].get("donneur", "N")),
+                                                      a["jeu"])
+                premiere = cartes_[0][0] + cartes_[0][1].translate(carte.FR) if cartes_ else None
+                if not faute_ and premiere != e.get("carte"):
+                    faute_ = f"la première carte ({premiere}) n'est pas l'entame ({e.get('carte')})"
+                if faute_:
+                    raise ValueError(f"Donne {k} : le jeu de la carte ne se rejoue pas : {faute_}. Demandez à Claude de "
+                                     "corriger cette donne : rien n'a été importé.")
     donnes_ = {k: ({x: y for x, y in a.items() if x != "mains"} if isinstance(a, dict) else a)   # les mains ont servi à
                for k, a in donnes_.items()}                                                    # la vérification
     ancien = rapport.analyse_de(c, "expert") or {}

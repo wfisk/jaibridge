@@ -695,6 +695,7 @@ def results_table(d, a=None):
     """Les tables, du meilleur résultat au moins bon vu de votre camp ; le contrat recommandé de l'analyse a y prend
     sa place (vert pâle, son résultat au double mort)."""
     from comparer import table_recommandee                 # import tardif : comparer importe ce module
+    if len(d["tables"]) > RESUME_AU_DELA: return resume_resultats(d, table_recommandee(d, a))
     P = lambda x: Paragraph(x, S_cell)
     beaucoup = len(d["tables"]) > 2
     entete = ["<b>Paires</b>", "<b>Contrat</b>", "<b>Entame</b>", "<b>Nord-Sud</b>", "<b>IMP N-S</b>"]
@@ -728,6 +729,53 @@ def results_table(d, a=None):
         ("LINEBELOW", (0, -1), (-1, -1), 0.4, colors.HexColor("#aab")), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("TOPPADDING", (0, 0), (-1, -1), 0.6 if serre else 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.6 if serre else 2)] + vous))
     return tb
+
+RESUME_AU_DELA = 24       # au-delà de 24 tables (une finale : 200), une ligne par contrat et résultat (l'utilisateur, 2026-12-13)
+
+def resume_resultats(d, reco=None):
+    """Les résultats d'un grand champ résumés : une ligne par contrat, déclarant et résultat, du meilleur au moins bon vu
+    de votre camp, avec le nombre de tables et leur part du champ ; votre ligne surlignée,
+    le contrat recommandé à sa place en vert pâle. Les entames : chacune avec son
+    nombre entre parenthèses, la plus jouée d'abord ; les paires ne sont pas listées."""
+    from collections import Counter
+    P = lambda x: Paragraph(x, S_cell)
+    n = len(d["tables"])
+    groupes = {}                                            # (contrat, déclarant, résultat) -> les tables, dans l'ordre
+    for t in moi.ordre(d["tables"] + ([reco] if reco else []), MES):
+        res = "=" if t["resultat"] in ("=", "") else t["resultat"]
+        camp = "NS" if t["declarant"] in "NS" else "EO"         # 4♠ Sud et 4♠ Nord, même score : une seule ligne
+        cle = ("reco",) if t.get("recommande") else ("passe",) if t["contrat"] == "passe" else (t["contrat"], camp, res)
+        groupes.setdefault(cle, []).append(t)
+    rows = [[P(f"<b>{x}</b>") for x in ("Contrat", "Tables", "Part", "Entames", "Score N-S", "IMP N-S", "% N-S")]]
+    style, avant = [], None
+    for cle, ts in groupes.items():
+        t = ts[0]
+        if avant is not None and t.get("score_ns") != avant:   # un petit blanc quand le score change, comme la liste des tables
+            style.append(("TOPPADDING", (0, len(rows)), (-1, len(rows)), 4))
+        avant = t.get("score_ns")
+        pct = f"{t['pct_ns']:.0f}&nbsp;%" if t.get("pct_ns") is not None else ""
+        if cle == ("reco",):
+            rows.append([P(suits(f"<i>Recommandé :</i> <b>{t['contrat']} {SEAT[t['declarant']]}</b> {'=' if t['resultat'] in ('=', '') else t['resultat']}")),
+                         P(""), P(""), P(suits(t.get("entame") or "")), P(f"{t['score_ns']:+d}"), P(""), P(f"<i>{pct}</i>")])
+            style.append(("BACKGROUND", (0, len(rows) - 1), (-1, len(rows) - 1), colors.HexColor(FOND_RECO)))
+            continue
+        qui = {x["declarant"] for x in ts}
+        jeu = "passe générale" if cle == ("passe",) else \
+              f"<b>{cle[0]} {SEAT[qui.pop()] if len(qui) == 1 else cle[1][0] + '-' + cle[1][1]}</b> {cle[2]}"
+        moi_ici = any(moi.a_joue(x, MES) for x in ts)
+        imp = t.get("imp_ns")
+        entames = Counter(x["entame"] for x in ts if x.get("entame"))   # les plus jouées d'abord, leur nombre entre parenthèses
+        entames = ", ".join(f"{e}&nbsp;({k})" for e, k in sorted(entames.items(), key=lambda ek: -ek[1]))
+        rows.append([P(suits(jeu)), P(f"{len(ts)}"),
+                     P(f"{100 * len(ts) / n:.1f}&nbsp;%".replace(".", ",")), P(suits(entames)), P(f"{t['score_ns']:+d}"),
+                     P(f"{imp:+d}" if imp else "0"), P(pct)])
+        if moi_ici: style.append(("BACKGROUND", (0, len(rows) - 1), (-1, len(rows) - 1), colors.HexColor(moi.SURLIGNE)))
+    tb = Table(rows, colWidths=[x*cm for x in (3.5, 1.7, 1.8, 4.4, 1.6, 1.3, 1.6)], hAlign="LEFT", repeatRows=1)
+    tb.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, 0), 0.6, colors.HexColor(INK)),
+        ("LINEBELOW", (0, -1), (-1, -1), 0.4, colors.HexColor("#aab")), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING", (0, 0), (-1, -1), 0.6), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.6)] + style))
+    return [Paragraph(txt(f"{n} tables : une ligne par contrat et résultat, avec le nombre de tables qui l'ont joué, leur "
+                          "part du champ et les entames (leur nombre entre parenthèses)."), S_note), Spacer(1, 2), tb]
 
 def grille(donneur, bids):
     k = ["O", "N", "E", "S"].index(donneur)
@@ -959,7 +1007,8 @@ def page(d, a, date, expliquer=True):
         el += [Paragraph(f"<a name='res{d['n']}'/>Résultats à la table", S_h)]   # cible des liens de la synthèse
         rang = moi.votre_rang(d["tables"], MES, lambda t: f"{t['contrat']} {SEAT[t['declarant']]} {t['resultat']}".strip())
         if rang: el += [Paragraph(f"<font backColor='{moi.SURLIGNE}'>{suits(rang)}</font>", S_body), Spacer(1, 3)]
-        el += [results_table(d, a), Paragraph("Enchères aux tables", S_h)]
+        r = results_table(d, a)
+        el += (r if isinstance(r, list) else [r]) + [Paragraph("Enchères aux tables", S_h)]
     corr = a.get("encheres_corrigees", {})
     cells, notes = [], []
     groupes = {}                        # séquences identiques regroupées (utile à partir de 3 tables)

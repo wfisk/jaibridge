@@ -286,13 +286,50 @@ def barre_seance():
         if k == len(haut) - 1:                            # deux places en haut, puis un trait : Donne 1 ne bouge pas
             for _ in range(2 - len(haut)): ui.element("div").classes("entree-barre")
             ui.separator().classes("my-2")
+    importe = edition.importee(data)
+    if not F.sur_analyse() and not F.sur_jouer() and importe:
+        F.verrou_tournoi(data)                           # un tournoi importé : verrouillé, ou déverrouillé pour le modifier
     if not F.sur_analyse() and not F.sur_jouer() and edition.modifiable(F.choix["chemin"])[0]:
         ui.button("Ajouter une donne", icon="add", on_click=lambda: F.ajouter()).props("flat no-caps align=left dense no-wrap") \
             .classes("entree-barre mt-2 text-primary")
-        if len(data["donnes"]) > 1:
+        if len(data["donnes"]) > 1 and not importe:     # un tournoi garde l'ordre de ses étuis
             ui.button("Terminer" if F.vue.get("reorg") else "Réorganiser les donnes", icon="check" if F.vue.get("reorg") else "swap_vert",
                       on_click=lambda: (F.vue.update(reorg=not F.vue.get("reorg")), F.barre_seance.refresh())) \
                 .props("flat no-caps align=left dense no-wrap").classes("entree-barre text-primary")
+
+
+def verrou_tournoi(data):
+    """Donnes, barre de gauche : un tournoi importé dit qu'il l'est. Verrouillé (ses donnes sont celles qui ont été
+    jouées), « Déverrouiller » demande d'abord ; déverrouillé, on ajoute, retire ou change des donnes, et « Verrouiller »
+    le refige (edition.deverrouiller ; l'utilisateur, 2026-12-13)."""
+    c = F.choix["chemin"]; ouvert = edition.deverrouillee(data)
+    with ui.dialog() as dlg, ui.card().classes("p-6 gap-3").style("max-width:34rem"):
+        ui.label("Déverrouiller ce tournoi ?").classes("text-lg font-bold")
+        ui.label("Vous pourrez ajouter des donnes, en retirer, ou changer une main. Les résultats des tables restent ceux du "
+                 "tournoi : une main changée ne correspond plus à ce qui a été joué.").classes("text-base text-gray-800")
+        ui.label("Une copie est gardée avant (Donnes, Séance, « Versions précédentes »). Pour garder ce tournoi tel quel, "
+                 "dupliquez-le plutôt (Fichier, Infos, « Dupliquer… »).").classes("text-base text-gray-800")
+        with ui.row().classes("gap-3 mt-2"):
+            ui.button("Déverrouiller", icon="lock_open", on_click=lambda: (dlg.close(), F.changer_verrou(c, True))).props("unelevated no-caps")
+            ui.button("Annuler", on_click=dlg.close).props("flat no-caps")
+    with ui.column().classes("w-full gap-1 mt-3 px-2"):
+        with ui.row().classes("items-center gap-2 no-wrap"):
+            ui.icon("lock_open" if ouvert else "lock", size="22px").classes("text-gray-800")
+            ui.label("Tournoi importé" + (" · déverrouillé" if ouvert else "")).classes("text-base font-bold text-gray-800")
+        ui.label("Vous pouvez modifier ses donnes." if ouvert else "Ses donnes sont celles qui ont été jouées.") \
+            .classes("text-base text-gray-800")
+        if ouvert:
+            ui.button("Verrouiller", icon="lock", on_click=lambda: F.changer_verrou(c, False)).props("outline no-caps").classes("w-full mt-1")
+        else:
+            ui.button("Déverrouiller", icon="lock_open", on_click=dlg.open).props("outline no-caps").classes("w-full mt-1")
+
+
+def changer_verrou(c, oui):
+    if T.actif or D.actif or I.actif: ui.notify("Un calcul est en cours : attendez qu'il se termine."); return
+    edition.deverrouiller(c, oui)
+    if not oui: F.vue.pop("edition", None); F.vue.pop("reorg", None)
+    ui.notify("Tournoi déverrouillé : « Ajouter une donne » et « Modifier la donne » sont là." if oui else "Tournoi verrouillé.")
+    F.barre_seance.refresh(); F.vue_seance.refresh(); F.vue_analyse.refresh()
 
 
 def deplacer_(n, vers):
@@ -327,4 +364,4 @@ def montrer_barre():
                                     and lire_seance(F.choix["chemin"]) is not None))   # l'aide a toujours sa barre
 
 
-NOMS = ("aller_sequence", "ecarts_fiche", "retenir_page", "onglet_a_pages", "montrer_pages", "voir_page", "rafraichir_fichier", "voir_aide", "cle_aide", "ouvrir_aide", "page_aide", "entrees_de", "etapes_expert", "maj_rapports", "preparer_expert", "copier_consigne", "importer_expert_de", "choisir_expert", "recu_x", "entree_effective", "montrer_controles", "aller", "barre_seance", "deplacer_", "basculer_liste", "montrer_barre",)   # rangés dans F par fenetre.construire
+NOMS = ("aller_sequence", "ecarts_fiche", "retenir_page", "onglet_a_pages", "montrer_pages", "voir_page", "rafraichir_fichier", "voir_aide", "cle_aide", "ouvrir_aide", "page_aide", "entrees_de", "etapes_expert", "maj_rapports", "preparer_expert", "copier_consigne", "importer_expert_de", "choisir_expert", "recu_x", "entree_effective", "montrer_controles", "aller", "barre_seance", "verrou_tournoi", "changer_verrou", "deplacer_", "basculer_liste", "montrer_barre",)   # rangés dans F par fenetre.construire

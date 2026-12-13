@@ -21,7 +21,7 @@ def camp(s): return "NS" if s in "NS" else "EO"
 
 # ---------------------------------------------------------------- règles du fichier (systems/<système>/regles.yaml)
 _SYSTEME = {}
-import threading, contextvars, os as _os
+import threading, contextvars, re, zlib, os as _os
 _VERROU = threading.Lock()      # l'application les charge d'avance dans un fil à part : une seule lecture à la fois
 # Le système des robots : celui de la donne (donne["systeme"]), sinon celui choisi pour tout le programme (choisir_systeme ;
 # la variable d'environnement le passe aux processus de rapport.py et des bancs), sinon le SEF 2024.
@@ -76,11 +76,13 @@ def cle_regles(seq, i0, s):
     nos enchères telles quelles (passes comprises), celles des adversaires entre parenthèses
     (leurs passes omises). Ex. ('1♦', '(1♠)')."""
     debut = next(k for k, b in enumerate(seq) if b != "passe")
+    nous = camp(ROT[(i0 + debut) % 4]) == camp(s)       # notre camp a ouvert
     out = []
     for k in range(debut, len(seq)):
         qui = ROT[(i0 + k) % 4]
         if camp(qui) == camp(s): out.append(seq[k])
-        elif seq[k] != "passe": out.append(f"({seq[k]})")
+        elif seq[k] == "surcontre" and nous and SURCONTRE_TRANSPARENT: continue   # leur surcontre sur notre contre ne
+        elif seq[k] != "passe": out.append(f"({seq[k]})")                         # change pas nos enchères (SEF p. 73)
     return tuple(out)
 
 
@@ -100,6 +102,14 @@ def decrire_main(m, r, mo):
         elif c in utiles: morceaux.append(f"{NOMBRE.get(m.L[c], m.L[c])} {NOM_COULEUR[c][1]}")
     if mo["reg"] and m.reguliere: morceaux.append("main régulière")
     return ", ".join(morceaux)
+
+
+def phrase(r, m):
+    """La phrase de la règle pour cette main : une des variantes, toujours la même pour la même main (le rapport se relit
+    pareil), les blancs remplis (points en chiffres, longueurs en lettres)."""
+    v = r.phrase[zlib.crc32(" ".join(m.cartes.values()).encode()) % len(r.phrase)]
+    n = lambda c: {0: "aucune", 1: "une"}.get(m.L[c]) or NOMBRE.get(m.L[c], str(m.L[c]))
+    return v.format(H=m.hcp, HL=m.hl, nP=n("♠"), nC=n("♥"), nK=n("♦"), nT=n("♣"))
 
 
 def compte_hld(m, r):
@@ -124,6 +134,19 @@ def vul_vue(donne, s):
     return tuple(out)
 
 
+SA_SUR_MINEURE = True          # après (1♣) 1SA ou (1♦) 1SA, on enchérit comme si le partenaire avait ouvert de 1SA :
+                               # Stayman, texas (le livre, intervention à 1SA, 1.1.2 A, 2026-12-13)
+
+
+def regles_sa_mineure(cle, m, position, vul, partenaire):
+    """depuis_regles, mais après notre intervention à 1SA sur une ouverture mineure : d'abord les règles de l'ouverture
+    de 1SA (la séquence sans leur ouverture), puis celles de la séquence telle qu'elle est."""
+    if SA_SUR_MINEURE and len(cle) >= 2 and cle[0] in ("(1♣)", "(1♦)") and cle[1] == "1SA":
+        a = depuis_regles(cle[1:], m, position, vul=vul, partenaire=partenaire)
+        if a is not None: return a
+    return depuis_regles(cle, m, position, vul=vul, partenaire=partenaire)
+
+
 def depuis_regles(cle, m, position=None, vul=(), partenaire=None):
     """L'enchère du fichier de règles pour cette séquence, en Appel, ou None (séquence non décrite).
     L'explication dit ce que la main contient, ce que l'enchère montre, le compte des points (HLD),
@@ -135,11 +158,18 @@ def depuis_regles(cle, m, position=None, vul=(), partenaire=None):
     r = vraies[0]
     mo = r.condition.montre()
     if mo["pts"] and mo["pts"][1] >= 37: mo["pts"] = (mo["pts"][0], 40)   # pas de maximum : zone ouverte (40)
-    texte = f"{decrire_main(m, r, mo)} : {r.montre}" if r.montre else decrire_main(m, r, mo)
-    compte = compte_hld(m, r)
-    if compte: texte += f" ; {compte}"
-    texte += {"à confirmer": " (à confirmer)", "SA": " (Standard American)"}.get(r.source, "")
-    if r.note: texte += f" — {r.note}"
+    if ZONE_DU_TEXTE and mo["pts"] and r.montre:   # « 8–11 H » écrit dans montre : c'est ce que le partenaire lit, même si la
+        z = re.match(r"(\d+)[–-](\d+) H\b", r.montre)   # condition ne borne pas (H 8+ : la donne 1 du 12/12, 3♦ après 1♠ X lu 8–40)
+        if z and mo["pts"][1] >= 37 and int(z[1]) >= mo["pts"][0] - 1: mo["pts"] = (mo["pts"][0], int(z[2]))
+    if getattr(r, "phrase", None):                 # le texte écrit à la main (regles.yaml « phrase: ») : il remplace
+        texte = phrase(r, m)                        # la description, le compte HLD et la note
+        texte += {"à confirmer": " (à confirmer)", "SA": " (Standard American)"}.get(r.source, "")
+    else:
+        texte = f"{decrire_main(m, r, mo)} : {r.montre}" if r.montre else decrire_main(m, r, mo)
+        compte = compte_hld(m, r)
+        if compte: texte += f" ; {compte}"
+        texte += {"à confirmer": " (à confirmer)", "SA": " (Standard American)"}.get(r.source, "")
+        if r.note: texte += f" — {r.note}"
     autre = next((x for x in vraies[1:] if x.enchere not in (r.enchere, "passe")), None) \
         if cle != "ouverture" else None                 # ouvertures : l'ordre du système suffit
     if autre and r.enchere != "passe":
@@ -152,6 +182,7 @@ def depuis_regles(cle, m, position=None, vul=(), partenaire=None):
     return a
 
 
+ZONE_DU_TEXTE = True           # une condition sans maximum (H 8+) prend le maximum écrit dans « montre » (8–11 H)
 COMPLETER_SPOUTNIK = True      # contre Spoutnik sans longueur : la majeure libre (une seule) compte 4 cartes
 COMPLETER_REPETE = True        # couleur répétée sans longueur : une carte de plus que montré, 5 au moins, 6 au plus
 COMPLETER_APPEL = True         # contre d'appel sans longueur : 3 cartes dans chaque majeure non nommée
@@ -277,6 +308,7 @@ def _encherir(donne, bruit=None, imposees=None, arret=None):
     alertes = []                         # les rangs des enchères à alerter (alerte: oui dans regles.yaml)
     ecarts = []                          # les rangs où l'enchère imposée n'est pas celle du système (modele.py)
     infos = {s: Info() for s in ROT}
+    global _HIST, _SEQ; _HIST = hist; _SEQ = seq
     etat = dict(dernier=None, par=None, dbl=0)   # plus haute enchère, son auteur, contre / surcontre
     ouvreur = None; statut = "complète"
     for k in range(80):
@@ -289,8 +321,8 @@ def _encherir(donne, bruit=None, imposees=None, arret=None):
                 dp = next((b for x, b in reversed(hist) if camp(x) == camp(s) and b.enchere not in DOUBLES), None)
                 a = suite_controles(mains[s], s, hist, infos, etat) if dp and dp.nature in ("controle", "soutien_lent") and dp is not moi_dernier(hist, s) \
                     else reponse_arret(mains[s], dp, hist, s, etat["dernier"]) if dp and dp.nature == "demande_arret" and dp is not moi_dernier(hist, s) \
-                    else depuis_regles(cle_regles(seq, i0, s), mains[s], k % 4 + 1, vul=v,   # le siège (S 1-2 : main passée en réponse)
-                                       partenaire={"H": ip.pts[0], "L": dict(ip.L)})   # séquence décrite dans le fichier ?
+                    else regles_sa_mineure(cle_regles(seq, i0, s), mains[s], k % 4 + 1, v,   # le siège (S 1-2 : main passée en réponse)
+                                           {"H": ip.pts[0], "L": dict(ip.L)})   # séquence décrite dans le fichier ?
                 if a is None and camp(s) == camp(ouvreur): a = cote_ouvreur(mains[s], s, hist, infos, etat, ouvreur)
                 elif a is None: a = cote_defense(mains[s], s, hist, infos, etat, seq)
         except NonCouverte as ex:
@@ -346,6 +378,36 @@ def _encherir(donne, bruit=None, imposees=None, arret=None):
                 declarant=decl, statut=statut, notes=[], a_vous=False, alertes=alertes, ecarts=ecarts, montre=montre(infos))
 
 
+def tableau_du_camp(m, part, eux=()):
+    """Le tableau du camp, vu d'un joueur : ce qu'il sait après les enchères, pour décider « où et à quelle hauteur »
+    (planning/2026-12-13-encheres-du-coach-face-a-la-ffb.md, étape 2). m : sa Main ; part : ce que le partenaire a
+    montré ({"pts": [min, max], "L": {couleur: min}, "reg": bool}, comme montre()) ; eux : les couleurs nommées par
+    l'adversaire. Ne lit que sa main et les enchères. Pour l'instant un diagnostic (outils/comparer_ffb.py -v), qui
+    ne change aucune enchère : les décisions qui le liront viendront une à une, chacune mesurée sur le banc."""
+    lo, hi = part["pts"]; hi = min(hi, 40 - m.hcp)
+    L = part.get("L", {})
+    fits = [c for c in COULEURS if m.L[c] + L.get(c, 0) >= 8]
+    fit = max(fits, key=lambda c: (c in MAJEURES, m.L[c] + L.get(c, 0), -COULEURS.index(c))) if fits else None
+    valeur = valeur_fit(m, fit, L.get(fit, 0)) if fit else m.hcp + bonus_sa(m)
+    den = fit if fit and (fit in MAJEURES or not part.get("reg")) else "SA"
+    seuil = SEUIL_MANCHE[den]
+    bas, haut = valeur + lo, valeur + hi
+    zone = ("chelem probable" if bas >= PETIT_CHELEM else "chelem possible" if haut >= PETIT_CHELEM and bas >= seuil
+            else "manche" if bas >= seuil else "manche possible" if haut >= seuil else "partielle")
+    arrets = {c: S.arret(m, c) for c in eux}
+    return dict(moi=m.hcp, valeur=valeur, partenaire=(lo, hi), fit=fit, longueurs={c: n for c, n in L.items() if n >= 4},
+                total=(bas, haut), denomination=den, zone=zone, capitaine=hi - lo <= 4, arrets=arrets)
+
+
+def tableau_texte(t):
+    """Le tableau du camp en une ligne, comme le coach le dirait."""
+    fit = f"fit {t['fit']}" if t["fit"] else "pas de fit connu"
+    lo, hi = t["partenaire"]; bas, haut = t["total"]
+    arr = "".join(f", arrêt {c} {'oui' if v else 'non'}" for c, v in t["arrets"].items())
+    return (f"moi {t['moi']} H (vaut {t['valeur']}), partenaire {lo}–{hi}, {fit}, ensemble {bas}–{haut} "
+            f"→ {t['zone']} à {t['denomination']}{arr} ; {'je suis capitaine' if t['capitaine'] else 'le partenaire décide'}")
+
+
 def montre(infos):
     """Ce que chacun a montré, lu par le système (les zones des règles, jamais la main réelle) : {siège: {"pts": [min,
     max], "L": {couleur: min}, "reg": bool}}, comme jeu.lire_encheres mais avec le sens exact de chaque enchère
@@ -379,12 +441,17 @@ DRURY_PLACE = True             # après le 2♣ Drury du partenaire, pas de rech
 FIT_MINEUR = 8                 # avant 3SA, un fit de 8+ cartes dans la mineure du partenaire… (0 : jamais)
 SEUIL_FIT_MINEUR = 29          # …et ce total : 4 de la mineure, forcing, au lieu de 3SA
 PASSE_PUNITIVE = True          # l'ouvreur recontre après 1x (2y) passe passe : le répondant peut passer (passe embusqué, 2026-11-13)
+SURCONTRE_TRANSPARENT = True   # cle_regles : quand nous avons ouvert, leur surcontre est lu comme un passe
+PASSE_LIMITE = 3               # placer : le partenaire qui a passé sur leur enchère a au plus son minimum + ces points
+DEJA_PASSE = True              # le partenaire du contreur qui a déjà passé sur leur enchère ne revient pas au palier de 3
+CONTREUR_SA = True             # le contreur régulier avec l'arrêt redemande 1SA (19–20 HL) ou 2SA (21–22 HL), SEF p. 77
 CONTRE_FORT_3SA = True         # contre d'appel fort (18+), réponse en mineure : 3SA, ou le cue-bid qui demande l'arrêt (donne 20 du 12/11)
 ARRET_CUE = True               # avant 3SA sans arrêt dans leur couleur : cue-bid qui demande l'arrêt
 SEUIL_ACCORD = 31              # total des deux mains pour demander les clés une fois toutes les couleurs contrôlées
 INVITE_LARGE = "vul"           # vulnérable, ma zone montrée large (plus de 6 points) : accepter sur le total avec le partenaire
 INVITE_VUL = 1                 # …un point de moins vulnérable (manche vulnérable à l'IMP)
 INVITE_MILIEU_VUL = 1          # zone étroite : accepter avec ce nombre de points de moins vulnérable
+INVITE_PRECIS = 3              # zone du partenaire de cette largeur au plus, la mienne de 5 points ou plus : compter ensemble
 INVITE_FORME = True            # sur une invitation dans sa couleur, fit pas encore montré : compter la forme (valeur_fit)
 COURTES_SI_PART_LONG = True    # le partenaire a montré autant d'atouts que moi (5+) : mes courtes comptent
 COURTES_LONG = {0: 3, 1: 1}    # {longueur: points} d'une couleur courte pour la main longue à l'atout
@@ -558,6 +625,9 @@ SACRIFICE_MARGE = 0            # le sacrifice contré doit coûter au moins cela
 SACRIFICE_DEF = 1.5            # levées de défense du camp, en dessous de ce qu'il faut pour les faire chuter, moins cela
 PART_DEF = 0.15                # levées de défense par point montré par le partenaire
 CONTRE_SACRIFICE = True        # ils passent au-dessus de notre manche : on contre (avec SACRIFICE)
+CONTRE_SACRIFICE_POINTS = 18   # …si notre camp a ce total (mes H + le minimum du partenaire) : une manche de barrage
+                               # (2♥ X 4♥, dix atouts et peu de points) n'est pas une manche qu'on comptait gagner (0 : toujours ;
+                               # allumé le 2026-12-13 avec le 4M de la FFB, qu'il garde de contrer leur 5m)
 ARTIFICIELLES = ("relais", "cue", "controle", "demande_arret", "blackwood", "rois", "spoutnik", "drury")
 
 
@@ -608,7 +678,8 @@ def sacrifier(m, s, a, hist, infos, etat):
         return a                                          # (une enchère qui n'est plus possible vaut une passe)
     d = dernier[1:]; L = int(dernier[0])
     if CONTRE_SACRIFICE and any(b.nature != "sacrifice" and rang(e(MANCHE[b.enchere[1:]], b.enchere[1:])) <= rang(b.enchere) < rang(dernier)
-                                for _, b in nos):     # ils sont passés au-dessus de notre manche
+                                for _, b in nos) \
+            and m.hcp + infos[PART[s]].pts[0] >= CONTRE_SACRIFICE_POINTS:     # ils sont passés au-dessus de notre manche
         x = Appel("contre", "ils passent au-dessus de notre manche : contre", nature="punitif"); x.sur_manche = True
         return x
     if rang(dernier) < rang(e(MANCHE[d], d)) or (d == "SA" and not SACRIFICE_SA): return a
@@ -763,6 +834,11 @@ def cote_defense(m, s, hist, infos, etat, seq):
         i = max(j for j, (x, _) in enumerate(hist) if x == PART[s])
         libre = any(camp(x) != camp(s) for x, _ in hist[i + 1:])
         if dp.enchere == "contre" and dp.nature == "appel":
+            # j'ai déjà passé après ce contre, libéré par leur enchère : j'ai montré une main faible, je ne reviens pas
+            # au palier de 3 ou plus (donne 2 de la finale du 12/12 : 1♠ X 2♠ – 3♠ – – 4♥ avec 7 H et trois cœurs)
+            j = next((k for k in range(len(seq) - 1, -1, -1) if seq[k] == "contre" and (len(seq) - k) % 4 == 2), None)
+            if DEJA_PASSE and j is not None and len(seq) - j > 4 and libre and m.hcp < 10 and int(dernier[0]) >= 3 - (dernier[1:] in ("♣", "♦")):
+                return Appel("passe", f"{m.hcp} H : j'ai déjà passé sur leur enchère, rien de plus à dire")
             return S.avance_contre(m, [c for c in eux if c != "SA"], dernier, libre)
         if dp.enchere == "contre": return Appel("passe", "laisse le contre punitif")
         if dp.enchere[1:] == "SA": return placer(m, s, nos, infos, dernier, adverse=adverse)   # 1SA, 2SA bicolore…
@@ -859,6 +935,14 @@ def soutien_apres_contre(m, s, hist, dernier):
     if CONTRE_FORT_3SA and c not in MAJEURES and m.hcp >= 18 and not any(m.L[x] >= 5 for x in MAJEURES) \
             and rang("3SA") > rang(dernier):          # contre fort, réponse en mineure : chercher 3SA (avant_3sa fait le cue-bid
         return Appel("3SA", f"{m.hcp} H : contre fort, la manche à SA", (18, 21), nature="conclusion")   # sans arrêt)
+    eux = [b.enchere[1:] for x, b in hist if camp(x) != camp(s) and b.enchere[0].isdigit() and b.enchere[1:] != "SA"]
+    ouv = next((x for x, b in hist if camp(x) != camp(s)), None)          # le contre direct, à la gauche de l'ouvreur
+    direct = ouv is not None and ROT.index(s) == (ROT.index(ouv) + 1) % 4    # (au réveil, d'autres zones : la FFB)
+    if CONTREUR_SA and direct and m.reguliere and m.L[c] <= 3 and eux and all(S.arret(m, x) for x in eux) and 19 <= m.hl <= 22:
+        sa = e(1 if m.hl <= 20 else 2, "SA")              # SEF 2024 p. 77 : 1SA 19–20 HL, 2SA 21–22 HL, réguliers, l'arrêt
+        if rang(sa) > rang(dernier) and (sa[0] == "1" or rang("1SA") > rang(dernier)):   # (2SA : un saut, pas le palier forcé)
+            z = (19, 20) if sa[0] == "1" else (21, 22)
+            return Appel(sa, f"{m.hl} HL, régulier, l'arrêt : {z[0]}–{z[1]} HL après le contre", z, reguliere=True, nature="invite")
     if m.L[c] < 3: return None
     t = m.dh(c) + (1 if m.L[c] >= 4 else 0)
     if m.L[c] == 3 and t < 20: return None
@@ -1028,6 +1112,8 @@ def moi_pts(m, moi):
     return max(m.hcp, moi.pts[0])
 
 
+INVITE_MINEURE_3SA = True      # sur une invitation dans une mineure, après mon contre d'appel : 3SA avec l'arrêt dans leur couleur et la manche à SA
+_HIST = []                     # les enchères de la donne en cours (posé par _encherir), pour placer
 CONCLUSION_DISPUTEE = False   # le « pour jouer » du partenaire est dépassé par eux : la loi des levées décide
 
 
@@ -1056,7 +1142,12 @@ def placer(m, s, nos, infos, dernier, adverse=False):
             val = max(val, valeur_fit(m, d, part.L[d]))
         vul = "nous" in _VUL
         large = INVITE_LARGE is True or (INVITE_LARGE == "vul" and vul)
-        if hi < 40 and not (large and hi - lo > 6): maxi = val >= (lo + hi) / 2 - (INVITE_MILIEU_VUL if vul else 0)
+        precis = INVITE_PRECIS and part.pts[1] - part.pts[0] <= INVITE_PRECIS and hi - lo >= 5
+        if hi < 40 and not (large and hi - lo > 6) and not precis:
+            maxi = val >= (lo + hi) / 2 - (INVITE_MILIEU_VUL if vul else 0)
+        elif precis:                                       # le partenaire a dit sa zone à un ou deux points près (3♠ = 11–12),
+            maxi = val + part.pts[0] >= SEUIL_MANCHE[d] - (INVITE_VUL if vul else 0)   # la mienne est large : compter
+                                                           # ensemble (le tableau du camp ; la FFB, séance 2 donne 1 : 14 + 11)
         else:                                              # zone ouverte ou large (12–21) : compter ensemble
             maxi = val + part.pts[0] >= SEUIL_MANCHE[d] - (INVITE_VUL if vul else 0)
         if dp.nature == "choix":
@@ -1066,6 +1157,13 @@ def placer(m, s, nos, infos, dernier, adverse=False):
         if d == "SA" and getattr(dp, "atout", None) and m.L[dp.atout] >= 3:
             M = dp.atout
             return Appel(e(4 if maxi else 3, M), "3 cartes à " + M, nature="conclusion")
+        mien = next((b for x, b in reversed(_HIST) if x == s), None)        # (seulement en réponse à mon contre d'appel)
+        if INVITE_MINEURE_3SA and d in "♦♣" and rang("3SA") > rang(dernier) and mien and mien.enchere == "contre" \
+                and mien.nature == "appel":                                 # invitation dans une mineure : 3SA plutôt
+            eux = {b.enchere[1:] for x, b in _HIST if camp(x) != camp(s) and b.enchere[0].isdigit() and b.enchere[1:] != "SA"
+                   and b.nature not in ARTIFICIELLES}                       # que 5m, avec l'arrêt dans leur couleur (la FFB,
+            if eux and all(S.arret(m, c) for c in eux) and m.hcp + bonus_sa(m) + part.pts[0] >= SEUIL_MANCHE["SA"]:   # donne 1 du 12/12)
+                return Appel("3SA", f"{m.hcp} H, arrêt à {'/'.join(sorted(eux))} : 3SA plutôt que 5{d}", nature="conclusion")
         if maxi:
             cible = e(MANCHE[d], d)
             if rang(cible) > rang(dernier): return Appel(cible, "accepte l'invitation", nature="conclusion")
@@ -1078,7 +1176,10 @@ def placer(m, s, nos, infos, dernier, adverse=False):
     elif m.reguliere or part.reguliere or not fits: d = "SA"
     else: d = max(fits, key=lambda c: m.L[c] + part.L[c])
     mes = m.dh(d) if d != "SA" and m.L[d] < part.L[d] else m.hl
-    tmin, tmax = mes + part.pts[0], mes + min(part.pts[1], 37)
+    pmax = part.pts[1]                  # le partenaire a passé sur leur enchère alors qu'il pouvait parler : sa main est limitée
+    if PASSE_LIMITE and adverse and len(_SEQ) >= 3 and _SEQ[-2] == "passe" and _SEQ[-3] not in DOUBLES + ("passe",):
+        pmax = min(pmax, part.pts[0] + PASSE_LIMITE)          # (donne 15 de la finale du 12/12 : 1♥ puis passe sur 3♦)
+    tmin, tmax = mes + part.pts[0], mes + min(pmax, 37)
     seuil = SEUIL_MANCHE[d]
     if d in "♦♣" and tmax >= 25 and tmin < 29:
         d, seuil = "SA", 25                         # mineure : préférer 3SA (ou l'inviter)

@@ -300,10 +300,10 @@ def est_page_ffb(chemin):
     return bool(re.search(r"Donne\s*n\s*°\s*\d+", t)) and "Fiche ambulante" in t
 
 
-def seance(chemin):
-    """La séance J'ai bridge de ce PDF, par l'importeur des pages de la FFB."""
+def seance(chemin, date=None):
+    """La séance J'ai bridge de ce PDF, par l'importeur des pages de la FFB ; date : voir ffb_html.convertir."""
     import ffb_html
-    return ffb_html.seance(chemin, pages=lire(chemin))
+    return ffb_html.seance(chemin, pages=lire(chemin), date=date)
 
 
 if __name__ == "__main__":

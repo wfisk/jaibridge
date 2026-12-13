@@ -120,6 +120,10 @@ a line marked **(à confirmer)** without saying the treatment is uncertain.
   the expert's contract differs, still comment on the coach's advice, then what changes. Look for a hold-up,
   elimination, squeeze or coup in each contract.
 - Two pages per deal is a guide, not a rule: the coach is never shortened to fit.
+- `membres` (since 2026-12-13): the members' report shows the coach plus these texts, never the expert (« ajout » after the coach, « remplace » instead); the developer report (Rapports › « Avec les notes du développeur ») keeps coach and expert side by side. See CONSIGNE rule 10.
+- `jeu` (optional, since 2026-12-08): the recommended play, trick by trick, each card chosen from what that player sees;
+  `jeu_notes` {trick: reason}. construire checks it can be replayed and lists cards that lose a trick double dummy
+  (to re-read, not to replace by hindsight); Démo plays it, then the robots.
 
 The full rules, with the reasons and the history of each, are in docs/notes-detaillees.md (the paragraphs after « Layout »,
 and the build_pdf / rapport / coach entries).

@@ -110,6 +110,8 @@ Une seule zone par condition : pour deux zones, deux conditions (`TKCP !1-, TKCP
 | `reg` / `irreg` | répartition régulière (4-3-3-3, 4-4-3-2, 5-3-3-2) ou non |
 | `forme 5-4-2-2` | cette répartition, dans n'importe quel ordre |
 | `levees 10+` | levées de jeu : par couleur, la longueur moins les A, R, D absents parmi les trois premières cartes |
+| `couvrantes(KC) 3+` | face à un bicolore : A, R, D dans ces couleurs (celles du partenaire) et les As des autres (2026-12-13) |
+| `honneurs(P) 3+` / `H(P) 5+` | honneurs (A R D V X) / points d'honneur dans la couleur ; aussi avec une lettre de joueur, `honneurs(U) 2+` |
 | `regle des 20` | H + les deux plus longues couleurs >= 20 |
 | `regle des 15` | H + nombre de piques >= 15 |
 | `arret U` | un arrêt dans cette couleur : A, Rx, Dxx ou Vxxx |

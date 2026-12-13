@@ -25,3 +25,21 @@ assert m.etape(m.n_encheres + 2)["type"] == "carte"        # les robots reprenne
 print("ok")
 assert all(isinstance(x, str) for x in m.explications)
 print("ok explications")
+# le jeu recommandé de l'expert (2026-12-08) : Démo entame et joue ses cartes, puis les robots reprennent
+cartes, faute = demo.jeu_recommande(d, m.contrat, m.decl, m.seq, [])
+assert faute is None and cartes == []
+en = demo.carte.LHO[m.decl]
+pli = []                                                  # un premier pli jouable, pris des cartes légales
+q = m.position(-1)
+for _ in range(4):
+    x = sorted(q.legales())[0]; pli.append(x[0] + x[1].translate(demo.carte.FR)); q.poser(x)
+analyses = (None, {"donnes": {"1": {"enc": demo.jouer.grille(m.seq, d["donneur"]), "entame": {"joueur": en, "carte": pli[0]},
+                                    "jeu": [pli], "jeu_notes": {"1": "L'entame de l'essai."}}}})
+me = demo.Demo(d, analyses)
+assert me.source == "expert" and me.jeu_source == "expert" and len(me.cartes) == 4
+assert [demo.carte.carte_fr(*c) for c in me.cartes] == pli and me.pensees[0]["entame"]
+assert me.pensees[1].get("recommande") and me.etape(me.n_encheres + 4)["type"] == "carte" and len(me.cartes) == 5
+_, faute = demo.jeu_recommande(d, m.contrat, m.decl, m.seq, [pli[1:]])
+assert faute and "pli 1, carte 1" in faute
+print("ok jeu recommandé")
+

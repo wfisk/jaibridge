@@ -134,9 +134,11 @@ def dossier_du_mois(data):
 
 
 # ---------------------------------------------------------------- lire une source sans l'importer
-def lire_source(chemin):
+def lire_source(chemin, date=None):
     """(le contenu de la séance, son genre, le nom qu'elle se donne) d'un fichier à importer, sans rien écrire.
-    Le .bws est seulement lu, comme à l'import."""
+    Le .bws est seulement lu, comme à l'import. date (AAAA-MM-JJ) : pour les pages de la FFB qui ne la donnent pas
+    (sinon ffb_html.SansDate, que proposer attrape)."""
+    import ffb_html
     ext = os.path.splitext(chemin)[1].lower()
     if ext == ".pbn":
         import pbn
@@ -145,7 +147,9 @@ def lire_source(chemin):
         import ffb_pdf
         if ffb_pdf.est_page_ffb(chemin):                 # une page « Donne n° » du site de la FFB, imprimée en PDF
             try:
-                return ffb_pdf.seance(chemin), "ffb-pdf", ""
+                return ffb_pdf.seance(chemin, date), "ffb-pdf", ""
+            except ffb_html.SansDate:
+                raise
             except ffb_pdf.ErreurFFB as ex:
                 raise ValueError(str(ex))
         from feuille_route import convertir
@@ -155,9 +159,10 @@ def lire_source(chemin):
             if isinstance(r.get("Date"), str): r["Date"] = datetime.datetime.fromisoformat(r["Date"])
         return construire(T), "feuille-de-route", ""
     if ext in (".html", ".htm"):                          # les pages de résultats du site de la FFB (sans le nom du club)
-        import ffb_html
         try:
-            return ffb_html.seance(chemin), "ffb-html", ""
+            return ffb_html.seance(chemin, date=date), "ffb-html", ""
+        except ffb_html.SansDate:
+            raise
         except ffb_html.ErreurFFB as ex:
             raise ValueError(str(ex))
     if ext == ".json":
@@ -191,9 +196,40 @@ def deja_importe(chemin):
 
 def proposer(chemin):
     """Ce qu'on propose avant d'importer : {"titre", "nom", "dossier", "deja" (le fichier déjà importé ou None),
-    "genre", "date"}. Déjà importé : son titre et son nom restent proposés (le réimport le met à jour)."""
-    data, genre, nom_source = lire_source(chemin)
+    "genre", "date", "sans_date", "demander_date", "session", "nom_source"}. Déjà importé : son titre et son nom restent proposés (le
+    réimport le met à jour). Des pages de la FFB sans date (2026-12-13, une finale nationale) : lues à une date d'attente,
+    demander_date True ; le formulaire demande la date (a_la_date), puis l'import la passe (rapport.py --date=)."""
+    import ffb_html
     deja = deja_importe(chemin)
+    try:
+        data, genre, nom_source = lire_source(chemin); demander = sans = False
+    except ffb_html.SansDate:
+        sans = True                                      # l'import devra recevoir la date (rapport.py --date=)
+        avant = (entete(deja).get("session") or {}).get("date") if deja else None   # un réimport : la date déjà donnée
+        attente = "-".join(reversed(avant.split("/"))) if avant else datetime.date.today().isoformat()
+        data, genre, nom_source = lire_source(chemin, attente); demander = not avant
+    p = _proposition(chemin, data, genre, nom_source, deja)
+    p.update(sans_date=sans, demander_date=demander, session={k: v for k, v in data["session"].items() if k != "rondes"},
+             nom_source=nom_source)
+    return p
+
+
+def date_iso(p):
+    """« 2026-12-12 » : la date d'une proposition (p["date"] « 12/12/2026 »)."""
+    return "-".join(reversed(p["date"].split("/")))
+
+
+def a_la_date(p, iso):
+    """La proposition p refaite pour la date choisie (AAAA-MM-JJ) : titre, nom et dossier du mois suivent."""
+    j = "/".join(reversed(iso.split("-")))
+    if p["deja"]: return dict(p, date=j)                 # un réimport garde son titre, son nom et son dossier
+    data = {"session": dict(p["session"], date=j)}
+    titre = titre_propose(data, p["genre"], p["nom_source"])
+    dossier = dossier_du_mois(data)
+    return dict(p, date=j, titre=titre, dossier=dossier, nom=nom_libre(dossier, nom_propose(data, titre, p["genre"])))
+
+
+def _proposition(chemin, data, genre, nom_source, deja):
     dossier = dossier_du_mois(data)
     if deja:
         e = entete(deja)

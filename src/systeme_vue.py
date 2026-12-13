@@ -258,6 +258,8 @@ def atome(a, definitions=()):
         if b == "irreg": return "main régulière"
         m = re.fullmatch(r"forme (\d-\d-\d-\d)", b)
         if m: return f"pas de répartition {m[1]}"
+        m = re.fullmatch(r"([TKCP]{2,4}) !1-", b)     # non KCP !1- : une de ces couleurs est courte (singleton ou chicane)
+        if m: return "un singleton ou une chicane à " + " ou à ".join(NOM_COUL[x][0] for x in m[1])
         t = atome(b, definitions)
         return ("sauf " + t) if t else None
     if a in definitions: return f"<i title='{html.escape(str(definitions[a]))}'>{a}</i>"
@@ -272,6 +274,12 @@ def atome(a, definitions=()):
     if a == "vul eux": return "ils sont vulnérables"
     m = re.fullmatch(r"forme (\d-\d-\d-\d)", a)
     if m: return f"répartition {m[1]}"
+    m = re.fullmatch(r"couvrantes\(([TKCP]+)\) (!?[\d+\-=]+)", a)   # gros honneurs dans ses couleurs, As ailleurs
+    if m: return f"{_zone(m[2], 'couvrantes')} (A, R, D à " + " et ".join(NOM_COUL[x][0] for x in m[1]) + ", As ailleurs)"
+    m = re.fullmatch(r"honneurs\((\w+)\) (!?[\d+\-=]+)", a)     # honneurs (A R D V X) dans la couleur
+    if m: return f"{_zone(m[2], 'honneurs')} " + (f"à {NOM_COUL[m[1]][0]}" if m[1] in COUL else f"dans la couleur {JOUEUR.get(m[1], m[1])}")
+    m = re.fullmatch(r"H\(([TKCP])\) (!?[\d+\-=]+)", a)       # les points d'honneurs de la couleur : sa qualité
+    if m: return f"{_zone(m[2], 'H')} à {NOM_COUL[m[1]][0]}"
     m = re.fullmatch(r"(H|HL|HLD)(?:\((\w+)\))? (!?[\d+\-=]+)", a)
     if m:
         t = _zone(m[3], {"H": "H", "HL": "points HL", "HLD": "points HLD"}[m[1]])

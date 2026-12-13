@@ -23,7 +23,7 @@ pret: oui
 # que le résumé imprimé reste juste).
 # 2026-12-06 : les réponses d'une main passée ajoutées au SEF 2024 (2SA, enchère de rencontre, couleur non forcing)
 # restent coupées : ce système a sa propre section « 1M » (l'utilisateur n'a pas encore choisi).
-sans: [Roudi, Drury, Spoutnik, Bicolores, Landy, 4e couleur forcing, Convention 2012, Texas mineur fort, Misère dorée,
+sans: [Roudi, Drury, Spoutnik, Bicolores, Landy, Contre mineure-majeure, 4e couleur forcing, 3e couleur forcing, Convention 2012, Texas mineur fort, Misère dorée,
        Développements SA, Rectification fittée, 2SA après Passe, Rencontre après Passe, Couleur non forcing après Passe]
 
 # ------------------------------------------------------------------ après une intervention adverse : enchères naturelles, sans Spoutnik

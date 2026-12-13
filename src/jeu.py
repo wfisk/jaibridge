@@ -58,12 +58,55 @@ def couleurs_nommees(encheres, donneur):
         if sur_sa and (part, b) in (("1SA", "2♣"), ("1SA", "2♦"), ("1SA", "2♥"), ("2SA", "3♣"), ("2SA", "3♦"), ("2SA", "3♥")): continue
         if partenaire == ["2♣"] and moi == ["1SA"] and b in ("2♦", "2♥", "2♠"): continue   # réponse au Stayman
         if partenaire == ["3♣"] and moi == ["2SA"] and b in ("3♦", "3♥", "3♠"): continue
+        if artificielle_du_systeme(b, moi, partenaire, encheres[:k], i0, qui): continue
         adverses = [c for x in ROT if x not in camp_de(qui) for c in out[x]]
         if m[2] in adverses: continue                      # cue-bid
         nous = {c for x in camp_de(qui) for c in out[x]}
         if m[2] not in nous and len(nous) >= 3: continue   # la quatrième couleur
         if m[2] not in out[qui]: out[qui].append(m[2])
     return out
+
+
+def _convention_jouee(nom):
+    """La convention est-elle jouée par le système actif (encheres.convention_active) ; oui si le moteur ne se lit pas."""
+    try:
+        import encheres
+        return encheres.convention_active(nom)
+    except Exception:
+        return True
+
+
+def artificielle_du_systeme(b, moi, partenaire, avant, i0, qui):
+    """Le Drury, le Roudi et la 3e couleur forcing, adversaires silencieux : des enchères artificielles, qui ne
+    nomment pas leur couleur (sans quoi l'entame évitait le trèfle du Roudi ou cherchait le carreau de la 3e couleur,
+    l'expert le corrigeait à la main : séances du 06 et du 07/12/2026). moi, partenaire : les enchères de chaque
+    siège avant celle-ci ; avant : la séquence jusqu'ici, depuis le donneur (indice i0 de ROT)."""
+    siege = lambda k: ROT[(i0 + k) % 4]
+    adverses_muets = all(x == "passe" for k, x in enumerate(avant) if siege(k) not in (qui, PART[qui]))
+    if not adverses_muets: return False
+    # Drury : 2♣ d'une main passée sur l'ouverture de 1♥ / 1♠ du partenaire en 3e ou 4e position
+    if b == "2♣" and not moi and partenaire in (["1♥"], ["1♠"]) and avant.index(partenaire[0]) >= 2:
+        return _convention_jouee("Drury")
+    # Roudi : 1♣ / 1♦ – 1♥ / 1♠ – 1SA – 2♣
+    if b == "2♣" and moi in (["1♥"], ["1♠"]) and partenaire in (["1♣", "1SA"], ["1♦", "1SA"]):
+        return _convention_jouee("Roudi")
+    # 3e couleur forcing : 1♣ – 1♥ / 1♠ – 2♣ – 2♦ et 1♦ – 1♠ – 2♦ – 2♥
+    if (partenaire == ["1♣", "2♣"] and moi in (["1♥"], ["1♠"]) and b == "2♦") or \
+       (partenaire == ["1♦", "2♦"] and moi == ["1♠"] and b == "2♥"):
+        return _convention_jouee("3e couleur forcing")
+    # les réponses de l'ouvreur, artificielles elles aussi
+    # au Drury : 2♦, l'espoir de manche
+    if b == "2♦" and partenaire == ["2♣"] and moi in (["1♥"], ["1♠"]) and avant.index(moi[0]) >= 2:
+        return _convention_jouee("Drury")
+    # au Roudi : 2♦ (pas trois cartes), 2♥ et 2♠ (trois cartes, minimum ou maximum)
+    if b in ("2♦", "2♥", "2♠") and partenaire in (["1♥", "2♣"], ["1♠", "2♣"]) and moi in (["1♣", "1SA"], ["1♦", "1SA"]):
+        return _convention_jouee("Roudi")
+    # à la 3e couleur forcing : la 4e couleur (ni soutien, ni arrêts)
+    if (moi == ["1♣", "2♣"] and partenaire == ["1♠", "2♦"] and b == "2♥") or \
+       (moi == ["1♣", "2♣"] and partenaire == ["1♥", "2♦"] and b == "2♠") or \
+       (moi == ["1♦", "2♦"] and partenaire == ["1♠", "2♥"] and b == "3♣"):
+        return _convention_jouee("3e couleur forcing")
+    return False
 
 
 _ENTAMES = {}

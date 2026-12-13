@@ -127,6 +127,18 @@ json.dump({"donnes": {"1": {"mains": dict(M1, O="10876 105 10986543 -"), "enc": 
 assert "vérifiées" in app.importer_expert(sc, x)                                      # le 10 écrit « 10 » ou « X »
 json.dump({"donnes": {"1": {"enc": grille, "entame": {"joueur": "E", "carte": "♥R"}}}}, open(x, "w"))
 assert "n'ont pas pu être vérifiées (donne 1)" in app.importer_expert(sc, x)
+# le jeu de la carte recommandé (2026-12-08) : il se rejoue, sinon l'import refuse en nommant la carte
+ent = {"joueur": "E", "carte": "♥R"}
+json.dump({"donnes": {"1": {"enc": grille, "entame": ent, "jeu": [["♥R", "♥3", "♥5", "♥4"], ["♥D"]]}}}, open(x, "w"))
+assert "importée" in app.importer_expert(sc, x)
+assert json.load(open(sc))["analyses"]["expert"]["donnes"]["1"]["jeu"][0] == ["♥R", "♥3", "♥5", "♥4"]
+for jeu, mot in (([["♥R", "♠2", "♥5", "♥4"]], "il doit fournir"), ([["♥R", "♥3", "♥5", "♥A"]], "pas dans sa main"),
+                 ([["♥2", "♥3", "♥5", "♥4"]], "n'est pas l'entame")):
+    json.dump({"donnes": {"1": {"enc": grille, "entame": ent, "jeu": jeu}}}, open(x, "w"))
+    try:
+        app.importer_expert(sc, x); raise AssertionError(jeu)
+    except ValueError as e:
+        assert "Donne 1" in str(e) and mot in str(e), str(e)
 # une analyse déjà rangée avec une carte absente : le rapport saute les cartes vues au lieu de s'arrêter
 assert rapport.entame_valide({"mains": {"E": "943 RD82 7 V8652"}}, "N", "♥R") and not rapport.entame_valide({"mains": {"E": "943 RD82 7 V8652"}}, "N", "♦A")
 assert rapport.cartes_vues({"n": 1, "mains": {"E": "943 RD82 7 V8652"}}, "1♠", "N", {"carte": "♦A"}) == ""

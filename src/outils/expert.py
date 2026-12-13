@@ -19,7 +19,9 @@ Le système de la séance est celui de l'analyse du coach (« sef-simplifie » :
 tête avec les conventions qu'il ne joue pas, et construire signale un texte qui en nomme une.
 
 Le texte de l'expert (texte.py) définit D = {n: dict(enc=[[…]], notes="…", entame=("E", "♣4"), defense="…",
-plan="…", comm="…")}, une clé par donne ; defense et plan ne portent que l'avis de l'expert : l'outil met devant le
+plan="…", comm="…", membres={"encheres": {"texte": "…", "mode": "ajout"}, "plan": {…}, "defense": {…}})}, une clé par
+donne ; « membres » : ce que lit le rapport des membres (le coach, sans l'expert, avec ces textes « Pour aller plus loin »
+ou à la place de son conseil ; consigne n° 10 de interface/commun.py) ; defense et plan ne portent que l'avis de l'expert : l'outil met devant le
 conseil du coach (analyse_standard) et « <br/><b>Avis de l'expert :</b> ». Les mains sont recopiées de la séance,
 le titre et le système viennent de la séance. Un .json au même format que D est accepté aussi.
 
@@ -160,6 +162,9 @@ def verifier(d, x, coupees=()):
             lv = levees_apres_entame(d, contrat, decl, carte)
             if lv is not None:
                 notes.append(f"au double mort après {carte} : {lv} levées ({lv - demande(contrat):+d})".replace("(+0)", "(=)"))
+    if x.get("jeu") and contrat != "passe" and not fautes:   # le jeu de la carte recommandé (2026-12-08)
+        fautes_jeu, notes_jeu = verifier_jeu(d, contrat, decl, sequence(enc, d["donneur"]), x)
+        fautes += fautes_jeu; notes += notes_jeu
     for k in ("notes", "defense", "plan", "comm"):
         t = x.get(k, "") or ""
         if not isinstance(t, str): fautes.append(f"« {k} » n'est pas un texte"); continue
@@ -167,7 +172,75 @@ def verifier(d, x, coupees=()):
         for m in mots_interdits(t): fautes.append(f"« {k} » : « {m} » ne se montre pas aux membres")
         for c in coupees:
             if c.lower() in t.lower(): notes.append(f"« {k} » nomme « {c} », que le système de la séance ne joue pas : à relire")
+    fautes += verifier_membres(x, coupees, notes)
     return contrat, decl, notes, fautes
+
+
+VOIX_EXPERT = r"\bl'expert\b|\ble coach (a raison|a tort|oublie|se trompe)|\bavis de l'expert"
+
+
+def verifier_membres(x, coupees=(), notes=None):
+    """Le bloc « membres » (le rapport des membres, 2026-12-13) : pour encheres, plan et defense, un texte dans la voix du
+    coach (jamais « l'expert », « le coach a raison ») et un mode « ajout » ou « remplace ». Renvoie les fautes ; une
+    donne sans « membres » est signalée dans notes (le rapport des membres sera celui du coach seul)."""
+    m = x.get("membres"); fautes = []
+    if m is None:
+        if notes is not None: notes.append("pas de « membres » : le rapport des membres montrera le coach seul")
+        return fautes
+    if not isinstance(m, dict): return ["« membres » n'est pas un dictionnaire"]
+    for k in ("encheres", "plan", "defense"):
+        v = m.get(k, {"texte": ""})
+        t, mode = (v, "ajout") if isinstance(v, str) else ((v or {}).get("texte", ""), (v or {}).get("mode", "ajout"))
+        if not isinstance(t, str) or mode not in ("ajout", "remplace"):
+            fautes.append(f"« membres.{k} » : un texte et un mode « ajout » ou « remplace »"); continue
+        if re.search(VOIX_EXPERT, t, re.I): fautes.append(f"« membres.{k} » parle de l'expert ou juge le coach : le texte se lit seul")
+        for c in cartes_sans_symbole(t): fautes.append(f"« membres.{k} » : {c} sans le symbole de la couleur devant")
+        for w in mots_interdits(t): fautes.append(f"« membres.{k} » : « {w} » ne se montre pas aux membres")
+        for c in coupees:
+            if notes is not None and c.lower() in t.lower(): notes.append(f"« membres.{k} » nomme « {c} », que le système ne joue pas : à relire")
+    return fautes
+
+
+def verifier_jeu(d, contrat, decl, seq, x):
+    """Le « jeu » recommandé : (fautes, notes). Une faute : une carte qui ne peut pas être jouée, ou une première carte
+    qui n'est pas l'entame. Les notes : les levées du déclarant au bout, et chaque carte qui, au double mort, donne une
+    levée de moins à son camp que la meilleure : à relire (était-ce visible à la table ? sinon, la garder)."""
+    import carte as carte_
+    from demo import jeu_recommande
+    fautes, notes = [], []
+    cartes, faute = jeu_recommande(d, contrat, decl, seq, x["jeu"])
+    if faute: fautes.append("jeu : " + faute)
+    e = x.get("entame")
+    e = e[1] if isinstance(e, (list, tuple)) else (e or {}).get("carte") if isinstance(e, dict) else None
+    if cartes and e and carte_.carte_fr(*cartes[0]) != e:
+        fautes.append(f"jeu : la première carte ({carte_.carte_fr(*cartes[0])}) n'est pas l'entame ({e})")
+    if fautes or not cartes: return fautes, notes
+    p = carte_.Partie(d, contrat, decl, seq, humain=carte_.LHO[decl]); couts = []
+    for k, c in enumerate(cartes):
+        s = p.au_trait()
+        try: v = p.pos.valeurs()
+        except Exception: v = {}
+        if c not in v:                                  # une carte équivalente : sa voisine que le solveur a gardée
+            memes = [y for y in v if y[0] == c[0]]
+            if memes: v[c] = v[min(memes, key=lambda y: abs(carte_.RANGS.index(y[1]) - carte_.RANGS.index(c[1])))]
+        if c in v and len(v) > 1:
+            pour = (lambda y: y) if p.camp(s) else (lambda y: 13 - y)
+            perte = max(pour(y) for y in v.values()) - pour(v[c])
+            if perte > 0: couts.append(f"pli {k // 4 + 1}, {s} {carte_.carte_fr(*c)} (−{perte})")
+        p.poser(c)
+    gagnes = p.pos.gagnes
+    notes.append(f"jeu : {len(cartes)} cartes, " + ("le déclarant fait " if len(cartes) == 52 else "jusque-là, le déclarant a ")
+                 + f"{gagnes} levée{'s' if gagnes > 1 else ''}")
+    if couts: notes.append("jeu : au double mort, une levée de moins pour son camp : " + ", ".join(couts)
+                           + " (à relire : était-ce visible à la table ?)")
+    return fautes, notes
+
+
+def jeu_par_plis(jeu):
+    """Le jeu en plis de quatre cartes, comme le fichier rendu l'écrit."""
+    from demo import cartes_du_jeu
+    c = cartes_du_jeu(jeu)
+    return [c[i:i + 4] for i in range(0, len(c), 4)]
 
 
 # ---------------------------------------------------------------- construire
@@ -202,6 +275,10 @@ def construire(seance, coach, D, coupees=()):
                             "defense": avec_avis(c.get("defense"), x.get("defense")),
                             "plan": avec_avis(c.get("plan"), x.get("plan")),
                             "comm": x.get("comm", "")}
+        if x.get("membres"): out["donnes"][n]["membres"] = x["membres"]   # les textes du rapport des membres (2026-12-13)
+        if x.get("jeu"):                                   # le jeu de la carte recommandé, pli par pli, et ses notes
+            out["donnes"][n]["jeu"] = jeu_par_plis(x["jeu"])
+            if x.get("jeu_notes"): out["donnes"][n]["jeu_notes"] = {str(k): v for k, v in x["jeu_notes"].items()}
     manquent = sorted(set(dn) - set(D), key=int)
     return out, rapport, manquent
 

@@ -20,7 +20,7 @@ data["analyses"] = {"standard": {"systeme": "sef-2024", "donnes": {"2": {"enc": 
                     "expert": {"systeme": "sef-2024", "donnes": {"3": {"enc": "expert 3"}}}}
 rapport.ecrire_bc(data, src)
 
-assert not edition.modifiable(src)[0] and "Dupliquez" in edition.modifiable(src)[1]
+assert not edition.modifiable(src)[0] and "dupliquez-le" in edition.modifiable(src)[1]
 b = B.assurer()
 assert B.est_brouillon(b) and B.nombre() == 0 and edition.modifiable(b)[0] and B.assurer() == b
 assert b in rapport.glob_seances("*" + rapport.BC)                       # il est dans la liste des séances

@@ -112,7 +112,9 @@ def terminer():
 
 
 def demander_suppression(c, n):
-    F.confirmation.n = n; F.confirmation_texte.text = f"Supprimer la donne {n} ? Les donnes suivantes prendront le numéro d'avant."
+    garde = edition.importee(lire_seance(c) or {})      # un tournoi déverrouillé garde les numéros de ses étuis
+    F.confirmation.n = n; F.confirmation_texte.text = f"Supprimer la donne {n} ? " + (
+        "Les autres donnes gardent leur numéro." if garde else "Les donnes suivantes prendront le numéro d'avant.")
     F.confirmation.open()
 
 
@@ -122,7 +124,7 @@ def supprimer():
     edition.supprimer_donne(c, n)
     data = lire_seance(c)
     reste = [d["n"] for d in data["donnes"]] if data else []
-    F.vue["entree"] = f"d{min(n, max(reste))}" if reste else "seance"
+    F.vue["entree"] = f"d{min([k for k in reste if k >= n] or [max(reste)])}" if reste else "seance"
     F.vue_seance.refresh(); F.barre_seance.refresh(); F.vue_analyse.refresh()
 
 

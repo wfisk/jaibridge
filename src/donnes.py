@@ -273,10 +273,38 @@ def spoutnik(e):
     return len(a) >= 3 and a[0][2][0] == "1" and a[1][1] in voisins(a[0][1]) and a[1][2] not in ("contre", "surcontre") and a[2][1] == PART[a[0][1]] and a[2][2] == "contre"
 
 
-def drury(e):
+def drury_tout(e):
     """Le moteur dit 2♣ Drury, ou une autre réponse fittée d'une main passée sur 1♥ / 1♠ en 3e ou 4e : 2SA (quatre atouts
     et une courte) ou l'enchère de rencontre (SEF 2024 p. 19–20, conventions/drury.md)."""
     return any(nommee(e, x) for x in ("Drury", "2SA après Passe", "Rencontre après Passe"))
+
+
+def reponse_au_drury(e):
+    """L'enchère de l'ouvreur juste après le 2♣ Drury de son partenaire (adversaires silencieux), « 2M » quand il répète
+    sa majeure au palier de 2, ou None."""
+    c = conventions(e)
+    i = next((i for i, s, b, n, nom in c if nom == "Drury" and n == "drury"), None)
+    if i is None or i + 2 >= len(e.seq) or e.seq[i + 1] != "passe": return None
+    r = e.seq[i + 2]
+    return "2M" if r == "2" + e.seq[i - 2][1:] else r
+
+
+# Les cas du thème Drury, un par donne à tour de rôle (le numéro de la donne choisit) : une série montre chaque suite
+# au lieu de ce que le hasard donne (2026-12-06, l'utilisateur). À mi-temps, n'importe quel cas suffit (SOUPLE).
+CAS_DRURY = (
+    ("2♣ Drury, l'ouvreur s'arrête à 2M", lambda e, r: r == "2M"),
+    ("2♣ Drury, l'ouvreur dit 2♦", lambda e, r: r == "2♦"),
+    ("2SA : quatre atouts et une courte", lambda e, r: nommee(e, "2SA après Passe")),
+    ("2♣ Drury, l'ouvreur dit la manche", lambda e, r: r in ("4♥", "4♠")),
+    ("Enchère de rencontre", lambda e, r: nommee(e, "Rencontre après Passe")),
+    ("2♣ Drury, l'ouvreur forcing : 3M ou une couleur", lambda e, r: r is not None and r[0] in "23" and r not in ("2M", "2♦")),
+)
+
+
+def drury(e):
+    """Le cas de CAS_DRURY que le numéro de la donne demande."""
+    nom, test = CAS_DRURY[(e.d.get("n", 1) - 1) % len(CAS_DRURY)]
+    return drury_tout(e) and test(e, reponse_au_drury(e))
 
 
 def roudi(e):
@@ -287,6 +315,11 @@ def roudi(e):
 def quatrieme(e):
     """Le moteur emploie la 4e couleur forcing (regles.yaml « nom: 4e couleur forcing »)."""
     return nommee(e, "4e couleur forcing")
+
+
+def troisieme(e):
+    """Le moteur emploie la 3e couleur forcing : 1♣ – 1♥/1♠ – 2♣ – 2♦ ou 1♦ – 1♠ – 2♦ – 2♥ (conventions/troisieme-couleur-forcing.md)."""
+    return nommee(e, "3e couleur forcing")
 
 
 def reveil(e):
@@ -674,6 +707,7 @@ THEMES = {
     "Stayman": stayman,
     "Texas": texas,
     "Texas mineur": texas_mineur,
+    "Troisième couleur forcing": troisieme,
     "Convention 2012": lambda e: nommee(e, "Convention 2012"),
     "Misère dorée": misere_doree,
     "Après 2SA": apres_2sa,
@@ -684,7 +718,7 @@ THEMES = {
 }
 
 # un thème rare : à mi-temps, le test d'avant suffit (le commentaire ne dit alors rien de la table)
-SOUPLE = {"Squeeze": lambda e: coup(e, "squeeze")}
+SOUPLE = {"Squeeze": lambda e: coup(e, "squeeze"), "Drury": drury_tout}
 IMPOSSIBLE = {"Sacrifice": lambda vul: vul == "Tous"}   # la vulnérabilité du numéro l'exclut (les robots ne se sacrifient pas vulnérables)
 
 
@@ -710,7 +744,7 @@ META = {
     "Manche à SA": ("encheres", 1), "Manche en majeure": ("encheres", 1), "Manche en mineure": ("encheres", 1),
     "Stayman": ("encheres", 1), "Texas": ("encheres", 1), "Barrage": ("encheres", 1), "Intervention": ("encheres", 1),
     "Contre d'appel": ("encheres", 2), "Contre Spoutnik": ("encheres", 2), "Réveil": ("encheres", 2), "Michaels et bicolores": ("encheres", 2),
-    "Quatrième couleur forcing": ("encheres", 2), "Partielle disputée": ("encheres", 2), "Blackwood": ("encheres", 2),
+    "Quatrième couleur forcing": ("encheres", 2), "Troisième couleur forcing": ("encheres", 2), "Partielle disputée": ("encheres", 2), "Blackwood": ("encheres", 2),
     "Petit chelem": ("encheres", 2), "Drury": ("encheres", 2), "Défense contre 1SA": ("encheres", 2),
     "Défense contre les barrages": ("encheres", 2), "Enchères disputées": ("encheres", 2),
     "Texas mineur": ("encheres", 2), "Misère dorée": ("encheres", 2), "Après 2SA": ("encheres", 2),
@@ -733,7 +767,8 @@ def test_theme(theme):
 # le thème -> la convention (regles.yaml « nom: ») sans laquelle il ne se trouve jamais
 CONVENTION_DU_THEME = {"Convention 2012": "Convention 2012", "Misère dorée": "Misère dorée", "Roudi": "Roudi",
                        "Drury": "Drury", "Défense contre 1SA": "Landy", "Contre Spoutnik": "Spoutnik",
-                       "Michaels et bicolores": "Bicolores", "Quatrième couleur forcing": "4e couleur forcing"}
+                       "Michaels et bicolores": "Bicolores", "Quatrième couleur forcing": "4e couleur forcing",
+                       "Troisième couleur forcing": "3e couleur forcing"}
 
 
 def theme_possible(theme):

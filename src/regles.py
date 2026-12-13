@@ -211,7 +211,7 @@ class Condition:
     def _arbre(self, texte, defs):
         """« H 20+, (C 9+ || P 9+) » -> arbre : virgule = et, || (ou « ou ») = ou (plus faible),
         parenthèses pour grouper, « non » devant une condition ou une parenthèse."""
-        texte = re.sub(r"\b(HLD|HL|H|palier|honneurs|fit)\(\s*([^)\s]+)\s*\)", r"\1[\2]", texte)   # HLD(P) n'est pas un groupe
+        texte = re.sub(r"\b(HLD|HL|H|palier|honneurs|couvrantes|fit)\(\s*([^)\s]+)\s*\)", r"\1[\2]", texte)   # HLD(P) n'est pas un groupe
         toks = [("ou" if t.strip() == "||" else t.strip())
                 for t in re.split(r"(\(|\)|,|\|\||\bou\b)", texte) if t.strip()]
         pos = [0]
@@ -260,6 +260,12 @@ class Condition:
             k = _couleur(m[1]); neg = m[2].startswith("!")
             lo, hi = _zone(m[2].lstrip("!").strip(), ligne, "honneurs")
             return ("honneurs", lambda mm, ctx: (lo <= sum(x in "ARDVX" for x in mm.cartes[k]) <= hi) != neg, None)
+        m = re.fullmatch(r"couvrantes\[([TKCP♣♦♥♠]+)\]\s*([!\d].*)", c)   # FFB, L'intervention, 1.4.3 : face à un
+        if m:                                       # bicolore, A R D dans ses deux couleurs et les As des deux autres
+            ks = {_couleur(x) for x in m[1]}; neg = m[2].startswith("!")
+            lo, hi = _zone(m[2].lstrip("!").strip(), ligne, "couvrantes")
+            compte = lambda mm: sum(sum(x in ("ARD" if k in ks else "A") for x in mm.cartes[k]) for k in SYMBOLES)
+            return ("couvrantes", lambda mm, ctx: (lo <= compte(mm) <= hi) != neg, None)
         m = re.fullmatch(r"palier\[([TKCP♣♦♥♠]|SA)\]\s*([!\d].*)", c)  # palier le plus bas dans la séquence
         if m:
             d = "SA" if m[1] == "SA" else _couleur(m[1])
@@ -390,6 +396,26 @@ class Condition:
         meilleur = [p for p in zones if p.get("sorte") == "H"] or zones   # les H d'abord
         pts = (max(p["pts"][0] for p in meilleur), min(p["pts"][1] for p in meilleur)) if meilleur else None
         return {"pts": pts, "L": L, "reg": any(p["reg"] for p in parts)}
+
+
+BLANCS = ("H", "HL", "nP", "nC", "nK", "nT")      # les blancs d'une phrase : points, longueurs en lettres
+
+
+def phrases(v, ligne):
+    """La « phrase: » d'une règle (une chaîne ou une liste de variantes) : [variantes] ou None. Chacune s'écrit
+    « Avec … (la main) : … (ce que l'enchère montre) » ; les blancs ({H} {HL} {nP} {nC} {nK} {nT}) seulement avant le
+    premier « : », car le sens de l'enchère est montré aux autres joueurs sans la main (jouer.sens_public)."""
+    if not v: return None
+    v = [v] if isinstance(v, str) else list(v)
+    for x in v:
+        main, sep, sens = str(x).partition(" : ")
+        if not sep or not main.startswith("Avec "):
+            raise ErreurRegles(f"ligne {ligne} : une phrase s'écrit « Avec … : … »")
+        if "{" in sens:
+            raise ErreurRegles(f"ligne {ligne} : pas de blanc après « : » (le sens se montre sans la main)")
+        for b in re.findall(r"\{([^}]*)\}", main):
+            if b not in BLANCS: raise ErreurRegles(f"ligne {ligne} : blanc inconnu « {{{b}}} » (connus : {', '.join(BLANCS)})")
+    return [str(x) for x in v]
 
 
 class Regle:
@@ -537,7 +563,7 @@ def charger(chemin):
                                         ligne=lj))
                     continue
                 v = v or {}
-                inconnues = set(v) - {"si", "montre", "source", "note", "voir", "nom", "apres", "nature", "atout", "alerte"}
+                inconnues = set(v) - {"si", "montre", "source", "note", "voir", "nom", "apres", "nature", "atout", "alerte", "phrase"}
                 if inconnues: raise ErreurRegles(f"ligne {ligne} : clé inconnue « {', '.join(inconnues)} »")
                 if "apres" in v and seq not in [sequence(x, ligne) for x in str(v["apres"]).split("|")]:
                     continue                              # règle réservée à d'autres séquences (« apres: 1P »)
@@ -550,6 +576,7 @@ def charger(chemin):
                           v.get("source", "SEF"), v.get("note"), ligne)
                 r.nature = v.get("nature", ""); r.nom = v.get("nom", "")
                 r.alerte = v.get("alerte") in (True, "oui")         # une enchère que le partenaire alerte
+                r.phrase = phrases(v.get("phrase"), ligne)            # le texte du coach, écrit à la main (ou None)
                 r.atout = _couleur(remplacer_joueurs(v["atout"], roles, ligne, cle_reelle)) if v.get("atout") else None
                 regles.append(r)
             sequences[seq] = regles

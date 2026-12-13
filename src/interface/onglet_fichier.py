@@ -73,13 +73,14 @@ def choisir(c):
 async def preparer_import(b):
     """Un fichier à importer : Fichier, Nouveau montre le titre et le nom proposés ; rien n'est écrit avant « Importer »."""
     if T.actif or D.actif or I.actif: return
-    F.a_importer.update(chemin=b, prop=None, titre="", nom="", nom_touche=False, lecture=True, faute="")
+    F.a_importer.update(chemin=b, prop=None, titre="", nom="", nom_touche=False, lecture=True, faute="", date="")
     F.onglets.set_value(F.o_fichier); F.voir_page("Fichier", "nouveau")
     F.choisir_facon("pbn" if b.lower().endswith(".pbn") else "bws")
     F.formulaire_import.refresh()
     try:
         p = await run.io_bound(fichiers.proposer, b)
-        F.a_importer.update(prop=p, titre=p["titre"], nom=p["nom"])
+        if p.get("demander_date"): F.a_importer.update(prop=p, titre="", nom="")   # la date d'abord (fichiers.a_la_date)
+        else: F.a_importer.update(prop=p, titre=p["titre"], nom=p["nom"])
     except SystemExit as ex:
         F.a_importer["faute"] = str(ex)
     except Exception as ex:
@@ -93,12 +94,12 @@ def fermer_import():
     F.a_importer.update(chemin=None, prop=None); F.formulaire_import.refresh()
 
 
-def importer(b, nom=None, titre=None):
+def importer(b, nom=None, titre=None, date=None):
     if T.actif or D.actif or I.actif: return
     F.vu_i["fini"] = None; F.faute_i.text = ""
     F.fermer_import()
     F.onglets.set_value(F.o_donnes)
-    lancer_import(b, nom, titre); F.nouveau.refresh()
+    lancer_import(b, nom, titre, date); F.nouveau.refresh()
 
 
 def exporter_seance():
@@ -396,7 +397,43 @@ def panneau():
                 ui.label(x["faute"]).classes("text-base text-red-800")
                 ui.button("Fermer", on_click=lambda: F.fermer_import()).props("flat"); return
             p = x["prop"]
-            ui.label(f"Séance du {p['date']}").classes("text-base text-gray-700")
+            if p.get("demander_date"):                 # des pages de la FFB sans date (une finale nationale)
+                ui.label("Les pages de la FFB ne donnent pas la date du tournoi : indiquez-la.").classes("text-base text-gray-800")
+
+                def date_choisie(v):
+                    """JJ/MM/AAAA tapée, ou AAAA-MM-JJ du calendrier : la proposition refaite pour ce jour-là."""
+                    v = (v or "").strip()
+                    m = re.fullmatch(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})", v)
+                    if m: v = f"{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}"
+                    if not re.fullmatch(r"\d{4}-\d\d-\d\d", v) or v == x["date"]: return
+                    try: datetime.date.fromisoformat(v)
+                    except ValueError: return
+                    q = fichiers.a_la_date(p, v)
+                    x.update(prop=q, date=v, titre=q["titre"] if not x["titre"] or x["titre"] == p["titre"] else x["titre"])
+                    if not x["nom_touche"]: x["nom"] = q["nom"]
+                    F.formulaire_import.refresh()
+                # pas d'<input type=date> : dans la fenêtre (pywebview, le moteur de Safari) la date choisie n'arrivait
+                # pas au programme et « Importer » restait grisé (l'utilisateur, 2026-12-13). Un texte JJ/MM/AAAA et le
+                # calendrier de Quasar (ui.date), du JavaScript ordinaire, marchent dans tous les moteurs.
+                jour = "/".join(reversed(x["date"].split("-"))) if x["date"] else ""
+                with ui.input("Date du tournoi (JJ/MM/AAAA)", value=jour, on_change=lambda e: date_choisie(e.value)) \
+                        .props("outlined stack-label").classes("text-base").style("max-width:18rem") as champ_date:
+                    with ui.menu().props("no-parent-event") as calendrier:
+                        mois = "/".join(reversed(p["date"].split("/")[1:]))   # le calendrier s'ouvre au mois du fichier
+                        cal = ui.date(value=x["date"] or None, on_change=lambda e: (calendrier.close(), date_choisie(e.value))) \
+                            .props(f"first-day-of-week=1 default-year-month={mois}")
+                        cal.props["locale"] = {
+                            "days": ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
+                            "daysShort": ["dim", "lun", "mar", "mer", "jeu", "ven", "sam"],
+                            "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+                                       "septembre", "octobre", "novembre", "décembre"],
+                            "monthsShort": ["janv", "févr", "mars", "avr", "mai", "juin", "juil", "août", "sept", "oct",
+                                            "nov", "déc"], "firstDayOfWeek": 1}
+                    with champ_date.add_slot("append"):
+                        ui.icon("event", size="28px").classes("cursor-pointer text-primary").on("click", calendrier.open) \
+                            .tooltip("Choisir dans le calendrier")
+            if not p.get("demander_date") or x["date"]:
+                ui.label(f"Séance du {p['date']}").classes("text-base text-gray-700")
             if p["deja"]:
                 ui.html(f"Déjà importé : <b>{html_.escape(fichiers.titre_de(p['deja']))}</b>. L'importer à nouveau met "
                         "cette séance à jour ; ses analyses, ses parties jouées et les noms complets restent.",
@@ -409,11 +446,13 @@ def panneau():
             def verifier():
                 n = fichiers.nettoyer_nom(nom_in.value); x["nom"] = nom_in.value; x["titre"] = titre_in.value
                 pris = n and not p["deja"] and os.path.exists(os.path.join(p["dossier"], n + rapport.BC))
-                aide.text = ("Donnez un nom au fichier." if not n else
+                aide.text = ("Indiquez d'abord la date du tournoi." if p.get("demander_date") and not x["date"] else
+                             "Donnez un nom au fichier." if not n else
                              f"Ce nom est déjà pris : {n}.jb.json" if pris else
                              f"Enregistré sous : {n}.jb.json" if n != nom_in.value.strip() else "")
                 aide.classes(replace="text-base " + ("text-red-800" if (pris or not n) else "text-gray-700"))
-                ok.set_enabled(bool(n) and not pris and bool(titre_in.value.strip()))
+                ok.set_enabled(bool(n) and not pris and bool(titre_in.value.strip())
+                               and not (p.get("demander_date") and not x["date"]))
 
             def titre_change(e):
                 if not x["nom_touche"] and not p["deja"]:   # le nom suit le titre, tant qu'on ne l'a pas tapé
@@ -427,7 +466,8 @@ def panneau():
                 verifier()
             with ui.row().classes("gap-3"):
                 ok = ui.button("Importer" if not p["deja"] else "Importer à nouveau", icon="download",
-                               on_click=lambda: F.importer(x["chemin"], fichiers.nettoyer_nom(nom_in.value), titre_in.value.strip())) \
+                               on_click=lambda: F.importer(x["chemin"], fichiers.nettoyer_nom(nom_in.value), titre_in.value.strip(),
+                                                           fichiers.date_iso(x["prop"]) if x["prop"].get("sans_date") else None)) \
                     .props("unelevated")
                 ui.button("Annuler", on_click=lambda: F.fermer_import()).props("flat")
             titre_in.on_value_change(titre_change); nom_in.on_value_change(nom_change)

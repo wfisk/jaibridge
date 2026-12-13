@@ -553,6 +553,16 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         pair page's roadmap-table-body lists the ids of its rows: lire_pages now fills a row's N-S and E-O names
                         from those, and says which pages are missing when a row has no pair. So the member must save the pair
                         pages (NS1…, EO1…) too, not only the deals and the rankings.
+                        2026-12-13 (Finale nationale, séance 2): the pages carry no date at all (title « Finale nationale - 60 -
+                        … - Séance 2 »), so the import stopped (« La date du tournoi n'est pas sur les pages »). convertir / seance
+                        take date= (AAAA-MM-JJ) used when the title has none; rapport.py --date=AAAA-MM-JJ. Without one they raise
+                        SansDate (an ErreurFFB); fichiers.proposer then reads the pages at a waiting date (today, or a re-import's
+                        own date) and says sans_date / demander_date; the import form (onglet_fichier.formulaire_import) asks
+                        « Date du tournoi » first, fichiers.a_la_date redoes title, name and month folder, Importer
+                        stays off until it is given, and lancer_import passes --date=. The field is text, JJ/MM/AAAA, with a
+                        calendar (ui.date in a menu, French locale, opening at the file's month), not <input type=date>: in the
+                        window (pywebview, Safari's engine) the date chosen never reached the program and Importer stayed grey
+                        (the user, 2026-12-13). ffb_pdf.seance takes date= too.
       ffb_pdf.py        an FFB website « Donne n°N » page printed to PDF (2026-11-16: a member took one for a feuille de route
                         and the import failed). Text read with pdfium character by character, words by baseline (FPDFText_
                         GetCharOrigin, so descenders stay in their word); the suit symbols are 10.5 pt form XObjects whose
@@ -572,6 +582,11 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         FFBClubNet backups named .bws are password-protected 7z archives: not
                         readable, rapport.py says so
       build_pdf.py      donnes + analyse JSON -> PDF; when « Vous êtes » is set, a first page « Vous face au champ » (below; « La séance en un coup d'œil », page_ensemble, tried and left out)
+                        Above 24 tables (RESUME_AU_DELA; a national final has ~200), « Résultats à la table » is a summary
+                        (resume_resultats, the user, 2026-12-13): one row per contract, side and result (4♠ Sud and 4♠ Nord
+                        with the same result merge as « 4♠ N-S »), best first from your side, with the number of tables, their
+                        share of the field, the leads (each with its count in brackets, most played first), score, IMP and %;
+                        your row highlighted, the recommended contract in its place; no pairs. Up to 24, one row per table.
                         (page_ensemble, lignes_ensemble): one row per deal in the report's order, a 0–100 % scale seen from
                         your side, the field as a light box plot (quartiles, median, min–max), your % as a hollow orange circle
                         (#e67700, 2.5 pt outline) and the recommended contract's % as a solid green circle (the expert's green),
@@ -645,7 +660,15 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         the defenders' hands). The real deal's double-dummy is only in apres_coup, added
                         to the comment. rapport.py adds them to the
                         automatic analysis for the engine's contract; its rules are written
-                        in systems/sef-2024/entames.md and systems/technique/jeu-de-la-carte.md
+                        in systems/sef-2024/entames.md and systems/technique/jeu-de-la-carte.md.
+                        couleurs_nommees (2026-12-08): the Drury 2♣ (a passed hand over a 3rd/4th-seat 1M), the Roudi 2♣
+                        and the 3e couleur forcing (1♣–1M–2♣–2♦, 1♦–1♠–2♦–2♥), opponents silent, name no suit, nor
+                        do opener's replies to them (Drury 2♦; Roudi 2♦/2♥/2♠; the 4e couleur 2♥/2♠/3♣ after the 3e
+                        couleur), each only while the session's system plays that convention (encheres.convention_active).
+                        Before, the lead rule counted them as natural: it led ♠4 from A64 on 06/12 deal 1 to avoid the
+                        Drury « clubs », and ♥5 instead of ♦RDV92 on 07/12 (3e couleur) deal 4; the expert corrected
+                        both by hand. Still open: the rule leads fourth best into a suit dummy or declarer bid naturally
+                        (07/12 Roudi deal 5, 3e couleur deals 2 and 8); the expert overrode those too
       comparer.py       the -comparaison PDF, « Le Coach face à l'Expert »: the program (called « Coach » throughout, never
                         « Standard », 2026-11-10) vs Claude per deal, judged double-dummy, Expert always first.
                         Summary: same contract n/N and the Standard's IMP against the Expert first, par only as a
@@ -688,7 +711,13 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         nouvelle_seance (« Entraînement du mardi 3 novembre 2026 », file 2026-11-03-entrainement.bc.json, -2 if
                         taken: donnes.nom_entrainement → fichiers.entrainement, themes added to title and name), ajouter_donne, poser_couleur (one suit, typed A R D V X
                         or K Q J T, saved at once), completer_au_hasard, regler (dealer, vulnerability), supprimer_donne
-                        (renumbers; the standard analysis follows). Unfinished deals are saved with "a_completer"; dm, par
+                        (renumbers; the standard analysis follows). Since 2026-12-13 an imported tournament (edition.importee:
+                        not a MODIFIABLES source, not a copy) shows a lock in the Donnes sidebar (navigation.verrou_tournoi:
+                        « Tournoi importé », « Déverrouiller » with a confirmation dialog, « Verrouiller »); edition.deverrouiller
+                        sets fichier.deverrouillee (kept on re-import, which brings back the played deals), saves a version
+                        first and writes the journal; modifiable() then allows it. Unlocked, supprimer_donne keeps the board
+                        numbers (no renumbering of played boards) and « Réorganiser les donnes » is hidden; the delete
+                        confirmation says so (editeur.demander_suppression). Unfinished deals are saved with "a_completer"; dm, par
                         and points come once 52 cards are placed. Every save first copies the file to versions/ (at most one
                         copy per 10 minutes, 20 kept; restaurer). rapport.py leaves unfinished deals out of analysis and PDFs
       jouer.py          the Jouer tab's logic: default seat (declarer of the Expert's, else Standard's auction), legal calls,
@@ -829,6 +858,13 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
       regles.py         reads systems/<system>/regles.yaml (bidding rules in French, T K C P,
                         ruamel.yaml): first matching rule per auction, French errors with line
                         numbers, examples checked as tests. Grammar: systems/grammaire.md.
+                        `phrase:` (2026-12-13, the user: the coach's text as readable as the FFB booklets): a sentence
+                        written by hand, or a list of variants, « Avec … (the hand) : … (what the call shows) ». Blanks
+                        {H} {HL} {nP} {nC} {nK} {nT}, only before the first « : » (jouer.sens_public shows the rest to the
+                        other players, without the hand; the loader refuses a blank after it). encheres.phrase picks one
+                        variant per hand (crc32, so a report reads the same each time) and replaces the stitched text
+                        (decrire_main, montre, the HLD count, the note). Our own words, never the SEF book's. Done: the
+                        27 opening rules of sef-2024; next the responses, then the calls after a double.
                         The engine (encheres.encherir) asks the rule file first (openings, then
                         uncontested sequences of our side) and falls back to sef2024.py when a
                         sequence is not described. Covered so far: openings, responses to 1x,
@@ -848,7 +884,13 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         with the 3♣ relay, fit jumps, opener's natural GF suits after Drury, opener after XX and after an
                         overcall of 2♣; SEF's 3M pre-empt lost and was dropped; +100 / +87 IMP, a-faire.md; new noms « 2SA après
                         Passe », « Rencontre après Passe », « Couleur non forcing après Passe », cut in SEF simplifié; the
-                        Drury theme (donnes.drury) also takes the 2SA and the fit jumps);
+                        Drury theme (donnes.drury) also takes the 2SA and the fit jumps, and since the same day cycles through
+                        donnes.CAS_DRURY by deal number: 2♣ then 2M, 2♦, 2SA, 2♣ then 4M, a fit jump, 2♣ then a forcing 3M or
+                        new suit; at half the search time any of them will do (SOUPLE, drury_tout). 36 deals: every case found,
+                        1.5 s a deal on average, 7.9 s at most (0.5 s before));
+                        a « Troisième couleur forcing » theme (2026-12-07, donnes.troisieme, intermediate level) keeps deals
+                        where the robots use the convention (« nom: 3e couleur forcing »); hidden when SEF simplifié is chosen;
+                        16 deals: 0.2 s on average, 1.8 s at most;
                         2♣ – 2♦ – 2♥ – 2♠ (four spades) and opener's 3♥; responder after opener's 2SA answer to the 4th suit;
                         cue-bids showing support and strength (nature cue, atout = the fit; follow-ups in
                         encheres/__init__.py: reponse_cue, reponse_cue_intervenant, apres_mon_cue).
@@ -935,6 +977,63 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         rules-file edit between two runs), each changed auction scored double dummy in IMP for the side that changed:
                         .venv/bin/python -I -X utf8 src/outils/banc_encheres.py avant.json 20000 11 ; … apres.json 20000 11 FLAG=True ;
                         … --comparer avant.json apres.json (about 15 s per 20 000 deals)
+      comparer_ffb.py   (2026-12-13) the coach against the FFB's recommended auctions and leads (the Université du Bridge
+                        booklets): systems/<système>/ffb/donnes-ffb/*.yaml (ignored by git: hands, the FFB auction from the
+                        dealer, its lead; auctions only, never the booklet's text). Three scores: same final contract, the
+                        coach's call at each turn of the FFB auction (the earlier ones imposed, encherir(arret=…)), the
+                        entames.yaml lead against the FFB contract. -v lists each differing call with the coach's reason and
+                        the player's « tableau du camp »; deal numbers, a .yaml path or FLAG=value as for banc_encheres. A
+                        change is kept when it gains here and does not lose on the bench. First measure (séance 1 of the
+                        Espérance hiver 2026 final, 18 deals): contracts 8/18, calls 142/168 (84 %), leads 9/17. Plan:
+                        planning/2026-12-13-encheres-du-coach-face-a-la-ffb.md.
+                        encheres.tableau_du_camp(m, part, eux) / tableau_texte: what a player knows after the auction (own
+                        value, partner's shown range and lengths, fit, the pair's total, zone partielle / manche possible /
+                        manche / chelem, stoppers in their suits, whether he is captain); from his hand and the auction only.
+                        A diagnostic so far: no call reads it. Its first lesson: several mistakes are ranges never recorded
+                        (deal 1: a jump answer to a double left at 8–40), not the evaluation. Same day, kept (bench +104
+                        and +41 IMP): ZONE_DU_TEXTE (encheres.depuis_regles: a condition with no maximum takes the « A–B H »
+                        written in montre, which is what partner reads) and INVITE_MINEURE_3SA (placer: a minor invitation
+                        answering my takeout double, stopper in their suit, 25+ together: 3SA rather than 5m); séance 1 now
+                        9/18 contracts, 143/168 calls. Tried and dropped: 4M with ten trumps after 2M (contre), INVITE_VUL=0
+                        (systems/sef-2024/a-faire.md). The booklets are written for pairs (match points), the bench and the
+                        expert for IMP: some differences (deal 4, stretching for a vulnerable game) are the scoring.
+                        Decision (the user, 2026-12-13): the FFB decides, the bench guards. An FFB treatment the bench
+                        finds slightly costly is kept, its regles.yaml `note:` says so to the player (first case: 4M with ten
+                        trumps after 2M (contre), with CONTRE_SACRIFICE_POINTS = 18). Séance 2 (18 new deals): 9/18
+                        contracts, 144/175 calls, unchanged by the fixes; its gaps are listed in a-faire.md.
+                        Then INVITE_PRECIS = 3 (placer: partner's range three points wide or less, mine 5+: count the
+                        pair's total; +267 and +307 IMP) and the « 2SA fitté » after an overcall on a major (SEF p. 21,
+                        11–12 HLD only; +5 and +26). Then 3SA over a weak two with a long minor (SEF p. 78), the 4M barrage with
+                        eight cards also vulnerable against not, and CONTREUR_SA (soutien_apres_contre: the direct doubler,
+                        regular with the stopper, rebids 1SA 19–20 / 2SA 21–22 HL, SEF p. 77; not in reopening): all small
+                        gains. Then séance 2's competitive gaps: the Spoutnik with five hearts (8–10 H), DEJA_PASSE (cote_defense:
+                        the doubler's partner who passed over their bid does not come back at the 3 level under 10 H),
+                        the 4th-hand double after 1x – 1y (SEF p. 68), PASSE_LIMITE = 3 (placer, in competition: partner who
+                        passed when he could bid has at most his minimum + 3; +420 / +361), opener's 1♠ after 1m (X) 1♥ and
+                        the section « 1N - 1C - 1P » after the double. The redouble of p. 73 first lost −118 / −197; kept
+                        after three fixes (7–11 H and no five-card suit outside theirs; SURCONTRE_TRANSPARENT: cle_regles
+                        reads their redouble as a pass when we opened; a section for the overcaller after it): −1 / +3.
+                        Defence against barrages (SEF pp. 78–80 and a teaching book whose scan and private transcription
+                        are in systems/sef-2024/ffb/defense-contre-barrages-*): the answers to the double of 2♥/2♠ with the
+                        mini cue-bid 2SA and their follow-ups, the 3- and 4-level sections, the 2♠ overcall with five
+                        ordinary spades, acceptance of the simple raise: +112 / +33 and +76 / +31. The book's 36 examples
+                        are checked by ffb/defense-contre-barrages-exemples.py (private, 31/36). Both séances: 24/36 contracts, 306/343 calls.
+                        The same day, four more scans of that book (ffb/defense-contre-1sa-*, ffb/defense-contre-ouverture-1-couleur-
+                        partie1..3-*; each with a private summary and an examples checker, 25 random deals per hand, the most frequent
+                        call; the book's yellow-highlighted pages are the author's advice beyond the SEF and stay out, listed apart as
+                        AVIS_DU_LIVRE). Defence against 1SA: Landy and the rest counted in losers (`levees`), the SEF 2024 « mineure-
+                        majeure » double kept by the user's decision although it bench −223 / −41 against the old penalty double.
+                        Part 1 (overcalls): encheres.SA_SUR_MINEURE (after (1♣)/(1♦) 1SA, the rules of our own 1SA opening are tried
+                        first: Stayman, transfers), texas from 2♣ after 1SA over a major, 1-level overcalls 9–12 HL only with a good
+                        suit or an irregular hand, jumps six cards at 2 and seven at 3: +560 / +65. Part 2 (the takeout double, its
+                        answers, the doubler's rebid, the answerer's next call): 14 sections written by a generator with the role
+                        letters U Z Y (keys such as « (1♣) contre 1♥ 2♣ »); « (2x) passe contre » keeps its old section: +295 / +59.
+                        Part 3 (two-suiters): at most six losers (seven for 2♦ over a minor, not vulnerable), the new condition
+                        `couvrantes(XY) N+` (regles.py and systeme_vue: A K Q in partner's two suits, aces elsewhere) for the answers
+                        to the minor two-suiters; the book's « couvrantes » answers to 2♦ and its « antipathie » for six-loser hands
+                        lost on the bench and are not played: +68 / +29. Parts 2 and 3 together: +369 / +115. systeme_vue also renders honneurs(X)/H(X) with a role letter.
+                        Checkers: 1SA 20/20, part 1 34/34, part 2 81/81, part 3 35/35 (a-faire.md lists what is not done).
+                        Both séances: 23/36 contracts, 302/343 calls. The engine keeps the auction in the global _SEQ.
       essai_encheres.py test bench: python3 -I src/outils/essai_encheres.py <name>.bc.json [deal…]
                         (contract reached, double-dummy, gap to par); rerun after any rule change
       fonts/            DejaVu fonts (macOS has none); build_pdf.py looks here first
@@ -1284,9 +1383,48 @@ user's folder, never in git. Only `--avec-noms` shows full names in a report: an
   ▶ (filled while waiting, tooltip « Commencer les enchères ») starts the robots' calls; ⏮ the start of the deal (jeu_au_debut); ◀◀ takes back your last call or card with
   what the program played after it (jeu_reculer: the auction re-asked from before your call; in the play, replayed up to your
   last card, au_joueur).
+  2026-12-08, four buttons only (the user: « rewind, step back, play and step forward ; clicking play … step forward
+  changes to fast forward »): ⏮ ‹ ▶ ›. ▶ replays on its own and becomes ⏸; while it plays, › becomes ⏩ (jeu_a_la_fin),
+  which goes straight to where you were and stops the replay (a jump, not a faster replay). ⏭ is gone, and so is the
+  .boutons-pas-cinq CSS in dessin.py. You can never go forward past where you had played (the user, same day): ›, ▶ and
+  ⏩ are enabled only while futur_reste(), and the replay stops there; at the end of what you played they are grey.
+  Revoir and Démo keep their three buttons (boutons_pas without lire).
+  Same day: on a deal that waits (jeu["attend"], nothing played), › is active and starts the bidding, like a click on
+  the table (jeu_un_pas tests attend before futur_reste; the → key too, demo_quiz.encheres_clavier's caller).
 
 - Language: Python 3. Run Python with `-I`.
 - File names use dashes and yyyy-mm-dd dates.
 - Never commit `.bws` files, session JSON or generated reports: they hold
   session data. `.gitignore` covers `rapports/`, `reports/`, `seances/`, `bridge-coach.ini`, `docs/**/*.json`, `*.bws`,
   `*.pdf` and `*.zip`.
+
+- 2026-12-08, the expert's recommended play (« jeu », « jeu_notes ») — the user: « one mode where we can watch how
+  the experts would play through the hand ». An analysis may give the play trick by trick (lists of four French cards;
+  texte.py may write a string « ♥6 ♥2 ♥3 ♥8 / … »), each card from what its player sees; it may stop early (the robots
+  finish). demo.cartes_du_jeu / jeu_recommande replay it with carte.Partie (humain = the leader, so the rule's lead is
+  not posed first) and name the first bad card (« il doit fournir », « pas dans sa main »). Démo (demo.Demo) leads the
+  analysis's card (expert, else coach) and plays « jeu », pensées marked recommande with the trick's note
+  (carte._texte_pensee); then the robots. expert.py verifier_jeu: faults, the declarer's tricks, and the cards that lose
+  a trick double dummy, as a note to re-read. The consigne (commun.CONSIGNE, rule 9 and the format) asks for it;
+  importer_expert refuses a play that does not replay. Plan for the modes: planning/2026-12-09-plan-jouer-et-regarder.md.
+
+
+### Rapport des membres et rapport du développeur (2026-12-13)
+
+The user: no « expert » in members' reports; the AI's feedback becomes an extra paragraph of the coach; today's two-column
+layout stays as a developer option. So:
+1. **Member report** (default, `--niveau=coach`, file `-analyse`): rapport.coach_pour_membres takes the standard analysis
+   and the expert's `membres` block per deal: `{"encheres"|"plan"|"defense": {"texte", "mode": "ajout"|"remplace"}}`.
+   « ajout » adds « Pour aller plus loin : » (MARQUE_PLUS) after the coach's advice; « remplace » puts the text in its
+   place. When the expert's auction differs, its auction is shown with its `encheres` text instead of the coach's
+   explanations; another denomination or declarer, or another lead, takes the expert's plan / defence text (the
+   palier alone does not). A deal missing a text that its contract needs, or an expert file without `membres` (all
+   analyses before this date), falls back to the coach alone. The page footer says « Pour aller plus loin » is written
+   with an AI (the user asked to be clear about what the advice is). The expert's `comm` is used unless it names l'expert.
+2. **Developer report** (Rapports, case « Avec les notes du développeur », etat.json rapport_niveau "developpeur",
+   `--niveau=expert`, file `-developpeur`, chosen deals `-developpeur-donnes-…`): the old layout, coach left and expert
+   right, both auctions when they differ, plus « Pour les membres (après / à la place du conseil du coach) » at the end
+   of each avis (rapport.avec_texte_membres) so the member texts can be proofread.
+3. **The AI**: CONSIGNE rule 10 and the JSON format (interface/commun.py), importer_expert checks the block's shape;
+   outils/expert.py passes `membres` through and verifier_membres refuses texts that name l'expert or judge the coach.
+Tested on a copy of the 12/12 finale séance 2 (deals 1, 10, 13 with hand-written `membres`): both PDFs correct.

@@ -57,6 +57,16 @@ assert nom("1♦", "1♥", "1♠", "2♣")["S"] == ["♥"]                      
 assert nom("1♠", "1SA", "2♥")["N"] == ["♠", "♥"]              # 1SA est une réponse : le 2♥ de l'ouvreur est naturel
 assert nom("1♥", "1SA", "2♣", "2♦")["S"] == ["♦"]             # 2♣ de l'ouvreur n'est pas un Stayman
 assert jeu.couleurs_nommees(["1♦", "1SA", "passe", "2♥"], "N")["O"] == []        # texas sur une intervention à 1SA
+# le Drury, le Roudi et la 3e couleur forcing sont artificiels (séances du 06 et du 07/12/2026)
+assert jeu.couleurs_nommees(["passe", "passe", "1♥", "passe", "2♣", "passe", "2♥"], "N") == dict(N=[], E=[], S=["♥"], O=[])
+assert nom("1♥", "2♣")["S"] == ["♣"]                          # pas de Drury en face d'une ouverture en 1re position
+assert nom("1♦", "1♠", "1SA", "2♣")["S"] == ["♠"]             # Roudi
+assert nom("1♣", "1♠", "2♣", "2♦")["S"] == ["♠"] and nom("1♦", "1♠", "2♦", "2♥")["S"] == ["♠"]   # 3e couleur forcing
+assert nom("1♣", "1♥", "2♣", "2♠")["S"] == ["♥", "♠"]         # les autres troisièmes couleurs restent naturelles
+assert nom("1♣", "1♠", "2♣", "2♦", "2♥")["N"] == ["♣"]        # la réponse de l'ouvreur : la 4e couleur, artificielle
+assert nom("1♦", "1♠", "1SA", "2♣", "2♥")["N"] == ["♦"]       # au Roudi : trois piques, minimum
+assert jeu.couleurs_nommees(["passe", "passe", "1♠", "passe", "2♣", "passe", "2♦"], "N")["S"] == ["♠"]   # au Drury : 2♦
+assert jeu.couleurs_nommees(["1♦", "1♥", "1♠", "passe", "1SA", "passe", "2♣"], "N")["S"] == ["♠", "♣"]   # après une intervention, 2♣ est naturel
 # une impasse exige une petite carte pour jouer vers la fourchette ; pas de 3-0 coûteux sans raison
 assert not jeu.impasses(("N", {"♥": "R"}), ("S", {"♥": "ADX863"}), "♥")
 # le nombre de processus : 8 Go laissent 5 processus au plus ; un petit PC reste à un cœur libre

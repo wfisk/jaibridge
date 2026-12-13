@@ -66,6 +66,19 @@ E.poser_couleur(c, 1, "N", 0, "AR")                          # plus rien à reti
 assert len(E.versions(c)) == avant + 1
 E.supprimer_donne(c, 1)                                       # la donne 2 devient la 1, son analyse de l'expert suit
 assert rapport.analyse_de(c, "expert")["donnes"] == {"1": {"enc": [["b"]]}}
+# un tournoi importé : verrouillé ; déverrouillé, il se modifie et garde les numéros de ses étuis
+t = os.path.join(ESSAI, "tournoi.jb.json")
+rapport.ecrire_bc({"source": {"type": "bws"}, "session": {"date": "12/12/2026"}, "fichier": {"journal": []},
+                   "donnes": [dict(E.donne_de(E.lire(c), 1), n=k) for k in (1, 2, 3)]}, t)
+ok, pourquoi = E.modifiable(t)
+assert not ok and "Déverrouillez" in pourquoi and E.importee(E.lire(t)) and not E.deverrouillee(E.lire(t))
+E.deverrouiller(t)
+assert E.modifiable(t) == (True, "") and E.lire(t)["fichier"]["journal"][-1]["quoi"].startswith("Déverrouillée")
+E.supprimer_donne(t, 2)
+assert [d["n"] for d in E.lire(t)["donnes"]] == [1, 3]
+assert E.ajouter_donne(t) == 4
+E.deverrouiller(t, False)
+assert not E.modifiable(t)[0] and "deverrouillee" not in E.lire(t)["fichier"]
 # les thèmes : chacun a sa famille et son niveau ; ceux d'enchères et de jeu de la carte sont réunis dans les mêmes donnes
 import donnes as Dn
 assert set(Dn.META) == set(Dn.THEMES) - {Dn.ALEATOIRE}

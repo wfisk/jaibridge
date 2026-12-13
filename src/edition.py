@@ -5,7 +5,8 @@ les 20 dernières), pour revenir en arrière.
 
 Une donne en cours de saisie est enregistrée telle quelle, marquée "a_completer" ; quand ses 52 cartes sont posées,
 le double mort, les points et le par sont calculés (donnes.donne_complete). Seules les séances faites dans
-J'ai bridge (entraînement, donnes saisies) se modifient. Une donne changée perd son analyse standard, et son
+J'ai bridge (entraînement, donnes saisies) se modifient, et un tournoi importé que l'utilisateur a déverrouillé
+(Donnes, « Déverrouiller », 2026-12-13 : fichier.deverrouillee). Une donne changée perd son analyse standard, et son
 analyse de l'expert est retirée, après une copie du fichier dans versions/ : les autres donnes gardent les leurs.
 """
 import datetime, glob, json, os, random, re, shutil
@@ -49,10 +50,32 @@ def modifiable(c):
         data = lire(c)
     except (OSError, ValueError):
         return False, "Cette séance n'est pas lisible."
-    if data.get("source", {}).get("type") not in MODIFIABLES and not est_copie(data):
-        return False, ("Séance importée : ses donnes sont celles qui ont été jouées. Dupliquez-la d'abord (Fichier, Infos, "
-                       "Dupliquer…) pour modifier, réorganiser ou renuméroter la copie.")
+    if importee(data) and not deverrouillee(data):
+        return False, ("Tournoi importé : ses donnes sont celles qui ont été jouées. Déverrouillez-le (Donnes, « Déverrouiller ») "
+                       "ou dupliquez-le (Fichier, Infos, Dupliquer…) pour le modifier.")
     return True, ""
+
+
+def importee(data):
+    """Un tournoi importé (Bridgemate, FFB, PBN…), pas une copie : ses donnes sont celles qui ont été jouées."""
+    return data.get("source", {}).get("type") not in MODIFIABLES and not est_copie(data)
+
+
+def deverrouillee(data):
+    return bool((data.get("fichier") or {}).get("deverrouillee"))
+
+
+def deverrouiller(c, oui=True):
+    """Donnes, « Déverrouiller » / « Verrouiller » : un tournoi importé se modifie (ajouter, retirer, changer des donnes)
+    ou redevient fixe. Une copie du fichier est gardée dans versions/ avant ; le journal le dit."""
+    garder_version(c, force=True)
+    data = lire(c)
+    import fichiers
+    f = data.setdefault("fichier", {})
+    if oui: f["deverrouillee"] = True
+    else: f.pop("deverrouillee", None)
+    fichiers.journal(data, "Déverrouillée pour modifier les donnes" if oui else "Verrouillée")
+    rapport.ecrire_bc(data, c)
 
 
 def est_copie(data):
@@ -218,11 +241,13 @@ def completer_au_hasard(c, n, rnd=random):
 
 def supprimer_donne(c, n):
     """Retire la donne ; les suivantes prennent le numéro d'avant, avec leurs analyses et leurs parties de Jouer (leur
-    donneur et leur vulnérabilité ne changent pas, sauf si la séance les veut selon le numéro)."""
+    donneur et leur vulnérabilité ne changent pas, sauf si la séance les veut selon le numéro). Un tournoi importé
+    (déverrouillé) garde ses numéros : ce sont ceux des étuis joués."""
     data = lire(c)
     data["donnes"] = [d for d in data["donnes"] if d["n"] != n]
     ancien = {}
     for k, d in enumerate(sorted(data["donnes"], key=lambda d: d["n"]), 1):
+        if importee(data): ancien[d["n"]] = d["n"]; continue
         ancien[d["n"]] = k; d["n"] = k
     enregistrer(c, data); oublier_analyse(c, {n}, ancien); renumeroter_jeu(c, ancien, {n})
     if par_numero(c): appliquer_numero(c)

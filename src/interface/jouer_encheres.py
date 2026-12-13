@@ -108,15 +108,17 @@ def magneto(c, d):
     rien = F.jeu.get("attend") and not p
     lecture = bool(F.jeu.get("lecture"))
     suite = F.futur_reste() and not occupe and not lecture   # où vous en étiez, plus loin : › ▶ ⏩ y mènent (2026-12-07)
+    # au tout début, › commence les enchères (l'utilisateur, 2026-12-08 : « step forward should be active to start the bidding »)
     F.boutons_pas(lambda: F.jeu_au_debut(c, d), lambda: F.jeu_reculer(c, d), avance=lambda: F.jeu_un_pas(c, d),
                 ok_debut=not rien and not occupe and not lecture, ok_recul=not rien and not occupe and not lecture,
                 aide_recul="Reprendre votre dernière enchère ou votre dernière carte",
-                ok_avance=suite, aide_avance="Un pas en avant : votre enchère ou votre carte suivante (→)",
+                ok_avance=suite or (rien and not occupe),
+                aide_avance="Commencer les enchères (→)" if rien else "Un pas en avant : votre enchère ou votre carte suivante (→)",
                 lire=lambda: F.jeu_lire(c, d), fin=lambda: F.jeu_a_la_fin(c, d), ok_lire=suite, en_lecture=lecture,
                 aide_lire="Rejouer tout seul jusqu'où vous en étiez",
                 aide_fin="Avance rapide : directement où vous en étiez")
     if rien:                                       # la donne attend : un clic sur la table la commence (l'utilisateur, 2026-11-30)
-        ui.label("Cliquez sur la table pour commencer les enchères.").classes("text-base")
+        ui.label("Cliquez sur la table ou sur › pour commencer les enchères.").classes("text-base")
 
 
 def jeu_reprendre(c, d, x):
@@ -198,10 +200,10 @@ async def attendre_calme():
 async def jeu_un_pas(c, d):
     """› : un pas vers où vous en étiez : votre enchère suivante (les robots répondent un à un), le début du jeu de la
     carte, ou votre carte suivante suivie de celles des robots, telles qu'elles avaient été jouées."""
+    if F.jeu.get("attend"):                            # la donne attend : les enchères commencent (› au tout début aussi)
+        F.jeu_commencer(); await F.attendre_calme(); return
     if not F.futur_reste(): return
     fu = F.jeu["futur"]; p = F.jeu.get("partie"); seq = list(F.jeu["seq"])
-    if F.jeu.get("attend"):                            # la donne attend : les enchères commencent
-        F.jeu_commencer(); await F.attendre_calme(); return
     if len(seq) < len(fu["seq"]):                       # votre enchère suivante
         b = fu["seq"][len(seq)]
         seq2, ex, ind, al = await run.io_bound(jouer.avancer_alertes, d, seq + [b], F.jeu["siege"])

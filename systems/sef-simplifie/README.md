@@ -9,7 +9,7 @@ usf.bridge.free.fr/bridge/sif/ ; copie dans ffb/, hors git). Le SIF est plus anc
 
 ## Comment il est fait
 - Le SEF 2024 avec des conventions coupées : `sans: [Roudi, Drury, …]` dans `regles.yaml`, par leur nom dans le
-  fichier du SEF (`nom:`). Les noms : Stayman, Texas, Roudi, Drury, Spoutnik, Bicolores, Landy, 4e couleur forcing,
+  fichier du SEF (`nom:`). Les noms : Stayman, Texas, Roudi, Drury, Spoutnik, Bicolores, Landy, 4e couleur forcing, 3e couleur forcing,
   Blackwood. `tests/test_systemes.py` vérifie qu'une convention coupée n'est plus jouée.
 - `regles.yaml` porte `base: sef-2024` : il n'écrit que ses différences. Une section (une séquence, comme `"1M"` ou
   `"1N - 1M - 1SA"`) écrite ici remplace celle du SEF ; le reste se joue comme le SEF 2024.

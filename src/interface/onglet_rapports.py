@@ -66,7 +66,10 @@ def panneau():
 
         titre("L'analyse")                      # une case : l'analyse est là par défaut, celle de l'expert quand
         case("Version courte (sans commentaires)", niveau == "faits",   # il y en a une (l'utilisateur, 2026-11-13)
-             lambda v: niveau_("faits" if v else "expert"))
+             lambda v: niveau_("faits" if v else "coach"))
+        case("Avec les notes du développeur", niveau == "expert",      # le coach et l'expert côte à côte (2026-12-13)
+             lambda v: niveau_("developpeur" if v else "coach"),
+             "pas encore d'analyse de l'expert" if not expert_ else "pas avec la version courte" if niveau == "faits" else "")
 
         titre("Pages en plus")
         for k, nom_, _ in PAGES_EN_PLUS:

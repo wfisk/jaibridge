@@ -108,3 +108,13 @@ JSON format. The expert works in Claude Code, where it can check itself. Use tha
 ## Lessons from past expert analyses
 They are in `lecons-expert.md` beside this file: read it before every analysis, and add one line there for each
 mistake the user catches.
+
+## Two reports from one analysis (2026-12-13)
+
+The members' report no longer shows the expert: it shows the coach, plus what you write in each deal's `membres` block,
+`{"encheres": {"texte", "mode"}, "plan": {…}, "defense": {…}}`. Mode « ajout » adds the text after the coach's advice
+under « Pour aller plus loin » ; « remplace » puts it in the advice's place (the coach is wrong, or your auction,
+contract or lead differs: then « remplace » is required and the text covers the whole auction / plan / defence). Write
+it as the coach talking to club players: never « l'expert », never « le coach a raison / oublie », two to five
+sentences, an empty text when there is nothing useful to add. The developer report keeps everything else as before
+(coach and avis side by side). The full rule is n° 10 of CONSIGNE in src/interface/commun.py.

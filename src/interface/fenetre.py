@@ -144,7 +144,7 @@ def construire():
              ("bws" if F.PAGE.get("fichier") == "importer" else "themes")}
 
     F.sauve = {"fait": "", "faute": ""}                     # Réglages, Sauvegarder mes séances
-    F.a_importer = {"chemin": None, "prop": None, "titre": "", "nom": "", "nom_touche": False, "lecture": False, "faute": ""}
+    F.a_importer = {"chemin": None, "prop": None, "titre": "", "nom": "", "nom_touche": False, "lecture": False, "faute": "", "date": ""}
 
     F.vue_haut = {"cle": None}
 
