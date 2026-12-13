@@ -919,27 +919,17 @@ def bande(elements, largeur=17.6*cm, deborde=6):
 
 
 def avec_avis(texte):
-    """Le texte du programme, puis le conseil du coach et l'avis de l'expert (essai du 10/11/2026) : le coach à gauche,
-    l'expert à droite dans son bloc vert ; sans l'un des deux, l'autre prend toute la largeur."""
+    """Le texte du programme, puis le conseil du coach et l'avis de l'expert (le coach, puis l'expert dessous ; côte à côte du 10/11 au 13/12/2026) :
+    l'expert dans son bloc vert ; sans l'un des deux, l'autre seul."""
     prog, coach, expert = decouper_avis(texte)
     if prog.strip() and not coach:       # l'expert joue un autre contrat : le coach ne parle pas, le plan est celui de l'expert
         gauche = [Paragraph(f"<font color='{AVIS['expert'][1]}'>✦</font> L'expert", S_titre_avis)] + \
                  [Paragraph(txt(p_), S_avis) for p_ in paragraphes(prog)]
         if not expert: return [Spacer(1, 3)] + gauche + [Spacer(1, 4)]
-        tb = Table([[gauche, colonne_avis("expert", expert, 8.5*cm)]], colWidths=[8.5*cm, 8.65*cm])
-        tb.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                                ("RIGHTPADDING", (0, 0), (0, 0), 10), ("RIGHTPADDING", (1, 0), (1, 0), 0),
-                                ("TOPPADDING", (0, 0), (-1, -1), 2)]))
-        tb.hAlign = "LEFT"
-        return [Spacer(1, 3), tb, Spacer(1, 4)]
+        return [Spacer(1, 3)] + gauche + [Spacer(1, 3)] + colonne_avis("expert", expert, 17.4*cm) + [Spacer(1, 4)]
     el = [Paragraph(txt(p_), S_avis) for p_ in paragraphes(prog)] if prog.strip() else []   # le plan du coach n'a pas de texte avant son bloc
-    if coach and expert:
-        tb = Table([[colonne_avis("coach", coach, 8.3*cm), colonne_avis("expert", expert, 8.5*cm)]], colWidths=[8.5*cm, 8.65*cm])
-        tb.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                                ("RIGHTPADDING", (0, 0), (0, 0), 10), ("RIGHTPADDING", (1, 0), (1, 0), 0),
-                                ("TOPPADDING", (0, 0), (-1, -1), 2)]))
-        tb.hAlign = "LEFT"
-        return el + [Spacer(1, 3), tb, Spacer(1, 4)]
+    # le coach d'abord, puis l'avis de l'expert dessous, sur toute la largeur (l'utilisateur, 2026-12-13 : « l'avis de
+    # l'expert doit venir après l'analyse normale » ; côte à côte depuis le 10/11)
     for qui, avis in (("coach", coach), ("expert", expert)):
         if avis: el += [Spacer(1, 3)] + colonne_avis(qui, avis, 17.4*cm)
     return el + [Spacer(1, 4)]
@@ -1079,7 +1069,12 @@ def page(d, a, date, expliquer=True):
             prog, coach, _ = decouper_avis(notes)
             prog, ia = separer_ia(prog)
             droite = [Paragraph(txt(prog), S_notes)] + blocs_ia(ia, 8.4*cm, S_notes) + ([Spacer(1, 3)] + bloc_avis(coach, 8.4*cm, S_notes, "coach") if coach else [])
-        else: droite = colonne_avis("expert", notes, 8.4*cm)[0]        # l'expert : tout est son avis
+        else:                                              # l'expert : les explications du coach d'abord, puis son avis
+            droite = []                                    # dessous (l'utilisateur, 2026-12-13 : l'IA après le programme)
+            if a.get("notes_coach"):
+                prog, coach, _ = decouper_avis(a["notes_coach"])
+                droite = [Paragraph(txt(prog), S_notes)] + ([Spacer(1, 3)] + bloc_avis(coach, 8.4*cm, S_notes, "coach") if coach else []) + [Spacer(1, 6)]
+            droite += colonne_avis("expert", notes, 8.4*cm)
         gauche = bidding(a["enc"], 2.1*cm)
         if expert and a.get("enc_coach") and a["enc_coach"] != a["enc"]:   # le coach enchérit autrement : ses enchères aussi
             legende = lambda qui, t: Paragraph(f"<font color='{AVIS[qui][1] if qui == 'expert' else INK}'><b>{t}</b></font>", S_notes)

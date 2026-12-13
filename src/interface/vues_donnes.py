@@ -85,6 +85,8 @@ def vue_analyse():
     a = (exp if F.vue["version"] == "Expert" else std)["donnes"][n]
     if F.vue["version"] == "Expert":                    # le conseil du coach avant l'avis de l'expert (même contrat)
         a = rapport.coach_pour_expert(d, a, (std or {}).get("donnes", {}).get(n))
+        a = rapport.avec_texte_membres(a, exp["donnes"][n])   # ce que l'IA a écrit pour les membres, surligné, comme le
+                                                        # rapport du développeur (l'utilisateur, 2026-12-13)
     repli = (std or {}).get("donnes", {}).get(n, {})   # l'expert reprend du programme ce qu'il n'écrit pas (cartes vues…)
     with ui.column().classes("w-full gap-3").style(f"padding-right:{LARGEUR_PANNEAU}px"):
         page_analyse(d, a, repli, F.vue["version"], data, c, F.replis, F.retenir_page)

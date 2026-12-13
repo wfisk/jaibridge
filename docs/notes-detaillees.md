@@ -1432,4 +1432,10 @@ Tested on a copy of the 12/12 finale séance 2 (deals 1, 10, 13 with hand-writte
    (the coach's text stands alone, no cap either; colonne_avis and bloc_avis); the AI's text highlighted: build_pdf.separer_ia
    cuts « Pour aller plus loin » / « Pour les membres (…) » off the text and blocs_ia draws each in a pale yellow block
    with a dark yellow line (IA, palette « jaune » 100 / 700), in both reports, inside the expert's green block in the
-   developer one. The app's own view (interface/commun.py avis_html) still shows the heading.
+   developer one; the app the same (interface/commun.py blocs_ia_html, bloc_avis_html, colonne_avis_html), and its
+   Expert view shows the members' texts too (rapport.avec_texte_membres in vues_donnes).
+5. **The coach first, the expert after** (the user: « the expert is Claude; only advice from the AI is labelled expert,
+   and it comes after the advice from the Python code »): avec_avis and avec_avis_html stack the coach's text, then the
+   expert's green block below, full width (side by side from 2026-11-10 to today). In the auction section the coach's
+   explanations (rapport.coach_pour_expert adds `notes_coach`) come first, the expert's avis below them. The developer
+   report's footer reads « Notes du développeur – séance du … » (the file name keeps -developpeur, which the app lists).

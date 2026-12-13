@@ -51,7 +51,7 @@ LARGEUR_BARRE = 220                                        # la barre de gauche 
 PART_ANALYSE = .85                                         # la part de la barre pour l'analyse, le reste pour les PDF
 NB_PDF = 2                                                 # l'analyse, la comparaison
 RAPPORTS = (("analyse", "Analyse", "enchères, entame, plan de jeu et conseil du coach, avec « Pour aller plus loin » quand l'IA l'a écrit"),
-            ("developpeur", "Notes du développeur", "le coach et l'expert côte à côte, leurs deux séquences quand elles diffèrent"),
+            ("developpeur", "Notes du développeur", "le coach puis l'expert, leurs deux séquences quand elles diffèrent"),
             ("a-revoir", "Donnes à revoir", "seulement les donnes où vous pouviez faire mieux, la plus coûteuse d'abord"),
             ("donnes", "Donnes", "les donnes choisies"),
             ("resume", "Version courte", "sans commentaires : résultats, enchères aux tables, enchères recommandées, double mort et par"),
@@ -1342,8 +1342,8 @@ Les règles, à suivre strictement :
    signaux. Quand la suite est évidente (le déclarant réclame), tu peux t'arrêter : les robots la finissent.
    « jeu_notes » : pour les plis qui comptent, une phrase qui dit pourquoi cette carte (la clé est le numéro du pli,
    « 1 » pour l'entame).
-10. Deux rapports sortent de ton analyse. Le rapport du développeur montre tout ce qui précède : le coach et ton avis
-   côte à côte. Le rapport des membres ne montre pas l'expert : seulement le coach, et ce que tu écris dans « membres »,
+10. Deux rapports sortent de ton analyse. Le rapport du développeur montre tout ce qui précède : le coach, puis ton
+   avis dessous. Le rapport des membres ne montre pas l'expert : seulement le coach, et ce que tu écris dans « membres »,
    un texte par partie, dans la voix du coach qui s'adresse aux joueurs :
    « membres » : {{"encheres": {{"texte": "…", "mode": "ajout"}}, "plan": {{…}}, "defense": {{…}}}}.
    - « mode » : « ajout » (le texte vient après le conseil du coach, sous le titre « Pour aller plus loin ») ou
@@ -1535,16 +1535,32 @@ CASQUETTE_SVG = ("<svg viewBox='0 0 128 80' width='21' height='13' style='displa
                  "<line x1='10' y1='60' x2='90' y2='60' stroke='#e6efe9' stroke-width='2'/></svg>")
 
 
+def blocs_ia_html(passages, long=False):
+    """Les passages écrits par l'IA (« Pour aller plus loin », « Pour les membres ») dans leur bloc surligné, jaune pâle,
+    trait jaune foncé, comme le PDF (build_pdf.blocs_ia, l'utilisateur, 2026-12-13). long : titre seul sur sa ligne et
+    paragraphes courts (comme colonne_avis_html), sinon le titre en tête du texte."""
+    from build_pdf import IA, txt, paragraphes, majuscule
+    trait, fond = IA
+    h = ""
+    for titre, t in passages:
+        signe = f"<span style='color:{trait}'>✦</span>"
+        corps = (f"<div style='font-weight:700;margin-bottom:2px'>{signe} {titre}</div>" +
+                 "".join(f"<p style='text-indent:1.2em;margin:0 0 6px'>{txt(x)}</p>" for x in paragraphes(majuscule(t)))) if long \
+            else f"{signe} <b>{titre} :</b> {txt(t)}"
+        h += f"<div style='background:{fond};border-left:3px solid {trait};padding:4px 8px;margin-top:6px;border-radius:2px'>{corps}</div>"
+    return h
+
+
 def bloc_avis_html(qui, texte):
-    """Un avis dans son bloc, comme le PDF (build_pdf.AVIS) : le conseil du coach en vert sous sa casquette, l'avis de
-    l'expert dans son bloc vert avec ✦ (le seul mis en valeur)."""
-    from build_pdf import AVIS, txt
+    """Un avis dans son bloc, comme le PDF (build_pdf.AVIS) : le conseil du coach en texte ordinaire, sans titre
+    (l'utilisateur, 2026-12-13), l'avis de l'expert dans son bloc vert avec ✦ ; les passages de l'IA surlignés."""
+    from build_pdf import AVIS, txt, separer_ia
     marque, trait, fond = AVIS[qui]
-    signe = CASQUETTE_SVG if qui == "coach" else f"<span style='color:{trait}'>✦</span>"
-    if fond is None:                              # le coach : du texte ordinaire, l'expert seul est mis en valeur
-        return f"<div style='margin-top:4px'>{signe} {marque[5:]} {txt(texte.strip())}</div>"
+    texte, ia = separer_ia(texte)
+    if fond is None:                              # le coach : du texte ordinaire
+        return f"<div style='margin-top:4px'>{txt(texte.strip())}</div>{blocs_ia_html(ia)}"
     return (f"<div style='background:{fond};border-left:3px solid {trait};padding:4px 8px;margin-top:4px'>"
-            f"{signe} {marque[5:]} {txt(texte.strip())}</div>")
+            f"<span style='color:{trait}'>✦</span> {marque[5:]} {txt(texte.strip())}{blocs_ia_html(ia)}</div>")
 
 
 def titre_section(t):
@@ -1595,27 +1611,28 @@ def diagramme_html(d, a):
 def colonne_avis_html(qui, texte):
     """Un avis comme dans le PDF (build_pdf.colonne_avis) : son titre seul sur sa ligne (la casquette du coach, le ✦ de
     l'expert), puis des paragraphes courts, première ligne en retrait ; l'expert dans son bloc vert."""
-    from build_pdf import AVIS, txt, paragraphes, majuscule
+    from build_pdf import AVIS, txt, paragraphes, majuscule, separer_ia
     marque, trait, fond = AVIS[qui]
-    signe = CASQUETTE_SVG if qui == "coach" else f"<span style='color:{trait}'>✦</span>"
-    h = f"<div style='font-weight:700;margin-bottom:2px'>{signe} {marque[5:].replace(' :', '')}</div>"
+    texte, ia = separer_ia(texte)
+    h = "" if qui == "coach" else f"<div style='font-weight:700;margin-bottom:2px'><span style='color:{trait}'>✦</span> {marque[5:].replace(' :', '')}</div>"
     h += "".join(f"<p style='text-indent:1.2em;margin:0 0 6px'>{txt(x)}</p>" for x in paragraphes(majuscule(texte.strip())))
+    h += blocs_ia_html(ia, long=True)               # le coach sans titre, les passages de l'IA surlignés (2026-12-13)
     if fond is None: return f"<div>{h}</div>"
     return f"<div style='background:{fond};border-left:3px solid {trait};padding:6px 10px;border-radius:2px'>{h}</div>"
 
 
 def avec_avis_html(texte):
     """Le texte du programme, puis le conseil du coach et l'avis de l'expert, comme le PDF (build_pdf.avec_avis) : les
-    deux côte à côte, le coach à gauche, l'expert à droite ; seul, un avis prend toute la largeur."""
-    from build_pdf import txt, decouper_avis, paragraphes
+    coach d'abord, l'expert dessous ; seul, un avis prend toute la largeur."""
+    from build_pdf import txt, decouper_avis, paragraphes, separer_ia
     prog, coach, expert = decouper_avis(texte)
+    prog, ia = separer_ia(prog)
     if not prog.strip(): h = ""
     elif "<br" in prog: h = f"<div>{txt(prog)}</div>"      # des lignes déjà faites (les notes des enchères, une par appel)
     else: h = "".join(f"<p style='text-indent:1.2em;margin:0 0 6px'>{txt(x)}</p>" for x in paragraphes(prog))
-    if coach and expert:
-        return h + ("<div style='display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start'>"
-                    f"{colonne_avis_html('coach', coach)}{colonne_avis_html('expert', expert)}</div>")
-    return h + "".join(colonne_avis_html(q, x) for q, x in (("coach", coach), ("expert", expert)) if x)
+    h += blocs_ia_html(ia)
+    # le coach d'abord, l'avis de l'expert dessous (l'utilisateur, 2026-12-13), comme le PDF
+    return h + "".join(f"<div style='margin-top:6px'>{colonne_avis_html(q, x)}</div>" for q, x in (("coach", coach), ("expert", expert)) if x)
 
 
 BANDE_HTML = "background:var(--bc-tapis-50);border-radius:6px;padding:4px 16px 12px"   # la bande gris pâle du PDF (build_pdf.BANDE)
@@ -1661,7 +1678,9 @@ def page_analyse(d, a, repli, version, data=None, c=None, replis=None, retenir=l
         else: ui.html(grille_html(a["enc"], qui="reco"), sanitize=False).classes("shrink-0")
         if notes:
             if a.get("auto") or version == "Standard": html(avec_avis_html(notes))   # avec le conseil du coach
-            else: ui.html(bloc_avis_html("expert", notes), sanitize=False)
+            else:                                          # les explications du coach d'abord, l'avis de l'expert dessous
+                ui.html((f"<div style='font-size:var(--fs-texte);line-height:1.5'>{avec_avis_html(a['notes_coach'])}</div>" if a.get("notes_coach") else "")
+                        + bloc_avis_html("expert", notes), sanitize=False)
     # le plan de jeu et l'entame, sur la bande gris pâle du PDF : côte à côte quand seul le coach parle, l'un sous
     # l'autre (le coach à gauche, l'expert à droite) quand l'expert donne son avis (l'utilisateur, 2026-11-17)
     from build_pdf import decouper_avis

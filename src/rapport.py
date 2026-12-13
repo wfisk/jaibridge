@@ -152,7 +152,8 @@ def coach_pour_expert(d, a_exp, a_std):
     from build_pdf import MARQUE_AVIS, MARQUE_COACH, SEAT, decouper_avis
     from comparer import final
     if not (a_exp and a_std and a_exp.get("enc") and a_std.get("enc")): return a_exp
-    out = dict(a_exp, enc_coach=a_std["enc"])              # les enchères du coach, montrées à côté quand elles diffèrent
+    out = dict(a_exp, enc_coach=a_std["enc"],              # les enchères du coach, montrées à côté quand elles diffèrent,
+               notes_coach=a_std.get("notes") or "")      # et ses explications, avant l'avis de l'expert (2026-12-13)
     ce, cs = final(a_exp["enc"], d["donneur"]), final(a_std["enc"], d["donneur"])
     autre = ce[:2] != cs[:2]                                # l'expert joue un autre contrat (même de l'autre camp)
     for k in ("plan", "defense"):
@@ -844,6 +845,8 @@ def main():
         # le rapport du développeur (« Avec les notes du développeur », 2026-12-13) : le coach et l'expert côte à côte, les
         # deux séquences quand elles diffèrent, et ce que l'IA a écrit pour les membres ; à part du rapport des membres
         an = dict(an, donnes={n: avec_texte_membres(x, an["donnes"].get(n)) for n, x in an["donnes"].items()})
+        an = dict(an, titre_pied=f"Notes du développeur – séance du {data['session']['date']} – Système SEF, marque IMP")   # un autre nom
+                                                           # que le rapport des membres (l'utilisateur, 2026-12-13) ; build_pdf met la marque de la séance
         if choix_n or a_revoir:
             construire_pdf(donnes, dict(an, **extra), auto, pdf("developpeur-" + nom_pdf("analyse")))
             chrono.etape("rapport des donnes choisies"); chrono.ecrire(len(data["donnes"])); return
