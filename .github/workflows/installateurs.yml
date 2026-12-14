@@ -7,8 +7,8 @@
 # Le programme s'est appelé Bridge Coach (1.x), puis Je bridge (2.0), puis J'ai bridge (2.1). Chaque fichier est aussi
 # publié sous les anciens noms : les versions 2.0.x ne cherchent que jebridge-X.Y.zip pour se mettre à jour, les 1.x que
 # bridge-coach-X.Y.zip, et les liens déjà envoyés aux membres pointent vers les anciens installateurs
-# (jebridge-setup.exe / jebridge.pkg, Je-bridge-Setup.exe / Je-bridge.pkg de la 2.0.0, Bridge-Coach-Setup.exe /
-# Bridge-Coach.pkg) : copiés aussi.
+# (jebridge-setup.exe / jebridge.pkg, Bridge-Coach-Setup.exe / Bridge-Coach.pkg) : copiés aussi. Plus de
+# Je-bridge-Setup.exe / Je-bridge.pkg depuis 2026-12-14 (les noms de la 2.0.0 seulement, plus téléchargés).
 name: Installateurs
 
 on:
@@ -63,7 +63,6 @@ jobs:
           & $iscc "/DVersion=${{ needs.programme.outputs.version }}" "/O$PWD\dist" installer\windows\bridge-coach.iss
           if ($LASTEXITCODE) { exit 1 }
           Copy-Item dist\jaibridge-setup.exe dist\jebridge-setup.exe   # les anciens noms, pour les liens déjà envoyés
-          Copy-Item dist\jaibridge-setup.exe dist\Je-bridge-Setup.exe
           Copy-Item dist\jaibridge-setup.exe dist\Bridge-Coach-Setup.exe
       - name: Essai de l'installation (Windows PowerShell, comme chez les membres)
         shell: powershell
@@ -102,7 +101,6 @@ jobs:
           path: |
             dist/jaibridge-setup.exe
             dist/jebridge-setup.exe
-            dist/Je-bridge-Setup.exe
             dist/Bridge-Coach-Setup.exe
 
   mac:
@@ -118,7 +116,6 @@ jobs:
         run: |
           ./installer/mac/construire.sh "${{ needs.programme.outputs.version }}" dist
           cp dist/jaibridge.pkg dist/jebridge.pkg   # les anciens noms, pour les liens déjà envoyés
-          cp dist/jaibridge.pkg dist/Je-bridge.pkg
           cp dist/jaibridge.pkg dist/Bridge-Coach.pkg
       - name: Essai de l'installation
         run: |
@@ -146,7 +143,6 @@ jobs:
           path: |
             dist/jaibridge.pkg
             dist/jebridge.pkg
-            dist/Je-bridge.pkg
             dist/Bridge-Coach.pkg
 
   publier:
@@ -166,7 +162,7 @@ jobs:
       - name: Empreintes
         run: |
           cd dist
-          sha256sum jaibridge-*.zip jaibridge-setup.exe jaibridge.pkg jebridge-*.zip jebridge-setup.exe jebridge.pkg Je-bridge-Setup.exe Je-bridge.pkg bridge-coach-*.zip Bridge-Coach-Setup.exe Bridge-Coach.pkg > SHA256SUMS
+          sha256sum jaibridge-*.zip jaibridge-setup.exe jaibridge.pkg jebridge-*.zip jebridge-setup.exe jebridge.pkg bridge-coach-*.zip Bridge-Coach-Setup.exe Bridge-Coach.pkg > SHA256SUMS
           cat SHA256SUMS
       - uses: actions/attest-build-provenance@v2
         with:
@@ -177,8 +173,6 @@ jobs:
             dist/jebridge-*.zip
             dist/jebridge-setup.exe
             dist/jebridge.pkg
-            dist/Je-bridge-Setup.exe
-            dist/Je-bridge.pkg
             dist/bridge-coach-*.zip
             dist/Bridge-Coach-Setup.exe
             dist/Bridge-Coach.pkg

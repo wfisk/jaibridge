@@ -1,5 +1,7 @@
 @NOTE@
 
+**Pour installer : `jaibridge-setup.exe` (Windows) ou `jaibridge.pkg` (Mac).** Les autres fichiers, aux anciens noms du programme (jebridge, bridge-coach), servent aux anciennes versions : ne les prenez pas.
+
 Les fichiers à télécharger sont **en bas de cette page**, dans la partie **Assets** (cliquez sur *Assets* si elle est fermée). Choisissez votre cas ci-dessous. Ne prenez pas « Source code (zip) » ni « Source code (tar.gz) » : GitHub les ajoute tout seul, ils ne servent pas à installer.
 
 Déjà installé ? Pas besoin de cette page : dans J'ai bridge (ou Je bridge, Bridge Coach, ses anciens noms), *Réglages*, *Mise à jour du programme*.
@@ -30,7 +32,7 @@ Pour les personnes à l'aise avec l'ordinateur : il faut d'abord **Python 3.9 à
    - **Windows** : double-cliquez sur `installer.bat`, puis, pour ouvrir J'ai bridge, sur `bridge-coach.bat`.
    - **Mac** : ouvrez le Terminal, tapez `cd ` puis glissez le dossier dans la fenêtre et appuyez sur Entrée ; ensuite `sh installer.sh`, puis, pour ouvrir J'ai bridge, `sh bridge-coach.sh` (l'installation propose aussi une icône dans Applications).
 
-Les fichiers `Je-bridge-Setup.exe` et `Je-bridge.pkg` (les noms de la version 2.0.0), `Bridge-Coach-Setup.exe`, `Bridge-Coach.pkg` et `bridge-coach-@VERSION@.zip` (l'ancien nom du programme) sont les mêmes, pour les liens déjà envoyés et les versions 1.x qui se mettent à jour.
+Les fichiers `jebridge-setup.exe`, `jebridge.pkg` et `jebridge-@VERSION@.zip` (Je bridge, version 2.0), `Bridge-Coach-Setup.exe`, `Bridge-Coach.pkg` et `bridge-coach-@VERSION@.zip` (Bridge Coach, versions 1.x) sont les mêmes, pour les liens déjà envoyés et les anciennes versions qui se mettent à jour.
 
 ## Vérifier un téléchargement (facultatif)
 

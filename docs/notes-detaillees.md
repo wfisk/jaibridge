@@ -98,7 +98,9 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
   only for `jebridge-X.Y.zip` at wfisk/jebridge (GitHub redirects every former name of a renamed repo, as long as no new
   repo takes it: never create a repo named jebridge or bridge-coach). So the workflow publishes jaibridge-X.Y.zip,
   jaibridge-setup.exe, jaibridge.pkg, copies under jebridge-* (2.0.1), Je-bridge-* (2.0.0) and Bridge-Coach-* /
-  bridge-coach-X.Y.zip (1.x): eleven files and SHA256SUMS. maj.archive_verifiee and both installers take the first of
+  bridge-coach-X.Y.zip (1.x): eleven files and SHA256SUMS. From 2026-12-14, nine: no more Je-bridge-Setup.exe /
+  Je-bridge.pkg (the user: the 2.0.0 names, no longer downloaded: 0 for 2.3.0), and the release notes start with « Pour
+  installer : jaibridge-setup.exe ou jaibridge.pkg », the other files being for older versions. maj.archive_verifiee and both installers take the first of
   jaibridge-, jebridge-, bridge-coach-. The windows and mac jobs now also update 2.0.1 (from its Release) with the
   jebridge- zip through 2.0.1's own maj.poser, as they did for 1.19.
 - **Shortcuts.** raccourcis.windows renames « Je bridge.lnk » and « Bridge Coach.lnk » (when both exist, the one renamed
