@@ -1536,7 +1536,7 @@ CASQUETTE_SVG = ("<svg viewBox='0 0 128 80' width='21' height='13' style='displa
 
 
 def blocs_ia_html(passages, long=False):
-    """Les passages écrits par l'IA (« Pour aller plus loin », « Pour les membres ») dans leur bloc surligné, jaune pâle,
+    """Les passages écrits par l'IA (« Pour aller plus loin », « Dans le rapport des joueurs ») dans leur bloc surligné, jaune pâle,
     trait jaune foncé, comme le PDF (build_pdf.blocs_ia, l'utilisateur, 2026-12-13). long : titre seul sur sa ligne et
     paragraphes courts (comme colonne_avis_html), sinon le titre en tête du texte."""
     from build_pdf import IA, txt, paragraphes, majuscule

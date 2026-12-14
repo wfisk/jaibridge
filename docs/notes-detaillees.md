@@ -1439,3 +1439,5 @@ Tested on a copy of the 12/12 finale séance 2 (deals 1, 10, 13 with hand-writte
    expert's green block below, full width (side by side from 2026-11-10 to today). In the auction section the coach's
    explanations (rapport.coach_pour_expert adds `notes_coach`) come first, the expert's avis below them. The developer
    report's footer reads « Notes du développeur – séance du … » (the file name keeps -developpeur, which the app lists).
+6. The developer report labels the members' texts « Dans le rapport des joueurs (après | à la place du conseil du coach) »
+   (was « Pour les membres » until 2026-12-13: the user finds « joueurs » clearer). build_pdf.MARQUE_IA matches it.

@@ -233,7 +233,7 @@ def avec_texte_membres(x, a_exp):
         t, mode = texte_membres(m, k)
         if not t: continue
         quoi = "à la place du conseil du coach" if mode == "remplace" else "après le conseil du coach"
-        ajout = f"<br/><b>Pour les membres ({quoi}) :</b> {t}"
+        ajout = f"<br/><b>Dans le rapport des joueurs ({quoi}) :</b> {t}"   # « joueurs » plutôt que « membres » (l'utilisateur, 2026-12-13)
         x[cle] = (x.get(cle) or "") + (ajout if cle == "notes" or MARQUE_AVIS in (x.get(cle) or "") else MARQUE_AVIS + ajout)
     return x
 
@@ -812,7 +812,7 @@ def main():
             x, plus = coach_pour_membres(d, std_d.get(n), a, vues)
             if x: vu[n] = dict(x, auto=True); ajoutees += plus   # auto : le coach parle, jamais « l'avis de l'expert »
         if ajoutees:
-            print(f"Rapport des membres : le coach, avec les paragraphes de l'IA pour {ajoutees} donne(s).")
+            print(f"Rapport des joueurs : le coach, avec les paragraphes de l'IA pour {ajoutees} donne(s).")
             pied = f"Analyse des donnes – séance du {data['session']['date']} – SEF, marque IMP · « Pour aller plus loin » : écrit avec une IA"
             membres = dict(auto, donnes=vu, titre_pied=pied)
             if choix_n or a_revoir:
@@ -820,7 +820,7 @@ def main():
                 chrono.etape("rapport des donnes choisies"); chrono.ecrire(len(data["donnes"])); return
             construire_pdf(donnes, dict(membres, **extra), membres, pdf("analyse")); anciens()
             chrono.etape("rapport des membres"); chrono.ecrire(len(data["donnes"])); return
-        print("L'analyse de l'expert n'a pas encore de textes pour les membres : le rapport des membres est celui du coach.")
+        print("L'analyse de l'expert n'a pas encore de textes pour les joueurs : le rapport des joueurs est celui du coach.")
     if sans or not redigee:                                # l'analyse du programme et le conseil du coach
         print("Sans l'avis de l'expert (--sans-analyse)" if sans and redigee
               else "Pas d'analyse de l'expert", ": l'analyse du programme seulement.")

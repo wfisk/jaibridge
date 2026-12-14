@@ -77,19 +77,19 @@ MARQUE_COACH = "<br/><b>Le conseil du coach :</b>"       # celui du programme (J
 # sa casquette et son titre en tête (fond None)
 AVIS = {"coach": (MARQUE_COACH, "#1f5f3a", None), "expert": (MARQUE_AVIS, "#1f5f3a", "#e6efe9")}
 # le texte écrit par l'IA (2026-12-13, l'utilisateur : « mettre en valeur le commentaire de l'IA ») : « Pour aller plus
-# loin » (rapport des membres) et « Pour les membres » (rapport du développeur) dans un bloc surligné, jaune pâle, trait
+# loin » (rapport des membres) et « Dans le rapport des joueurs » (rapport du développeur) dans un bloc surligné, jaune pâle, trait
 # jaune foncé (palette.py, la teinte « jaune » : 100 et 700)
 import palette as _palette
 _JAUNE = _palette.echelle("jaune", dict((n, b) for n, b, *_ in _palette.BASES)["jaune"])
 IA = (_JAUNE[700], _JAUNE[100])
-MARQUE_IA = re.compile(r"<br/><b>(Pour aller plus loin|Pour les membres[^<]*?) :</b>\s*")
+MARQUE_IA = re.compile(r"<br/><b>(Pour aller plus loin|Dans le rapport des joueurs[^<]*?) :</b>\s*")
 GRILLE = {"reco": ("#e6efe9", "#9fb5a8"), "autre": ("#eef0f2", "#c3c8ce")}   # en-tête, cadre : les enchères recommandées
                                                                             # en vert ; celles du coach à côté, en gris
 
 
 def separer_ia(texte):
     """(le texte sans les passages de l'IA, [(titre, passage)…]) : les passages marqués « Pour aller plus loin » ou
-    « Pour les membres (…) », qui vont à la fin du texte (rapport.coach_pour_membres, rapport.avec_texte_membres)."""
+    « Dans le rapport des joueurs (…) », qui vont à la fin du texte (rapport.coach_pour_membres, rapport.avec_texte_membres)."""
     morceaux = MARQUE_IA.split(texte or "")
     return morceaux[0], [(morceaux[i], morceaux[i + 1].strip()) for i in range(1, len(morceaux) - 1, 2) if morceaux[i + 1].strip()]
 
