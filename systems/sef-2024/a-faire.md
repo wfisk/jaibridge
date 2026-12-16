@@ -801,3 +801,11 @@ donne 1 : 985 653 RDVX53 A disait 2♦ sur 1♦ (10 H, six carreaux, singleton).
   points ensemble ») et finit à 5m, là où 3SA ou la partielle valaient mieux. Pas fait : le livre (p. 37) dit qu'après
   un soutien mineur on cherche d'abord 3SA (les enchères sous 3SA montrent une force, 3m n'est pas une proposition
   après le soutien simple) ; nos « 1N - 2U » (3m = invitation 15–17) et « 1N - 3U » viennent du Standard American.
+
+## Après 1m – 3m : le Blackwood quand l'ouvreur contrôle tout (2026-12-16)
+Donne 1 (ARD2 R8 A987 RX9 en face de 985 653 RDVX53 A) : 1♦ – 3♦ – 4♦ – 5♣ – 5♦, douze levées. Le 5♣ de Sud saute
+les majeures (pas de contrôle), et au-delà de 4SA l'ouvreur n'a plus de question ; il s'arrête. Le livre (pp. 63–65) :
+contrôles vérifiés, puis le Blackwood, comme en majeure. Écrit (encheres.MINEUR_CLES) : avant le 4m forcing, l'ouvreur
+qui contrôle lui-même les trois autres couleurs demande les clés (4SA). La donne : 1♦ – 3♦ – 4SA – 5♠ – 6♦.
+- Banc, 2 × 20 000 : −2 / −4 (42 et 36 séquences, presque toutes le même chelem atteint plus vite). Gardé.
+- Pas fait : l'ouvreur de 18–19 H qui préfère 4m à 3SA (les pertes du soutien à saut ci-dessus).

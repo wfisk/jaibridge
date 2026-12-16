@@ -13,7 +13,8 @@ VUS = ["help/index.html", "README.md", "LICENSE", "installer/notes-de-version.md
        "installer/mac/ressources/fin.html", "installer/mac/distribution.xml", "bridge-coach.exemple.ini", "installer.bat",
        "installer.sh"] + [os.path.join("src", "interface", f) for f in os.listdir(os.path.join(ICI, "src", "interface")) if f.endswith(".py")]
 PERMIS = ("anciennement", "avant la 2.0", "Application Support/Bridge Coach", "%APPDATA%\\Bridge Coach", "déjà Bridge Coach",
-          "son ancien nom", "ses anciens noms", "ANCIENS_NOMS", "2.0.0", "avant la 2.1", "`jebridge-fichiers`")
+          "son ancien nom", "ses anciens noms", "ANCIENS_NOMS", "2.0.0", "avant la 2.1", "`jebridge-fichiers`",
+          "aux anciens noms du programme", "pour les liens déjà envoyés")
 restes = [f"{f}:{i}: {l.strip()[:90]}" for f in VUS for i, l in enumerate(open(os.path.join(ICI, f), encoding="utf-8"), 1)
           if ("Bridge Coach" in l or "Je bridge" in l or "jebridge" in l) and not any(p in l for p in PERMIS)]
 assert not restes, "\n".join(restes)

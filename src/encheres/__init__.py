@@ -440,6 +440,8 @@ LENT_PUIS_CLES = True
 DRURY_PLACE = True             # après le 2♣ Drury du partenaire, pas de recherche de chelem
 FIT_MINEUR = 8                 # avant 3SA, un fit de 8+ cartes dans la mineure du partenaire… (0 : jamais)
 SEUIL_FIT_MINEUR = 29          # …et ce total : 4 de la mineure, forcing, au lieu de 3SA
+MINEUR_CLES = True             # …ou 4SA (les clés) si je contrôle moi-même les trois autres couleurs (SEF 2024 p. 64–65 : contrôles
+                               # vérifiés, puis le Blackwood ; vu sur 1♦ – 3♦ avec ARD2 R8 A987 RX9, 2026-12-16)
 PASSE_PUNITIVE = True          # l'ouvreur recontre après 1x (2y) passe passe : le répondant peut passer (passe embusqué, 2026-11-13)
 SURCONTRE_TRANSPARENT = True   # cle_regles : quand nous avons ouvert, leur surcontre est lu comme un passe
 PASSE_LIMITE = 3               # placer : le partenaire qui a passé sur leur enchère a au plus son minimum + ces points
@@ -512,6 +514,10 @@ def chelem(m, s, a, hist, infos, etat):
         c = max(fits, key=lambda x: (m.L[x] + part.L[x], x == "♦"), default=None)
         if c:
             t = valeur_fit(m, c, part.L[c]) + part.pts[0]
+            if MINEUR_CLES and t >= SEUIL_FIT_MINEUR and rang("4SA") > rang(dernier) \
+                    and all(controle(m, x) for x in COULEURS if x != c):
+                return Appel("4SA", f"{m.hcp} H, {m.L[c]} cartes à {c} : fit, {t}+ points ensemble, toutes les autres "
+                             "couleurs contrôlées dans ma main : Blackwood", nature="blackwood", atout=c)
             if t >= SEUIL_FIT_MINEUR and rang(e(4, c)) > rang(dernier):
                 return Appel(e(4, c), f"{m.hcp} H, {m.L[c]} cartes à {c} : fit, {t}+ points ensemble, "
                              "forcing, chelem possible (plutôt que 3SA)", (valeur_fit(m, c, part.L[c]), 40), {c: 4},
