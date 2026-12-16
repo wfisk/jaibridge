@@ -373,18 +373,23 @@ ouverture:
   - 1C:  { si: "H 6+, C 4+", montre: "6+ H, 4+ cœurs" }
   - 1P:  { si: "H 6+, P 4+", montre: "6+ H, 4+ piques" }
   - 1K:  { si: "H 6+, K 4+, (H 6-10 || irreg)", montre: "6+ H, 4+ carreaux" }
-  - 2T:  { si: "H 6-10, T 5+, irreg", montre: "6–10 H, 5+ trèfles" }
+  # les soutiens (SEF 2024 p. 12), comme sur 1♦ : 6–8 (9) H au palier de 2, (9) 10–11 H à saut, 12+ H un changement
+  # de couleur (l'utilisateur, 2026-12-16)
+  - 3T:  { si: "H 10-11, T 5+, irreg || H 9, T 5+, (K 1- || C 1- || P 1-)", montre: "(9) 10–11 H, 5+ trèfles, invitation (SEF 2024 p. 12)", nature: invite }
+  - 2T:  { si: "H 6-9, T 5+, irreg", montre: "6–8 (9) H, 5+ trèfles (SEF 2024 p. 12)" }
   - 1SA: { si: "H 6-10", montre: "6–10 H, sans majeure 4e" }
   - 2SA: { si: "reg, H 11-12", montre: "11–12 H, régulier, sans majeure 4e" }
   - 3SA: { si: "reg, H 13-15", montre: "13–15 H, régulier, sans majeure 4e" }
-  - 3T:  { si: "H 11-12, T 5+", montre: "11–12 H, 5+ trèfles, invitation", source: SA }
-  - 1K:  { si: "H 13+", montre: "13+ H, forcing (carreaux parfois 3 cartes)", source: SA }
+  - 1K:  { si: "H 12+", montre: "12+ H, forcing (carreaux parfois 3 cartes ; SEF 2024 p. 12)" }
   - exemples:
       - { main: "X82 D75 RV7 DV53", attendu: 1SA }
       - { main: "X8 D7 V73 RDV853", attendu: 2T }
       - { main: "V8 AX98 A4 RDV52", apres: 1T, attendu: 1C }
       - { main: "V8 AX98 A4 RDV52", apres: 1T (contre), attendu: surcontre }   # 14 H après leur contre d'appel     # 12+ H : la majeure, pas 2T (soutien faible)
       - { main: "D32 DV3 AR AR865", apres: 1T, attendu: 1K }     # 19 H sans majeure : forcing
+      - { main: "D3 V8 A32 DV9652", apres: 1T, attendu: 3T }       # 10 H, six trèfles : à saut (p. 12)
+      - { main: "93 V8 A32 DV9652", apres: 1T, attendu: 2T }       # 8 H : soutien simple
+      - { main: "D3 V82 A32 DV952", apres: 1T, attendu: 1SA }      # 10 H, régulière : Sans-Atout d'abord (p. 12)
 
 # ------------------------------------------------------------------ réponses à 1♦ (adversaires silencieux)
 "1K | 1K (contre)":
@@ -394,19 +399,23 @@ ouverture:
   - 1P:  { si: "H 6+, P 5+, P > C", montre: "6+ H, 5+ piques" }
   - 1C:  { si: "H 6+, C 4+", montre: "6+ H, 4+ cœurs" }
   - 1P:  { si: "H 6+, P 4+", montre: "6+ H, 4+ piques" }
-  - 2K:  { si: "H 6-10, K 5+ || H 6-10, K 4, irreg", montre: "6–10 H, soutien carreau",
+  # les soutiens (SEF 2024 p. 12) : 6–8 (9) H au palier de 2, (9) 10–11 H à saut, 12+ H un changement de couleur ; 9 H à
+  # saut avec une courte (l'utilisateur, 2026-12-16 : 11–12 et 6–10 avant, du Standard American)
+  - 3K:  { si: "H 10-11, K 5+, irreg || H 9, K 5+, (T 1- || C 1- || P 1-)", montre: "(9) 10–11 H, 5+ carreaux, invitation (SEF 2024 p. 12)", nature: invite }
+  - 2K:  { si: "H 6-9, K 5+ || H 6-9, K 4, irreg", montre: "6–8 (9) H, soutien carreau (SEF 2024 p. 12)",
            note: "avec une main régulière, 1SA d'abord" }
   - 1SA: { si: "H 6-10", montre: "6–10 H, sans majeure 4e" }
   - 2SA: { si: "reg, H 11-12", montre: "11–12 H, régulier, sans majeure 4e" }
   - 3SA: { si: "reg, H 13-15", montre: "13–15 H, régulier, sans majeure 4e" }
   - 2T:  { si: "H 11+, T 4+", montre: "11+ H, 4+ trèfles, forcing" }
-  - 3K:  { si: "H 11-12, K 5+", montre: "11–12 H, 5+ carreaux, invitation", source: SA }
-  - 2T:  { si: "H 13+", montre: "13+ H, forcing (trèfles parfois 3 cartes)", source: SA }
+  - 2T:  { si: "H 12+", montre: "12+ H, forcing (trèfles parfois 3 cartes ; SEF 2024 p. 12)" }
   - exemples:
       - { main: "VX73 AD32 AV742 -", apres: 1K, attendu: 1C }    # 12+ H : la majeure, pas 2K (soutien faible)
       - { main: "AV8 AX3 ADX84 DV", apres: 1K, attendu: 2T }     # 18 H sans majeure : forcing
       - { main: "V82 D75 RV73 DV5", apres: 1K, attendu: 1SA }                 # donne 2 du 23/10 (O)
       - { main: "V8 75 RV732 D952", attendu: 2K }
+      - { main: "985 653 RDVX53 A", attendu: 3K }                # 10 H, six carreaux, singleton : à saut (p. 12 ; l'utilisateur, 2026-12-16)
+      - { main: "985 D53 RDVX5 V3", attendu: 2K }                 # 9 H, cinq carreaux, sans courte : soutien simple
       - { main: "RV82 D7 RV73 X52", attendu: 1P }
 
 # ================================================================== redemandes de l'ouvreur

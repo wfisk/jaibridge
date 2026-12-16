@@ -30,6 +30,9 @@ dans `ffb/` avant de s'y fier.
   10–11 H sont limites : on les ouvre avec la règle des 15 (H + nombre de piques >= 15), sinon on passe.
 
 ## Réponses à 1♣ / 1♦
+- Le soutien de la mineure (SEF 2024 p. 12) : cinq cartes (quatre parfois à carreau), pas de majeure 4e ; une main
+  régulière répond plutôt à Sans-Atout. 6–8 H : 2♣ / 2♦ ; 10–11 H : 3♣ / 3♦ ; 9 H : le saut avec un singleton ou une
+  chicane, sinon le palier de 2 ; 12+ H : un changement de couleur d'abord (l'autre mineure s'il le faut).
 - Avec une majeure 4e et une mineure 5e : la majeure d'abord seulement avec 5–11 H ;
   avec un jeu forcing de manche, la couleur la plus longue d'abord
   (ex. 1♦ – 2♣ – … – 2♠).

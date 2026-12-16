@@ -789,3 +789,15 @@ atouts : la loi des levées ; le cue-bid fort face au bicolore.
 - Le réveil sur un deux faible (« (2x) passe contre ») partageait la section du contre d'appel : le 3SA plus strict
   du livre le cassait (tests/test_jouer, donne 5 du 12/11) ; il retrouve son ancienne section (+13 / +20).
 - Parties 2 et 3 ensemble, face à la partie 1 : +369 / +115.
+
+## Le soutien de la mineure d'ouverture, d'après le livre (p. 12, 2026-12-16)
+Les robots soutenaient 1♣ / 1♦ au palier de 2 avec 6–10 H et à saut avec 11–12 H (Standard American) ; 12 H allaient
+au palier de 2 ou à saut, jamais au changement de couleur. Le livre : 6–8 (9) H au palier de 2, (9) 10–11 H à saut,
+12+ H un changement de couleur (l'autre mineure s'il le faut). Écrit ainsi ; le 9 H saute avec un singleton ou une
+chicane (l'exemple X8 D7 V73 RDV853, 9 H six trèfles sans courte, reste au palier de 2). Vu par l'utilisateur sur la
+donne 1 : 985 653 RDVX53 A disait 2♦ sur 1♦ (10 H, six carreaux, singleton).
+- Banc, 2 × 20 000 donnes : −20 (34 séquences changées) / +1 (43). Le livre décide (le double mort est neutre).
+- Les pertes viennent surtout de la suite de l'ouvreur après 1m–3m : avec 18–19 H il essaie le chelem (4m, « 29+
+  points ensemble ») et finit à 5m, là où 3SA ou la partielle valaient mieux. Pas fait : le livre (p. 37) dit qu'après
+  un soutien mineur on cherche d'abord 3SA (les enchères sous 3SA montrent une force, 3m n'est pas une proposition
+  après le soutien simple) ; nos « 1N - 2U » (3m = invitation 15–17) et « 1N - 3U » viennent du Standard American.
