@@ -14,6 +14,7 @@ réelles cachées. L'entame vient des règles (entames.yaml), jamais d'un double
     p.reclamer()                                # le reste des levées, si la défense ne peut plus rien
 """
 import random
+import re
 from coups import Position, RANGS, EN, FR, _main
 from jeu import COULEURS, LHO, RHO, PART, ROT, PTS, _donne_dds, lire_encheres, entame_et_defense, donnes_du_declarant
 
@@ -59,8 +60,10 @@ class Partie:
         self._pool = None; self.reclame = False; self.difficile = False
         self.dernier = None                                # le dernier choix calculé : rôle, mondes, scores de chaque carte
         self.pensees = []                                  # une par carte jouée : qui, quoi, ce qu'il croyait, pourquoi
-        e = entame_et_defense(d, contrat, decl, self.encheres)["entame"]["carte"]   # « ♠V » : les règles d'entame
+        ed = entame_et_defense(d, contrat, decl, self.encheres)
+        e = ed["entame"]["carte"]                          # « ♠V » : les règles d'entame
         self.entame = (e[0], e[1:].translate(EN))
+        self._raison_entame = re.sub(r"^[NESO] entame \S+, ", "", ed["pourquoi"]).rstrip(".")   # « la tête de séquence… »
         self.humain = humain if humain is not None else decl   # la place du joueur : le déclarant (et le mort) ou un défenseur
         if self.humain != LHO[decl]: self.poser(self.entame)    # le joueur qui entame choisit lui-même sa carte
 
@@ -113,6 +116,7 @@ class Partie:
                     signal=(ch.get("signal") if ch and ch.get("role") == "defense" else None),
                     voeu=(ch.get("voeu") if ch and ch.get("role") == "defense" else None), den=self.den,
                     regle=(ch.get("regle") if ch and ch.get("role") == "defense" else None),
+                    entame=(ch.get("entame") if ch and ch.get("role") == "defense" else None),   # la règle d'entame suivie
                     suit=(ch.get("suit") if ch and ch.get("role") == "defense" else None),   # la demande du partenaire suivie
                     habitude=(ch.get("habitude") if ch and ch.get("role") == "defense" else None),
                     role="declarant" if self.camp(s) else "defense",
@@ -268,6 +272,9 @@ class Partie:
         s = self.au_trait(); leg = self.legales(); self.difficile = False
         self.dernier = dict(role="defense", siege=s, mondes=0, scores={}, force=len(leg) == 1)
         if len(leg) == 1: return leg[0]
+        if not self.pos.jouees and getattr(self, "entame", None) in leg:   # l'entame : les règles (entames.yaml), jamais
+            self.dernier["entame"] = self._raison_entame  # les donnes imaginées (CLAUDE.md ; la leçon 9 du site, 2026-12-17 :
+            return self.entame                           # ♥R d'ARVX3 à la couleur, quand l'élève entame)
         mondes = self._mondes(s, MONDES)
         chute, total, n = self._scores(mondes, leg)
         if not n: return leg[-1]
@@ -722,6 +729,8 @@ def justification(pz, decl):
     """En une phrase simple, pourquoi cette carte plutôt qu'une autre (la Démo, au survol ; l'utilisateur, 2026-11-11) :
     sans « mondes » ni croyances. pz : Partie.pensee d'un robot."""
     sc, m, c = pz.get("scores") or {}, pz.get("mondes") or 0, pz["carte"]
+    if pz.get("entame") and not pz.get("force"):         # l'entame vient des règles d'entame, pas des donnes imaginées
+        return f"{c} : {pz['entame']}."
     if pz.get("force") or len(sc) <= 1: return "Il n'a pas le choix : c'est sa seule carte possible."
     but = "fait chuter le contrat" if pz["role"] == "defense" else "fait gagner le contrat"
     phrase = ""

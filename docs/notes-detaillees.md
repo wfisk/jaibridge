@@ -83,7 +83,8 @@ systems/sef-2024/ffb/ (ignored). Everything written is in systems/sef-2024/regle
 (a-faire.md, last section, +285 and +409 IMP in all). The user's choices: the bench decides (a neutral convention is
 kept, a losing point threshold is not); Convention 2012 and the 2SA « rectification fittée » are played by default and
 can be cut by `sans:`; SEF simplifié cuts them, the strong minor texas, the misère dorée and the other additions
-(`nom: Développements SA`), so its printable summary stays true. New convention page: systems/conventions/convention-2012.md
+(`nom: Développements SA`), so its printable summary stays true. Since 2026-12-17 SEF simplifié also cuts the SEF's weak 1M – 4M
+(5+ trumps, a short suit, under 11 H): 4M is only 13–16, as the site's year-1 lessons teach (bench +23 / +20). New convention page: systems/conventions/convention-2012.md
 (systeme_vue.CONVENTIONS). Pitfall met twice: in a sequence like 1SA – 2♣ – 2♦ – 2♥, W (the responder's suit) is the
 Stayman's clubs, and after a minor texas it may be the relay suit: write the suit itself (4C, 5T), not 4W / 5W.
 
@@ -765,7 +766,10 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         large type on yellow, a row per deal (click opens it), then the pairs with you in place. The deal list
                         marks « · jouée » (finished) or « · enchérie ». Until every deal is replayed (cl["complet"]), « Vous » is left out of « Les paires du club » and ligne_seance gives no rank (2026-11-22, the user: « 1er » after 2 deals of 20, one of them +12, against the pairs' averages over 20 misled). tests/test_classement.py
       carte.py          card play in the Jouer tab: Partie (coups.Position, lead from the rules, legal cards, tricks, claim
-                        checked double-dummy); Partie(humain=seat): the player holds declarer and dummy, or one defender (en_defense; the
+                        checked double-dummy; 2026-12-17: when the player is the leader, the hint and the coach's card
+                        (carte_defense, no card played) are the rule lead self.entame too, with its rule's reason in
+                        pensee["entame"], never the imagined worlds: the site's lesson 9 showed ♥K from ♥ARVX3);
+                        Partie(humain=seat): the player holds declarer and dummy, or one defender (en_defense; the
                         player then leads himself when on lead, the program plays declarer and dummy through indice() = lignes._carte and
                         partner through carte_defense; carte_robot, au_joueur). Thoughts: each robot card records Partie.pensee (seat, card, the scores of every legal card in its imagined
                         worlds from carte_defense / lignes._carte details, and its beliefs: croyance = modele.Modele.pensees from its

@@ -809,3 +809,9 @@ contrôles vérifiés, puis le Blackwood, comme en majeure. Écrit (encheres.MIN
 qui contrôle lui-même les trois autres couleurs demande les clés (4SA). La donne : 1♦ – 3♦ – 4SA – 5♠ – 6♦.
 - Banc, 2 × 20 000 : −2 / −4 (42 et 36 séquences, presque toutes le même chelem atteint plus vite). Gardé.
 - Pas fait : l'ouvreur de 18–19 H qui préfère 4m à 3SA (les pertes du soutien à saut ci-dessus).
+
+## SEF simplifié : 1M – 4M ne veut dire que 13–16 (2026-12-17)
+Les leçons de première année du site (SEF simplifié) enseignent 1M – 4M = trois atouts et 13–16 points ; les robots
+gardaient aussi la fermeture du SEF (5+ atouts, une courte, moins de 11 H), essayée avant. Coupée dans
+sef-simplifie/regles.yaml (et le résumé imprimé). Banc en SEF simplifié (BRIDGE_COACH_SYSTEME=sef-simplifie),
+2 × 20 000 : +23 (49 séquences) / +20 (35). Gardé : l'ouvreur fort qui sait 13–16 en face dit le chelem plus souvent.

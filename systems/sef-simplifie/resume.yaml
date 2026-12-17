@@ -92,7 +92,7 @@ chapitres:
           - { e: "passe", sens: "0–5 H", texte: "Pas de quoi répondre." }
           - { e: "2♥/2♠", sens: "Soutien simple : 3+ atouts, 6–10 points", texte: "L'ouvreur passe avec un minimum (14 HL ou moins), invite avec 15–17 et dit la manche avec 18.", nie: "11 points ou plus." }
           - { e: "3♥/3♠", sens: "Soutien limite : 3+ atouts, 11–12 points", texte: "Invitation : l'ouvreur dit la manche dès 13 HL.", nie: "13 points ou plus." }
-          - { e: "4♥/4♠", sens: "La manche : 3+ atouts, 13–16 points", texte: "Aussi, pour barrer, avec cinq atouts, un singleton ou une chicane et moins de 11 H.", nie: "17 points ou plus (il passerait par le fit différé)." }
+          - { e: "4♥/4♠", sens: "La manche : 3+ atouts, 13–16 points", texte: "Je veux la manche ; l'ouvreur passe, ou cherche le chelem avec 18 points ou plus.", nie: "17 points ou plus (il passerait par le fit différé)." }
           - { e: "1♠", sens: "Sur 1♥ : 4+ piques, 6+ H", texte: "Forcing : l'ouvreur reparle.", nie: "trois cœurs avec 6–10 points (il soutiendrait d'abord)." }
           - { e: "1SA", sens: "6–10 H, sans fit", texte: "Pas forcément régulier : c'est la réponse « fourre-tout » des mains faibles.", nie: "trois cartes dans la majeure de l'ouvreur ; sur 1♥, quatre piques." }
           - { e: "2♣/2♦", sens: "11+ H, 4+ cartes, forcing", texte: "Une nouvelle couleur au palier de 2 promet presque une ouverture.", nie: "trois atouts avec 11 à 16 points (il les soutiendrait)." }
