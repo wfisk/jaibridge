@@ -854,3 +854,18 @@ Avant (4d02c68) / après, graines 11 et 12 : **+196 IMP (154 séquences) / +248 
 1♠ (2SA) +61 / +83, 1♣ (2♦) +42 / +49, 1♥ (2SA) +36 / +33, 1♣ (2SA) +31 / +8, 1♦ (2SA) +15 / +27,
 1♠ (2♠) +7 / +29, 1♥ (3♣) +33 / −3, 1♠ (3♣) −5 / +46 ; plus faibles : 1♥ (2♥) −24 / +5, 1♦ (2♦) 0 / −29
 (surtout le passe punitif à la place du contre direct, sur peu de donnes). Gardé : le livre décide.
+
+## Le répondant après une intervention simple, d'après le livre (chap. 1, I–III, pp. 13–31), 2026-12-18
+
+Écrit dans « 1M (1x) », « 1M (2x) », « 1N (1x) », « 1N (2x) » : rencontre au palier de 4 (belle mineure 5e) et splinter
+(cue-bid à saut, moins de 11 H) avec la manche de l'ouvreur ensuite ; 4M barrage (cinq atouts, 10 H au plus) ; 3M aussi
+avec 9–11 HLD court dans leur couleur ; 3m plutôt cinq atouts distribué (l'ancien 3m d'invitation reste pour les autres
+mains de 11+ HLD) ; le cue-bid fit mineur dès 11 H ; couleur au palier de 2 avec une belle sixième dès 9 H ; sauts dans une
+couleur nouvelle = barrage, rencontre après passe ; 1SA 8–10 H régulier (pas avec une belle cinquième dans leur
+couleur), 2SA 11 H et 3SA 12–14 H avec un arrêt et demi (les nombres en H : le livre dit 1SA avec 10 H et une cinquième).
+- **Essayé et retiré** : la couleur 4e au palier de 1 (le livre : plus de « collante ») à la place du Spoutnik :
+  −315 / −658 IMP avec le reste (sur 1m (1x) seul, environ −300 / −460 : l'ouvreur ne soutient plus avec trois cartes).
+- Avant (a4b6306) / après, graines 11 et 12 : **+191 IMP (387 séquences) / +166 IMP (404)** ; 1M (1x) −50 / +1,
+  1M (2x) +128 / +47, 1m (1x) +88 / +118. Sans la manche de l'ouvreur sur la rencontre (il passait 4♣ / 4♦) : +69 / +20.
+- Gardé : le 2SA fitté (SEF 2024 p. 21, séance FFB du 12/12), que le livre dit abandonné par le SEF : à demander.
+- Pas écrit : l'ouvreur après le barrage du répondant et leur manche (1♣ (1♠) 3♦ (4♠) : 5♦ avec du fit et des As).
