@@ -22,6 +22,10 @@ version à l'autre) se lisent dans la version d'avant.
 Seulement la bibliothèque standard : ce module doit marcher même si le reste a changé.
 """
 import hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request, zipfile
+# L'application lance ce fichier avec python -I, qui n'ajoute pas son dossier (src/) à sys.path : sans cette ligne,
+# « import identite » échouait et la mise à jour s'arrêtait avant de commencer, l'application fermée (de la 2.0.0
+# à la 2.4.0 ; trouvé le 2026-12-18 chez un professeur).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import identite                                          # le nom et le dépôt (bibliothèque standard seulement, lui aussi)
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -226,6 +230,9 @@ def rouvrir(racine=RACINE):
 
 def main():
     args = sys.argv[1:]
+    if "--appliquer" not in args:                         # aussi l'essai qui lance ce fichier comme l'application
+        print("usage : maj.py --appliquer X.Y|annuler [--attendre pid] [--journal dossier] [--sans-rouvrir]")
+        return 2
     version = args[args.index("--appliquer") + 1]
     pid = int(args[args.index("--attendre") + 1]) if "--attendre" in args else None
     dossier = args[args.index("--journal") + 1] if "--journal" in args else tempfile.gettempdir()
@@ -253,4 +260,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

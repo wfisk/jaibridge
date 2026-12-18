@@ -79,3 +79,11 @@ os.makedirs(os.path.join(d, "Bridge Coach.app")); assert maj.application_mac(d).
 os.makedirs(os.path.join(d, "Je bridge.app")); assert maj.application_mac(d).endswith("Je bridge.app")
 os.makedirs(os.path.join(d, "J'ai bridge.app")); assert maj.application_mac(d).endswith("J'ai bridge.app")
 print("ok")
+
+# Lancé comme l'application le lance (python -I, depuis un autre dossier) : il doit se charger. De la 2.0.0 à la 2.4.0,
+# « import identite » échouait sous -I et la mise à jour ne commençait jamais (2026-12-18).
+import subprocess, tempfile
+r = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "maj.py")],
+                   cwd=tempfile.gettempdir(), capture_output=True, text=True)
+assert r.returncode == 2 and "usage" in r.stdout, (r.returncode, r.stderr[-300:])
+print("maj.py se lance sous -I : ok")

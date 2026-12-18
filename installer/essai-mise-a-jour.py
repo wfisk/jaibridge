@@ -18,3 +18,10 @@ ok = maj.poser(open(archive, "rb").read(), racine=dossier)
 apres = maj.version_locale(dossier)
 print(f"Mise à jour de {avant} vers {apres} : {'réussie' if ok else 'ÉCHEC, ancien programme remis'}")
 assert ok and os.path.exists(os.path.join(dossier, "src", "identite.py")), "le nouveau programme n'est pas en place"
+# La prochaine mise à jour : le maj.py posé doit se lancer comme l'application le lance (python -I, sans que son dossier
+# soit dans sys.path) ; de la 2.0.0 à la 2.4.0, il s'arrêtait sur « import identite » (2026-12-18).
+import subprocess, tempfile
+r = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(dossier, "src", "maj.py")],
+                   cwd=tempfile.gettempdir(), capture_output=True, text=True)
+print(r.stdout.strip(), r.stderr.strip()[-300:])
+assert r.returncode == 2 and "usage" in r.stdout, "le nouveau maj.py ne se lance pas comme l'application le lance"

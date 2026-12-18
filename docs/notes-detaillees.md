@@ -455,6 +455,12 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         version before reads them.
                         Never touches .venv/.python/.installeur/.git; a Git clone is told
                         to use git pull. tests/test_maj.py applies a good and a broken version to throwaway copies
+                        and runs maj.py the way the app does (python -I from another folder: exit 2 and a usage line).
+                        2026-12-18, found on a prof's machine: -I leaves src/ out of sys.path, so from 2.0.0 to 2.4.0
+                        « import identite » failed, the update never started and the closed app did not reopen. maj.py
+                        now puts its own folder first; installer/essai-mise-a-jour.py also launches the newly posed
+                        maj.py like the app. Installs on 2.0.0–2.4.0 can only move on with the installer (it replaces
+                        the program folder only; sessions, reports and bridge-coach.ini are kept).
       donnes.py         creates training deals: a count per theme ("Squeeze=4" "Aléatoire=8", lire_quotas; the app's − / + list), each theme a test on a random
                         deal (THEMES: engine auction, double-dummy, coups.py or the plan's count), DELAI seconds per deal, then
                         random and says so. Writes AAAA-MM-JJ-entrainement-<themes>.bc.json (source "entrainement" or "saisie") and a .pbn for Bridgemate
