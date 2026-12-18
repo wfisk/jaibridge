@@ -878,3 +878,20 @@ généralisé. 4M direct : barrage de moins de 8 H (le livre disait 10 H au plus
 4M avec 13+ HL, sinon 3M, et le répondant continue avec 13+ HLD.
 Avant (d79f055) / après, graines 11 et 12 : ouvreur à la manche dès 15 HL −74 / −24 IMP ; dès 13 HL **−27 / −23 IMP**
 (62 séquences chacune). Gardé : le texte du SEF décide, la perte est petite.
+
+## 2026-12-18 — le contre et le cue-bid du répondant après une intervention simple (le livre, chap. 1, IV et V)
+
+Écrit : 1M (1x)/(2x) : une belle mineure 5e d'abord dès 11 H avec le fit (le livre, p. 44), le cue-bid avec 13+ HLD et
+10+ H (le livre) ou 12+ H (SEF), le Spoutnik généralisé 10+ H sans fit en dernier ; 1m (1♦/1♥) : contre 8+ H sans majeure
+4e ni enchère naturelle (4.1.1, aussi le soutien mineur moyen), une mineure 5e 11+ H distribuée nommée d'abord ;
+1m (2x) : le contre de 4.2.1 (8+ HL avec de quoi revenir, ou une majeure 5e 7–10 HL) avant les soutiens ; l'ouvreur
+après 1m (1♠) X (2♥/3♥/4♥, splinters, 1SA/2SA/3SA, bicolores, répétitions) ; le cue-bid différé du répondant.
+Banc contre f141bfb (2 × 20 000) :
+- tout : −232 / −173 ;
+- sans le Spoutnik généralisé après une mineure : −165 / −103 (retiré : le SEF 2024 ne le donne qu'après une majeure) ;
+- en plus sans le cue-bid 2♠ de l'ouvreur (18+, le répondant ne sait pas le suivre) : −146 / −82, **gardé** (le contre 4.1.1 placé après le Spoutnik pour son alerte : −145 / −74) ;
+- en plus sans aucune redemande de l'ouvreur après le Spoutnik : −121 / −64 (le livre les garde : écart de 20 IMP).
+Le double mort n'aime pas : le contre avant les soutiens sur 1m (2x) (−28 / −50), le Spoutnik généralisé après une
+majeure (−43 / +19), le contre 4.1.1 (≈ −10). Gardés : le livre et le SEF décident, les pertes sont faibles.
+Laissé : R85 A72 VX54 V95 après 1♣ (1♥) (le livre contre ; notre 1SA 8–10 avec l'arrêt reste) ; 4♣ bicolore 5-5 sur
+1♦ (2♣) (le livre, ex. 3, hors SEF) ; le cue-bid 2♠ de l'ouvreur et la suite du répondant à écrire ensemble.

@@ -1124,7 +1124,12 @@ ouverture:
   - 4T:  { si: "U 4+, T 5+, honneurs(T) 2+, HLD(U) 12-15, H 13-, palier(T) 3-, non Y est T", montre: "rencontre : 5+ beaux trèfles et 4+ atouts, 13–15 HLD", nature: forcing, atout: U, source: FFB }
   - 4K:  { si: "U 4+, K 5+, honneurs(K) 2+, HLD(U) 12-15, H 13-, palier(K) 3-, non Y est K", montre: "rencontre : 5+ beaux carreaux et 4+ atouts, 13–15 HLD", nature: forcing, atout: U, source: FFB }
   - "*Y+1": { si: "U 4+, Y 1-, HLD(U) 12-15, H 10-, palier(Y) 3-", montre: "splinter : 4+ atouts, court dans leur couleur, 13–15 HLD, moins de 11 H", nature: cue, atout: U, source: FFB }
-  - "*Y": { si: "U 4+, HLD(U) 13+, palier(Y) 3-", montre: "cue-bid : 4+ cartes de soutien, 13+ points, forcing de manche", nature: cue, atout: U }
+  # le livre (chap. 1, V, 5.1) : avec une main forte, la belle couleur cinquième d'abord, le fit ensuite
+  - "*K": { si: "U 4+, K 5+, bonne K, H 11+, non Y est K, palier(K) 2", montre: "5+ beaux carreaux, 11+ H : le fit viendra ensuite", nature: forcing, source: FFB }
+  - "*T": { si: "U 4+, T 5+, bonne T, H 11+, non Y est T, palier(T) 2", montre: "5+ beaux trèfles, 11+ H : le fit viendra ensuite", nature: forcing, source: FFB }
+  # le cue-bid : quatre atouts, forcing de manche, 12 H pour le SEF, 13 HLD et 10 H pour le livre (chap. 1, V, 5.1)
+  - "*Y": { si: "U 4+, HLD(U) 13+, H 10+, palier(Y) 3-", montre: "cue-bid : 4+ atouts, 13+ HLD, forcing de manche", nature: cue, atout: U, source: FFB }
+  - "*Y": { si: "U 4+, H 12+, palier(Y) 3-", montre: "cue-bid : 4+ atouts, 12+ H, forcing de manche", nature: cue, atout: U, source: SEF 2024 }
   # SEF 2024 p. 21 : après l'intervention, 2SA est toujours un soutien de trois atouts, 11–15 HLD (le livre, chap. 1,
   # p. 30, le dit abandonné : il suit un SEF plus ancien) ; le saut dans la majeure promet quatre atouts (11–12 HLD) ;
   # le soutien direct à la manche est un barrage de moins de 8 H (2026-12-18)
@@ -1155,6 +1160,7 @@ ouverture:
   - 3SA: { si: "reg, H 12-14, arret Y, honneurs(Y) 2+", montre: "12–14 H, régulier, un arrêt et demi : la manche (l'ouvreur peut chercher le chelem)", nature: conclusion, source: FFB }
   - "*Y": { si: "H 12+, palier(Y) 3-", montre: "cue-bid : 12+ H, forcing de manche", nature: cue, atout: U, source: FFB }
   - 3SA: { si: "H 13+, arret Y", montre: "13+ H, arrêt : manche", nature: conclusion }
+  - contre: { si: "H 10+, U 2-", montre: "Spoutnik généralisé : 10+ H, sans fit ni enchère naturelle", nature: spoutnik, alerte: oui, nom: Spoutnik, source: SEF 2024 }
   - passe: { montre: "rien d'adapté après l'intervention" }
   - exemples:
       - { main: "R82 D75 RV73 X52", apres: 1C (1P), attendu: 2C }    # soutien simple
@@ -1166,6 +1172,8 @@ ouverture:
       - { main: "RX4 85 AR652 953", apres: 1C (1P), attendu: 1SA }   # le livre, p. 24 : trop faible pour 2♦
       - { main: "84 9 764 RDX6532", apres: 1C (1P), attendu: 3T }   # le livre, p. 26 : barrage, sept cartes au palier de 3
       - { main: "RD5 X2 9876 V743", apres: 1C (1P), attendu: passe }   # le livre, p. 29 : 6–7 HL, pas de 1SA
+      - { main: "853 AV96 7 ARVX6", apres: 1C (1P), attendu: 2T }   # V, p. 44 : 11+ H, la belle couleur d'abord
+      - { main: "D6 RV95 AD43 RX3", apres: 1C (1P), attendu: 2P }   # p. 45 : cue-bid, 4 atouts
 
 "1M (2x) | 1M (3x)":
   # après un passe initial, les sauts dans une couleur nouvelle sont fittés (le livre, chap. 1, I, 1.3.2 et II, 2.3)
@@ -1178,7 +1186,12 @@ ouverture:
   - 4T:  { si: "U 4+, T 5+, honneurs(T) 2+, HLD(U) 12-15, H 13-, palier(T) 3-, non Y est T", montre: "rencontre : 5+ beaux trèfles et 4+ atouts, 13–15 HLD", nature: forcing, atout: U, source: FFB }
   - 4K:  { si: "U 4+, K 5+, honneurs(K) 2+, HLD(U) 12-15, H 13-, palier(K) 3-, non Y est K", montre: "rencontre : 5+ beaux carreaux et 4+ atouts, 13–15 HLD", nature: forcing, atout: U, source: FFB }
   - "*Y+1": { si: "U 4+, Y 1-, HLD(U) 12-15, H 10-, palier(Y) 3-", montre: "splinter : 4+ atouts, court dans leur couleur, 13–15 HLD, moins de 11 H", nature: cue, atout: U, source: FFB }
-  - "*Y": { si: "U 4+, HLD(U) 13+, palier(Y) 3-", montre: "cue-bid : 4+ cartes de soutien, 13+ points, forcing de manche", nature: cue, atout: U }
+  # le livre (chap. 1, V, 5.1) : avec une main forte, la belle couleur cinquième d'abord, le fit ensuite
+  - "*K": { si: "U 4+, K 5+, bonne K, H 11+, non Y est K, palier(K) 2", montre: "5+ beaux carreaux, 11+ H : le fit viendra ensuite", nature: forcing, source: FFB }
+  - "*T": { si: "U 4+, T 5+, bonne T, H 11+, non Y est T, palier(T) 2", montre: "5+ beaux trèfles, 11+ H : le fit viendra ensuite", nature: forcing, source: FFB }
+  # le cue-bid : quatre atouts, forcing de manche, 12 H pour le SEF, 13 HLD et 10 H pour le livre (chap. 1, V, 5.1)
+  - "*Y": { si: "U 4+, HLD(U) 13+, H 10+, palier(Y) 3-", montre: "cue-bid : 4+ atouts, 13+ HLD, forcing de manche", nature: cue, atout: U, source: FFB }
+  - "*Y": { si: "U 4+, H 12+, palier(Y) 3-", montre: "cue-bid : 4+ atouts, 12+ H, forcing de manche", nature: cue, atout: U, source: SEF 2024 }
   # SEF 2024 p. 21 : après l'intervention, 2SA est toujours un soutien de trois atouts, 11–15 HLD (le livre, chap. 1,
   # p. 30, le dit abandonné : il suit un SEF plus ancien) ; le saut dans la majeure promet quatre atouts (11–12 HLD) ;
   # le soutien direct à la manche est un barrage de moins de 8 H (2026-12-18)
@@ -1208,6 +1221,7 @@ ouverture:
   - 3SA: { si: "reg, H 12-14, arret Y, honneurs(Y) 2+", montre: "12–14 H, régulier, un arrêt et demi : la manche (l'ouvreur peut chercher le chelem)", nature: conclusion, source: FFB }
   - "*Y": { si: "H 12+, palier(Y) 3-", montre: "cue-bid : 12+ H, forcing de manche", nature: cue, atout: U, source: FFB }
   - 3SA: { si: "H 13+, arret Y", montre: "13+ H, arrêt : manche", nature: conclusion }
+  - contre: { si: "H 10+, U 2-", montre: "Spoutnik généralisé : 10+ H, sans fit ni enchère naturelle", nature: spoutnik, alerte: oui, nom: Spoutnik, source: SEF 2024 }
   - passe: { montre: "rien d'adapté après l'intervention" }
   - exemples:
       - { main: "RX62 432 RX864 5", apres: 1P (2T), attendu: 3P }   # le livre, p. 14 : 4 atouts, court à trèfle
@@ -1216,6 +1230,12 @@ ouverture:
       - { main: "R864 85 AD942 73", apres: 1P (2T), attendu: 3K, position: 1 }   # le livre, p. 17 : après passe, rencontre
       - { main: "A954 RDX64 V62 9", apres: 1P (2K), attendu: 3C, position: 1 }   # le livre, p. 17 : après passe, même en majeure
       - { main: "R84 85 AV6 R9732", apres: 1C (2K), attendu: contre }   # SEF 2024 p. 21 (le livre, p. 30, dit 2SA naturel)
+      - { main: "RV965 4 A62 AX84", apres: 1P (2T), attendu: 3T }   # p. 45 : cue-bid
+      - { main: "RD42 AV AVX96 73", apres: 1P (2T), attendu: 2K }   # ex. p. 52 : la longue carreau d'abord
+      - { main: "R9 R64 V74 AV876", apres: 1C (2K), attendu: 2SA }   # ex. p. 52 : 2SA fitté
+      - { main: "RV542 X R432 AD6", apres: 1P (2C), attendu: 3C }   # ex. p. 52 : cue-bid plutôt que splinter
+      - { main: "A762 X5 RD876 73", apres: 1C (2T), attendu: contre }   # IV, 4.3.1, p. 42 : 4 piques
+      - { main: "72 RV5 AX73 DV53", apres: 1P (2C), attendu: contre }   # p. 43 : 11 H et l'arrêt, sans fit
 
 # l'ouvreur après le 2SA fitté de 11–15 HLD (SEF 2024 p. 21 ; la suite n'y est pas écrite) : 3M au minimum, le
 # répondant continue avec 13+
@@ -1225,6 +1245,56 @@ ouverture:
 "1M (1x) 2SA 3U | 1M (2x) 2SA 3U":
   - 4U:  { si: "HLD(U) 13+", montre: "13–15 HLD : la manche", nature: conclusion, source: à confirmer }
   - passe: { montre: "11–12 HLD : on s'arrête", source: à confirmer }
+
+# l'ouvreur après le Spoutnik simple (4+ cœurs, 8+ HL) : il « donne le plein de sa main » (le livre, chap. 1, IV,
+# 4.1.2, résumé p. 39)
+"1K (1P) contre":
+  - 3P:  { si: "C 4+, P 1-, HLD(C) 18-19, H 15+", montre: "splinter : 4+ cœurs, court à pique, maximum (18–19 HLD)", nature: cue, atout: C, source: FFB }
+  - 4T:  { si: "C 4+, T 1-, HLD(C) 18-19, H 15+", montre: "splinter : 4+ cœurs, court à trèfle, 17–19 HLD", nature: cue, atout: C, source: FFB }
+  - 4C:  { si: "C 4+, HLD(C) 17-19", montre: "4+ cœurs, 17–19 HLD", nature: conclusion, source: FFB }
+  - 3C:  { si: "C 4+, HLD(C) 14-16, irreg", montre: "4+ cœurs, maximum de la première zone, main distribuée", nature: invite, source: FFB }
+  - 2C:  { si: "C 4+", montre: "4+ cœurs, main de première zone", nature: limite, source: FFB }
+  - 3SA: { si: "reg, H 18-19, arret P, honneurs(P) 2+", montre: "18–19 H, régulier, belle tenue à pique", nature: conclusion, source: FFB }
+  - 3T:  { si: "T 4+, K 5+, H 16+", montre: "bicolore à saut, forcing de manche (16+)", nature: forcing, source: FFB }
+  - 3K:  { si: "K 6+, H 14-16", montre: "six carreaux, non forcing, jolie main 14–16 H", nature: invite, source: FFB }
+  - 2T:  { si: "T 4+, K 5+", montre: "bicolore économique, 12–16 H", nature: forcing, source: FFB }
+  - 2SA: { si: "irreg, H 15-17", montre: "15–17 H, main irrégulière (souvent un singleton cœur)", nature: invite, source: FFB }
+  - 1SA: { si: "reg, H 12-14", montre: "12–14 H, régulier, avec ou sans l'arrêt à pique", nature: limite, source: FFB }
+  - 2K:  { montre: "5+ carreaux, main irrégulière de première zone", nature: limite, source: FFB }
+  - exemples:
+      - { main: "AV3 RX63 AX53 94", attendu: 2C }   # IV, 4.1.2, p. 35 : régulier, première zone
+      - { main: "A52 RVX6 AV964 5", attendu: 3C }   # p. 35 : plein de la main
+      - { main: "V5 AD96 ADV643 8", attendu: 4C }   # p. 35 : 17–19 HLD
+      - { main: "2 RD64 ARD65 DX6", attendu: 3P }   # p. 36 : splinter
+      - { main: "RV9 A5 ADV64 RX3", attendu: 3SA }   # p. 37 : 18–19, belle tenue
+      - { main: "V5 A ADV643 AVX3", attendu: 3T }   # p. 38 : bicolore à saut
+      - { main: "X42 3 ADV642 AR7", attendu: 3K }   # p. 38 : six cartes, jolie main
+"1T (1P) contre":
+  - 3P:  { si: "C 4+, P 1-, HLD(C) 18-19, H 15+", montre: "splinter : 4+ cœurs, court à pique, maximum (18–19 HLD)", nature: cue, atout: C, source: FFB }
+  - 4K:  { si: "C 4+, K 1-, HLD(C) 18-19, H 15+", montre: "splinter : 4+ cœurs, court à carreau, 17–19 HLD", nature: cue, atout: C, source: FFB }
+  - 4C:  { si: "C 4+, HLD(C) 17-19", montre: "4+ cœurs, 17–19 HLD", nature: conclusion, source: FFB }
+  - 3C:  { si: "C 4+, HLD(C) 14-16, irreg", montre: "4+ cœurs, maximum de la première zone, main distribuée", nature: invite, source: FFB }
+  - 2C:  { si: "C 4+", montre: "4+ cœurs, main de première zone", nature: limite, source: FFB }
+  - 3SA: { si: "reg, H 18-19, arret P, honneurs(P) 2+", montre: "18–19 H, régulier, belle tenue à pique", nature: conclusion, source: FFB }
+  - 3T:  { si: "T 6+, H 14-16", montre: "six trèfles, belle couleur, 14–16 H", nature: invite, source: FFB }
+  - 2K:  { si: "K 4+, T 5+, H 16+", montre: "bicolore cher, 16+ H (le minimum est abaissé après le Spoutnik)", nature: forcing, source: FFB }
+  - 2SA: { si: "irreg, H 15-17", montre: "15–17 H, main irrégulière (souvent un singleton cœur)", nature: invite, source: FFB }
+  - 1SA: { si: "reg, H 12-14", montre: "12–14 H, régulier, avec ou sans l'arrêt à pique", nature: limite, source: FFB }
+  - 2T:  { montre: "six trèfles, ou un bicolore mineur faible", nature: limite, source: FFB }
+  - exemples:
+      - { main: "852 R64 D52 AR65", attendu: 1SA }   # p. 37
+      - { main: "RDX6 V AD5 RVX65", attendu: 2SA }   # p. 37 : irrégulier 15–17
+      - { main: "DX5 6 AD73 ARV65", attendu: 2K }   # p. 37 : bicolore économique
+      - { main: "V94 R5 A2 RV8764", attendu: 2T }   # p. 38
+      - { main: "852 7 RD86 ARX97", attendu: 2T }   # p. 38 : 2♦ serait cher
+# le répondant après la réponse banale de l'ouvreur : le cue-bid différé demande l'arrêt (le livre, chap. 1, V, ex. 4)
+"1N (1P) contre 2U":
+  - 3SA: { si: "H 13+, arret P", montre: "13+ H, arrêt à pique : la manche", nature: conclusion, source: FFB }
+  - 2P:  { si: "H 12+, non arret P", montre: "cue-bid : pas d'arrêt à pique, l'ouvreur en a-t-il un ?", nature: demande_arret, source: FFB }
+  - 2SA: { si: "H 11-12, arret P", montre: "11–12 H, arrêt à pique : invitation", nature: invite, source: FFB }
+# après 1♦ (1♠) X 2♦, 3♣ n'est pas forcing (quatre cœurs et des trèfles) : seul le cue-bid l'est (le livre, ex. 5)
+"1K (1P) contre 2K 3T":
+  - passe: { montre: "3♣ n'est pas forcing", source: FFB }
 
 # l'ouvreur après la rencontre ou le splinter au palier de 4 (le livre, chap. 1, I, 1.3) : la manche, le chelem au-delà
 "1M (1x) 4N | 1M (2x) 4N":
@@ -1239,6 +1309,9 @@ ouverture:
   - 1SA: { si: "reg, H 8-10, arret Y, non majeure libre, non (Y 5+, bonne Y)", montre: "8–10 H, régulier, arrêt : plutôt que le soutien mineur", nature: limite }
   - 2SA: { si: "reg, H 11, arret Y, honneurs(Y) 2+, non majeure libre", montre: "11 H, régulier, un arrêt et demi : invitation", nature: invite }
   - 3SA: { si: "reg, H 12-14, arret Y, honneurs(Y) 2+, non majeure libre", montre: "12–14 H, régulier, un arrêt et demi : manche", nature: conclusion }
+  # le livre (chap. 1, V, p. 44) : une main forte et distribuée nomme d'abord sa mineure cinquième
+  - "*K": { si: "K 5+, H 11+, irreg, non U est K, non Y est K, palier(K) 2", montre: "5+ carreaux, 11+ H, main distribuée : forcing", nature: forcing, source: FFB }
+  - "*T": { si: "T 5+, H 11+, irreg, non U est T, non Y est T, palier(T) 2", montre: "5+ trèfles, 11+ H, main distribuée : forcing", nature: forcing, source: FFB }
   - 3SA: { si: "U 4+, H 13+, arret Y", montre: "fit mineur, 13+ H, arrêt : manche", nature: conclusion }
   - "*Y": { si: "U 4+, H 11+, non arret Y, palier(Y) 3-, non majeure libre", montre: "cue-bid : fit mineur, 11+ H, forcing de manche, sans arrêt", nature: cue, atout: U }
   # les majeures 4e d'abord (Spoutnik), le soutien mineur ensuite (donne 16 du 19/11)
@@ -1252,10 +1325,13 @@ ouverture:
   - "*T+2": { si: "T 7+, H 4-8, U 3-, non U est T, non Y est T, palier(T) 1", montre: "double saut : barrage, sept trèfles", nature: barrage, source: FFB }
   # le livre (chap. 1, II, 2.1) veut une couleur 4e au palier de 1 (plus de « collante ») : essayé le 2026-12-18,
   # −315 / −658 IMP au banc (le Spoutnik avec quatre cartes reste) ; voir a-faire.md
-  - contre: { si: "HL 8+, U 4-, palier(T) 3-, majeure libre", montre: "Spoutnik : 8+ HL, 4 cartes dans la majeure libre", nature: spoutnik, alerte: oui, nom: Spoutnik }
+  - contre: { si: "HL 8+, U 4-, palier(T) 3-, majeure libre, non (T 5+, H 11+, non U est T, palier(T) 2), non (K 5+, H 11+, non U est K, palier(K) 2)", montre: "Spoutnik : 8+ HL, 4 cartes dans la majeure libre", nature: spoutnik, alerte: oui, nom: Spoutnik }
   # SEF 2024 p. 13 : le Spoutnik simple (1m (1♠) X) se fait aussi avec cinq cœurs et 8–10 H, trop faible pour 2♥ (la FFB,
   # séance 2 du 12/12, donne 8 : 1♦ 1♠ X avec RX974 et 7 H, 8 HL)
   - contre: { si: "C 5, H 10-, HL 8+, U 4-, Y est P", montre: "Spoutnik : 8+ HL, 4 cartes dans la majeure libre", nature: spoutnik, alerte: oui, nom: Spoutnik, source: SEF 2024 }
+  # le livre (chap. 1, IV, 4.1.1) : sur une intervention à 1♦ ou 1♥, le contre dénie une majeure 4e : 8–12 H sans
+  # enchère naturelle (aussi le soutien mineur d'une main moyenne, ou 12+ H pour un cue-bid ensuite)
+  - contre: { si: "H 8+, palier(P) 1, non Y est P, non Y 5+, non majeure libre, non P 5+, non (C 5+, non Y est C), non (U 5+, irreg, H 7-10)", montre: "contre : 8+ H, pas de majeure quatrième ni d'enchère naturelle", nature: appel, source: FFB }
   # le livre (chap. 1, I, 1.2) : le soutien à saut en mineure, plutôt cinq atouts et une main joliment distribuée de
   # 9–10 H (sur 1♦, quatre atouts avec une longue à trèfle impossible à nommer) ; avec 11+ et le fit : le cue-bid
   - "*U+1": { si: "U 5+, H 7-10, irreg, palier(U) 2- || U est K, K 4, T 5+, H 7-10, irreg, palier(U) 2-", montre: "soutien à saut : 5 atouts (ou 4 carreaux et des trèfles), main distribuée, 7–10 H", nature: limite, source: FFB }
@@ -1275,12 +1351,21 @@ ouverture:
   - 3SA: { si: "reg, H 12-14, arret Y, honneurs(Y) 2+", montre: "12–14 H, régulier, un arrêt et demi : la manche (l'ouvreur peut chercher le chelem)", nature: conclusion, source: FFB }
   - "*Y": { si: "H 12+, palier(Y) 3-", montre: "cue-bid : 12+ H, forcing de manche", nature: cue, atout: U, source: FFB }
   - 3SA: { si: "H 13+, arret Y", montre: "13+ H, arrêt : manche", nature: conclusion }
+  #ESSAI- contre: { si: "H 10+, U 3-, palier(T) 3-", montre: "Spoutnik généralisé : 10+ H, sans fit ni enchère naturelle", nature: spoutnik, alerte: oui, nom: Spoutnik, source: SEF 2024 }
   - passe: { montre: "rien d'adapté après l'intervention" }
   - exemples:
       - { main: "R8 AV75 RV73 X52", apres: 1T (1P), attendu: contre }   # Spoutnik : 4 cœurs
       - { main: "85 AD2 RD2 D8632", apres: 1T (1P), attendu: 2P }       # 13 H, pas d'arrêt : cue-bid
       - { main: "X832 D754 5 AX74", apres: 1T (1K), attendu: 2T }       # donne 16 du 19/11 : 6 H, le Spoutnik demande 8 HL (SEF 2024 p. 14)
       - { main: "X832 D754 5 AR74", apres: 1T (1K), attendu: contre }   # 9 H : Spoutnik
+      - { main: "V94 873 AD5 R962", apres: 1T (1C), attendu: contre }   # le livre, chap. 1, IV, p. 33 : pas de majeure 4e, 8–12
+      # le livre (p. 33) contre aussi avec R85 A72 VX54 V95 (Axx, pour que l'ouvreur joue SA) : le 1SA 8–10 reste
+      - { main: "D62 2 RX876 AV42", apres: 1K (1C), attendu: 3K }   # p. 34 : soutien à saut, jolie distribution
+      - { main: "D62 V5 AD874 V97", apres: 1K (1C), attendu: contre }   # p. 34 : main plus régulière, le soutien plus tard
+      - { main: "RD5 842 AV5 RX76", apres: 1K (1C), attendu: contre }   # p. 34 : 12+ H, le contre puis le cue-bid
+      - { main: "V4 RX73 D5 ARV62", apres: 1K (1P), attendu: 2T }   # le livre, ex. p. 50 : 2♣ puis les cœurs plutôt que le Spoutnik
+      - { main: "A5 2 RD964 AX652", apres: 1T (1P), attendu: 2K }   # chap. 1, V, p. 44 : naturel, le fit ensuite
+      - { main: "RD5 X64 AD86 D94", apres: 1K (1C), attendu: 2C }   # V, p. 48 : cue-bid, demande d'arrêt
 
 # ------------------------------------------------------------------ après leur intervention bicolore (le livre, chap. 3, III, pp. 119–125 ; scan dans ffb/)
 # Les bicolores de notre système (2♦ et 2SA sur une mineure ; le cue-bid, 2SA et 3♣ sur une majeure) précisent les deux
@@ -2021,6 +2106,10 @@ ouverture:
   - "*Y": { si: "U 4+, H 11+, non arret Y, palier(Y) 3-, non majeure libre", montre: "cue-bid : fit mineur, 11+ H, forcing de manche, sans arrêt", nature: cue, atout: U }
   # le livre (chap. 1, I, 1.2) : le soutien à saut en mineure, plutôt cinq atouts et une main joliment distribuée de
   # 9–10 H (sur 1♦, quatre atouts avec une longue à trèfle impossible à nommer) ; avec 11+ et le fit : le cue-bid
+  # le livre (chap. 1, IV, 4.2.1) : 8+ HL et une majeure 4e ; minimum, il faut de quoi revenir : les deux majeures,
+  # quatre cartes dans la mineure d'ouverture, l'arrêt et 10+, ou 12+ ; aussi une majeure 5e de 7–10 HL
+  - contre: { si: "palier(T) 3-, majeure libre, (HL 12+ || HL 10+, arret Y || HL 8+, (C 4, P 4 || U 4+))", montre: "Spoutnik : 8+ HL, 4 cartes dans la majeure libre", nature: spoutnik, alerte: oui, nom: Spoutnik, source: FFB }
+  - contre: { si: "palier(T) 3-, HL 7-10, (C 5, non Y est C || P 5, non Y est P)", montre: "Spoutnik : une majeure cinquième, trop faible pour la nommer", nature: spoutnik, alerte: oui, nom: Spoutnik, source: FFB }
   - "*U+1": { si: "U 5+, H 7-10, irreg, palier(U) 2- || U est K, K 4, T 5+, H 7-10, irreg, palier(U) 2-", montre: "soutien à saut : 5 atouts (ou 4 carreaux et des trèfles), main distribuée, 7–10 H", nature: limite, source: FFB }
   - "*U+1": { si: "U 4+, HLD 11+, palier(U) 2-", montre: "fit, 11+ points : invitation", nature: invite }
   - "*U": { si: "U 4+, HLD 6-10, palier(U) 3-", montre: "soutien, 6–10 points", nature: limite }
@@ -2035,7 +2124,6 @@ ouverture:
   - "*T+2": { si: "T 7+, H 4-8, U 3-, non U est T, non Y est T, palier(T) 1", montre: "double saut : barrage, sept trèfles", nature: barrage, source: FFB }
   - passe: { si: "U 4+", montre: "fit, mais trop faible pour monter" }
   - passe: { si: "H 5-", montre: "moins de 6 H" }
-  - contre: { si: "HL 8+, palier(T) 3-, majeure libre", montre: "Spoutnik : 8+ HL, 4 cartes dans la majeure libre", nature: spoutnik, alerte: oui, nom: Spoutnik }
   - "*P": { si: "P 5+, non Y est P, (palier(P) 1, H 6+ || palier(P) 2, H 11+ || palier(P) 2, P 6+, bonne P, H 9+)", montre: "5+ piques", nature: forcing }
   - "*C": { si: "C 5+, non Y est C, (palier(C) 1, H 6+ || palier(C) 2, H 11+ || palier(C) 2, C 6+, bonne C, H 9+)", montre: "5+ cœurs", nature: forcing }
   - "*K": { si: "K 5+, non U est K, non Y est K, (palier(K) 1, H 6+ || palier(K) 2, H 11+ || palier(K) 2, K 6+, bonne K, H 9+)", montre: "5+ carreaux", nature: forcing }
@@ -2046,9 +2134,15 @@ ouverture:
   - 3SA: { si: "reg, H 12-14, arret Y, honneurs(Y) 2+", montre: "12–14 H, régulier, un arrêt et demi : la manche (l'ouvreur peut chercher le chelem)", nature: conclusion, source: FFB }
   - "*Y": { si: "H 12+, palier(Y) 3-", montre: "cue-bid : 12+ H, forcing de manche", nature: cue, atout: U, source: FFB }
   - 3SA: { si: "H 13+, arret Y", montre: "13+ H, arrêt : manche", nature: conclusion }
+  #ESSAI- contre: { si: "H 10+, U 3-, palier(T) 3-", montre: "Spoutnik généralisé : 10+ H, sans fit ni enchère naturelle", nature: spoutnik, alerte: oui, nom: Spoutnik, source: SEF 2024 }
   - passe: { montre: "rien d'adapté après l'intervention" }
   - exemples:
       - { main: "RD93 AD9 8653 RD", apres: 1K (3T), attendu: contre }   # donne 7 du 13/11 : les piques avant le fit carreau
+      - { main: "RX72 85 AV75 984", apres: 1K (2T), attendu: contre }   # IV, 4.2.1, p. 40 : minimum, retour à 3♦
+      - { main: "86 AV53 X42 R864", apres: 1K (2T), attendu: passe }   # p. 40 : rien pour revenir sur 2♠
+      - { main: "RX62 AD4 RV6 953", apres: 1K (2T), attendu: contre }   # p. 40 : chercher le fit à pique
+      - { main: "V84 RDX65 D42 85", apres: 1K (2T), attendu: contre }   # p. 41 : une majeure 5e, 7–10 HL
+      - { main: "RD72 R5 AV53 862", apres: 1K (2T), attendu: contre }   # ex. p. 50 : la majeure d'abord
 
 "1SA (2x)":
   # une longue de six cartes au palier de 2 se dit même faible : pour jouer (donne 14 du 19/11)
