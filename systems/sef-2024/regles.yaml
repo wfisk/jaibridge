@@ -1190,6 +1190,588 @@ ouverture:
       - { main: "X832 D754 5 AX74", apres: 1T (1K), attendu: 2T }       # donne 16 du 19/11 : 6 H, le Spoutnik demande 8 HL (SEF 2024 p. 14)
       - { main: "X832 D754 5 AR74", apres: 1T (1K), attendu: contre }   # 9 H : Spoutnik
 
+# ------------------------------------------------------------------ après leur intervention bicolore (le livre, chap. 3, III, pp. 119–125 ; scan dans ffb/)
+# Les bicolores de notre système (2♦ et 2SA sur une mineure ; le cue-bid, 2SA et 3♣ sur une majeure) précisent les deux
+# couleurs. Le répondant : les couleurs naturelles (le soutien, la dernière couleur) ne sont pas forcing ; deux cue-bids,
+# le plus économique pour la moins chère de nos deux couleurs, l'autre pour la plus chère ; le moins économique est
+# forcing de manche. Sur une majeure : 3M 7–10 HLD (trois ou quatre atouts), 4M plutôt faible et distribué, 3SA fitté
+# (quatre atouts, 10–13 H, pas de singleton), les sauts dans leurs couleurs sont des splinters, le saut dans la dernière
+# couleur une rencontre, 2SA (s'il est libre) le fit de trois cartes 11–13. Le contre : 10+ H, plutôt régulier, sans fit,
+# prêt à punir (l'ouvreur irrégulier reparle). Pour punir dans leurs deux couleurs : passer, puis contrer ; l'ouvreur
+# passe entre-temps. 3♣ sur une majeure est ici le bicolore, pas un barrage. Les suites de l'ouvreur (« à confirmer »)
+# ne sont pas dans le livre.
+# ♣ – (2K : cœurs et piques) : nos couleurs trèfles (2C) et carreaux (2P)
+"1T (2K)":
+  - passe:  { si: "C 3+, P 3+, C+P 8+, honneurs(C) 1+, honneurs(P) 1+, H 9+, T 2-", montre: "de la force dans leurs deux couleurs : on passe, pour contrer ensuite", nature: punitif, source: FFB }
+  - 2C:     { si: "T 4+, H 11+", montre: "cue-bid : soutien trèfle, forcing", nature: cue, atout: T, source: FFB }
+  - 2P:     { si: "K 5+, H 12+", montre: "cue-bid : 5+ carreaux, forcing de manche", nature: cue, atout: K, source: FFB }
+  - contre: { si: "H 10+, T 3-", montre: "10+ H, plutôt régulier, sans fit : prêt à punir", nature: punitif, source: FFB }
+  - 3T:     { si: "T 4+, H 5-10", montre: "soutien, 4+ trèfles, 5–10 H", nature: limite, source: FFB }
+  - 3K:     { si: "K 6+, H 5-10 || K 5, H 7-10", montre: "5+ carreaux, non forcing", nature: limite, source: FFB }
+  - passe:  { montre: "rien d'adapté après leur bicolore" }
+"1T (2K) 3K":
+  - passe:  { montre: "non forcing : on s'arrête", source: FFB }
+"1T (2K) 2P":
+  - 3SA:    { si: "arret C, arret P", montre: "les arrêts dans leurs deux couleurs", nature: conclusion, source: à confirmer }
+  - 3K:     { si: "K 3+", montre: "fit carreau", nature: forcing, source: à confirmer }
+  - 3T:     { montre: "pas de fit ni d'arrêts : on répète ses trèfles", nature: forcing, source: à confirmer }
+"1T (2K) passe (2C)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1T (2K) passe (2C) passe":
+  - contre: { si: "C 3+, honneurs(C) 1+, H 9+", montre: "punitif : de la force à cœur", nature: punitif, source: FFB }
+"1T (2K) passe (2C) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1T (2K) contre (2C)":
+  - contre: { si: "C 4+, honneurs(C) 2+", montre: "punitif : de la force à cœur", nature: punitif, source: à confirmer }
+  - 3T:     { si: "T 6+", montre: "six trèfles : main irrégulière", nature: limite, source: FFB }
+  - 3K:     { si: "K 5+", montre: "cinq carreaux : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1T (2K) contre (2C) passe":
+  - contre: { si: "C 3+, honneurs(C) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1T (2K) contre (2C) passe contre":
+  - 3K:     { si: "K 4+", montre: "quatre carreaux : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - 3T:     { si: "T 6+", montre: "six trèfles", nature: limite, source: FFB }
+  - passe:  { si: "C 3+", montre: "de quoi défendre 2♥ contré", nature: punitif, source: FFB }
+  - 3T:     { montre: "court à cœur : on répète ses trèfles", nature: limite, source: à confirmer }
+"1T (2K) passe (2P)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1T (2K) passe (2P) passe":
+  - contre: { si: "P 3+, honneurs(P) 1+, H 9+", montre: "punitif : de la force à pique", nature: punitif, source: FFB }
+"1T (2K) passe (2P) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1T (2K) contre (2P)":
+  - contre: { si: "P 4+, honneurs(P) 2+", montre: "punitif : de la force à pique", nature: punitif, source: à confirmer }
+  - 3T:     { si: "T 6+", montre: "six trèfles : main irrégulière", nature: limite, source: FFB }
+  - 3K:     { si: "K 5+", montre: "cinq carreaux : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1T (2K) contre (2P) passe":
+  - contre: { si: "P 3+, honneurs(P) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1T (2K) contre (2P) passe contre":
+  - 3K:     { si: "K 4+", montre: "quatre carreaux : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - 3T:     { si: "T 6+", montre: "six trèfles", nature: limite, source: FFB }
+  - passe:  { si: "P 3+", montre: "de quoi défendre 2♠ contré", nature: punitif, source: FFB }
+  - 3T:     { montre: "court à pique : on répète ses trèfles", nature: limite, source: à confirmer }
+# ♣ – (2SA : carreaux et cœurs) : nos couleurs trèfles (3K) et piques (3C)
+"1T (2SA)":
+  - passe:  { si: "K 3+, C 3+, K+C 8+, honneurs(K) 1+, honneurs(C) 1+, H 9+, T 2-", montre: "de la force dans leurs deux couleurs : on passe, pour contrer ensuite", nature: punitif, source: FFB }
+  - 3K:     { si: "T 4+, H 11+", montre: "cue-bid : soutien trèfle, forcing", nature: cue, atout: T, source: FFB }
+  - 3C:     { si: "P 5+, H 12+", montre: "cue-bid : 5+ piques, forcing de manche", nature: cue, atout: P, source: FFB }
+  - contre: { si: "H 10+, T 3-", montre: "10+ H, plutôt régulier, sans fit : prêt à punir", nature: punitif, source: FFB }
+  - 3T:     { si: "T 4+, H 5-10", montre: "soutien, 4+ trèfles, 5–10 H", nature: limite, source: FFB }
+  - 3P:     { si: "P 6+, H 5-10 || P 5, H 7-10", montre: "5+ piques, non forcing", nature: limite, source: FFB }
+  - passe:  { montre: "rien d'adapté après leur bicolore" }
+  - exemples:
+      - { main: "RVX863 R3 874 V2", attendu: 3P }   # le livre, p. 119 : la dernière couleur, non forcing
+      - { main: "AV963 3 AD94 VX5", attendu: 3C }   # p. 120 : cue-bid cher, cinq piques, forcing de manche
+      - { main: "AR3 V52 95 AD987", attendu: 3K }   # p. 124, exercice 3 : cue-bid économique, fit trèfle
+"1T (2SA) 3P":
+  - 4P:     { si: "P 3+, HLD(P) 16+", montre: "fit et des points en plus : la manche", nature: conclusion, source: à confirmer }
+  - passe:  { montre: "non forcing : on s'arrête", source: FFB }
+"1T (2SA) 3C":
+  - 4P:     { si: "P 3+", montre: "fit pique", nature: conclusion, source: à confirmer }
+  - 3SA:    { si: "arret K, arret C", montre: "les arrêts dans leurs deux couleurs", nature: conclusion, source: à confirmer }
+  - 4T:     { montre: "pas de fit ni d'arrêts : on répète ses trèfles", nature: forcing, source: à confirmer }
+"1T (2SA) passe (3K)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1T (2SA) passe (3K) passe":
+  - contre: { si: "K 3+, honneurs(K) 1+, H 9+", montre: "punitif : de la force à carreau", nature: punitif, source: FFB }
+"1T (2SA) passe (3K) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1T (2SA) contre (3K)":
+  - contre: { si: "K 4+, honneurs(K) 2+", montre: "punitif : de la force à carreau", nature: punitif, source: à confirmer }
+  - 3P:     { si: "P 5+", montre: "cinq piques : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1T (2SA) contre (3K) passe":
+  - contre: { si: "K 3+, honneurs(K) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1T (2SA) contre (3K) passe contre":
+  - 3P:     { si: "P 4+", montre: "quatre piques : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - passe:  { si: "K 3+", montre: "de quoi défendre 3♦ contré", nature: punitif, source: FFB }
+"1T (2SA) passe (3C)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1T (2SA) passe (3C) passe":
+  - contre: { si: "C 3+, honneurs(C) 1+, H 9+", montre: "punitif : de la force à cœur", nature: punitif, source: FFB }
+"1T (2SA) passe (3C) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1T (2SA) contre (3C)":
+  - contre: { si: "C 4+, honneurs(C) 2+", montre: "punitif : de la force à cœur", nature: punitif, source: à confirmer }
+  - 3P:     { si: "P 5+", montre: "cinq piques : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1T (2SA) contre (3C) passe":
+  - contre: { si: "C 3+, honneurs(C) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1T (2SA) contre (3C) passe contre":
+  - 3P:     { si: "P 4+", montre: "quatre piques : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - passe:  { si: "C 3+", montre: "de quoi défendre 3♥ contré", nature: punitif, source: FFB }
+# ♦ – (2K : cœurs et piques) : nos couleurs trèfles (2C) et carreaux (2P)
+"1K (2K)":
+  - passe:  { si: "C 3+, P 3+, C+P 8+, honneurs(C) 1+, honneurs(P) 1+, H 9+, K 2-", montre: "de la force dans leurs deux couleurs : on passe, pour contrer ensuite", nature: punitif, source: FFB }
+  - 2P:     { si: "K 4+, H 12+", montre: "cue-bid : soutien carreau, forcing de manche", nature: cue, atout: K, source: FFB }
+  - 2C:     { si: "T 5+, H 11+", montre: "cue-bid : 5+ trèfles, forcing", nature: cue, atout: T, source: FFB }
+  - contre: { si: "H 10+, K 3-", montre: "10+ H, plutôt régulier, sans fit : prêt à punir", nature: punitif, source: FFB }
+  - 3K:     { si: "K 4+, H 5-10", montre: "soutien, 4+ carreaux, 5–10 H", nature: limite, source: FFB }
+  - 3T:     { si: "T 6+, H 5-10 || T 5, H 7-10", montre: "5+ trèfles, non forcing", nature: limite, source: FFB }
+  - passe:  { montre: "rien d'adapté après leur bicolore" }
+"1K (2K) 3T":
+  - passe:  { montre: "non forcing : on s'arrête", source: FFB }
+"1K (2K) 2C":
+  - 2SA:    { si: "arret C, arret P", montre: "les arrêts dans leurs deux couleurs", nature: limite, source: à confirmer }
+  - 3T:     { si: "T 3+", montre: "fit trèfle", nature: forcing, source: à confirmer }
+  - 3K:     { montre: "pas de fit ni d'arrêts : on répète ses carreaux", nature: forcing, source: à confirmer }
+"1K (2K) passe (2C)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1K (2K) passe (2C) passe":
+  - contre: { si: "C 3+, honneurs(C) 1+, H 9+", montre: "punitif : de la force à cœur", nature: punitif, source: FFB }
+"1K (2K) passe (2C) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1K (2K) contre (2C)":
+  - contre: { si: "C 4+, honneurs(C) 2+", montre: "punitif : de la force à cœur", nature: punitif, source: à confirmer }
+  - 3K:     { si: "K 6+", montre: "six carreaux : main irrégulière", nature: limite, source: FFB }
+  - 3T:     { si: "T 5+", montre: "cinq trèfles : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1K (2K) contre (2C) passe":
+  - contre: { si: "C 3+, honneurs(C) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1K (2K) contre (2C) passe contre":
+  - 3T:     { si: "T 4+", montre: "quatre trèfles : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - 3K:     { si: "K 6+", montre: "six carreaux", nature: limite, source: FFB }
+  - passe:  { si: "C 3+", montre: "de quoi défendre 2♥ contré", nature: punitif, source: FFB }
+  - 3K:     { montre: "court à cœur : on répète ses carreaux", nature: limite, source: à confirmer }
+"1K (2K) passe (2P)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1K (2K) passe (2P) passe":
+  - contre: { si: "P 3+, honneurs(P) 1+, H 9+", montre: "punitif : de la force à pique", nature: punitif, source: FFB }
+"1K (2K) passe (2P) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1K (2K) contre (2P)":
+  - contre: { si: "P 4+, honneurs(P) 2+", montre: "punitif : de la force à pique", nature: punitif, source: à confirmer }
+  - 3K:     { si: "K 6+", montre: "six carreaux : main irrégulière", nature: limite, source: FFB }
+  - 3T:     { si: "T 5+", montre: "cinq trèfles : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1K (2K) contre (2P) passe":
+  - contre: { si: "P 3+, honneurs(P) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1K (2K) contre (2P) passe contre":
+  - 3T:     { si: "T 4+", montre: "quatre trèfles : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - 3K:     { si: "K 6+", montre: "six carreaux", nature: limite, source: FFB }
+  - passe:  { si: "P 3+", montre: "de quoi défendre 2♠ contré", nature: punitif, source: FFB }
+  - 3K:     { montre: "court à pique : on répète ses carreaux", nature: limite, source: à confirmer }
+# ♦ – (2SA : trèfles et cœurs) : nos couleurs carreaux (3T) et piques (3C)
+"1K (2SA)":
+  - passe:  { si: "T 3+, C 3+, T+C 8+, honneurs(T) 1+, honneurs(C) 1+, H 9+, K 2-", montre: "de la force dans leurs deux couleurs : on passe, pour contrer ensuite", nature: punitif, source: FFB }
+  - 3T:     { si: "K 4+, H 11+", montre: "cue-bid : soutien carreau, forcing", nature: cue, atout: K, source: FFB }
+  - 3C:     { si: "P 5+, H 12+", montre: "cue-bid : 5+ piques, forcing de manche", nature: cue, atout: P, source: FFB }
+  - contre: { si: "H 10+, K 3-", montre: "10+ H, plutôt régulier, sans fit : prêt à punir", nature: punitif, source: FFB }
+  - 3K:     { si: "K 4+, H 5-10", montre: "soutien, 4+ carreaux, 5–10 H", nature: limite, source: FFB }
+  - 3P:     { si: "P 6+, H 5-10 || P 5, H 7-10", montre: "5+ piques, non forcing", nature: limite, source: FFB }
+  - passe:  { montre: "rien d'adapté après leur bicolore" }
+"1K (2SA) 3P":
+  - 4P:     { si: "P 3+, HLD(P) 16+", montre: "fit et des points en plus : la manche", nature: conclusion, source: à confirmer }
+  - passe:  { montre: "non forcing : on s'arrête", source: FFB }
+"1K (2SA) 3C":
+  - 4P:     { si: "P 3+", montre: "fit pique", nature: conclusion, source: à confirmer }
+  - 3SA:    { si: "arret T, arret C", montre: "les arrêts dans leurs deux couleurs", nature: conclusion, source: à confirmer }
+  - 4K:     { montre: "pas de fit ni d'arrêts : on répète ses carreaux", nature: forcing, source: à confirmer }
+"1K (2SA) passe (3T)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1K (2SA) passe (3T) passe":
+  - contre: { si: "T 3+, honneurs(T) 1+, H 9+", montre: "punitif : de la force à trèfle", nature: punitif, source: FFB }
+"1K (2SA) passe (3T) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1K (2SA) contre (3T)":
+  - contre: { si: "T 4+, honneurs(T) 2+", montre: "punitif : de la force à trèfle", nature: punitif, source: à confirmer }
+  - 3K:     { si: "K 6+", montre: "six carreaux : main irrégulière", nature: limite, source: FFB }
+  - 3P:     { si: "P 5+", montre: "cinq piques : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1K (2SA) contre (3T) passe":
+  - contre: { si: "T 3+, honneurs(T) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1K (2SA) contre (3T) passe contre":
+  - 3P:     { si: "P 4+", montre: "quatre piques : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - 3K:     { si: "K 6+", montre: "six carreaux", nature: limite, source: FFB }
+  - passe:  { si: "T 3+", montre: "de quoi défendre 3♣ contré", nature: punitif, source: FFB }
+  - 3K:     { montre: "court à trèfle : on répète ses carreaux", nature: limite, source: à confirmer }
+"1K (2SA) passe (3C)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1K (2SA) passe (3C) passe":
+  - contre: { si: "C 3+, honneurs(C) 1+, H 9+", montre: "punitif : de la force à cœur", nature: punitif, source: FFB }
+"1K (2SA) passe (3C) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1K (2SA) contre (3C)":
+  - contre: { si: "C 4+, honneurs(C) 2+", montre: "punitif : de la force à cœur", nature: punitif, source: à confirmer }
+  - 3P:     { si: "P 5+", montre: "cinq piques : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1K (2SA) contre (3C) passe":
+  - contre: { si: "C 3+, honneurs(C) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1K (2SA) contre (3C) passe contre":
+  - 3P:     { si: "P 4+", montre: "quatre piques : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - passe:  { si: "C 3+", montre: "de quoi défendre 3♥ contré", nature: punitif, source: FFB }
+# ♥ – (2C : trèfles et piques) : nos couleurs carreaux (2P) et cœurs (3T)
+"1C (2C)":
+  - passe:  { si: "T 3+, P 3+, T+P 8+, honneurs(T) 1+, honneurs(P) 1+, H 9+, C 2-", montre: "de la force dans leurs deux couleurs : on passe, pour contrer ensuite", nature: punitif, source: FFB }
+  - 4K:     { si: "C 4+, K 5+, honneurs(K) 2+, HLD(C) 11+, H 13-", montre: "rencontre : 5+ carreaux de qualité et 4+ cœurs", nature: forcing, atout: C, source: FFB }
+  - 4T:     { si: "C 4+, T 1-, HLD(C) 12+, H 9-14", montre: "splinter : 4+ cœurs, au plus un trèfle, valeur de manche", nature: cue, atout: C, source: FFB }
+  - 3P:     { si: "C 4+, P 1-, HLD(C) 12+, H 9-14", montre: "splinter : 4+ cœurs, au plus un pique, valeur de manche", nature: cue, atout: C, source: FFB }
+  - 3SA:    { si: "C 4+, H 10-13, TKCP !1-", montre: "3SA fitté : 4+ cœurs, 10–13 H, pas de singleton : la manche", nature: forcing, atout: C, source: FFB }
+  - 3T:     { si: "C 3+, HLD(C) 13+", montre: "cue-bid : soutien cœur, forcing de manche", nature: cue, atout: C, source: FFB }
+  - 2P:     { si: "K 5+, H 11+, C 2-", montre: "cue-bid : 5+ carreaux, forcing", nature: cue, atout: K, source: FFB }
+  - 2SA:    { si: "C 3, HLD(C) 11-13", montre: "2SA fitté : trois cœurs, 11–13 points, invitation", nature: invite, atout: C, source: FFB }
+  - contre: { si: "H 10+, C 2-", montre: "10+ H, plutôt régulier, sans fit : prêt à punir", nature: punitif, source: FFB }
+  - 4C:     { si: "C 4+, H 5-9, irreg", montre: "4+ cœurs, main plutôt faible et distribuée", nature: conclusion, source: FFB }
+  - 3C:     { si: "C 3+, HLD(C) 7-10", montre: "soutien, 3 ou 4 cœurs, 7–10 points", nature: limite, source: FFB }
+  - 3K:     { si: "K 6+, H 5-10 || K 5, H 7-10", montre: "5+ carreaux, non forcing", nature: limite, source: FFB }
+  - passe:  { montre: "rien d'adapté après leur bicolore" }
+  - exemples:
+      - { main: "V4 RX4 AX73 R864", attendu: 2SA }   # p. 121 : trois cœurs, trop fort pour 3♥
+      - { main: "A873 R3 RV93 V92", attendu: contre }   # p. 121 : régulier, 11 H, sans fit
+      - { main: "72 RX865 RDX83 5", attendu: 4K }   # p. 124, exercice 2 : rencontre
+"1C (2C) 3SA | 1C (2C) 4T | 1C (2C) 3P | 1C (2C) 4K":
+  - 4C:     { montre: "la manche", nature: conclusion, source: FFB }
+"1C (2C) 2SA":
+  - 4C:     { si: "HL 14+", montre: "assez pour la manche", nature: conclusion, source: FFB }
+  - 3C:     { montre: "minimum : on s'arrête", nature: conclusion, source: FFB }
+"1C (2C) 3K":
+  - passe:  { montre: "non forcing : on s'arrête", source: FFB }
+"1C (2C) 2P":
+  - 2SA:    { si: "arret T, arret P", montre: "les arrêts dans leurs deux couleurs", nature: limite, source: à confirmer }
+  - 3K:     { si: "K 3+", montre: "fit carreau", nature: forcing, source: à confirmer }
+  - 3C:     { montre: "pas de fit ni d'arrêts : on répète ses cœurs", nature: forcing, source: à confirmer }
+"1C (2C) passe (3T)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1C (2C) passe (3T) passe":
+  - contre: { si: "T 3+, honneurs(T) 1+, H 9+", montre: "punitif : de la force à trèfle", nature: punitif, source: FFB }
+"1C (2C) passe (3T) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+  - exemples:
+      - { main: "A5 RV965 A986 V2", attendu: passe }   # p. 124, exercice 4
+"1C (2C) contre (3T)":
+  - contre: { si: "T 4+, honneurs(T) 2+", montre: "punitif : de la force à trèfle", nature: punitif, source: à confirmer }
+  - 3C:     { si: "C 6+", montre: "six cœurs : main irrégulière", nature: limite, source: FFB }
+  - 3K:     { si: "K 5+", montre: "cinq carreaux : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1C (2C) contre (3T) passe":
+  - contre: { si: "T 3+, honneurs(T) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1C (2C) contre (3T) passe contre":
+  - 3K:     { si: "K 4+", montre: "quatre carreaux : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - 3C:     { si: "C 6+", montre: "six cœurs", nature: limite, source: FFB }
+  - passe:  { si: "T 3+", montre: "de quoi défendre 3♣ contré", nature: punitif, source: FFB }
+  - 3C:     { montre: "court à trèfle : on répète ses cœurs", nature: limite, source: à confirmer }
+"1C (2C) passe (2P)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1C (2C) passe (2P) passe":
+  - contre: { si: "P 3+, honneurs(P) 1+, H 9+", montre: "punitif : de la force à pique", nature: punitif, source: FFB }
+"1C (2C) passe (2P) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1C (2C) contre (2P)":
+  - contre: { si: "P 4+, honneurs(P) 2+", montre: "punitif : de la force à pique", nature: punitif, source: à confirmer }
+  - 3C:     { si: "C 6+", montre: "six cœurs : main irrégulière", nature: limite, source: FFB }
+  - 3K:     { si: "K 5+", montre: "cinq carreaux : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1C (2C) contre (2P) passe":
+  - contre: { si: "P 3+, honneurs(P) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1C (2C) contre (2P) passe contre":
+  - 3K:     { si: "K 4+", montre: "quatre carreaux : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - 3C:     { si: "C 6+", montre: "six cœurs", nature: limite, source: FFB }
+  - passe:  { si: "P 3+", montre: "de quoi défendre 2♠ contré", nature: punitif, source: FFB }
+  - 3C:     { montre: "court à pique : on répète ses cœurs", nature: limite, source: à confirmer }
+# ♥ – (2SA : trèfles et carreaux) : nos couleurs cœurs (3T) et piques (3K)
+"1C (2SA)":
+  - passe:  { si: "T 3+, K 3+, T+K 8+, honneurs(T) 1+, honneurs(K) 1+, H 9+, C 2-", montre: "de la force dans leurs deux couleurs : on passe, pour contrer ensuite", nature: punitif, source: FFB }
+  - 4T:     { si: "C 4+, T 1-, HLD(C) 12+, H 9-14", montre: "splinter : 4+ cœurs, au plus un trèfle, valeur de manche", nature: cue, atout: C, source: FFB }
+  - 4K:     { si: "C 4+, K 1-, HLD(C) 12+, H 9-14", montre: "splinter : 4+ cœurs, au plus un carreau, valeur de manche", nature: cue, atout: C, source: FFB }
+  - 3SA:    { si: "C 4+, H 10-13, TKCP !1-", montre: "3SA fitté : 4+ cœurs, 10–13 H, pas de singleton : la manche", nature: forcing, atout: C, source: FFB }
+  - 3T:     { si: "C 3+, HLD(C) 13+", montre: "cue-bid : soutien cœur, forcing", nature: cue, atout: C, source: FFB }
+  - 3K:     { si: "P 5+, H 12+, C 2-", montre: "cue-bid : 5+ piques, forcing de manche", nature: cue, atout: P, source: FFB }
+  - contre: { si: "H 10+, C 2-", montre: "10+ H, plutôt régulier, sans fit : prêt à punir", nature: punitif, source: FFB }
+  - 4C:     { si: "C 4+, H 5-9, irreg", montre: "4+ cœurs, main plutôt faible et distribuée", nature: conclusion, source: FFB }
+  - 3C:     { si: "C 3+, HLD(C) 7-12", montre: "soutien, 3 ou 4 cœurs, 7–12 points", nature: limite, source: FFB }
+  - 3P:     { si: "P 6+, H 5-10 || P 5, H 7-10", montre: "5+ piques, non forcing", nature: limite, source: FFB }
+  - passe:  { montre: "rien d'adapté après leur bicolore" }
+  - exemples:
+      - { main: "A85 5 RX73 DV963", attendu: passe }   # p. 121 : passer pour contrer ensuite
+"1C (2SA) 3SA | 1C (2SA) 4T | 1C (2SA) 4K":
+  - 4C:     { montre: "la manche", nature: conclusion, source: FFB }
+"1C (2SA) 3P":
+  - 4P:     { si: "P 3+, HLD(P) 16+", montre: "fit et des points en plus : la manche", nature: conclusion, source: à confirmer }
+  - passe:  { montre: "non forcing : on s'arrête", source: FFB }
+"1C (2SA) 3K":
+  - 4P:     { si: "P 3+", montre: "fit pique", nature: conclusion, source: à confirmer }
+  - 3SA:    { si: "arret T, arret K", montre: "les arrêts dans leurs deux couleurs", nature: conclusion, source: à confirmer }
+  - 3C:     { montre: "pas de fit ni d'arrêts : on répète ses cœurs", nature: forcing, source: à confirmer }
+"1C (2SA) passe (3T)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1C (2SA) passe (3T) passe":
+  - contre: { si: "T 3+, honneurs(T) 1+, H 9+", montre: "punitif : de la force à trèfle", nature: punitif, source: FFB }
+"1C (2SA) passe (3T) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1C (2SA) contre (3T)":
+  - contre: { si: "T 4+, honneurs(T) 2+", montre: "punitif : de la force à trèfle", nature: punitif, source: à confirmer }
+  - 3C:     { si: "C 6+", montre: "six cœurs : main irrégulière", nature: limite, source: FFB }
+  - 3P:     { si: "P 5+", montre: "cinq piques : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+  - exemples:
+      - { main: "AV94 RDX32 DX 85", attendu: passe }   # p. 124, exercice 5 : régulier, l'ouvreur passe d'abord
+"1C (2SA) contre (3T) passe":
+  - contre: { si: "T 3+, honneurs(T) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1C (2SA) contre (3T) passe contre":
+  - 3P:     { si: "P 4+", montre: "quatre piques : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - 3C:     { si: "C 6+", montre: "six cœurs", nature: limite, source: FFB }
+  - passe:  { si: "T 3+", montre: "de quoi défendre 3♣ contré", nature: punitif, source: FFB }
+  - 3C:     { montre: "court à trèfle : on répète ses cœurs", nature: limite, source: à confirmer }
+  - exemples:
+      - { main: "AV94 RDX32 DX 85", attendu: 3P }   # p. 124, exercice 5 : quatre piques
+"1C (2SA) passe (3K)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1C (2SA) passe (3K) passe":
+  - contre: { si: "K 3+, honneurs(K) 1+, H 9+", montre: "punitif : de la force à carreau", nature: punitif, source: FFB }
+"1C (2SA) passe (3K) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1C (2SA) contre (3K)":
+  - contre: { si: "K 4+, honneurs(K) 2+", montre: "punitif : de la force à carreau", nature: punitif, source: à confirmer }
+  - 3C:     { si: "C 6+", montre: "six cœurs : main irrégulière", nature: limite, source: FFB }
+  - 3P:     { si: "P 5+", montre: "cinq piques : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1C (2SA) contre (3K) passe":
+  - contre: { si: "K 3+, honneurs(K) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1C (2SA) contre (3K) passe contre":
+  - 3P:     { si: "P 4+", montre: "quatre piques : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - 3C:     { si: "C 6+", montre: "six cœurs", nature: limite, source: FFB }
+  - passe:  { si: "K 3+", montre: "de quoi défendre 3♦ contré", nature: punitif, source: FFB }
+  - 3C:     { montre: "court à carreau : on répète ses cœurs", nature: limite, source: à confirmer }
+# ♥ – (3T : carreaux et piques) : nos couleurs trèfles (3K) et cœurs (3P)
+"1C (3T)":
+  - passe:  { si: "K 3+, P 3+, K+P 8+, honneurs(K) 1+, honneurs(P) 1+, H 9+, C 2-", montre: "de la force dans leurs deux couleurs : on passe, pour contrer ensuite", nature: punitif, source: FFB }
+  - 4K:     { si: "C 4+, K 1-, HLD(C) 12+, H 9-14", montre: "splinter : 4+ cœurs, au plus un carreau, valeur de manche", nature: cue, atout: C, source: FFB }
+  - 3SA:    { si: "C 4+, H 10-13, TKCP !1-", montre: "3SA fitté : 4+ cœurs, 10–13 H, pas de singleton : la manche", nature: forcing, atout: C, source: FFB }
+  - 3P:     { si: "C 3+, HLD(C) 13+", montre: "cue-bid : soutien cœur, forcing de manche", nature: cue, atout: C, source: FFB }
+  - 3K:     { si: "T 5+, H 11+, C 2-", montre: "cue-bid : 5+ trèfles, forcing", nature: cue, atout: T, source: FFB }
+  - contre: { si: "H 10+, C 2-", montre: "10+ H, plutôt régulier, sans fit : prêt à punir", nature: punitif, source: FFB }
+  - 4C:     { si: "C 4+, H 5-9, irreg", montre: "4+ cœurs, main plutôt faible et distribuée", nature: conclusion, source: FFB }
+  - 3C:     { si: "C 3+, HLD(C) 7-12", montre: "soutien, 3 ou 4 cœurs, 7–12 points", nature: limite, source: FFB }
+  - passe:  { montre: "rien d'adapté après leur bicolore" }
+"1C (3T) 3SA | 1C (3T) 4K":
+  - 4C:     { montre: "la manche", nature: conclusion, source: FFB }
+"1C (3T) 3K":
+  - 3SA:    { si: "arret K, arret P", montre: "les arrêts dans leurs deux couleurs", nature: limite, source: à confirmer }
+  - 4T:     { si: "T 3+", montre: "fit trèfle", nature: forcing, source: à confirmer }
+  - 3C:     { montre: "pas de fit ni d'arrêts : on répète ses cœurs", nature: forcing, source: à confirmer }
+"1C (3T) passe (3K)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1C (3T) passe (3K) passe":
+  - contre: { si: "K 3+, honneurs(K) 1+, H 9+", montre: "punitif : de la force à carreau", nature: punitif, source: FFB }
+"1C (3T) passe (3K) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1C (3T) contre (3K)":
+  - contre: { si: "K 4+, honneurs(K) 2+", montre: "punitif : de la force à carreau", nature: punitif, source: à confirmer }
+  - 3C:     { si: "C 6+", montre: "six cœurs : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1C (3T) contre (3K) passe":
+  - contre: { si: "K 3+, honneurs(K) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1C (3T) contre (3K) passe contre":
+  - 3C:     { si: "C 6+", montre: "six cœurs", nature: limite, source: FFB }
+  - passe:  { si: "K 3+", montre: "de quoi défendre 3♦ contré", nature: punitif, source: FFB }
+  - 3C:     { montre: "court à carreau : on répète ses cœurs", nature: limite, source: à confirmer }
+"1C (3T) passe (3P)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1C (3T) passe (3P) passe":
+  - contre: { si: "P 3+, honneurs(P) 1+, H 9+", montre: "punitif : de la force à pique", nature: punitif, source: FFB }
+"1C (3T) passe (3P) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1C (3T) contre (3P)":
+  - contre: { si: "P 4+, honneurs(P) 2+", montre: "punitif : de la force à pique", nature: punitif, source: à confirmer }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1C (3T) contre (3P) passe":
+  - contre: { si: "P 3+, honneurs(P) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1C (3T) contre (3P) passe contre":
+  - passe:  { si: "P 3+", montre: "de quoi défendre 3♠ contré", nature: punitif, source: FFB }
+# ♠ – (2P : trèfles et cœurs) : nos couleurs carreaux (3T) et piques (3C)
+"1P (2P)":
+  - passe:  { si: "T 3+, C 3+, T+C 8+, honneurs(T) 1+, honneurs(C) 1+, H 9+, P 2-", montre: "de la force dans leurs deux couleurs : on passe, pour contrer ensuite", nature: punitif, source: FFB }
+  - 4K:     { si: "P 4+, K 5+, honneurs(K) 2+, HLD(P) 11+, H 13-", montre: "rencontre : 5+ carreaux de qualité et 4+ piques", nature: forcing, atout: P, source: FFB }
+  - 4T:     { si: "P 4+, T 1-, HLD(P) 12+, H 9-14", montre: "splinter : 4+ piques, au plus un trèfle, valeur de manche", nature: cue, atout: P, source: FFB }
+  - 4C:     { si: "P 4+, C 1-, HLD(P) 12+, H 9-14", montre: "splinter : 4+ piques, au plus un cœur, valeur de manche", nature: cue, atout: P, source: FFB }
+  - 3SA:    { si: "P 4+, H 10-13, TKCP !1-", montre: "3SA fitté : 4+ piques, 10–13 H, pas de singleton : la manche", nature: forcing, atout: P, source: FFB }
+  - 3C:     { si: "P 3+, HLD(P) 13+", montre: "cue-bid : soutien pique, forcing de manche", nature: cue, atout: P, source: FFB }
+  - 3T:     { si: "K 5+, H 11+, P 2-", montre: "cue-bid : 5+ carreaux, forcing", nature: cue, atout: K, source: FFB }
+  - 2SA:    { si: "P 3, HLD(P) 11-13", montre: "2SA fitté : trois piques, 11–13 points, invitation", nature: invite, atout: P, source: FFB }
+  - contre: { si: "H 10+, P 2-", montre: "10+ H, plutôt régulier, sans fit : prêt à punir", nature: punitif, source: FFB }
+  - 4P:     { si: "P 4+, H 5-9, irreg", montre: "4+ piques, main plutôt faible et distribuée", nature: conclusion, source: FFB }
+  - 3P:     { si: "P 3+, HLD(P) 7-10", montre: "soutien, 3 ou 4 piques, 7–10 points", nature: limite, source: FFB }
+  - 3K:     { si: "K 6+, H 5-10 || K 5, H 7-10", montre: "5+ carreaux, non forcing", nature: limite, source: FFB }
+  - passe:  { montre: "rien d'adapté après leur bicolore" }
+  - exemples:
+      - { main: "A2 5 DV9654 VX43", attendu: 3K }   # p. 124, exercice 1 : naturel, non forcing
+"1P (2P) 3SA | 1P (2P) 4T | 1P (2P) 4C | 1P (2P) 4K":
+  - 4P:     { montre: "la manche", nature: conclusion, source: FFB }
+"1P (2P) 2SA":
+  - 4P:     { si: "HL 14+", montre: "assez pour la manche", nature: conclusion, source: FFB }
+  - 3P:     { montre: "minimum : on s'arrête", nature: conclusion, source: FFB }
+"1P (2P) 3K":
+  - passe:  { montre: "non forcing : on s'arrête", source: FFB }
+"1P (2P) 3T":
+  - 3SA:    { si: "arret T, arret C", montre: "les arrêts dans leurs deux couleurs", nature: limite, source: à confirmer }
+  - 3K:     { si: "K 3+", montre: "fit carreau", nature: forcing, source: à confirmer }
+  - 3P:     { montre: "pas de fit ni d'arrêts : on répète ses piques", nature: forcing, source: à confirmer }
+"1P (2P) passe (3T)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1P (2P) passe (3T) passe":
+  - contre: { si: "T 3+, honneurs(T) 1+, H 9+", montre: "punitif : de la force à trèfle", nature: punitif, source: FFB }
+"1P (2P) passe (3T) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1P (2P) contre (3T)":
+  - contre: { si: "T 4+, honneurs(T) 2+", montre: "punitif : de la force à trèfle", nature: punitif, source: à confirmer }
+  - 3P:     { si: "P 6+", montre: "six piques : main irrégulière", nature: limite, source: FFB }
+  - 3K:     { si: "K 5+", montre: "cinq carreaux : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1P (2P) contre (3T) passe":
+  - contre: { si: "T 3+, honneurs(T) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1P (2P) contre (3T) passe contre":
+  - 3K:     { si: "K 4+", montre: "quatre carreaux : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - 3P:     { si: "P 6+", montre: "six piques", nature: limite, source: FFB }
+  - passe:  { si: "T 3+", montre: "de quoi défendre 3♣ contré", nature: punitif, source: FFB }
+  - 3P:     { montre: "court à trèfle : on répète ses piques", nature: limite, source: à confirmer }
+"1P (2P) passe (3C)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1P (2P) passe (3C) passe":
+  - contre: { si: "C 3+, honneurs(C) 1+, H 9+", montre: "punitif : de la force à cœur", nature: punitif, source: FFB }
+"1P (2P) passe (3C) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1P (2P) contre (3C)":
+  - contre: { si: "C 4+, honneurs(C) 2+", montre: "punitif : de la force à cœur", nature: punitif, source: à confirmer }
+  - 3P:     { si: "P 6+", montre: "six piques : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1P (2P) contre (3C) passe":
+  - contre: { si: "C 3+, honneurs(C) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1P (2P) contre (3C) passe contre":
+  - 3P:     { si: "P 6+", montre: "six piques", nature: limite, source: FFB }
+  - passe:  { si: "C 3+", montre: "de quoi défendre 3♥ contré", nature: punitif, source: FFB }
+  - 3P:     { montre: "court à cœur : on répète ses piques", nature: limite, source: à confirmer }
+# ♠ – (2SA : trèfles et carreaux) : nos couleurs cœurs (3T) et piques (3K)
+"1P (2SA)":
+  - passe:  { si: "T 3+, K 3+, T+K 8+, honneurs(T) 1+, honneurs(K) 1+, H 9+, P 2-", montre: "de la force dans leurs deux couleurs : on passe, pour contrer ensuite", nature: punitif, source: FFB }
+  - 4C:     { si: "P 4+, C 5+, honneurs(C) 2+, HLD(P) 11+, H 13-", montre: "rencontre : 5+ cœurs de qualité et 4+ piques", nature: forcing, atout: P, source: FFB }
+  - 4T:     { si: "P 4+, T 1-, HLD(P) 12+, H 9-14", montre: "splinter : 4+ piques, au plus un trèfle, valeur de manche", nature: cue, atout: P, source: FFB }
+  - 4K:     { si: "P 4+, K 1-, HLD(P) 12+, H 9-14", montre: "splinter : 4+ piques, au plus un carreau, valeur de manche", nature: cue, atout: P, source: FFB }
+  - 3SA:    { si: "P 4+, H 10-13, TKCP !1-", montre: "3SA fitté : 4+ piques, 10–13 H, pas de singleton : la manche", nature: forcing, atout: P, source: FFB }
+  - 3K:     { si: "P 3+, HLD(P) 13+", montre: "cue-bid : soutien pique, forcing de manche", nature: cue, atout: P, source: FFB }
+  - 3T:     { si: "C 5+, H 11+, P 2-", montre: "cue-bid : 5+ cœurs, forcing", nature: cue, atout: C, source: FFB }
+  - contre: { si: "H 10+, P 2-", montre: "10+ H, plutôt régulier, sans fit : prêt à punir", nature: punitif, source: FFB }
+  - 4P:     { si: "P 4+, H 5-9, irreg", montre: "4+ piques, main plutôt faible et distribuée", nature: conclusion, source: FFB }
+  - 3P:     { si: "P 3+, HLD(P) 7-12", montre: "soutien, 3 ou 4 piques, 7–12 points", nature: limite, source: FFB }
+  - 3C:     { si: "C 6+, H 5-10 || C 5, H 7-10", montre: "5+ cœurs, non forcing", nature: limite, source: FFB }
+  - passe:  { montre: "rien d'adapté après leur bicolore" }
+"1P (2SA) 3SA | 1P (2SA) 4T | 1P (2SA) 4K | 1P (2SA) 4C":
+  - 4P:     { montre: "la manche", nature: conclusion, source: FFB }
+"1P (2SA) 3C":
+  - 4C:     { si: "C 3+, HLD(C) 16+", montre: "fit et des points en plus : la manche", nature: conclusion, source: à confirmer }
+  - passe:  { montre: "non forcing : on s'arrête", source: FFB }
+"1P (2SA) 3T":
+  - 3C:     { si: "C 3+", montre: "fit cœur", nature: limite, source: à confirmer }
+  - 3SA:    { si: "arret T, arret K", montre: "les arrêts dans leurs deux couleurs", nature: limite, source: à confirmer }
+  - 3P:     { montre: "pas de fit ni d'arrêts : on répète ses piques", nature: forcing, source: à confirmer }
+"1P (2SA) passe (3T)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1P (2SA) passe (3T) passe":
+  - contre: { si: "T 3+, honneurs(T) 1+, H 9+", montre: "punitif : de la force à trèfle", nature: punitif, source: FFB }
+"1P (2SA) passe (3T) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1P (2SA) contre (3T)":
+  - contre: { si: "T 4+, honneurs(T) 2+", montre: "punitif : de la force à trèfle", nature: punitif, source: à confirmer }
+  - 3P:     { si: "P 6+", montre: "six piques : main irrégulière", nature: limite, source: FFB }
+  - 3C:     { si: "C 5+", montre: "cinq cœurs : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1P (2SA) contre (3T) passe":
+  - contre: { si: "T 3+, honneurs(T) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1P (2SA) contre (3T) passe contre":
+  - 3C:     { si: "C 4+", montre: "quatre cœurs : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - 3P:     { si: "P 6+", montre: "six piques", nature: limite, source: FFB }
+  - passe:  { si: "T 3+", montre: "de quoi défendre 3♣ contré", nature: punitif, source: FFB }
+  - 3P:     { montre: "court à trèfle : on répète ses piques", nature: limite, source: à confirmer }
+"1P (2SA) passe (3K)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1P (2SA) passe (3K) passe":
+  - contre: { si: "K 3+, honneurs(K) 1+, H 9+", montre: "punitif : de la force à carreau", nature: punitif, source: FFB }
+"1P (2SA) passe (3K) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1P (2SA) contre (3K)":
+  - contre: { si: "K 4+, honneurs(K) 2+", montre: "punitif : de la force à carreau", nature: punitif, source: à confirmer }
+  - 3P:     { si: "P 6+", montre: "six piques : main irrégulière", nature: limite, source: FFB }
+  - 3C:     { si: "C 5+", montre: "cinq cœurs : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1P (2SA) contre (3K) passe":
+  - contre: { si: "K 3+, honneurs(K) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1P (2SA) contre (3K) passe contre":
+  - 3C:     { si: "C 4+", montre: "quatre cœurs : on ne joue pas leur partielle contrée", nature: limite, source: FFB }
+  - 3P:     { si: "P 6+", montre: "six piques", nature: limite, source: FFB }
+  - passe:  { si: "K 3+", montre: "de quoi défendre 3♦ contré", nature: punitif, source: FFB }
+  - 3P:     { montre: "court à carreau : on répète ses piques", nature: limite, source: à confirmer }
+# ♠ – (3T : carreaux et cœurs) : nos couleurs trèfles (3K) et piques (3C)
+"1P (3T)":
+  - passe:  { si: "K 3+, C 3+, K+C 8+, honneurs(K) 1+, honneurs(C) 1+, H 9+, P 2-", montre: "de la force dans leurs deux couleurs : on passe, pour contrer ensuite", nature: punitif, source: FFB }
+  - 4K:     { si: "P 4+, K 1-, HLD(P) 12+, H 9-14", montre: "splinter : 4+ piques, au plus un carreau, valeur de manche", nature: cue, atout: P, source: FFB }
+  - 4C:     { si: "P 4+, C 1-, HLD(P) 12+, H 9-14", montre: "splinter : 4+ piques, au plus un cœur, valeur de manche", nature: cue, atout: P, source: FFB }
+  - 3SA:    { si: "P 4+, H 10-13, TKCP !1-", montre: "3SA fitté : 4+ piques, 10–13 H, pas de singleton : la manche", nature: forcing, atout: P, source: FFB }
+  - 3C:     { si: "P 3+, HLD(P) 13+", montre: "cue-bid : soutien pique, forcing de manche", nature: cue, atout: P, source: FFB }
+  - 3K:     { si: "T 5+, H 11+, P 2-", montre: "cue-bid : 5+ trèfles, forcing", nature: cue, atout: T, source: FFB }
+  - contre: { si: "H 10+, P 2-", montre: "10+ H, plutôt régulier, sans fit : prêt à punir", nature: punitif, source: FFB }
+  - 4P:     { si: "P 4+, H 5-9, irreg", montre: "4+ piques, main plutôt faible et distribuée", nature: conclusion, source: FFB }
+  - 3P:     { si: "P 3+, HLD(P) 7-12", montre: "soutien, 3 ou 4 piques, 7–12 points", nature: limite, source: FFB }
+  - passe:  { montre: "rien d'adapté après leur bicolore" }
+"1P (3T) 3SA | 1P (3T) 4K | 1P (3T) 4C":
+  - 4P:     { montre: "la manche", nature: conclusion, source: FFB }
+"1P (3T) 3K":
+  - 3SA:    { si: "arret K, arret C", montre: "les arrêts dans leurs deux couleurs", nature: limite, source: à confirmer }
+  - 4T:     { si: "T 3+", montre: "fit trèfle", nature: forcing, source: à confirmer }
+  - 3P:     { montre: "pas de fit ni d'arrêts : on répète ses piques", nature: forcing, source: à confirmer }
+"1P (3T) passe (3K)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1P (3T) passe (3K) passe":
+  - contre: { si: "K 3+, honneurs(K) 1+, H 9+", montre: "punitif : de la force à carreau", nature: punitif, source: FFB }
+"1P (3T) passe (3K) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1P (3T) contre (3K)":
+  - contre: { si: "K 4+, honneurs(K) 2+", montre: "punitif : de la force à carreau", nature: punitif, source: à confirmer }
+  - 3P:     { si: "P 6+", montre: "six piques : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1P (3T) contre (3K) passe":
+  - contre: { si: "K 3+, honneurs(K) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1P (3T) contre (3K) passe contre":
+  - 3P:     { si: "P 6+", montre: "six piques", nature: limite, source: FFB }
+  - passe:  { si: "K 3+", montre: "de quoi défendre 3♦ contré", nature: punitif, source: FFB }
+  - 3P:     { montre: "court à carreau : on répète ses piques", nature: limite, source: à confirmer }
+"1P (3T) passe (3C)":
+  - passe:  { si: "H 15-", montre: "le partenaire a peut-être passé pour punir : on le laisse décider", source: FFB }
+"1P (3T) passe (3C) passe":
+  - contre: { si: "C 3+, honneurs(C) 1+, H 9+", montre: "punitif : de la force à cœur", nature: punitif, source: FFB }
+"1P (3T) passe (3C) passe contre":
+  - passe:  { montre: "le partenaire a passé puis contré : volonté de punir", nature: punitif, source: FFB }
+"1P (3T) contre (3C)":
+  - contre: { si: "C 4+, honneurs(C) 2+", montre: "punitif : de la force à cœur", nature: punitif, source: à confirmer }
+  - 3P:     { si: "P 6+", montre: "six piques : main irrégulière", nature: limite, source: FFB }
+  - passe:  { montre: "main régulière : le partenaire décidera", source: FFB }
+"1P (3T) contre (3C) passe":
+  - contre: { si: "C 3+, honneurs(C) 1+ || H 13+", montre: "contre à nouveau : plus fort, ou de la force dans leur couleur ; l'ouvreur peut reparler", nature: appel, source: FFB }
+  - passe:  { montre: "rien de plus", source: FFB }
+"1P (3T) contre (3C) passe contre":
+  - 3P:     { si: "P 6+", montre: "six piques", nature: limite, source: FFB }
+  - passe:  { si: "C 3+", montre: "de quoi défendre 3♥ contré", nature: punitif, source: FFB }
+  - 3P:     { montre: "court à cœur : on répète ses piques", nature: limite, source: à confirmer }
+
+
 # ------------------------------------------------------------------ après leur barrage (le livre, chap. 3, II, pp. 93–118 ; scan dans ffb/)
 # 2.1.1 Le deux faible en majeure sur notre mineure : couleur nouvelle forcing 11+ H et 5 cartes (2♠ sur 2♥ possible
 # dès 9 H, belle couleur, non forcing) ; saut = rencontre (5 cartes + 4 atouts, près de la manche) ; 3m = soutien de
@@ -1268,7 +1850,7 @@ ouverture:
 # prioritaire ; soutien majeur « entraîné » (3M avec un soutien simple, 4M avec trois atouts et une ouverture ; le saut
 # reste irrégulier et limité) ; le contre est d'appel (une majeure 4e en principe, sinon le seul recours) ; le cue-bid
 # à 4 : fit, forcing de manche, espoir de chelem ; sur 1m – (3 de l'autre mineure), 4 de leur mineure = 5-5 majeur.
-"1T (3K) | 1T (3C) | 1T (3P) | 1K (3T) | 1K (3C) | 1K (3P) | 1C (3T) | 1C (3K) | 1C (3P) | 1P (3T) | 1P (3K) | 1P (3C)":
+"1T (3K) | 1T (3C) | 1T (3P) | 1K (3T) | 1K (3C) | 1K (3P) | 1C (3K) | 1C (3P) | 1P (3K) | 1P (3C)":
   - "*Y": { si: "C 5+, P 5+, H 8+, (U est T || U est K), (Y est T || Y est K)", montre: "cue-bid : 5-5 en majeures, valeur de manche", nature: bicolore, source: FFB }
   - "*Y": { si: "U 4+, H 13+, (U est C || U est P) || U 5+, H 15+", montre: "cue-bid : fit, forcing de manche, espoir de chelem", nature: cue, atout: U, source: FFB }
   - 3SA: { si: "arret Y, H 11+, (non U est P, non U est C || U 2-)", montre: "3SA, la manche prioritaire", nature: conclusion, source: FFB }
@@ -1294,7 +1876,7 @@ ouverture:
       - { main: "V5 AX3 RD85 RV92", apres: 1K (3P), attendu: contre }
       - { main: "AVX53 3 RX64 AV5", apres: 1P (3C), attendu: 4C }     # cue-bid
       - { main: "RDX72 AVX54 8 52", apres: 1K (3T), attendu: 4T }     # 5-5 majeur
-"1T (3K) contre | 1T (3C) contre | 1T (3P) contre | 1K (3T) contre | 1K (3C) contre | 1K (3P) contre | 1C (3T) contre | 1C (3K) contre | 1C (3P) contre | 1P (3T) contre | 1P (3K) contre | 1P (3C) contre":
+"1T (3K) contre | 1T (3C) contre | 1T (3P) contre | 1K (3T) contre | 1K (3C) contre | 1K (3P) contre | 1C (3K) contre | 1C (3P) contre | 1P (3K) contre | 1P (3C) contre":
   - 3SA: { si: "reg, arret Y", montre: "régulier, arrêt : 3SA plutôt que la majeure 4e", nature: conclusion, source: FFB }
   - "*C": { si: "C 4+, non Y est C, non U est C", montre: "quatre cœurs", nature: conclusion, source: FFB }
   - "*P": { si: "P 4+, non Y est P, non U est P", montre: "quatre piques", nature: conclusion, source: FFB }

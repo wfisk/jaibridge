@@ -841,3 +841,16 @@ prioritaire, soutien entraîné, contre d'appel, cue-bid à 4, bicolore majeur 4
   l'irrégulier, la belle mineure d'abord (1♥ – 2♠) seulement avec trois atouts, le Spoutnik sans fit dès 10 H (9 avec
   les mineures), la majeure après le Spoutnik avec six cartes ou cinq très belles.
 - À voir : la suite de l'ouvreur après le cue-bid (moteur), le réveil de l'ouvreur après notre passe d'attente.
+
+## Le répondant après leur intervention bicolore, d'après le livre (chap. 3, III, pp. 119–125), 2026-12-18
+
+Écrit pour les dix bicolores de notre système (2♦ et 2SA sur une mineure ; cue-bid, 2SA et 3♣ sur une majeure) :
+couleurs naturelles non forcing, deux cue-bids (le plus économique pour la moins chère de nos couleurs, le moins
+économique forcing de manche), sur une majeure 3M / 4M / 3SA fitté / splinters / rencontre / 2SA fitté s'il est libre,
+le contre 10+ sans fit, passer puis contrer pour punir. 1♥ (3♣) et 1♠ (3♣) quittent les sections de barrage : chez nous,
+c'est le bicolore. Suites de l'ouvreur « à confirmer » (pas dans le livre). Le second contre du répondant (après leur
+choix et le passe de l'ouvreur) est d'appel : l'ouvreur nomme quatre cartes (exercice 5).
+Avant (4d02c68) / après, graines 11 et 12 : **+196 IMP (154 séquences) / +248 IMP (175)**. Par séquence :
+1♠ (2SA) +61 / +83, 1♣ (2♦) +42 / +49, 1♥ (2SA) +36 / +33, 1♣ (2SA) +31 / +8, 1♦ (2SA) +15 / +27,
+1♠ (2♠) +7 / +29, 1♥ (3♣) +33 / −3, 1♠ (3♣) −5 / +46 ; plus faibles : 1♥ (2♥) −24 / +5, 1♦ (2♦) 0 / −29
+(surtout le passe punitif à la place du contre direct, sur peu de donnes). Gardé : le livre décide.
