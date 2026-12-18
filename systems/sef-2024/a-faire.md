@@ -815,3 +815,14 @@ Les leçons de première année du site (SEF simplifié) enseignent 1M – 4M = 
 gardaient aussi la fermeture du SEF (5+ atouts, une courte, moins de 11 H), essayée avant. Coupée dans
 sef-simplifie/regles.yaml (et le résumé imprimé). Banc en SEF simplifié (BRIDGE_COACH_SYSTEME=sef-simplifie),
 2 × 20 000 : +23 (49 séquences) / +20 (35). Gardé : l'ouvreur fort qui sait 13–16 en face dit le chelem plus souvent.
+
+## Le répondant après leur intervention à 1SA, d'après le livre (chap. 3, pp. 87–92, 2026-12-18)
+Donne 4 du 17/12 : 1♣ – (1SA) – 2♣ (soutien, 5 H) – 2SA, trois de chute. Le livre et le SEF 2024 (p. 15) : sur 1m,
+2♣ montre les majeures (Landik), il n'y a pas de soutien simple de 1♣. La section « 1x (1SA) » mettait 2U = soutien
+6–8 partout. Réécrite en « 1N (1SA) », « 1M (1SA) » et les suites : 2♣ Landik (5-4 de préférence, 4-4 faible non
+vulnérable seulement), soutiens 5–8 H (2♦ quatre cartes, 3♣/3♦ cinq ; 2M trois, 3M quatre sauf 4-3-3-3), 2SA cue-bid
+(mineure : cinq atouts 13+ HLD ; majeure : quatre atouts, irrégulier, proposition de manche), couleur 6e faible
+non forcing, l'ouvreur ôte le contre avec une main irrégulière minimum (six cartes). La donne : 1♣ – (1SA) – passe.
+- Banc, 2 × 20 000 : +12 (47 séquences) / +31 (50). Gardé. Un premier jet d'après le seul SEF (soutiens 6–10 HLD,
+  2♣ 5-4 seulement) faisait +16 / +43 : le livre l'emporte, le banc garde (les deux gagnent).
+- À confirmer (pas dans le livre) : la suite de l'ouvreur sur 2SA et sur l'enchère de rencontre, 5m sur le 2SA mineur.

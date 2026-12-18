@@ -2650,12 +2650,79 @@ ouverture:
   - passe: { montre: "rien à ajouter" }
 
 # ------------------------------------------------------------------ 3.2 le répondant après une intervention à 1SA ; l'ouvreur quand ils interviennent après notre réponse
-"1x (1SA)":
+# Le livre « Les enchères au bridge, enchères compétitives », chapitre 3, I (pp. 87–92 ; scan dans ffb/), qui détaille
+# SEF 2024 p. 15 (ouverture mineure) et p. 22 (ouverture majeure), « Les réponses après une intervention par 1SA ».
+# Contre punitif dès 9 H, plutôt avec une main régulière (irrégulière et fittée : une enchère de fit, ou 2SA).
+# Nouvelle couleur : belle 6e, faible (9 H au plus). 2♣ sur 1m (« Landik ») : les majeures, 5-4 de préférence ; 4-4
+# seulement faible et plutôt non vulnérable. Soutiens : zone de 5–8 H ; les sauts sont des barrages.
+"1N (1SA)":
+  - 2SA: { si: "U 5+, HLD(U) 13+", montre: "cue-bid : cinq atouts, 13+ HLD", nature: cue, atout: U, alerte: oui, source: SEF 2024 }
+  - 2T: { si: "C 5+, P 4+, H 4-11 || P 5+, C 4+, H 4-11 || C 4, P 4, non reg, H 5-8, (NN || NV)", montre: "Landik : les deux majeures, 5-4 de préférence", nature: relais, alerte: oui, source: FFB }
   - contre: { si: "H 9+", montre: "9+ H : punitif", nature: punitif, source: SEF 2024 }
-  - "*U": { si: "U 4+, HLD 6-8 || U 3+, HLD 6-8, (U est C || U est P)", montre: "soutien, 6–8 points", nature: limite }
-  - "*P": { si: "P 6+, non U est P, H 5-8", montre: "6+ piques, pour jouer" }
-  - "*C": { si: "C 6+, non U est C, H 5-8", montre: "6+ cœurs, pour jouer" }
+  - "*U+1": { si: "U est T, U 6+, H 0-8 || U est T, U 5+, non reg, H 4-8 || U est K, U 5+, H 5-8", montre: "barrage : cinq atouts, 8 H au plus", nature: conclusion, source: FFB }
+  - "*U": { si: "U est K, U 4+, H 5-8", montre: "soutien simple : quatre atouts, 5–8 H", nature: limite, source: FFB }
+  - "*P+1": { si: "P 7+, H 3-8", montre: "barrage naturel, 7+ piques", nature: conclusion, source: SEF 2024 }
+  - "*C+1": { si: "C 7+, H 3-8", montre: "barrage naturel, 7+ cœurs", nature: conclusion, source: SEF 2024 }
+  - "*P": { si: "P 6+, H 4-8", montre: "belle 6e à pique, faible, non forcing", nature: conclusion, source: FFB }
+  - "*C": { si: "C 6+, H 4-8", montre: "belle 6e à cœur, faible, non forcing", nature: conclusion, source: FFB }
+  - "*K": { si: "K 6+, non U est K, H 4-8", montre: "belle 6e à carreau, faible, non forcing", nature: conclusion, source: FFB }
+  - "*T": { si: "T 6+, non U est T, H 4-8", montre: "belle 6e à trèfle, faible, non forcing", nature: conclusion, source: FFB }
   - passe: { montre: "rien d'adapté" }
+  - exemples:
+      - { main: "2 D872 RX42 6543", apres: 1T (1SA), attendu: passe }   # donne 4 du 17/12 : 2♣ serait les majeures
+      - { main: "975 84 R65 RV543", apres: 1T (1SA), attendu: passe }   # le livre : 2♣ serait les majeures
+      - { main: "DV742 DX743 82 4", apres: 1T (1SA), attendu: 2T }      # le livre : 5-5, même avec 5 H
+      - { main: "RX75 RVX87 74 83", apres: 1K (1SA), attendu: 2T }      # le livre : 9 H, 5-4
+      - { main: "DV65 D874 V72 74", apres: 1T (1SA), attendu: passe }   # le livre : 4-4 trop régulier
+      - { main: "RV8764 4 VX82 54", apres: 1T (1SA), attendu: 2P }      # le livre
+      - { main: "64 V64 DX82 R754", apres: 1K (1SA), attendu: 2K }      # le livre
+      - { main: "8 R73 98 DX86542", apres: 1T (1SA), attendu: 3T }
+"1M (1SA)":
+  - "*T+1": { si: "T 5+, honneurs(T) 2+, U 4+, HLD(U) 11+", montre: "enchère de rencontre : quatre atouts, belle 5e, 11+ HLD", nature: forcing, atout: U, source: SEF 2024 }
+  - "*K+1": { si: "K 5+, honneurs(K) 2+, U 4+, HLD(U) 11+", montre: "enchère de rencontre : quatre atouts, belle 5e, 11+ HLD", nature: forcing, atout: U, source: SEF 2024 }
+  - "*C+1": { si: "C 5+, honneurs(C) 2+, U 4+, HLD(U) 11+, non U est C", montre: "enchère de rencontre : quatre atouts, belle 5e, 11+ HLD", nature: forcing, atout: U, source: SEF 2024 }
+  - 2SA: { si: "U 4+, non reg, H 9+", montre: "cue-bid : quatre atouts, main irrégulière, proposition de manche (forcing jusqu'à 3 de la majeure)", nature: cue, atout: U, alerte: oui, source: FFB }
+  - contre: { si: "H 9+", montre: "9+ H : punitif", nature: punitif, source: SEF 2024 }
+  - "*U+2": { si: "U 5+, non reg, H 5-8", montre: "barrage, loi des atouts : cinq atouts", nature: conclusion, source: SEF 2024 }
+  - "*U+1": { si: "U 4+, non forme 4-3-3-3, H 5-8", montre: "barrage : quatre atouts, 5–8 H", nature: conclusion, source: FFB }
+  - "*U": { si: "U 3+, H 5-8", montre: "soutien simple : trois atouts, 5–8 H", nature: limite, source: FFB }
+  - "*P": { si: "P 6+, non U est P, H 4-8", montre: "belle 6e à pique, faible, non forcing", nature: conclusion, source: FFB }
+  - "*C": { si: "C 6+, non U est C, H 4-8", montre: "belle 6e à cœur, faible, non forcing", nature: conclusion, source: FFB }
+  - "*K": { si: "K 6+, H 4-8", montre: "belle 6e à carreau, faible, non forcing", nature: conclusion, source: FFB }
+  - "*T": { si: "T 6+, H 4-8", montre: "belle 6e à trèfle, faible, non forcing", nature: conclusion, source: FFB }
+  - passe: { montre: "rien d'adapté" }
+  - exemples:
+      - { main: "64 D94 X82 R9754", apres: 1C (1SA), attendu: 2C }      # le livre
+      - { main: "V876 4 RVX82 V54", apres: 1P (1SA), attendu: 3P }      # le livre : quatre atouts, un singleton
+      - { main: "R863 654 982 R54", apres: 1P (1SA), attendu: 2P }      # le livre : trop régulier pour le saut
+      - { main: "RV76 R654 2 D875", apres: 1C (1SA), attendu: 2SA }     # le livre : 9 H irrégulier, la manche en vue
+"1x (1SA) contre":                  # le livre, 1.1.1 : l'ouvreur passe d'habitude ; irrégulier et minimum, il réfléchit
+  - "*U": { si: "U 6+, non reg, H 14-", montre: "main irrégulière, plus utile en attaque qu'en défense", nature: conclusion, source: FFB }
+  - passe: { montre: "laisse le contre punitif" }
+  - exemples:
+      - { main: "RD64 4 72 AD9754", apres: 1T (1SA) contre, attendu: 2T }   # le livre
+"1T (1SA) 2T":                     # le livre : la majeure la plus longue ; à égalité, 2♦ (pas de préférence)
+  - 2C: { si: "C > P", montre: "plus de cœurs que de piques", nature: conclusion, source: FFB }
+  - 2P: { si: "P > C", montre: "plus de piques que de cœurs", nature: conclusion, source: FFB }
+  - 2K: { montre: "autant de cœurs que de piques : choisissez", nature: relais, source: FFB }
+"1K (1SA) 2T":                     # le livre : après 1♦, 2♦ est naturel ; sans préférence ni carreaux à répéter, choisir
+  - 2C: { si: "C > P", montre: "plus de cœurs que de piques", nature: conclusion, source: FFB }
+  - 2P: { si: "P > C", montre: "plus de piques que de cœurs", nature: conclusion, source: FFB }
+  - 2K: { si: "K 6+", montre: "six carreaux : à jouer", nature: conclusion, source: FFB }
+  - 2C: { montre: "autant de cœurs que de piques : on choisit les cœurs", nature: conclusion, source: à confirmer }
+"1T (1SA) 2T 2K":
+  - 2P: { si: "P > C", montre: "piques plus longs", nature: conclusion, source: FFB }
+  - 2C: { montre: "cœurs plus longs (ou égalité)", nature: conclusion, source: FFB }
+"1N (1SA) 2T 2C | 1N (1SA) 2T 2P | 1T (1SA) 2T 2K 2C | 1T (1SA) 2T 2K 2P | 1K (1SA) 2T 2K":
+  - passe: { montre: "contrat fixé" }
+"1N (1SA) 2SA":
+  - 5U: { montre: "la manche en mineure", nature: conclusion, source: à confirmer }
+"1M (1SA) 2SA | 1M (1SA) 3x":
+  - 4U: { si: "HL 14+", montre: "accepte : la manche", nature: conclusion, source: à confirmer }
+  - 3U: { montre: "minimum", nature: limite, source: à confirmer }
+"1M (1SA) 2SA 3U | 1M (1SA) 3x 3U":
+  - 4U: { si: "HLD(U) 13+", montre: "la manche quand même", nature: conclusion, source: à confirmer }
+  - passe: { montre: "pas de manche" }
 "1x - 1x (1x) | 1x - 1x (2x)":
   - "*Z": { si: "W 4+, reg, H 18-19, (W est C || W est P), palier(Z) 3-", montre: "cue-bid : 4 cartes de soutien, 18–19 H, régulier", nature: cue, atout: W }
   - "*W+1": { si: "W 4+, HLD(W) 15-17, (W est C || W est P)", montre: "4 cartes, 15–17 : invitation", nature: invite }
