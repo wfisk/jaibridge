@@ -1190,6 +1190,141 @@ ouverture:
       - { main: "X832 D754 5 AX74", apres: 1T (1K), attendu: 2T }       # donne 16 du 19/11 : 6 H, le Spoutnik demande 8 HL (SEF 2024 p. 14)
       - { main: "X832 D754 5 AR74", apres: 1T (1K), attendu: contre }   # 9 H : Spoutnik
 
+# ------------------------------------------------------------------ après leur barrage (le livre, chap. 3, II, pp. 93–118 ; scan dans ffb/)
+# 2.1.1 Le deux faible en majeure sur notre mineure : couleur nouvelle forcing 11+ H et 5 cartes (2♠ sur 2♥ possible
+# dès 9 H, belle couleur, non forcing) ; saut = rencontre (5 cartes + 4 atouts, près de la manche) ; 3m = soutien de
+# « politesse » 7–10 H, irrégulier, sans majeure 4e (cinq trèfles) ; 2SA 10–11, 3SA 12–14 (pas avec un arrêt fragile
+# Axx, Rxx, Dxx), arrêt, sans la majeure 4e ; contre Spoutnik dès une dizaine de points (moins court dans leur
+# couleur, ou une majeure 5e trop faible pour le palier de 3) ; cue-bid 12+ H forcing de manche (régulier sans arrêt,
+# ou fit mineur trop fort) ; passe avec les mains régulières sans majeure 4e et longues dans leur couleur.
+"1T (2C) | 1T (2P) | 1K (2C) | 1K (2P)":
+  - 3SA: { si: "H 12-14, arret Y, honneurs(Y) 2+, non majeure libre", montre: "12–14 H, bon arrêt dans leur couleur, sans la majeure 4e", nature: conclusion, source: FFB }
+  - "*P+1": { si: "P 5+, non Y est P, U 4+, H 11+", montre: "enchère de rencontre : 5 piques et 4 atouts, près de la manche", nature: forcing, atout: U, source: FFB }
+  - "*C+1": { si: "C 5+, non Y est C, U 4+, H 11+", montre: "enchère de rencontre : 5 cœurs et 4 atouts, près de la manche", nature: forcing, atout: U, source: FFB }
+  - "*P": { si: "P 5+, non Y est P, H 11+ || P 5+, bonne P, palier(P) 2, H 9+", montre: "5+ piques (forcing au palier de 3 ; au palier de 2, 9+ H, belle couleur)", nature: forcing, source: FFB }
+  - "*C": { si: "C 5+, non Y est C, H 11+", montre: "5+ cœurs, 11+ H, forcing", nature: forcing, source: FFB }
+  - "*Y": { si: "H 12+, non arret Y, non majeure libre, (reg || U 4+) || U 4+, H 13+, non majeure libre", montre: "cue-bid : 12+ H, forcing de manche (sans arrêt, ou fit mineur fort)", nature: cue, atout: U, source: FFB }
+  - contre: { si: "majeure libre, (H 10+ || H 7+, Y 1-) || C 5-6, non Y est C, H 7-10 || P 5-6, non Y est P, H 7-10 || H 10+, Y 2-, non arret Y", montre: "Spoutnik : la majeure libre, une dizaine de points (moins court dans leur couleur)", nature: spoutnik, alerte: oui, nom: Spoutnik, source: FFB }
+  - "*K": { si: "K 5+, non U est K, H 11+", montre: "5+ carreaux, 11+ H, forcing", nature: forcing, source: FFB }
+  - "*T": { si: "T 5+, non U est T, H 11+", montre: "5+ trèfles, 11+ H, forcing", nature: forcing, source: FFB }
+  - passe: { si: "Y 4+, honneurs(Y) 2+, H 9+", montre: "passe d'attente : la défense dans leur couleur", source: FFB }
+  - 2SA: { si: "H 10-11, arret Y, non majeure libre", montre: "10–11 H, arrêt : invitation", nature: invite, source: FFB }
+  - "*U": { si: "U est T, U 5+, H 7-10 || U est K, U 4+, H 7-10", montre: "soutien de politesse : 7–10 H, plutôt irrégulier", nature: limite, source: FFB }
+  - passe: { montre: "rien d'adapté" }
+  - exemples:
+      - { main: "X2 RDX54 AV5 DX4", apres: 1K (2P), attendu: 3C }     # le livre, p. 93
+      - { main: "X3 V84 V6 AD9876", apres: 1K (2P), attendu: passe }  # 3♣ très exagéré
+      - { main: "AV9763 4 DX5 D73", apres: 1K (2C), attendu: 2P }
+      - { main: "RDX54 7 AD94 VX3", apres: 1K (2C), attendu: 3P }     # rencontre
+      - { main: "X64 7 R873 AX872", apres: 1T (2C), attendu: 3T }     # politesse
+      - { main: "RX4 AV2 AX V9732", apres: 1K (2P), attendu: 3SA }
+      - { main: "RX62 84 AV4 DX62", apres: 1K (2C), attendu: contre }
+      - { main: "R7 AD96 RV4 AX63", apres: 1K (2P), attendu: contre }
+      - { main: "X2 AX763 R73 DX6", apres: 1K (2P), attendu: contre }  # cinq cœurs trop faibles pour 3♥
+      - { main: "RX73 2 A85 X8762", apres: 1K (2C), attendu: contre }  # le minimum, singleton
+      - { main: "D753 D95 R8 VX82", apres: 1K (2C), attendu: passe }
+      - { main: "R54 V72 D5 AX872", apres: 1K (2C), attendu: passe }
+      - { main: "RV4 82 A985 D972", apres: 1K (2C), attendu: contre }
+      - { main: "RV4 X52 A64 RD62", apres: 1K (2C), attendu: 3C }     # cue-bid
+      - { main: "AD5 82 RD4 D8732", apres: 1K (2C), attendu: 3C }     # cue-bid
+      - { main: "5 AV4 RD62 AX965", apres: 1T (2P), attendu: 3P }     # cue-bid, fit trèfle
+      - { main: "V95 R4 X62 RD873", apres: 1K (2P), attendu: passe }
+      - { main: "RV96 A53 X DX752", apres: 1K (2P), attendu: passe }  # le passe d'attente
+# Après le Spoutnik, la majeure (non forcing) seulement avec six cartes ou cinq vraiment belles (le livre, p. 96) ;
+# les autres suites restent au moteur.
+"1T (2C) contre 2P | 1T (2C) contre 2SA | 1T (2C) contre 3T | 1T (2C) contre 3K | 1T (2C) contre 3C | 1T (2C) contre 3P | 1T (2P) contre 2SA | 1T (2P) contre 3T | 1T (2P) contre 3K | 1T (2P) contre 3C | 1T (2P) contre 3P | 1K (2C) contre 2P | 1K (2C) contre 2SA | 1K (2C) contre 3T | 1K (2C) contre 3K | 1K (2C) contre 3C | 1K (2C) contre 3P | 1K (2P) contre 2SA | 1K (2P) contre 3T | 1K (2P) contre 3K | 1K (2P) contre 3C | 1K (2P) contre 3P":
+  - "*C": { si: "C 6+, non Y est C, palier(C) 3- || C 5, bonne C, honneurs(C) 3+, non Y est C, palier(C) 3-", montre: "6 cœurs (ou 5 très beaux), non forcing", nature: conclusion, source: FFB }
+  - "*P": { si: "P 6+, non Y est P, palier(P) 3- || P 5, bonne P, honneurs(P) 3+, non Y est P, palier(P) 3-", montre: "6 piques (ou 5 très beaux), non forcing", nature: conclusion, source: FFB }
+  - exemples:
+      - { main: "753 RX9743 A3 VX", apres: 1K (2P) contre 3T, attendu: 3C }   # le livre, p. 96
+# 2.1.2 1♥ – (2♠) : 3♥ soutien forcé (trois atouts, 7+ H) ; 4♥ quatre atouts, une petite douzaine au plus ; 4♣/4♦
+# rencontre (une dizaine, 4 atouts, belle 5e, non forcing) ; 3♠ cue-bid quatre atouts 11–12+ ; 2SA fitté trois
+# atouts 11+ (pas limité ; exception 4-3-3-3) ; le contre Spoutnik dénie le fit (régulier 10–11+, ou orienté mineures).
+"1C (2P)":
+  - "*Y": { si: "U 4+, non forme 4-3-3-3, H 11+", montre: "cue-bid : quatre atouts, forcing de manche", nature: cue, atout: U, source: FFB }
+  - "*T": { si: "T 5+, bonne T, U 3, H 12+", montre: "belle 5e à trèfle, une main de manche (le fit ensuite)", nature: forcing, source: FFB }
+  - "*K": { si: "K 5+, bonne K, U 3, H 12+", montre: "belle 5e à carreau, une main de manche (le fit ensuite)", nature: forcing, source: FFB }
+  - 2SA: { si: "U 3, HLD(U) 11+ || U 4, forme 4-3-3-3, H 10-13", montre: "2SA fitté : trois atouts, 11+ HLD", nature: invite, atout: U, source: FFB }
+  - 4T: { si: "T 5+, honneurs(T) 2+, U 4+, H 8-11", montre: "rencontre : quatre atouts, belle 5e à trèfle", nature: conclusion, atout: U, source: FFB }
+  - 4K: { si: "K 5+, honneurs(K) 2+, U 4+, H 8-11", montre: "rencontre : quatre atouts, belle 5e à carreau", nature: conclusion, atout: U, source: FFB }
+  - 4C: { si: "U 4+, H 5-11", montre: "quatre atouts, une petite douzaine au plus", nature: conclusion, source: FFB }
+  - 3SA: { si: "H 12-14, arret Y, honneurs(Y) 2+, U 2-", montre: "12–14 H, bon arrêt pique", nature: conclusion, source: FFB }
+  - "*T": { si: "T 5+, H 11+", montre: "5+ trèfles, forcing", nature: forcing, source: FFB }
+  - "*K": { si: "K 5+, H 11+", montre: "5+ carreaux, forcing", nature: forcing, source: FFB }
+  - contre: { si: "U 2-, H 10+ || U 2-, H 9+, T+K 9+", montre: "Spoutnik : pas de fit, 10+ H régulier ou orienté mineures", nature: spoutnik, alerte: oui, nom: Spoutnik, source: FFB }
+  - "*U": { si: "U 3+, H 7-10", montre: "soutien forcé : trois atouts, 7+ H", nature: limite, source: FFB }
+  - passe: { montre: "rien d'adapté" }
+  - exemples:
+      - { main: "X53 RX64 AV82 D3", apres: 1C (2P), attendu: 4C }     # le livre, p. 101
+      - { main: "X2 RX64 53 ADV73", apres: 1C (2P), attendu: 4T }     # rencontre
+      - { main: "V6 RVX2 AD5 V983", apres: 1C (2P), attendu: 3P }     # cue-bid minimum
+      - { main: "R4 RX6 V73 ARX73", apres: 1C (2P), attendu: 3T }
+      - { main: "V4 X86 AD84 RV73", apres: 1C (2P), attendu: 2SA }
+      - { main: "X43 DV87 AX5 R64", apres: 1C (2P), attendu: 2SA }    # exercice 2 : 4-3-3-3
+      - { main: "873 D8 RD94 AD74", apres: 1C (2P), attendu: contre }
+      - { main: "72 4 AD843 RX732", apres: 1C (2P), attendu: contre }
+      - { main: "863 A72 RV863 95", apres: 1C (2P), attendu: 3C }
+# 2.2 Barrage au palier de 3 : couleur nouvelle 5+ et 11–12+ HL, forcing de manche ; 3SA naturel, la manche
+# prioritaire ; soutien majeur « entraîné » (3M avec un soutien simple, 4M avec trois atouts et une ouverture ; le saut
+# reste irrégulier et limité) ; le contre est d'appel (une majeure 4e en principe, sinon le seul recours) ; le cue-bid
+# à 4 : fit, forcing de manche, espoir de chelem ; sur 1m – (3 de l'autre mineure), 4 de leur mineure = 5-5 majeur.
+"1T (3K) | 1T (3C) | 1T (3P) | 1K (3T) | 1K (3C) | 1K (3P) | 1C (3T) | 1C (3K) | 1C (3P) | 1P (3T) | 1P (3K) | 1P (3C)":
+  - "*Y": { si: "C 5+, P 5+, H 8+, (U est T || U est K), (Y est T || Y est K)", montre: "cue-bid : 5-5 en majeures, valeur de manche", nature: bicolore, source: FFB }
+  - "*Y": { si: "U 4+, H 13+, (U est C || U est P) || U 5+, H 15+", montre: "cue-bid : fit, forcing de manche, espoir de chelem", nature: cue, atout: U, source: FFB }
+  - 3SA: { si: "arret Y, H 11+, (non U est P, non U est C || U 2-)", montre: "3SA, la manche prioritaire", nature: conclusion, source: FFB }
+  - 4U: { si: "(U est C || U est P), U 3+, H 11+", montre: "fit et une ouverture : la manche", nature: conclusion, source: FFB }
+  - 4U: { si: "(U est C || U est P), U 4+, non reg, H 5-10", montre: "quatre atouts, irrégulier, limité", nature: conclusion, source: FFB }
+  - "*U": { si: "(U est C || U est P), U 3+, H 5-10, palier(U) 3", montre: "soutien, effet d'entraînement", nature: limite, source: FFB }
+  - "*P": { si: "P 5+, non Y est P, non U est P, HL 11+", montre: "5+ piques, 11+ HL : forcing de manche", nature: forcing, source: FFB }
+  - "*C": { si: "C 5+, non Y est C, non U est C, HL 11+", montre: "5+ cœurs, 11+ HL : forcing de manche", nature: forcing, source: FFB }
+  - contre: { si: "majeure libre, H 9+ || H 11+, non arret Y", montre: "contre d'appel : une majeure 4e en principe", nature: spoutnik, alerte: oui, nom: Spoutnik, source: FFB }
+  - "*K": { si: "K 5+, non Y est K, non U est K, HL 11+", montre: "5+ carreaux, forcing de manche", nature: forcing, source: FFB }
+  - "*T": { si: "T 5+, non Y est T, non U est T, HL 11+", montre: "5+ trèfles, forcing de manche", nature: forcing, source: FFB }
+  - "*U": { si: "(U est T || U est K), U 4+, H 7-10, palier(U) 4-", montre: "soutien mineur", nature: limite, source: à confirmer }
+  - passe: { montre: "rien d'adapté" }
+  - exemples:
+      - { main: "DV954 AD7 RX4 V6", apres: 1K (3T), attendu: 3P }     # le livre, p. 108
+      - { main: "D72 RX6 5 ADV873", apres: 1K (3C), attendu: 3SA }
+      - { main: "RX83 R75 AX4 DV6", apres: 1T (3C), attendu: 3SA }
+      - { main: "D3 RX4 762 DV863", apres: 1C (3K), attendu: 3C }
+      - { main: "3 D64 RV83 AV962", apres: 1C (3P), attendu: 4C }
+      - { main: "RX72 X54 7 A8732", apres: 1P (3K), attendu: 4P }
+      - { main: "AV93 RX83 R943 8", apres: 1K (3T), attendu: contre }
+      - { main: "AD6 RV2 R942 X53", apres: 1K (3T), attendu: contre }
+      - { main: "V5 AX3 RD85 RV92", apres: 1K (3P), attendu: contre }
+      - { main: "AVX53 3 RX64 AV5", apres: 1P (3C), attendu: 4C }     # cue-bid
+      - { main: "RDX72 AVX54 8 52", apres: 1K (3T), attendu: 4T }     # 5-5 majeur
+"1T (3K) contre | 1T (3C) contre | 1T (3P) contre | 1K (3T) contre | 1K (3C) contre | 1K (3P) contre | 1C (3T) contre | 1C (3K) contre | 1C (3P) contre | 1P (3T) contre | 1P (3K) contre | 1P (3C) contre":
+  - 3SA: { si: "reg, arret Y", montre: "régulier, arrêt : 3SA plutôt que la majeure 4e", nature: conclusion, source: FFB }
+  - "*C": { si: "C 4+, non Y est C, non U est C", montre: "quatre cœurs", nature: conclusion, source: FFB }
+  - "*P": { si: "P 4+, non Y est P, non U est P", montre: "quatre piques", nature: conclusion, source: FFB }
+  - passe: { si: "Y 4+, honneurs(Y) 2+", montre: "transforme : la défense dans leur couleur", nature: punitif, source: à confirmer }
+  - 3SA: { si: "arret Y, palier(SA) 3", montre: "arrêt : 3SA", nature: conclusion, source: FFB }
+  - "*U": { montre: "répète sa couleur", nature: conclusion, source: à confirmer }
+  - exemples:
+      - { main: "RX3 AV83 83 RD92", apres: 1T (3P) contre, attendu: 3SA }   # le livre, p. 111
+      - { main: "85 RV83 AX3 RD92", apres: 1T (3P) contre, attendu: 4C }
+# 2.3 Barrage à 4♥ / 4♠ : le contre est optionnel (une dizaine de points ; l'ouvreur passe régulier, reparle avec un
+# unicolore ou un bicolore) ; 4♠ sur 4♥ : six piques et 9–10 H ; les autres enchères naturelles au jugement.
+# 4SA (jamais Blackwood : un bicolore) n'est pas écrit : le moteur ne sait pas le lire.
+"1T (4C) | 1K (4C) | 1P (4C) | 1T (4P) | 1K (4P) | 1C (4P)":
+  - 4P: { si: "P 6+, H 9+, Y est C || P 5+, bonne P, H 11+, Y est C", montre: "six piques, 9+ H", nature: conclusion, source: FFB }
+  - contre: { si: "H 10+", montre: "contre optionnel : au moins une dizaine de points", nature: appel, source: FFB }
+  - "*U": { si: "U 5+, Y 1-, H 5+, (U est C || U est P), non VN", montre: "fit cinquième et court : on se bat", nature: conclusion, source: FFB }
+  - "*K": { si: "K 7+, Y 1-, non U est K, H 6+", montre: "une longue couleur : on se bat", nature: conclusion, source: FFB }
+  - "*T": { si: "T 7+, Y 1-, non U est T, H 6+", montre: "une longue couleur : on se bat", nature: conclusion, source: FFB }
+  - passe: { montre: "rien d'adapté" }
+  - exemples:
+      - { main: "RDV93 5 AV92 D73", apres: 1T (4C), attendu: 4P }     # le livre, p. 115
+      - { main: "RX83 A2 X8743 V3", apres: 1T (4P), attendu: passe }
+"1T (4C) contre | 1K (4C) contre | 1P (4C) contre | 1T (4P) contre | 1K (4P) contre | 1C (4P) contre":
+  - 4P: { si: "P 4+, Y est C", montre: "quatre piques", nature: conclusion, source: FFB }
+  - "*U": { si: "U 6+, non reg, Y 1-", montre: "unicolore : plus utile en attaque", nature: conclusion, source: FFB }
+  - passe: { montre: "main régulière : on transforme" }
+  - exemples:
+      - { main: "D2 853 AR64 A975", apres: 1K (4C) contre, attendu: passe }   # le livre, p. 113
+      - { main: "8 A96 RDX965 RX2", apres: 1K (4P) contre, attendu: 5K }
+
 "1N (2x) | 1N (3x)":
   - 2SA: { si: "reg, H 11-12, arret Y, non majeure libre", montre: "11–12 H, régulier, arrêt : invitation", nature: invite }
   - 3SA: { si: "reg, H 13+, arret Y, non majeure libre", montre: "13+ H, régulier, arrêt : manche", nature: conclusion }

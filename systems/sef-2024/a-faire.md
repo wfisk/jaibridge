@@ -826,3 +826,18 @@ non forcing, l'ouvreur ôte le contre avec une main irrégulière minimum (six c
 - Banc, 2 × 20 000 : +12 (47 séquences) / +31 (50). Gardé. Un premier jet d'après le seul SEF (soutiens 6–10 HLD,
   2♣ 5-4 seulement) faisait +16 / +43 : le livre l'emporte, le banc garde (les deux gagnent).
 - À confirmer (pas dans le livre) : la suite de l'ouvreur sur 2SA et sur l'enchère de rencontre, 5m sur le 2SA mineur.
+
+## Le répondant après leur barrage, d'après le livre (chap. 3, II, pp. 93–118, 2026-12-18)
+Avant, « 1N (2x) | 1N (3x) » et « 1M (2x) | 1M (3x) » traitaient le deux faible comme une intervention simple, et
+rien n'était écrit sur 4♥/4♠. Écrit d'après le livre (résumé dans ffb/apres-barrage-transcription.md) : le deux
+faible majeur sur notre mineure (couleur nouvelle forcing 11+, 2♠ sur 2♥ dès 9 H, rencontre, soutien de politesse,
+2SA/3SA avec un bon arrêt, Spoutnik dès une dizaine, cue-bid 12+), 1♥ – (2♠) (3♥ forcé, 4♥ quatre atouts limité,
+rencontre 4m, cue-bid 3♠, 2SA fitté, Spoutnik sans fit), le barrage à 3 (couleur nouvelle forcing de manche, 3SA
+prioritaire, soutien entraîné, contre d'appel, cue-bid à 4, bicolore majeur 4m), le barrage à 4M (contre optionnel,
+4♠ sur 4♥, l'ouvreur sur le contre). 4SA bicolore pas écrit (le moteur ne le lit pas).
+- Banc, 2 × 20 000 : +8 (429 séquences) / +50 (453). Gardé. Par type : barrage à 3 +121 / −15 ; 1♥ – (2♠) −33 / +23 ;
+  deux faible sur mineure −83 / +34. Le double mort préfère dans ce dernier cas le soutien 3♣ avec quatre trèfles et
+  le soutien 3♦ avant le Spoutnik ; le livre l'emporte. Ajustés avant de garder : le soutien de politesse sans exiger
+  l'irrégulier, la belle mineure d'abord (1♥ – 2♠) seulement avec trois atouts, le Spoutnik sans fit dès 10 H (9 avec
+  les mineures), la majeure après le Spoutnik avec six cartes ou cinq très belles.
+- À voir : la suite de l'ouvreur après le cue-bid (moteur), le réveil de l'ouvreur après notre passe d'attente.
