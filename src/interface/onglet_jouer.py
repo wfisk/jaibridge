@@ -112,6 +112,36 @@ def verdict(c, d, p):
     return "<br>".join(out)
 
 
+def feuille_html(d, ma):
+    """Après la donne, comme le Bridgemate après le score (l'utilisateur, 2026-12-18) : votre score et votre % face aux
+    tables du club (ou vos IMP contre leur moyenne), puis la feuille de la donne, vue de votre camp, votre ligne en
+    gras sur fond bleu pâle. ma : classement.table_rejouee. "" sans tables."""
+    tables = [t for t in d.get("tables") or [] if not t.get("recommande")]
+    if not ma or not tables: return ""
+    sg = 1 if ma["siege"] in "NS" else -1
+    camp_ = "N-S" if sg == 1 else "E-O"
+    imp_ = moi.marque(lire_seance(F.choix["chemin"])) == "IMP" if F.choix.get("chemin") else False
+    val = lambda g: (f"{sg * g['imp_ns']:+d} IMP".replace("-", "−") if g.get("imp_ns") is not None else "") if imp_ else \
+        (f"{g['pct_ns'] if sg == 1 else 100 - g['pct_ns']:.0f} %" if g.get("pct_ns") is not None else "")
+    score = lambda g: f"{sg * g['score_ns']:+d}".replace("-", "−")
+    tete = (f"<div style='font-size:var(--fs-texte)'>Votre score, {'Nord-Sud' if sg == 1 else 'Est-Ouest'}</div>"
+            f"<div style='font-size:var(--fs-grand);font-weight:700;line-height:1.2'>{score(ma)} · {val(ma)}</div>"
+            f"<div style='font-size:var(--fs-texte);color:var(--bc-tapis-800)'>"
+            f"{'contre la moyenne des' if imp_ else 'face aux'} {len(tables)} tables du club</div>")
+    lignes = []
+    for g in sorted(classement.feuille(d, ma), key=lambda g: (-sg * g["score_ns"], not g["vous"])):
+        jeu = "passe" if g["contrat"] == "passe" else f"{g['contrat']} {g['declarant']}"
+        nb = f" <span style='color:var(--bc-tapis-700)'>×{g['nombre']}</span>" if g["nombre"] > 1 else ""
+        st = f" style='background:{FOND_VOUS};font-weight:700'" if g["vous"] else ""
+        lignes.append(f"<tr{st}><td>{rouge(jeu)}{nb}{' (vous)' if g['vous'] else ''}</td><td>{g['resultat'] or ''}</td>"
+                      f"<td style='text-align:right'>{score(g)}</td><td style='text-align:right'>{val(g)}</td></tr>")
+    tableau = ("<table style='width:100%;border-collapse:collapse;font-size:var(--fs-texte);margin-top:6px'>"
+               f"<tr style='border-bottom:1px solid var(--bc-tapis-400);text-align:left'><th>Contrat</th><th>Rés.</th>"
+               f"<th style='text-align:right'>{camp_}</th><th style='text-align:right'>{'IMP' if imp_ else '%'}</th></tr>"
+               + "".join(lignes) + "</table>")
+    return tete + tableau
+
+
 def faute_de(p):
     """La première de vos cartes qui a coûté une levée au double mort (sinon de votre partenaire), son rang dans la donne, ou None ; calculée
     une fois, en arrière-plan, quand la donne finit (Revoir s'ouvre là)."""
@@ -397,6 +427,11 @@ def vue_jouer():
                         g_, ecart_, _dm = p.resultat()
                         fait = "fait tout juste" if ecart_ == 0 else f"fait avec {ecart_} de mieux" if ecart_ > 0 else f"chute de {-ecart_}"
                         ui.html(f"<div style='font-size:16px'><b>{g_} levées</b> : {rouge(p.contrat)} {fait}.</div>", sanitize=False)
+                    c_f, decl_f = jouer.contrat(F.jeu["seq"], d["donneur"])     # votre score et la feuille de la donne
+                    fe = F.feuille_html(d, classement.table_rejouee(d, dict(        # (comme le Bridgemate, 2026-12-18)
+                        siege=s, contrat=c_f, declarant=decl_f, levees=p.resultat()[0] if p else None,
+                        cartes=[carte.carte_fr(cc, r) for pli, _ in p.plis for _x, cc, r in pli][:1] if p else [])))
+                    if fe: ui.html(fe, sanitize=False).classes("w-full")
                     ui.button("Donne suivante", icon="arrow_forward", on_click=lambda: F.jeu_suivante(data, d)) \
                         .props("unelevated no-caps").classes("w-full text-base")
                     v = F.verdict(c, d, p)                        # en deux lignes : face au contrat recommandé, et au jeu
@@ -552,4 +587,4 @@ def comparaison(c, d, data, s):
     page_dm_par(d)
 
 
-NOMS = ("mains_fr", "vue_carte", "options_joueurs", "siege_pour", "donne_jouee", "verdict", "faute_de", "changer_mode", "tete_donne", "mode_de", "dernier_pli", "appliquer_plein", "basculer_plein", "outils_table", "vue_jouer", "resume_de", "vue_revoir", "comparaison",)   # rangés dans F par fenetre.construire
+NOMS = ("mains_fr", "vue_carte", "options_joueurs", "siege_pour", "donne_jouee", "verdict", "feuille_html", "faute_de", "changer_mode", "tete_donne", "mode_de", "dernier_pli", "appliquer_plein", "basculer_plein", "outils_table", "vue_jouer", "resume_de", "vue_revoir", "comparaison",)   # rangés dans F par fenetre.construire

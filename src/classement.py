@@ -52,6 +52,52 @@ def pct_face(tables, s_ns):
     return round(100 * (sum(s_ns > x for x in ts) + sum(s_ns == x for x in ts) / 2) / len(ts), 2)
 
 
+def table_rejouee(d, e):
+    """Votre donne rejouée (un essai fini : siege, contrat, declarant, levees, cartes) comme une ligne des résultats du
+    club, à ranger parmi les tables (l'utilisateur, 2026-12-18 : « my score using the application needs to be included
+    in the analysis », comme le Bridgemate montre la feuille de la donne après le score) : "rejouee": True, « Vous »
+    dans la colonne de votre camp et « Robots » dans l'autre, le score N-S, le % N-S face aux tables (match-points)
+    ou les IMP N-S contre leur moyenne (IMP), l'entame (la première carte jouée). None sans essai fini."""
+    if not fini(e): return None
+    s = e.get("siege") or "S"
+    c, decl = e.get("contrat") or "passe", e.get("declarant")
+    passe = c == "passe"
+    ns = 0 if passe else score_ns(d, c, decl, e["levees"])
+    tables = [t for t in d.get("tables") or [] if not t.get("recommande") and not t.get("rejouee")]
+    vous, robots = ("Vous", "Robots") if camp(s) == "NS" else ("Robots", "Vous")
+    cartes = e.get("cartes") or []
+    return dict(table="", paire_ns="", paire_eo="", nom_ns=vous, nom_eo=robots, rejouee=True, siege=s,
+                contrat=c, declarant="" if passe else decl, resultat="" if passe else resultat(c, e["levees"]),
+                levees=None if passe else e["levees"], entame=cartes[0] if cartes and not passe else "",
+                score_ns=ns, pct_ns=pct_face(tables, ns) if tables else None,
+                imp_ns=imp(ns - datum(tables)) if tables else None)
+
+
+def feuille(d, ma_ligne=None, recommandee=None):
+    """La feuille de la donne, comme le Bridgemate l'affiche après le score : les tables groupées par contrat, déclarant
+    (ou camp) et résultat, du meilleur score N-S au moins bon, avec leur nombre ; votre ligne (table_rejouee) et le
+    contrat recommandé à leur place. [{contrat, declarant, resultat, score_ns, pct_ns, imp_ns, nombre, vous, reco}]."""
+    tables = [t for t in d.get("tables") or [] if not t.get("recommande") and not t.get("rejouee")]
+    groupes = {}
+    for t in tables:
+        passe = t.get("contrat") == "passe"
+        cle = ("passe",) if passe else (t.get("contrat"), camp(t.get("declarant") or "N"), t.get("resultat"), t.get("score_ns"))
+        g = groupes.setdefault(cle, dict(contrat=t.get("contrat"), declarants=set(), resultat=t.get("resultat") or "",
+                                         score_ns=t.get("score_ns") or 0, pct_ns=t.get("pct_ns"), imp_ns=t.get("imp_ns"),
+                                         nombre=0, vous=False, reco=False))
+        if not passe: g["declarants"].add(t.get("declarant"))
+        g["nombre"] += 1
+    out = list(groupes.values())
+    for g in out:
+        ds = sorted(g.pop("declarants"))
+        g["declarant"] = ds[0] if len(ds) == 1 else ("N-S" if ds[0] in "NS" else "E-O") if ds else ""
+    for x, cle in ((ma_ligne, "vous"), (recommandee, "reco")):
+        if x: out.append(dict(contrat=x["contrat"], declarant=x.get("declarant") or "", resultat=x.get("resultat") or "",
+                              score_ns=x.get("score_ns") or 0, pct_ns=x.get("pct_ns"), imp_ns=x.get("imp_ns"), nombre=1,
+                              vous=cle == "vous", reco=cle == "reco"))
+    return sorted(out, key=lambda g: (-g["score_ns"], not g["vous"], g["reco"]))
+
+
 def ligne_donne(d, e, marque):
     """Une donne : {n, etat ("rejouee", "a_rejouer", "sans_tables"), et pour une donne rejouée : siege, camp, contrat,
     declarant, levees, resultat, score (vu de votre camp), pct ou imp, meilleur (la meilleure table de votre camp)}."""

@@ -1053,11 +1053,12 @@ def titre_donne(d, centre=True, plus=""):
                 f"<span style='white-space:nowrap'>Vulnérabilité : <b>{VUL_TXT.get(d.get('vul'), d.get('vul', ''))}</b></span>{plus}</div>", sanitize=False)
 
 
-def page_donne(d, mes=frozenset(), tour="", reco=None):
+def page_donne(d, mes=frozenset(), tour="", reco=None, vous=None):
     """Une donne dans l'onglet Donnes : les mains et les tables ; le nom, le donneur, la vulnérabilité et le par sont
     dans la barre de droite. Le double mort est dans l'onglet Analyse. mes : vos paires (moi.paires), dont la ligne est
     surlignée. tour : « Tour 1 · table 4 · … » (moi.tour_de) quand la séance décrit son mouvement. reco : le contrat
-    recommandé (comparer.table_recommandee), rangé parmi les tables sur fond vert pâle."""
+    recommandé (comparer.table_recommandee), rangé parmi les tables sur fond vert pâle. vous : votre donne rejouée
+    dans Jouer (ma_table), rangée aussi, sur fond bleu pâle."""
     titre_donne(d, plus=f" · Thème : <b>{html_.escape(str(d['theme']))}</b>" if d.get("theme") else "")
     mains_grille(d)
     if d.get("origine"):                                   # une donne du Brouillon (ou d'une séance faite avec lui) : d'où elle vient
@@ -1069,22 +1070,23 @@ def page_donne(d, mes=frozenset(), tour="", reco=None):
         ui.label("Aux tables").classes("text-base font-bold mt-2")
         rang = moi.votre_rang(d["tables"], mes, lambda t: f"{t['contrat']} {SIEGE.get(t['declarant'], t['declarant'])} {t['resultat']}".strip())
         if rang: ui.html(f"<div style='font-size:var(--fs-texte);background:{moi.SURLIGNE};padding:2px 6px;border-radius:4px'>{rouge(rang)}</div>", sanitize=False)
-        tableau_resultats(d, mes, reco)
+        tableau_resultats(d, mes, reco, vous)
         if any(x.get("encheres") for x in d["tables"]):
             ui.label("Les enchères aux tables").classes("text-base font-bold mt-2")
             encheres_tables(d)
 
 
-def tableau_resultats(d, mes, reco):
+def tableau_resultats(d, mes, reco, vous=None):
     """Les tables, du meilleur résultat au moins bon vu de votre camp ; votre ligne en jaune, le contrat recommandé
-    (reco) en vert pâle à sa place."""
+    (reco) en vert pâle à sa place, votre donne rejouée dans Jouer (vous : classement.table_rejouee) en bleu pâle et en
+    gras, « Vous » et « Robots » à la place des paires (l'utilisateur, 2026-12-18)."""
     rows = [{"k": str(i), "table": str(x.get("table", "")), "ns": x.get("nom_ns") or x.get("paire_ns", ""),
              "eo": x.get("nom_eo") or x.get("paire_eo", ""), "contrat": rouge(x.get("contrat", "")),
              "decl": SIEGE.get(x.get("declarant"), x.get("declarant") or ""), "res": x.get("resultat", ""),
              "entame": rouge(x.get("entame") or ""), "score": f"{x['score_ns']:+d}" if isinstance(x.get("score_ns"), int) else "",
              "pct": f"{x['pct_ns']:.0f} %" if x.get("pct_ns") is not None else "",
-             "moi": moi.a_joue(x, mes), "reco": bool(x.get("recommande"))}
-            for i, x in enumerate(moi.ordre(d["tables"] + ([reco] if reco else []), mes))]   # le meilleur d'abord, vu de votre camp
+             "moi": moi.a_joue(x, mes), "reco": bool(x.get("recommande")), "rejouee": bool(x.get("rejouee"))}
+            for i, x in enumerate(moi.ordre(d["tables"] + [t for t in (vous, reco) if t], mes))]   # le meilleur d'abord, vu de votre camp
     for x in rows:
         if x["reco"]: x.update(table="", ns="Recommandé", eo="")   # « Recommandé » seul, comme dans les PDF
     # des titres courts : le tableau tient en entier en 15 px
@@ -1092,7 +1094,7 @@ def tableau_resultats(d, mes, reco):
             ("res", "Rés."), ("entame", "Entame"), ("score", "Score N-S")] + \
            ([("pct", "% N-S")] if len(d["tables"]) > 2 else [])   # le recommandé : son % face aux tables
     tb = ui.table(columns=[{"name": k, "label": l, "field": k, "align": "left"} for k, l in cols], rows=rows, row_key="k") \
-        .props(f"flat dense :table-row-style-fn=\"r => r.moi ? 'background:{moi.SURLIGNE}' : r.reco ? 'background:{FOND_RECO};font-style:italic' : ''\"").classes("w-full")   # votre table
+        .props(f"flat dense :table-row-style-fn=\"r => r.moi ? 'background:{moi.SURLIGNE}' : r.rejouee ? 'background:{FOND_VOUS};font-weight:700' : r.reco ? 'background:{FOND_RECO};font-style:italic' : ''\"").classes("w-full")   # votre table
     for k in ("contrat", "entame"):                         # cœurs et carreaux en rouge, comme dans le PDF
         tb.add_slot(f"body-cell-{k}", '<q-td :props="props"><span v-html="props.value"></span></q-td>')
 
@@ -1193,6 +1195,14 @@ def encheres_tables(d):
 # ---------------------------------------------------------------- l'analyse, dans l'onglet Analyse
 _ANALYSES = {}
 FOND_RECO = "var(--bc-trefle-100)"                                      # la ligne du contrat recommandé (comme dans les PDF)
+FOND_VOUS = "var(--bc-pique-100)"                                       # votre donne rejouée dans Jouer (2026-12-18)
+
+
+def ma_table(c, d):
+    """Votre dernière partie finie de la donne d dans Jouer, comme une ligne des résultats (classement.table_rejouee),
+    ou None."""
+    es = (jouer.lire_essais(base_seance(c)).get("donnes") or {}).get(str(d["n"]))
+    return classement.table_rejouee(d, classement.dernier_fini(es))
 
 
 def recommandee(c, d):
@@ -1661,7 +1671,7 @@ def page_analyse(d, a, repli, version, data=None, c=None, replis=None, retenir=l
         rang = moi.votre_rang(d["tables"], mes, lambda t: f"{t['contrat']} {SIEGE.get(t['declarant'], t['declarant'])} {t['resultat']}".strip())
         if rang: html(rouge(rang), f"background:{moi.SURLIGNE};padding:2px 6px;border-radius:4px")
         import comparer
-        tableau_resultats(d, mes, comparer.table_recommandee(d, a))
+        tableau_resultats(d, mes, comparer.table_recommandee(d, a), ma_table(c, d) if c else None)
         if any(x.get("encheres") for x in d["tables"]):
             titre_section("Enchères aux tables")
             encheres_tables(d)

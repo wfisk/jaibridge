@@ -1447,3 +1447,19 @@ Tested on a copy of the 12/12 finale séance 2 (deals 1, 10, 13 with hand-writte
    report's footer reads « Notes du développeur – séance du … » (the file name keeps -developpeur, which the app lists).
 6. The developer report labels the members' texts « Dans le rapport des joueurs (après | à la place du conseil du coach) »
    (was « Pour les membres » until 2026-12-13: the user finds « joueurs » clearer). build_pdf.MARQUE_IA matches it.
+
+### Votre score parmi les tables du club (2026-12-18)
+
+The user, after replaying deal 1 of the 17/12 tournament in Jouer: « my score using the application needs to be included
+in the analysis », « include the current user », and « when I get to playing it … see my result right there just as we
+would in the bridgemate ». So:
+1. classement.table_rejouee(d, essai): the last finished try (<séance>-jeu.json) as a results row ("rejouee": True, « Vous »
+   in your side's pair column, « Robots » in the other, N-S score, N-S % against the club's tables or N-S IMP against
+   their datum, the lead = the first card played). commun.ma_table(c, d) reads it; tableau_resultats(d, mes, reco, vous)
+   ranks it among the tables, bold on pale blue (FOND_VOUS, pique-100), in Donnes and in Analyse.
+2. classement.feuille(d, ma, reco): the Bridgemate traveller, tables grouped by contract, declarer's side, result and score,
+   with « ×n ». onglet_jouer.feuille_html draws it in Jouer's right bar when the deal ends, under « N levées »: « Votre
+   score, Est-Ouest », the score and % (22 px), « face aux N tables du club », then the traveller from your side.
+3. jaibridge-web has the same for a member replaying a club tournament (entrainement/tournois.ligne_rejouee and feuille,
+   _feuille.html, and the row in analyse_donne's results), written there until the site's MOTEUR_VERSION carries these helpers.
+   Essai.declarant on the site is « Nord »…, not « N »: the first letter is used.

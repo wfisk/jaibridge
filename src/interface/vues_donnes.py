@@ -54,7 +54,8 @@ def vue_seance():
                 F.editeur_donne(c, d)                    # une donne à compléter s'ouvre déjà en modification
             else:
                 with ui.column().classes("w-full gap-3").style(f"padding-right:{LARGEUR_PANNEAU}px"):
-                    page_donne(d, moi.paires(data), moi.tour_de(data, d["n"]), recommandee(F.choix["chemin"], d))
+                    page_donne(d, moi.paires(data), moi.tour_de(data, d["n"]), recommandee(F.choix["chemin"], d),
+                               ma_table(F.choix["chemin"], d))
                 with F.panneau_droit(d):
                     if ok: ui.button("Modifier la donne", icon="edit", on_click=lambda n=d["n"]: F.modifier(c, n)).props("outline").classes("w-full")
 

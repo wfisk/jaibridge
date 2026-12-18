@@ -82,4 +82,15 @@ assert abs(C.resultats_paires(DATA_IMP, "IMP")["1NS"]["valeur"] - 2 / 3) < 1e-9
 assert cl["rang"] == 2 and C.ligne_seance(cl) == "Vous : +4 IMP (+4,00 par donne)"   # provisoire : sans rang
 cl = C.classement(DATA_IMP, {"donnes": {"1": [{"siege": "E", "contrat": "4♠", "declarant": "S", "levees": 10}]}})
 assert cl["total"] == -4 and C.ligne_seance(cl).startswith("Vous : −4 IMP (−4,00 par donne)")
+
+# votre donne rejouée comme une ligne des résultats, et la feuille de la donne (comme le Bridgemate, 2026-12-18)
+d1 = DATA["donnes"][0]
+r = C.table_rejouee(d1, {"siege": "E", "contrat": "4♠", "declarant": "S", "levees": 9, "cartes": ["♥2", "♥5"]})
+assert (r["nom_ns"], r["nom_eo"], r["resultat"], r["entame"], r["score_ns"], r["rejouee"]) == ("Robots", "Vous", "-1", "♥2", -50, True)
+assert r["pct_ns"] == C.pct_face([t for t in d1["tables"]], -50)
+assert C.table_rejouee(d1, {"siege": "S", "contrat": "4♠", "declarant": "S"}) is None        # pas fini
+f = C.feuille(d1, r)
+assert sum(g["nombre"] for g in f) == len(d1["tables"]) + 1 and [g["vous"] for g in f].count(True) == 1
+assert [g["score_ns"] for g in f] == sorted((g["score_ns"] for g in f), reverse=True)
+assert C.table_rejouee(d1, {"siege": "N", "contrat": "passe", "declarant": None})["score_ns"] == 0
 print("ok")
