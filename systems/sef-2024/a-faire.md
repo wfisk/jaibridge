@@ -869,3 +869,12 @@ couleur), 2SA 11 H et 3SA 12–14 H avec un arrêt et demi (les nombres en H : l
   1M (2x) +128 / +47, 1m (1x) +88 / +118. Sans la manche de l'ouvreur sur la rencontre (il passait 4♣ / 4♦) : +69 / +20.
 - Gardé : le 2SA fitté (SEF 2024 p. 21, séance FFB du 12/12), que le livre dit abandonné par le SEF : à demander.
 - Pas écrit : l'ouvreur après le barrage du répondant et leur manche (1♣ (1♠) 3♦ (4♠) : 5♦ avec du fit et des As).
+
+## Le 2SA fitté, le 2SA naturel et 4M après intervention, alignés sur le SEF 2024 (p. 21), 2026-12-18
+
+Le livre (chap. 1, p. 30) dit le 2SA fitté abandonné après intervention ; le SEF 2024 p. 21 le garde : trois atouts,
+11–15 HLD. Le 2SA naturel n'existe donc plus sur une ouverture majeure : 11 H et l'arrêt passent par le contre Spoutnik
+généralisé. 4M direct : barrage de moins de 8 H (le livre disait 10 H au plus). Suite de l'ouvreur « à confirmer » :
+4M avec 13+ HL, sinon 3M, et le répondant continue avec 13+ HLD.
+Avant (d79f055) / après, graines 11 et 12 : ouvreur à la manche dès 15 HL −74 / −24 IMP ; dès 13 HL **−27 / −23 IMP**
+(62 séquences chacune). Gardé : le texte du SEF décide, la perte est petite.

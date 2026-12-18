@@ -1125,12 +1125,12 @@ ouverture:
   - 4K:  { si: "U 4+, K 5+, honneurs(K) 2+, HLD(U) 12-15, H 13-, palier(K) 3-, non Y est K", montre: "rencontre : 5+ beaux carreaux et 4+ atouts, 13–15 HLD", nature: forcing, atout: U, source: FFB }
   - "*Y+1": { si: "U 4+, Y 1-, HLD(U) 12-15, H 10-, palier(Y) 3-", montre: "splinter : 4+ atouts, court dans leur couleur, 13–15 HLD, moins de 11 H", nature: cue, atout: U, source: FFB }
   - "*Y": { si: "U 4+, HLD(U) 13+, palier(Y) 3-", montre: "cue-bid : 4+ cartes de soutien, 13+ points, forcing de manche", nature: cue, atout: U }
+  # SEF 2024 p. 21 : après l'intervention, 2SA est toujours un soutien de trois atouts, 11–15 HLD (le livre, chap. 1,
+  # p. 30, le dit abandonné : il suit un SEF plus ancien) ; le saut dans la majeure promet quatre atouts (11–12 HLD) ;
+  # le soutien direct à la manche est un barrage de moins de 8 H (2026-12-18)
+  - 2SA: { si: "U 3, HLD(U) 11-15, palier(SA) 2-", montre: "2SA fitté : trois atouts, 11–15 HLD", nature: invite, atout: U, source: SEF 2024 }
   - 4U:  { si: "U 3+, HLD 13+", montre: "fit et 13+ points : manche", nature: conclusion }
-  # SEF 2024 p. 21 : après l'intervention, 2SA est un soutien de trois atouts (le « 2SA fitté », 11–15 HLD) et le saut
-  # dans la majeure promet quatre atouts (11–12 HLD). Ici 2SA s'arrête à 12 : avec 13+ et trois atouts, 4M (l'ouvreur
-  # n'a pas de suite écrite après le 2SA). La FFB, séance 2 du 12/12, donne 13 : 1♥ (1♠) 2SA.
-  - 2SA: { si: "U 3, HLD(U) 11-12, palier(SA) 2-", montre: "2SA fitté : trois atouts, 11–12 points, invitation", nature: invite, atout: U, source: SEF 2024 }
-  - 4U:  { si: "U 5+, H 10-, HLD(U) 9-13, irreg", montre: "barrage : le plus souvent cinq atouts, main distribuée, 10 H au plus", nature: conclusion, source: FFB }
+  - 4U:  { si: "U 5+, H 7-, irreg", montre: "barrage : un fit long, moins de 8 H", nature: conclusion, source: SEF 2024 }
   - "*U+1": { si: "U 4+, (HLD(U) 11-12 || Y 1-, HLD(U) 9-12), palier(U) 2-", montre: "quatre atouts, 11–12 HLD (9–11 court dans leur couleur) : invitation", nature: invite, source: FFB }
   - "*U": { si: "U 3+, HLD 6-10, (palier(U) 2- || U 4+, palier(U) 3-)", montre: "soutien, 6–10 points", nature: limite }
   - "*U": { si: "U 3+, HLD 11-12, palier(U) 3", montre: "soutien, 11–12 points (le saut est trop haut)", nature: invite }
@@ -1150,8 +1150,8 @@ ouverture:
   - "*K": { si: "K 5+, non U est K, non Y est K, (palier(K) 1, H 6+ || palier(K) 2, H 11+ || palier(K) 2, K 6+, bonne K, H 9+)", montre: "5+ carreaux", nature: forcing }
   - "*T": { si: "T 5+, non U est T, non Y est T, (palier(T) 1, H 6+ || palier(T) 2, H 11+ || palier(T) 2, T 6+, bonne T, H 9+)", montre: "5+ trèfles", nature: forcing }
   - 1SA: { si: "reg, H 8-10, arret Y, non (Y 5+, bonne Y)", montre: "8–10 H, régulier, arrêt dans leur couleur", nature: limite, source: FFB }
-  - 2SA: { si: "reg, H 11, arret Y, honneurs(Y) 2+", montre: "11 H, régulier, un arrêt et demi : invitation", nature: invite, source: FFB }
-  - 2SA: { si: "H 11-12, arret Y", montre: "11–12 H, arrêt : invitation", nature: invite }
+  # SEF 2024 p. 21 : le 2SA naturel n'existe plus (il est fitté) : avec 11 H et l'arrêt, le contre Spoutnik généralisé
+  - contre: { si: "H 11-12, arret Y, U 2-", montre: "Spoutnik généralisé : 11–12 H et l'arrêt dans leur couleur, sans fit", nature: spoutnik, alerte: oui, nom: Spoutnik, source: SEF 2024 }
   - 3SA: { si: "reg, H 12-14, arret Y, honneurs(Y) 2+", montre: "12–14 H, régulier, un arrêt et demi : la manche (l'ouvreur peut chercher le chelem)", nature: conclusion, source: FFB }
   - "*Y": { si: "H 12+, palier(Y) 3-", montre: "cue-bid : 12+ H, forcing de manche", nature: cue, atout: U, source: FFB }
   - 3SA: { si: "H 13+, arret Y", montre: "13+ H, arrêt : manche", nature: conclusion }
@@ -1179,12 +1179,12 @@ ouverture:
   - 4K:  { si: "U 4+, K 5+, honneurs(K) 2+, HLD(U) 12-15, H 13-, palier(K) 3-, non Y est K", montre: "rencontre : 5+ beaux carreaux et 4+ atouts, 13–15 HLD", nature: forcing, atout: U, source: FFB }
   - "*Y+1": { si: "U 4+, Y 1-, HLD(U) 12-15, H 10-, palier(Y) 3-", montre: "splinter : 4+ atouts, court dans leur couleur, 13–15 HLD, moins de 11 H", nature: cue, atout: U, source: FFB }
   - "*Y": { si: "U 4+, HLD(U) 13+, palier(Y) 3-", montre: "cue-bid : 4+ cartes de soutien, 13+ points, forcing de manche", nature: cue, atout: U }
+  # SEF 2024 p. 21 : après l'intervention, 2SA est toujours un soutien de trois atouts, 11–15 HLD (le livre, chap. 1,
+  # p. 30, le dit abandonné : il suit un SEF plus ancien) ; le saut dans la majeure promet quatre atouts (11–12 HLD) ;
+  # le soutien direct à la manche est un barrage de moins de 8 H (2026-12-18)
+  - 2SA: { si: "U 3, HLD(U) 11-15, palier(SA) 2-", montre: "2SA fitté : trois atouts, 11–15 HLD", nature: invite, atout: U, source: SEF 2024 }
   - 4U:  { si: "U 3+, HLD 13+", montre: "fit et 13+ points : manche", nature: conclusion }
-  # SEF 2024 p. 21 : après l'intervention, 2SA est un soutien de trois atouts (le « 2SA fitté », 11–15 HLD) et le saut
-  # dans la majeure promet quatre atouts (11–12 HLD). Ici 2SA s'arrête à 12 : avec 13+ et trois atouts, 4M (l'ouvreur
-  # n'a pas de suite écrite après le 2SA). La FFB, séance 2 du 12/12, donne 13 : 1♥ (1♠) 2SA.
-  - 2SA: { si: "U 3, HLD(U) 11-12, palier(SA) 2-", montre: "2SA fitté : trois atouts, 11–12 points, invitation", nature: invite, atout: U, source: SEF 2024 }
-  - 4U:  { si: "U 5+, H 10-, HLD(U) 9-13, irreg", montre: "barrage : le plus souvent cinq atouts, main distribuée, 10 H au plus", nature: conclusion, source: FFB }
+  - 4U:  { si: "U 5+, H 7-, irreg", montre: "barrage : un fit long, moins de 8 H", nature: conclusion, source: SEF 2024 }
   - "*U+1": { si: "U 4+, (HLD(U) 11-12 || Y 1-, HLD(U) 9-12), palier(U) 2-", montre: "quatre atouts, 11–12 HLD (9–11 court dans leur couleur) : invitation", nature: invite, source: FFB }
   - "*U": { si: "U 3+, HLD 6-10, (palier(U) 2- || U 4+, palier(U) 3-)", montre: "soutien, 6–10 points", nature: limite }
   - "*U": { si: "U 3+, HLD 11-12, palier(U) 3", montre: "soutien, 11–12 points (le saut est trop haut)", nature: invite }
@@ -1203,8 +1203,8 @@ ouverture:
   - "*C": { si: "C 5+, non U est C, non Y est C, (palier(C) 1, H 6+ || palier(C) 2, H 11+ || palier(C) 2, C 6+, bonne C, H 9+)", montre: "5+ cœurs", nature: forcing }
   - "*K": { si: "K 5+, non U est K, non Y est K, (palier(K) 1, H 6+ || palier(K) 2, H 11+ || palier(K) 2, K 6+, bonne K, H 9+)", montre: "5+ carreaux", nature: forcing }
   - "*T": { si: "T 5+, non U est T, non Y est T, (palier(T) 1, H 6+ || palier(T) 2, H 11+ || palier(T) 2, T 6+, bonne T, H 9+)", montre: "5+ trèfles", nature: forcing }
-  - 2SA: { si: "reg, H 11, arret Y, honneurs(Y) 2+", montre: "11 H, régulier, un arrêt et demi : invitation", nature: invite, source: FFB }
-  - 2SA: { si: "H 11-12, arret Y", montre: "11–12 H, arrêt : invitation", nature: invite }
+  # SEF 2024 p. 21 : le 2SA naturel n'existe plus (il est fitté) : avec 11 H et l'arrêt, le contre Spoutnik généralisé
+  - contre: { si: "H 11-12, arret Y, U 2-", montre: "Spoutnik généralisé : 11–12 H et l'arrêt dans leur couleur, sans fit", nature: spoutnik, alerte: oui, nom: Spoutnik, source: SEF 2024 }
   - 3SA: { si: "reg, H 12-14, arret Y, honneurs(Y) 2+", montre: "12–14 H, régulier, un arrêt et demi : la manche (l'ouvreur peut chercher le chelem)", nature: conclusion, source: FFB }
   - "*Y": { si: "H 12+, palier(Y) 3-", montre: "cue-bid : 12+ H, forcing de manche", nature: cue, atout: U, source: FFB }
   - 3SA: { si: "H 13+, arret Y", montre: "13+ H, arrêt : manche", nature: conclusion }
@@ -1215,7 +1215,16 @@ ouverture:
       - { main: "RX87 8 ADV95 X83", apres: 1P (2C), attendu: 4K }   # le livre, p. 16 : rencontre
       - { main: "R864 85 AD942 73", apres: 1P (2T), attendu: 3K, position: 1 }   # le livre, p. 17 : après passe, rencontre
       - { main: "A954 RDX64 V62 9", apres: 1P (2K), attendu: 3C, position: 1 }   # le livre, p. 17 : après passe, même en majeure
-      - { main: "R84 85 AV6 R9732", apres: 1C (2K), attendu: 2SA }   # le livre, p. 30 : 2SA naturel
+      - { main: "R84 85 AV6 R9732", apres: 1C (2K), attendu: contre }   # SEF 2024 p. 21 (le livre, p. 30, dit 2SA naturel)
+
+# l'ouvreur après le 2SA fitté de 11–15 HLD (SEF 2024 p. 21 ; la suite n'y est pas écrite) : 3M au minimum, le
+# répondant continue avec 13+
+"1M (1x) 2SA | 1M (2x) 2SA":
+  - 4U:  { si: "HL 13+", montre: "13+ HL : la manche face à 11–15", nature: conclusion, source: à confirmer }
+  - 3U:  { montre: "minimum : le répondant continue avec 13+", nature: limite, source: à confirmer }
+"1M (1x) 2SA 3U | 1M (2x) 2SA 3U":
+  - 4U:  { si: "HLD(U) 13+", montre: "13–15 HLD : la manche", nature: conclusion, source: à confirmer }
+  - passe: { montre: "11–12 HLD : on s'arrête", source: à confirmer }
 
 # l'ouvreur après la rencontre ou le splinter au palier de 4 (le livre, chap. 1, I, 1.3) : la manche, le chelem au-delà
 "1M (1x) 4N | 1M (2x) 4N":
