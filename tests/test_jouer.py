@@ -131,3 +131,11 @@ _d839 = {"n": 839, "donneur": "O", "vul": "Personne", "mains": {"N": "RX98 DV RD
                                                                  "S": "DV52 X4 62 RD653", "O": "A7643 852 V543 2"}}
 _r = _encherir(_d839)
 assert _r["encheres"].count("contre") <= 2 and not _r["contrat"].startswith(("5", "6", "7")), _r["encheres"]
+
+# Après la 4e couleur forcing, sans arrêt chez soi ni chez le partenaire (il a soutenu à 3♠) : pas de 3SA, le fit 4-3
+# à pique (entraînement 4e couleur du 19/12, donne 1)
+_d4c = {"n": 1, "donneur": "N", "vul": "Personne", "mains": {"N": "VX9 V6 DV97 8643", "E": "D85 ADX95 R AD97",
+                                                           "S": "642 R872 AX8542 -", "O": "AR73 43 63 RVX52"}}
+_r = _encherir(_d4c)
+assert _r["contrat"] == "4♠", _r["encheres"]
+print("ok")

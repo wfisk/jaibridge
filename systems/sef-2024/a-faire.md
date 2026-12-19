@@ -1107,3 +1107,7 @@ Pas encore comparé : le livre sur nos barrages et nos ouvertures fortes interf�
   couleur nouvelle naturelle forcing, 3SA avec l'arrêt (13+ H), la manche avec le fit (15+ HLD ou 14+ H et trois atouts),
   le soutien en barrage ; après leur contre : la manche avec le fit, surcontre = main forte sans fit. **+243 / +106**, gardé.
 Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif, cue-bid positif) ; nos barrages de 3 interférés.
+- Après notre 4e couleur forcing, le partenaire répond sans dire SA (pas d'arrêt) et nous n'avons pas l'arrêt : pas de
+  3SA, le fit 4-3 en majeure ou le fit mineur (placer, QUATRIEME_SANS_ARRET ; l'utilisateur, entraînement 4e couleur du
+  19/12, donne 1 : 3SA −2 sur l'entame carreau, 4♠ fait). Banc : −11 / +4 (une quarantaine de séquences), gardé :
+  c'est le sens de la 4e couleur.

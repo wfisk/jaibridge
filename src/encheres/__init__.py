@@ -1187,6 +1187,8 @@ OUVREUR_12 = True              # placer : le partenaire qui a ouvert d'un compte
 INVITE_MINEURE_3SA = True      # sur une invitation dans une mineure, après mon contre d'appel : 3SA avec l'arrêt dans leur couleur et la manche à SA
 _HIST = []                     # les enchères de la donne en cours (posé par _encherir), pour placer
 CONCLUSION_DISPUTEE = False   # le « pour jouer » du partenaire est dépassé par eux : la loi des levées décide
+QUATRIEME_SANS_ARRET = True   # placer : après ma 4e couleur forcing, sans arrêt chez moi ni chez le partenaire, pas de SA :
+                              # le fit 4-3 en majeure ou le fit mineur (donne 1 de l'entraînement 4e couleur, 19/12)
 
 
 def placer(m, s, nos, infos, dernier, adverse=False):
@@ -1259,6 +1261,18 @@ def placer(m, s, nos, infos, dernier, adverse=False):
     seuil = SEUIL_MANCHE[d]
     if d in "♦♣" and tmax >= 25 and tmin < 29:
         d, seuil = "SA", 25                         # mineure : préférer 3SA (ou l'inviter)
+    if QUATRIEME_SANS_ARRET and d == "SA":
+        q = [a.enchere[1:] for x, a in nos if x == s and "4e couleur" in (a.texte or "") and a.enchere[1:] in COULEURS]
+        i4 = max((i for i, (x, a) in enumerate(nos) if x == s and "4e couleur" in (a.texte or "")), default=None)
+        arret_part = i4 is not None and any(x == PART[s] and a.enchere[1:] == "SA" for x, a in nos[i4 + 1:])
+        if q and not S.arret(m, q[-1]) and not arret_part:
+            maj = [c for c in MAJEURES if m.L[c] >= 3 and part.L[c] >= 3 and m.L[c] + part.L[c] >= 7]
+            mins = [c for c in "♦♣" if m.L[c] + part.L[c] >= 8]
+            d2 = max(maj, key=lambda c: m.L[c] + part.L[c]) if maj else (max(mins, key=lambda c: m.L[c] + part.L[c]) if mins else None)
+            if d2:                                  # sans arrêt dans la 4e couleur : la manche à la couleur
+                d, seuil = d2, SEUIL_MANCHE[d2]
+                mes = m.dh(d) if m.L[d] < part.L[d] else m.hl
+                tmin, tmax = mes + pmin, mes + min(pmax, 37)
 
     if tmin >= PETIT_CHELEM:
         if d == "SA":
