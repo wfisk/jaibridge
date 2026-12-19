@@ -1067,3 +1067,19 @@ sur décision de l'utilisateur, 2026-12-19). Pas écrit : le 3SA de
 l'ouvreur sur 2SA fitté (régulier, honneurs répartis) : avec huit atouts il perdait (−60 environ).
 À voir : la suite après le 3SA fitté et le Splinter (le moteur rate des chelems : donnes 2096 et 2252, graine 11), les
 réponses à 1m du livre (majeure 4e avant les carreaux, 1♦ – 2♣ 12+ HL, 1m – 2SA 11–12 régulier non forcing).
+
+## 2026-12-19 — les réveils (SEF 2024 p. 78–82 ; livre 3, chap. 6)
+
+Résumé privé : ffb/reveils-transcription.md (pp. 208–267 ; manquent 253 et 268–270). Le SEF 2024 compte là où le livre
+diffère (2SA sur un deux faible : 14–17 HL au SEF, 13–16 au livre ; on garde le SEF). Écrit, chaque pas contre le précédent :
+- Réveil à saut après 1x – passe – passe : six belles cartes, 11–14 HL, constructif ; réveil sur 1SA avec les conventions
+  de l'intervention, plus légères (contre mineure-majeure, Landy, 2SA mineures ; les réponses sont celles de
+  l'intervention) ; le contre punitif 15+ retiré (les mains régulières passent). **+63 / +70**, gardé.
+- Après leur fit (1M – 2M – passe – passe) : contre d'appel dès 8 H, 2SA = les mineures, couleur dès 7 H ; le partenaire :
+  la couleur la plus longue (à saut 10–12), 2SA relais avec les mineures. **+26 / +43**, gardé.
+- L'ouvreur après 1x (intervention) passe passe : contre avec une courte (singleton) dans leur couleur, ou 17+ HL avec
+  un doubleton ; 1SA / 2SA sans saut = 18–19 H régulier avec l'arrêt et trois cartes dans leur couleur. **+40 / +27**
+  (avec l'arrêt sur doubleton : +29 / +12, et le passe embusqué de la donne 18 du 12/11 perdu).
+Pas encore écrit : les bicolores de réveil (cue-bid d'une majeure = l'autre majeure et une mineure, 2♦ sur une mineure =
+les majeures, 1♣ – passe – passe – 2♣ = cœurs et carreaux) ; les réponses au contre de réveil (SEF p. 81 : 1SA 8–12 HL,
+2SA 13–14, saut 12–14, cue-bid 13+) ; le contre punitif après 1x – 1y – 1SA ; le répondant qui réveille.

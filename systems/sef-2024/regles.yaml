@@ -1228,32 +1228,32 @@ ouverture:
       - { main: "AX2 53 A6 RV9762", attendu: passe }   # six trèfles mais une main plate
 
 # le partenaire du contre mineure-majeure (SEF 2024 p. 77-78)
-"(1SA) contre":
+"(1SA) contre | (1SA) passe contre":
   - 2SA: { si: "H 12+", montre: "cue-bid : main forte", nature: forcing, nom: Contre mineure-majeure }
   - 2P:  { si: "P 6+, H 11-", montre: "6 piques, pour jouer", nature: conclusion, nom: Contre mineure-majeure }
   - 2C:  { si: "C 6+, H 11-", montre: "6 cœurs, pour jouer", nature: conclusion, nom: Contre mineure-majeure }
   - 2K:  { si: "C 3+, P 3+, (C 4+ || P 4+)", montre: "demande la majeure quatrième, pour la jouer", nature: relais, alerte: oui, nom: Contre mineure-majeure }
   - 2T:  { montre: "passe avec les trèfles, sinon 2♦", nature: relais, alerte: oui, nom: Contre mineure-majeure }
-"(1SA) contre 2T":
+"(1SA) contre 2T | (1SA) passe contre 2T":
   - 2P:  { si: "P 6+", montre: "unicolore fort à pique" }
   - 2C:  { si: "C 6+", montre: "unicolore fort à cœur" }
   - passe: { si: "T 5+", montre: "les trèfles : on joue là" }
   - 2K:  { montre: "les carreaux" }
-"(1SA) contre 2K":
+"(1SA) contre 2K | (1SA) passe contre 2K":
   - 2P:  { si: "P > C", montre: "quatre piques (ou un unicolore fort)" }
   - 2C:  { montre: "quatre cœurs (ou un unicolore fort)" }
-"(1SA) contre 2SA":
+"(1SA) contre 2SA | (1SA) passe contre 2SA":
   - 3P:  { si: "P 6+", montre: "unicolore fort à pique" }
   - 3C:  { si: "C 6+", montre: "unicolore fort à cœur" }
   - 3K:  { si: "K 5+, K > T", montre: "les carreaux" }
   - 3T:  { montre: "les trèfles" }
-"(1SA) contre 2SA 3T | (1SA) contre 2SA 3K":
+"(1SA) contre 2SA 3T | (1SA) contre 2SA 3K | (1SA) passe contre 2SA 3T | (1SA) passe contre 2SA 3K":
   - 3SA: { montre: "la manche à sans-atout", nature: conclusion }
-"(1SA) contre 2T 2K | (1SA) contre 2K 2C | (1SA) contre 2K 2P | (1SA) contre 2C | (1SA) contre 2P | (1SA) contre 2SA 3C 3SA | (1SA) contre 2SA 3P 3SA":
+"(1SA) contre 2T 2K | (1SA) contre 2K 2C | (1SA) contre 2K 2P | (1SA) contre 2C | (1SA) contre 2P | (1SA) contre 2SA 3C 3SA | (1SA) contre 2SA 3P 3SA | (1SA) passe contre 2T 2K | (1SA) passe contre 2K 2C | (1SA) passe contre 2K 2P | (1SA) passe contre 2C | (1SA) passe contre 2P | (1SA) passe contre 2SA 3C 3SA | (1SA) passe contre 2SA 3P 3SA":
   - passe: { montre: "on joue là" }
 
 # le partenaire du Landy : 2♥ / 2♠ pour jouer, 2♦ demande la majeure la plus longue
-"(1SA) 2T":
+"(1SA) 2T | (1SA) passe 2T":
   - 4C:  { si: "C 3+, C >= P, H 12+ || C 4+, C >= P, HLD(C) 11+", montre: "fit cœur, 12+ H (ou 11 avec les courtes et quatre atouts) : manche", nature: conclusion }
   - 4P:  { si: "P 3+, P > C, H 12+ || P 4+, P > C, HLD(P) 11+", montre: "fit pique, 12+ H (ou 11 avec les courtes et quatre atouts) : manche", nature: conclusion }
   - 3C:  { si: "C 4+, C >= P, (H 10-11 || HLD(C) 10)", montre: "fit cœur, 10–11 points : invitation", nature: invite }
@@ -1262,39 +1262,39 @@ ouverture:
   - 2C:  { si: "C > P", montre: "préférence cœur", nature: conclusion }
   - 2P:  { si: "P > C", montre: "préférence pique", nature: conclusion }
   - 2K:  { montre: "demande la majeure la plus longue (2♥ à égalité)", nature: relais, source: SEF 2024, alerte: oui, nom: Landy }
-"(1SA) 2T (2K) | (1SA) 2T (contre)":                 # le répondant a parlé : on choisit quand même une majeure
+"(1SA) 2T (2K) | (1SA) 2T (contre) | (1SA) passe 2T (2K) | (1SA) passe 2T (contre)":                 # le répondant a parlé : on choisit quand même une majeure
   - 3P:  { si: "P 4+, P > C, H 9-11", montre: "fit pique, 9–11 H : invitation", nature: invite }
   - 3C:  { si: "C 4+, C >= P, H 9-11", montre: "fit cœur, 9–11 H : invitation", nature: invite }
   - 2P:  { si: "P > C", montre: "préférence pique", nature: conclusion }
   - 2C:  { montre: "préférence cœur (ou à égalité)", nature: conclusion }
-"(1SA) 2T 2K":
+"(1SA) 2T 2K | (1SA) passe 2T 2K":
   - 2P:  { si: "P > C", montre: "piques plus longs" }
   - 2C:  { montre: "cœurs plus longs, ou à égalité" }
-"(1SA) 2T 3C":
+"(1SA) 2T 3C | (1SA) passe 2T 3C":
   - 4C:  { si: "H 12+ || C 5+, H 11+", montre: "accepte l'invitation", nature: conclusion }
   - passe: { montre: "refuse l'invitation" }
-"(1SA) 2T 3P":
+"(1SA) 2T 3P | (1SA) passe 2T 3P":
   - 4P:  { si: "H 12+ || P 5+, H 11+", montre: "accepte l'invitation", nature: conclusion }
   - passe: { montre: "refuse l'invitation" }
 
 # le partenaire du 2SA bicolore mineur
-"(1SA) 2SA":
+"(1SA) 2SA | (1SA) passe 2SA":
   - 5K:  { si: "K 4+, K > T, H 13+", montre: "fit carreau, 13+ H : manche", nature: conclusion }
   - 5T:  { si: "T 4+, H 13+", montre: "fit trèfle, 13+ H : manche", nature: conclusion }
   - 3K:  { si: "K > T", montre: "préférence carreau", nature: limite }
   - 3T:  { montre: "préférence trèfle (la plus longue, ou à égalité)", nature: limite }
 
-"(1SA) 2T 2K 2C":
+"(1SA) 2T 2K 2C | (1SA) passe 2T 2K 2C":
   - 4C:  { si: "C 3+, H 12+", montre: "fit cœur, 12+ H : manche", nature: conclusion }
   - 2P:  { si: "P 3+, P > C, H 10+", montre: "préférence pique, trop fort pour 2♠ tout de suite", nature: invite, source: FFB }
   - passe: { montre: "on joue là" }
-"(1SA) 2T 2K 2C 2P":
+"(1SA) 2T 2K 2C 2P | (1SA) passe 2T 2K 2C 2P":
   - 4P:  { si: "P 5+ || H 13+", montre: "cinq piques face à une invitation : la manche", nature: conclusion, source: FFB }
   - passe: { montre: "quatre piques et un minimum" }
-"(1SA) 2T 2K 2P":
+"(1SA) 2T 2K 2P | (1SA) passe 2T 2K 2P":
   - 4P:  { si: "P 3+, H 12+", montre: "fit pique, 12+ H : manche", nature: conclusion }
   - passe: { montre: "on joue là" }
-"(1SA) 2T 2C | (1SA) 2T 2P | (1SA) 2SA 3T | (1SA) 2SA 3K":
+"(1SA) 2T 2C | (1SA) 2T 2P | (1SA) 2SA 3T | (1SA) 2SA 3K | (1SA) passe 2T 2C | (1SA) passe 2T 2P | (1SA) passe 2SA 3T | (1SA) passe 2SA 3K":
   - passe: { montre: "le partenaire a choisi : on s'arrête" }
 
 # ------------------------------------------------------------------ réponse après une intervention adverse
@@ -2822,6 +2822,11 @@ ouverture:
 "(1x) passe":
   - 2SA: { si: "reg, HL 17-19, arret U", montre: "17–19 HL en réveil, régulier, arrêt", source: SEF 2024 }
   - 1SA: { si: "reg, HL 10-13", montre: "10–13 HL en réveil, régulier, l'arrêt n'est pas garanti", source: SEF 2024 }
+  # SEF 2024 p. 81 : le saut en réveil est constructif (six belles cartes, 11–14 HL), pas un barrage
+  - "*P+1": { si: "P 6+, bonne P, non U est P, HL 11-14, palier(P) 3-", montre: "réveil à saut : 6+ beaux piques, 11–14 HL, constructif", nature: invite, source: SEF 2024 }
+  - "*C+1": { si: "C 6+, bonne C, non U est C, HL 11-14, palier(C) 3-", montre: "réveil à saut : 6+ beaux cœurs, 11–14 HL, constructif", nature: invite, source: SEF 2024 }
+  - "*K+1": { si: "K 6+, bonne K, non U est K, HL 11-14, palier(K) 3-", montre: "réveil à saut : 6+ beaux carreaux, 11–14 HL, constructif", nature: invite, source: SEF 2024 }
+  - "*T+1": { si: "T 6+, bonne T, non U est T, HL 11-14, palier(T) 3-", montre: "réveil à saut : 6+ beaux trèfles, 11–14 HL, constructif", nature: invite, source: SEF 2024 }
   - "*P": { si: "P 5+, P >= C, non U est P, (palier(P) 1, (H 5-13, bonne P || H 7-13) || palier(P) 2, H 8-13, bonne P)", montre: "réveil, 5+ piques", nature: reveil }
   - "*C": { si: "C 5+, non U est C, (palier(C) 1, (H 5-13, bonne C || H 7-13) || palier(C) 2, H 8-13, bonne C)", montre: "réveil, 5+ cœurs", nature: reveil }
   - "*K": { si: "K 5+, K >= T, non U est K, (palier(K) 1, (H 5-13, bonne K || H 7-13) || palier(K) 2, H 8-13, bonne K)", montre: "réveil, 5+ carreaux", nature: reveil }
@@ -2833,20 +2838,27 @@ ouverture:
       - { main: "AV9 D82 R84 R863", apres: (1T) passe, attendu: 1SA }   # 13 H en réveil
       - { main: "AV9 D82 RD4 AD63", apres: (1T) passe, attendu: 2SA }   # 18 H en réveil
 
+# SEF 2024 p. 78 : en réveil sur 1SA, les mêmes conventions qu'en intervention, plus faibles ; le livre (réveils, 1.1.2) :
+# réveiller avec une courte presque toujours, passer les mains régulières même fortes
 "(1SA) passe":
-  - contre: { si: "H 15+", montre: "réveil, 15+ H", nature: punitif }
-  - 2P:  { si: "P 6+, H 5+", montre: "6 piques" }
-  - 2C:  { si: "C 6+, H 5+", montre: "6 cœurs" }
+  - contre: { si: "(T 5+ || K 5+), (C 4, P 3- || P 4, C 3-), levees 6+", montre: "réveil mineure-majeure : une mineure 5+, une majeure 4 exactement", nature: bicolore, nom: Contre mineure-majeure, source: SEF 2024, alerte: oui }
+  - 2SA: { si: "T 5+, K 5+", montre: "réveil : bicolore mineur 5-5", nature: bicolore, source: SEF 2024, alerte: oui, nom: Bicolores }
+  - 2T:  { si: "C 4+, P 4+, (C 5+ || P 5+ || TK !1-)", montre: "réveil Landy : les deux majeures", nature: bicolore, nom: Landy, source: SEF 2024, alerte: oui }
+  - 2P:  { si: "P 6+, H 5+ || P 5, bonne P, H 7+, non reg", montre: "réveil : 6 piques (ou 5 beaux)" }
+  - 2C:  { si: "C 6+, H 5+ || C 5, bonne C, H 7+, non reg", montre: "réveil : 6 cœurs (ou 5 beaux)" }
   - 2K:  { si: "K 6+, H 5+", montre: "6 carreaux" }
-  - 2T:  { si: "T 6+, H 5+", montre: "6 trèfles" }
-  - passe: { montre: "laisse jouer" }
+  - 3T:  { si: "T 6+, H 5+", montre: "6 trèfles" }
+  - passe: { montre: "laisse jouer (une main régulière passe, même forte)" }
 
 # ================================================================== l'ouvreur après une intervention
 # ------------------------------------------------------------------ le répondant a passé
 "1x (1x) passe | 1x (2x) passe | 1x (3x) passe":
   - 4U:  { si: "U 7+, HL 19+, (U est C || U est P)", montre: "7+ cartes, 19+ HL : manche", nature: conclusion }
   - "*U": { si: "U 6+, (palier(U) 2- || palier(U) 3, HL 16+), HL 11-18", montre: "6+ cartes, répète en concurrence" }
-  - contre: { si: "HL 17+, Y 2-", montre: "contre de réveil, 17+, court dans leur couleur", nature: appel }
+  # SEF 2024 p. 80 ; le livre (réveils, 2.1) : le contre d'appel presque toujours avec une courte dans leur couleur (le
+  # partenaire a peut-être passé avec leur couleur) ; 1SA / 2SA sans saut = 18–19 H régulier avec l'arrêt
+  - "*SA": { si: "reg, H 18-19, arret Y, Y 3+, palier(SA) 2-", montre: "réveil : 18–19 H régulier, arrêt", source: SEF 2024 }
+  - contre: { si: "HL 17+, Y 2- || Y 1-, palier(Y) 2-", montre: "contre de réveil : court dans leur couleur", nature: appel, source: SEF 2024 }
   - passe: { montre: "rien à ajouter" }
 "1x (contre) passe":
   - 4U:  { si: "U 7+, HL 19+, (U est C || U est P)", montre: "7+ cartes, 19+ HL : manche", nature: conclusion }
@@ -3673,11 +3685,30 @@ ouverture:
 "(1x) passe (1x) passe (1x) | (1x) passe (1x) passe (2x) | (1x) passe (1x) passe (1SA) | (1x) passe (1x) passe (2SA) | (1x) passe (1SA) passe (2x) | (1x) passe (2x) passe (2x) | (1x) passe (2x) passe (3x) | (1SA) passe (2x) passe (2x) | (1SA) passe (2x) passe (3x)":
   - passe: { montre: "ils continuent leur dialogue : on passe" }
 "(1M) passe (2U) passe | (1N) passe (2U) passe":
-  - contre: { si: "H 12+, U 2-", montre: "réveil : contre, court dans leur couleur", nature: appel }
-  - "*P": { si: "P 5+, non U est P, palier(P) 2-, H 8-15", montre: "réveil : 5+ piques" }
-  - "*C": { si: "C 5+, non U est C, palier(C) 2-, H 8-15", montre: "réveil : 5+ cœurs" }
-  - "*K": { si: "K 5+, non U est K, palier(K) 2-, H 8-15", montre: "réveil : 5+ carreaux" }
+  # SEF 2024 p. 82 : après leur fit on réveille facilement ; le contre d'appel dès 7 H ; 2SA = les mineures après un fit
+  # majeur ; une couleur 5e (quatre piques possibles après un fit cœur)
+  - 2SA: { si: "T 4+, K 4+, (T 5+ || K 5+), (U est C, P 2- || U est P, C 2-), H 7+", montre: "réveil : les deux mineures", nature: bicolore, source: SEF 2024 }
+  - contre: { si: "H 8+, U 2-, (C 3+ || U est C), (P 3+ || U est P) || H 12+, U 2-", montre: "réveil : contre d'appel, court dans leur couleur", nature: appel, source: SEF 2024 }
+  - "*P": { si: "P 5+, non U est P, palier(P) 2-, H 7-15", montre: "réveil : 5+ piques" }
+  - "*C": { si: "C 5+, non U est C, palier(C) 2-, H 7-15", montre: "réveil : 5+ cœurs" }
+  - "*K": { si: "K 5+, non U est K, palier(K) 2-, H 7-15", montre: "réveil : 5+ carreaux" }
   - passe: { montre: "laisse jouer leur partielle" }
+# le partenaire du réveil après leur fit (SEF 2024 p. 82) : sur le contre, la couleur la plus longue au plus bas, à saut
+# avec 10–12 H ; 2SA relais (les mineures, pour trouver le meilleur fit) ; sur 2SA, la mineure la plus longue
+"(1M) passe (2U) passe contre":
+  - "*P+1": { si: "P 4+, non U est P, H 10-12", montre: "4+ piques, 10–12 H", nature: invite }
+  - "*C+1": { si: "C 4+, non U est C, H 10-12", montre: "4+ cœurs, 10–12 H", nature: invite }
+  - "*P": { si: "P 4+, non U est P", montre: "4+ piques" }
+  - "*C": { si: "C 4+, non U est C", montre: "4+ cœurs" }
+  - 2SA: { si: "T 4+, K 4+", montre: "relais : les mineures, choisissez", nature: relais, source: SEF 2024 }
+  - "*K": { si: "K >= T", montre: "les carreaux" }
+  - "*T": { montre: "les trèfles" }
+"(1M) passe (2U) passe contre 2SA":
+  - "*K": { si: "K > T", montre: "les carreaux" }
+  - "*T": { montre: "les trèfles" }
+"(1M) passe (2U) passe 2SA":
+  - "*K": { si: "K > T", montre: "les carreaux" }
+  - "*T": { montre: "les trèfles" }
 "(2T) | (2T) passe (2K) | (1x) passe (3x)":
   - passe: { montre: "pas d'intervention" }
 
