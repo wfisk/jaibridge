@@ -276,6 +276,13 @@ def atome(a, definitions=()):
     if m: return f"répartition {m[1]}"
     m = re.fullmatch(r"couvrantes\(([TKCP]+)\) (!?[\d+\-=]+)", a)   # gros honneurs dans ses couleurs, As ailleurs
     if m: return f"{_zone(m[2], 'couvrantes')} (A, R, D à " + " et ".join(NOM_COUL[x][0] for x in m[1]) + ", As ailleurs)"
+    m = re.fullmatch(r"as\(([TKCP]+)\) (!?[\d+\-=]+)", a)       # les As de ces couleurs (réponses à 2♦)
+    if m:
+        n, noms = m[2].rstrip("="), [NOM_COUL[x][0] for x in m[1]]
+        if n == "0": return "aucun As" + ("" if len(noms) == 4 else " à " + ", ".join(noms))
+        if n.isdigit() and int(n) == len(noms): return " et ".join(f"l'As de {x}" for x in noms)
+        if n == "1": return "un As, à " + " ou à ".join(noms)
+        return f"{_zone(m[2], 'As')} à " + ", ".join(noms)
     m = re.fullmatch(r"honneurs\((\w+)\) (!?[\d+\-=]+)", a)     # honneurs (A R D V X) dans la couleur
     if m: return f"{_zone(m[2], 'honneurs')} " + (f"à {NOM_COUL[m[1]][0]}" if m[1] in COUL else f"dans la couleur {JOUEUR.get(m[1], m[1])}")
     m = re.fullmatch(r"H\(([TKCP])\) (!?[\d+\-=]+)", a)       # les points d'honneurs de la couleur : sa qualité

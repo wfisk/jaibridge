@@ -3738,7 +3738,28 @@ ouverture:
   - 3T:  { si: "T 5+", montre: "5+ trèfles" }
   - 2SA: { montre: "main forte sans couleur 5e", nature: invite }
 "2K":
-  - 2C:  { montre: "relais", nature: relais, source: à confirmer }
+  # SEF 2024 p. 34 : les réponses par As (sans intervention ; « il n'y a plus de réponse à l'As après intervention »)
+  - 3SA: { si: "as(TC) 2 || as(KP) 2", montre: "deux As mélangés (♣ et ♥, ou ♦ et ♠)", nature: relais, alerte: oui, source: SEF 2024 }
+  - 3P:  { si: "as(TK) 2 || as(CP) 2", montre: "deux As de même rang (♣ et ♦, ou ♥ et ♠)", nature: relais, alerte: oui, source: SEF 2024 }
+  - 3C:  { si: "as(TP) 2 || as(KC) 2", montre: "deux As de même couleur (♣ et ♠, ou ♦ et ♥)", nature: relais, alerte: oui, source: SEF 2024 }
+  - 3T:  { si: "as(T) 1, as(KCP) 0", montre: "l'As de trèfle", nature: relais, alerte: oui, source: SEF 2024 }
+  - 3K:  { si: "as(K) 1, as(TCP) 0", montre: "l'As de carreau", nature: relais, alerte: oui, source: SEF 2024 }
+  - 2P:  { si: "as(CP) 1, as(TK) 0", montre: "l'As de cœur ou l'As de pique", nature: relais, alerte: oui, source: SEF 2024 }
+  - 2SA: { si: "as(TKCP) 0, H 8+, TKCP 2+", montre: "pas d'As, 8+ H, deux cartes au moins partout", nature: relais, alerte: oui, source: SEF 2024 }
+  - 2C:  { montre: "pas d'As : 0–7 H, ou 8+ H avec une courte", nature: relais, alerte: oui, source: SEF 2024 }
+  - exemples:
+      - { main: "R82 D74 V863 952", attendu: 2C }
+      - { main: "R82 A74 V863 952", attendu: 2P }
+      - { main: "R82 D74 A863 952", attendu: 3K }
+      - { main: "A82 A74 8632 952", attendu: 3P }
+      - { main: "R82 D74 RV63 V52", attendu: 2SA }
+# l'ouvreur après une réponse par As (SEF 2024 p. 34) : ses redemandes naturelles, forcing de manche ; SA par défaut
+"2K - 2P | 2K - 2SA | 2K - 3T | 2K - 3K | 2K - 3C | 2K - 3P | 2K - 3SA":
+  - "*P": { si: "P 5+, P >= C, palier(P) 4-", montre: "5+ piques, forcing de manche", nature: forcing, source: SEF 2024 }
+  - "*C": { si: "C 5+, palier(C) 4-", montre: "5+ cœurs, forcing de manche", nature: forcing, source: SEF 2024 }
+  - "*K": { si: "K 6+ || K 5, non reg", montre: "carreaux, forcing de manche", nature: forcing, source: SEF 2024 }
+  - "*T": { si: "T 6+ || T 5, non reg", montre: "trèfles, forcing de manche", nature: forcing, source: SEF 2024 }
+  - "*SA": { montre: "redemande par défaut, souvent régulière", source: SEF 2024 }
 # Après 2♣ – 2♦ – 2♥, quatre piques se nomment avant 3SA (le fit 4-4 à pique) ; le reste, le code.
 "2T - 2K - 2C":
   - 2P:  { si: "P 4+, C 2-", montre: "4+ piques, forcing", nature: forcing, source: à confirmer }
@@ -4184,11 +4205,31 @@ ouverture:
 "2M (contre)":                    # le partenaire du deux faible, après leur contre d'appel : la loi des levées (donne 8 du 19/11)
   # 4M avec dix atouts : la FFB (Université du Bridge, donne 18 du 12/12 : 2♥ X 4♥). Le banc (double mort) le juge un peu
   # coûteux (−26 et +17 avec CONTRE_SACRIFICE_POINTS) : gardé parce que la FFB l'enseigne, et la note le dit (a-faire.md).
+  # SEF 2024 p. 30 ; le livre (tome 3, chap. 4, II) : la manche avec le fit et la force ; surcontre = main forte sans
+  # fit ; une couleur nouvelle naturelle et forcing
+  - 4U:  { si: "U 3+, HLD(U) 15+ || U 3+, H 14+ || U 2, HLD(U) 17+", montre: "fit et assez de points : manche", nature: conclusion, source: SEF 2024 }
+  - surcontre: { si: "H 15+, U 1-", montre: "main forte sans fit : on cherche à les punir", nature: punitif, source: FFB }
+  - "*P": { si: "P 5+, bonne P, H 14+, U 1-, non U est P", montre: "5+ piques, 14+ H : forcing un tour", nature: forcing, source: SEF 2024 }
+  - "*K": { si: "K 6+, bonne K, K >= T, H 14+, U 1-", montre: "6+ carreaux, 14+ H : forcing un tour", nature: forcing, source: SEF 2024 }
+  - "*T": { si: "T 6+, bonne T, H 14+, U 1-", montre: "6+ trèfles, 14+ H : forcing un tour", nature: forcing, source: SEF 2024 }
   - 4U:  { si: "fit(U) 10+, H 10-", montre: "dix atouts ensemble : barrage à 4 (loi des levées)", nature: conclusion, note: "ce que recommande la FFB ; au double mort, ce barrage coûte un peu plus qu'il ne rapporte" }
   - 3U:  { si: "U 3+, H 10-", montre: "soutien : barrage à 3 (loi des levées)", nature: conclusion }
   - passe: { montre: "rien à ajouter" }
   - exemples:
       - { main: "D954 9 D9652 943", apres: 2P (contre), attendu: 3P }   # donne 8 du 19/11
+
+# le partenaire du deux faible après leur intervention à la couleur (SEF 2024 p. 30 : contre punitif, couleur nouvelle
+# naturelle et forcing un tour ; le livre, tome 3, chap. 4, II : 3SA naturel avec l'arrêt sans promettre le fit, le
+# soutien reste un barrage)
+"2M (2x) | 2M (3x)":
+  - 4U:  { si: "U 3+, HLD(U) 15+ || U 3+, H 14+ || U 2, HLD(U) 17+ || fit(U) 10+", montre: "la manche (le fit et la force, ou dix atouts)", nature: conclusion, source: SEF 2024 }
+  - contre: { si: "Y 4+, honneurs(Y) 2+, H 11+, U 2-", montre: "contre punitif : leur couleur et des points, pas de fit", nature: punitif, source: SEF 2024 }
+  - 3SA: { si: "arret Y, H 13+, U 2-", montre: "3SA naturel : l'arrêt et la force", nature: conclusion, source: FFB }
+  - "*P": { si: "P 5+, bonne P, H 14+, U 1-, non U est P, non Y est P, palier(P) 3-", montre: "5+ piques, 14+ H : forcing un tour", nature: forcing, source: SEF 2024 }
+  - "*K": { si: "K 6+, bonne K, K >= T, H 14+, U 1-, non Y est K, palier(K) 4-", montre: "6+ carreaux, 14+ H : forcing un tour", nature: forcing, source: SEF 2024 }
+  - "*T": { si: "T 6+, bonne T, H 14+, U 1-, non Y est T, palier(T) 4-", montre: "6+ trèfles, 14+ H : forcing un tour", nature: forcing, source: SEF 2024 }
+  - "*U": { si: "U 3+, H 14-, palier(U) 3", montre: "soutien : barrage (loi des levées)", nature: conclusion, source: FFB }
+  - passe: { montre: "rien à ajouter" }
 
 "(2SA) | (1SA) passe (3SA) | (1M) passe (3U) passe (4U) | (1M) passe (2U) passe (4U) | (1M) passe (4U) | 2M passe (contre)":
   - passe: { montre: "rien à ajouter" }

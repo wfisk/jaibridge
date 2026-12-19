@@ -1101,3 +1101,9 @@ prescrit lui-même le Rubensohl ; le livre le détaille. Écrit (nom: Rubensohl)
 - Le SEF simplifié garde ses enchères naturelles (sa propre section « 1SA (2x) », l'ancienne).
 Vérifié : sur le contre de 1SA (mineure-majeure), les robots enchérissent comme sans le contre (SEF p. 27).
 Pas encore comparé : le livre sur nos barrages et nos ouvertures fortes interférés (II et III).
+- Les réponses à 2♦ forcing de manche par As (SEF 2024 p. 34 ; nouvelle condition as(XY) N) et les redemandes
+  naturelles de l'ouvreur (SA par défaut). **+5 / +12**, gardé.
+- Le partenaire de notre deux faible après leur intervention (SEF 2024 p. 30 ; livre, chap. 4, II) : contre punitif,
+  couleur nouvelle naturelle forcing, 3SA avec l'arrêt (13+ H), la manche avec le fit (15+ HLD ou 14+ H et trois atouts),
+  le soutien en barrage ; après leur contre : la manche avec le fit, surcontre = main forte sans fit. **+243 / +106**, gardé.
+Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif, cue-bid positif) ; nos barrages de 3 interférés.
