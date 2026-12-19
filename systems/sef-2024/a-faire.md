@@ -1062,7 +1062,8 @@ Résumé privé : ffb/reponses-ouverture-palier-1-transcription.md (pp. 36–58 
 2SA fitté (trois atouts, 11–12 HLD, forcing ; l'ouvreur 3M minimum, 4M avec 13+ HL), 3M = quatre atouts 11–12 HLD,
 3SA fitté (quatre atouts, 13–15 HLD, régulier ; l'ouvreur dit 4M), Splinter à double saut (quatre atouts, 13–15 HLD, une
 courte ; l'ouvreur dit 4M, le chelem par le moteur), 4M barrage 5–8 H. Banc contre cb70620 : **−151 / −14** (sans le 3SA
-fitté −74 / −31 ; le 3SA fitté change de signe selon la graine). Gardé : c'est le texte du SEF. Pas écrit : le 3SA de
+fitté −74 / −31 ; le 3SA fitté change de signe selon la graine). Gardé : c'est le texte du SEF (le 3SA fitté gardé
+sur décision de l'utilisateur, 2026-12-19). Pas écrit : le 3SA de
 l'ouvreur sur 2SA fitté (régulier, honneurs répartis) : avec huit atouts il perdait (−60 environ).
 À voir : la suite après le 3SA fitté et le Splinter (le moteur rate des chelems : donnes 2096 et 2252, graine 11), les
 réponses à 1m du livre (majeure 4e avant les carreaux, 1♦ – 2♣ 12+ HL, 1m – 2SA 11–12 régulier non forcing).
