@@ -974,3 +974,16 @@ A R V X) vaut un fit implicite ; on cherche le chelem comme avec un fit, les con
 sinon Blackwood. Donne 1 du 18/12 : 1♥ 1♠ 2♣ 4SA 5♣ 6♠ (au lieu de 4♠). Banc contre 0cf7d9f : **+20 / +54**, gardé.
 Pas encore comparé au livre : le tableau des SA quantitatifs, la question à la Dame d'atout, 5SA Joséphine, la
 question de qualité d'atout par 5 de la majeure, 5SA Blackwood aux Rois.
+
+## 2026-12-19 — 4SA et les suites du Blackwood selon le SEF 2024 (p. 63–65), le livre en détail
+
+- 4SA sans fit après une couleur était un Blackwood (BLACKWOOD_SANS_FIT, « à confirmer ») : le SEF le dit
+  quantitatif. Éteint. La couleur autonome (donne 1 du 18/12) passe alors par la 4e couleur forcing, puis la couleur
+  répétée au palier de 3, forcing, qui la fixe (le partenaire nomme ses contrôles ou demande les clés) : 1♥ 1♠ 2♣ 2♦
+  2SA 3♠ 4SA 5♥ 6♠. Banc contre 75fc50a : +49 / −42, neutre, gardé (le texte du SEF).
+- Les réponses au Blackwood avec une chicane (5SA = 2/4 clés, 6x = 1/3 clés) : −12 / +47 avec le grand chelem à
+  GRAND_CHELEM − 3 points, −9 / +13 au seuil normal, gardé. Réservées à 3 clés (ou 2 avec la dame) : −15 / +7, pas mieux.
+- 5SA après le Blackwood : le roi le plus économique (SEF), au lieu du nombre de rois (le livre). Les robots ne disent
+  pas 5SA eux-mêmes : seulement la réponse à celui du joueur.
+- Déjà conformes : 4SA/5SA quantitatifs sur 1SA (le tableau du livre), la question à la dame (DAME_ATOUT, éteinte
+  sur mesure : +10 / −9), les contrôles. Pas écrit : la qualité d'atout (5 en majeure, 5SA Joséphine).

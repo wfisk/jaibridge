@@ -213,8 +213,20 @@ def reponse_stayman(m, palier):
         if m.L[M] >= 4: return Appel(e(palier + 1, M), f"réponse au Stayman : 4 cartes à {M}", L={M: 4})
     return Appel(e(palier + 1, "♦"), "réponse au Stayman : pas de majeure 4e")
 
-def reponse_blackwood(m, atout):
+CHICANE_BW = True              # les réponses au Blackwood qui montrent une chicane (SEF 2024 p. 64)
+
+
+def reponse_blackwood(m, atout, lui=()):
+    """Blackwood 3041 (SEF 2024 p. 64). Avec une chicane présumée utile (pas dans une couleur du partenaire) : 5SA
+    = 2 ou 4 clés ; 6 de la chicane = 1 ou 3 clés, si elle est moins chère que l'atout, sinon 6 dans l'atout."""
     k = m.cles(atout); dame = "D" in m.cartes[atout]
+    chic = [c for c in DENOMS[:4] if c != atout and c not in lui and m.L[c] == 0]
+    if CHICANE_BW and chic and k in (2, 4):
+        return Appel("5SA", f"réponse au Blackwood 3041 : {k} clés et une chicane à {chic[0]}")
+    if CHICANE_BW and chic and k in (1, 3):
+        c = chic[0]
+        b = e(6, c) if DENOMS.index(c) < DENOMS.index(atout) else e(6, atout)
+        return Appel(b, f"réponse au Blackwood 3041 : {k} clé{'s' if k > 1 else ''} et une chicane à {c}")
     if k in (0, 3): return Appel("5♣", f"réponse au Blackwood 3041 : {k} clé{'s' if k > 1 else ''} (3 ou 0)")
     if k in (1, 4): return Appel("5♦", f"réponse au Blackwood 3041 : {k} clé{'s' if k > 1 else ''} (4 ou 1)")
     return Appel("5♠" if dame else "5♥", f"réponse au Blackwood 3041 : 2 clés {'avec' if dame else 'sans'} la dame d'atout")
@@ -237,10 +249,13 @@ def reponse_dame(m, atout, demande):
 
 
 def reponse_rois(m, atout):
-    """Sur 5SA (après le Blackwood du partenaire, toutes les clés réunies) : les rois hors le roi d'atout, par paliers :
-    6♣ = 0, 6♦ = 1, 6♥ = 2, 6♠ = 3 (systems/conventions/blackwood-3041.md, à confirmer)."""
-    k = sum("R" in m.cartes[c] for c in m.cartes if c != atout)
-    return Appel(("6♣", "6♦", "6♥", "6♠")[min(k, 3)], f"réponse à 5SA, la demande des rois : {k} roi{'s' if k > 1 else ''} hors le roi d'atout")
+    """Sur 5SA (après le Blackwood du partenaire, toutes les clés et la dame d'atout réunies, SEF 2024 p. 65) : le roi
+    le plus économique hors le roi d'atout, au palier de 6 sous l'atout ; sans roi à montrer, 6 dans l'atout."""
+    six = e(6, atout)
+    for c in DENOMS[:4]:
+        if c != atout and "R" in m.cartes[c] and rang(e(6, c)) < rang(six):
+            return Appel(e(6, c), f"réponse à 5SA, la demande des rois : le roi à {c}")
+    return Appel(six, "réponse à 5SA, la demande des rois : pas de roi à montrer sous l'atout", nature="conclusion")
 
 
 # ---------------------------------------------------------------- concurrence (étape 2)

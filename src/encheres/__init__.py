@@ -212,7 +212,7 @@ def couleur_fixee(s, hist):
     return next((c for c in reversed(lui + mine) if c != "SA" and c in mine and c in lui), None)
 
 
-BLACKWOOD_SANS_FIT = True      # sans fit, 4SA après une couleur naturelle (partenaire non limité) : Blackwood 3041
+BLACKWOOD_SANS_FIT = False     # sans fit, 4SA après une couleur naturelle : Blackwood 3041 (False : quantitatif, SEF 2024 p. 63)
                                # sur la dernière couleur nommée ; décision du joueur et de son partenaire (à confirmer)
 SA_BLOQUE_6SA = 31             # sans 4SA quantitatif possible : 6SA dès ce total (0 : on reste à la manche) ; 31 : +44 / +47 IMP sur 2 × 20 000 donnes, 2026-11-18
 LIMITE = ("limite", "invite", "conclusion")      # natures d'une enchère qui limite la main
@@ -231,11 +231,11 @@ def naturelle(x, b, i, nos, hist):
     return c == "SA" or not any(camp(y) != camp(x) and a.enchere[1:] == c for y, a in hist)
 
 
-def couleur_sans_fit(s, hist):
+def couleur_sans_fit(s, hist, toujours=False):
     """Sans fit annoncé : la dernière couleur nommée naturellement par le camp de s, quand le partenaire n'a pas limité
     sa main ; 4SA la prend pour atout (Blackwood 3041). None si la dernière enchère naturelle est à SA (4SA reste
     quantitatif, même après un texas) ou si le partenaire s'est limité (systems/conventions/blackwood-3041.md)."""
-    if not BLACKWOOD_SANS_FIT: return None
+    if not BLACKWOOD_SANS_FIT and not toujours: return None
     nos = [(x, b) for x, b in hist if camp(x) == camp(s) and b.enchere not in DOUBLES]
     nat = [(x, b) for i, (x, b) in enumerate(nos) if naturelle(x, b, i, nos, hist)]
     if not nat or nat[-1][1].enchere[1:] == "SA": return None
@@ -356,6 +356,9 @@ def _encherir(donne, bruit=None, imposees=None, arret=None):
                     atout = couleur_sans_fit(s, hist)
                     a = Appel("4SA", f"votre enchère : Blackwood 3041 (atout {atout}, dernière couleur nommée)",
                               nature="blackwood", atout=atout)
+                elif couleur_sans_fit(s, hist, toujours=True):   # SEF 2024 p. 63 : sans fit majeur, 4SA est quantitatif
+                    a = Appel("4SA", "votre enchère : quantitative, sans couleur fixée (le partenaire passe avec un minimum, "
+                              "dit 6SA avec un maximum)", nature="invite")
             oc_ = couleur_adverse(hist, s)
             if oc_ and a.enchere[1:] == oc_ and rang(a.enchere) < rang("3SA") and not a.nature \
                     and any(x == s and b.enchere == "contre" and b.nature == "appel" for x, b in hist) \
@@ -475,10 +478,40 @@ def valeur_fit(m, atout, part_l=0):
 
 AUTONOME = True               # une couleur 7e autonome vaut un fit pour chercher le chelem (donne 1 du 18/12)
 
+def etabli_vrai(d, mine, lui):
+    """La couleur d a été nommée par les deux partenaires."""
+    return d in mine and d in lui
+
+
 def autonome(m, d):
     """Une couleur qui se joue seule face à une chicane : sept cartes et au plus une perdante (A R D, ou A R V X)."""
     p = m.cartes[d]
     return m.L[d] >= 7 and (all(h in p for h in "ARD") or all(h in p for h in "ARVX"))
+
+
+def autonome_sans_fit(m, s, a, hist, infos, dernier):
+    """Une couleur 7e autonome que le partenaire n'a pas soutenue, quand 4SA serait quantitatif (SEF 2024 : 4SA est un
+    Blackwood après un fit majeur ou un palier de 4). Le livre (chelems, 2.1) : le fit est implicite. Au 2e tour, la
+    4e couleur forcing ; au 3e, la couleur répétée au palier de 3, forcing, qui la fixe pour atout (le partenaire
+    nomme ses contrôles) ; sinon un contrôle au palier de 4. None si rien de cela."""
+    if BLACKWOOD_SANS_FIT or not AUTONOME or not (a.enchere in MANCHES or a.enchere == "passe"): return None
+    mine = [b.enchere[1:] for x, b in hist if x == s and b.enchere[0].isdigit()]
+    lui = {b.enchere[1:] for x, b in hist if x == PART[s] and b.enchere[0].isdigit()}
+    d = next((c for c in mine if c in COULEURS and autonome(m, c)), None)
+    part = infos[PART[s]]
+    if not d or d in lui or part.pts[0] == 0 or any(camp(x) != camp(s) and b.enchere != "passe" for x, b in hist): return None
+    if valeur_fit(m, d, 0) + part.pts[0] < SEUIL_CHELEM_FIT: return None
+    if len(hist) == 3:
+        return quatrieme_couleur(m, hist, dernier)
+    moi = moi_dernier(hist, s)
+    if moi and moi.nature == "forcing" and rang(e(3, d)) > rang(dernier):
+        return Appel(e(3, d), f"{m.hcp} H, {m.L[d]} cartes à {d}, autonome : forcing, la couleur d'atout, chelem possible",
+                     (valeur_fit(m, d, 0), 40), {d: m.L[d]}, nature="soutien_lent", atout=d)
+    c = prochain_controle(m, d, dernier, e(6, d))
+    if c and rang(c) >= rang("4♣") and rang(c) < rang(e(MANCHE[d], d)):
+        return Appel(c, f"{m.hcp} H, {m.L[d]} cartes à {d}, autonome : contrôle au palier de 4, la couleur fixée",
+                     (valeur_fit(m, d, 0), 40), nature="controle", atout=d)
+    return None
 
 
 def chelem(m, s, a, hist, infos, etat):
@@ -495,6 +528,8 @@ def chelem(m, s, a, hist, infos, etat):
             and not any(b.nature == "forcing" for x, b in hist if x == s):   # après Drury, la réponse de l'ouvreur place le
         return a                                                           # contrat, sauf son enchère de chelem (3M, SEF 2024)
     dernier = etat["dernier"]
+    r = autonome_sans_fit(m, s, a, hist, infos, dernier)
+    if r: return r
     if a.enchere in MANCHES and rang(a.enchere) > rang(dernier or "passe"): cible = a.enchere
     elif a.enchere == "passe" and etat["par"] == PART[s] and etat["dbl"] == 0 and dernier in MANCHES: cible = dernier
     else: return a
@@ -810,7 +845,7 @@ def cote_ouvreur(m, s, hist, infos, etat, ouvreur):
         return S.reponse_concurrence(m, ouv, oc, dernier)
     dp = du_part[-1]
     if dp.nature == "rois": return S.reponse_rois(m, dp.atout)
-    if dp.nature == "blackwood": return S.reponse_blackwood(m, dp.atout)
+    if dp.nature == "blackwood": return S.reponse_blackwood(m, dp.atout, couleurs_part(s))
     if dp.nature == "dame": return S.reponse_dame(m, dp.atout, dp.enchere)
     if len(nos) >= 2 and nos[-2][1].nature == "dame" and nos[-2][0] == s:
         return apres_dame(m, nos[-2][1].atout, nos[-1][1].enchere)
@@ -865,7 +900,7 @@ def cote_defense(m, s, hist, infos, etat, seq):
         return S.avance_couleur(m, dp.enchere[1:], eux[-1] if eux else None, dernier, dp.nature == "reveil")
     dp = du_part[-1] if du_part else Appel("passe", "")
     if dp.nature == "rois": return S.reponse_rois(m, dp.atout)
-    if dp.nature == "blackwood": return S.reponse_blackwood(m, dp.atout)
+    if dp.nature == "blackwood": return S.reponse_blackwood(m, dp.atout, couleurs_part(s))
     if dp.nature == "dame": return S.reponse_dame(m, dp.atout, dp.enchere)
     if len(mes) >= 1 and mes[-1].nature == "dame": return apres_dame(m, mes[-1].atout, dp.enchere)
     moi = mes[-1]
@@ -987,7 +1022,7 @@ def suivante(m, s, nos, infos, dernier):
     if dern_part.nature == "rois":
         return S.reponse_rois(m, dern_part.atout)
     if dern_part.nature == "blackwood":
-        return S.reponse_blackwood(m, dern_part.atout)
+        return S.reponse_blackwood(m, dern_part.atout, couleurs_part(s))
     if dern_part.nature == "dame":
         return S.reponse_dame(m, dern_part.atout, dern_part.enchere)
     if len(nos) >= 2 and nos[-2][1].nature == "dame":
@@ -1082,11 +1117,18 @@ def accepte_ou_passe(m, nos, moi):
     return Appel("passe", "")
 
 
+def couleurs_part(s):
+    """Les couleurs nommées par le partenaire de s dans la donne en cours (une chicane là n'est pas utile)."""
+    return {b.enchere[1:] for x, b in _HIST if x == PART[s] and b.enchere[0].isdigit() and b.enchere[1:] != "SA"}
+
+
 def apres_rois(m, atout, reponse):
-    """Après la réponse à 5SA (demande des rois) : le grand chelem quand tous les rois sont là, sinon le petit."""
-    mes = sum("R" in m.cartes[c] for c in m.cartes if c != atout)
-    lui = {"6♣": 0, "6♦": 1, "6♥": 2, "6♠": 3}.get(reponse, 0)
-    if mes + lui >= 3: return Appel(e(7, atout), "toutes les clés et tous les rois : grand chelem", nature="conclusion")
+    """Après la réponse à 5SA (SEF 2024 p. 65 : il nomme son roi le plus économique hors l'atout, 6 dans l'atout sans
+    roi, le grand chelem s'il compte treize levées) : le grand chelem quand tous les rois sont là, sinon le petit."""
+    if reponse[0] == "7": return Appel("passe", "il a conclu au grand chelem", nature="conclusion")
+    mes = {c for c in m.cartes if c != atout and "R" in m.cartes[c]}
+    lui = {reponse[1:]} - {atout, "SA"}
+    if len(mes | lui) >= 3: return Appel(e(7, atout), "toutes les clés et tous les rois : grand chelem", nature="conclusion")
     if rang(e(6, atout)) > rang(reponse): return Appel(e(6, atout), "un roi manque : petit chelem", nature="conclusion")
     return Appel("passe", "un roi manque : le petit chelem est atteint", nature="conclusion")
 
@@ -1097,6 +1139,15 @@ DAME_ATOUT = False             # une clé manque : vérifier la dame d'atout ava
 
 def apres_blackwood(m, atout, reponse, part):
     mes = m.cles(atout)
+    if reponse[0] == "6" or reponse == "5SA":            # une chicane avec 1/3 clés (6x) ou 2/4 (5SA), SEF 2024 p. 64
+        n = (2, 4) if reponse == "5SA" else (1, 3)
+        lui = n[1] if mes + n[1] <= 5 and mes <= 2 else n[0]
+        if 5 - mes - lui == 0 and m.hcp + part.pts[0] >= GRAND_CHELEM:
+            return Appel(e(7, atout), "toutes les clés et sa chicane : grand chelem", nature="conclusion")
+        if reponse == e(6, atout): return Appel("passe", "petit chelem", nature="conclusion")
+        if rang(e(6, atout)) > rang(reponse): return Appel(e(6, atout), "petit chelem", nature="conclusion")
+        return Appel(e(7, atout), "sa chicane est dans une couleur plus chère que l'atout : le grand chelem", nature="conclusion") \
+            if 5 - mes - lui == 0 else Appel("passe", "petit chelem", nature="conclusion")
     n = {"5♣": (0, 3), "5♦": (1, 4), "5♥": (2, 2), "5♠": (2, 2)}[reponse]
     lui = n[1] if mes + n[1] <= 5 and mes <= 2 else n[0]
     manque = 5 - mes - lui
