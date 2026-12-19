@@ -607,9 +607,10 @@ def punir(m, s, a, hist, infos, etat):
     des points. Sur le contre punitif du partenaire, on le laisse."""
     if not PUNIR_PALIER or not etat["par"] or camp(etat["par"]) == camp(s): return a
     dp = next((b for x, b in reversed(hist) if x == PART[s]), None)
+    bas = etat["dernier"][1:] != "SA" and int(etat["dernier"][0]) <= 2 and m.L[etat["dernier"][1:]] <= 1
     if etat["dbl"] == 1 and dp and dp.enchere == "contre" and dp.nature == "punitif" and a.enchere != "passe" \
-            and hist[-1][1] is dp:
-        return Appel("passe", "laisse le contre punitif du partenaire")
+            and hist[-1][1] is dp and not bas:     # au palier de 1 ou 2, un singleton retire le contre (le livre
+        return Appel("passe", "laisse le contre punitif du partenaire")   # « enchères compétitives », chap. 2, 4.1)
     d = etat["dernier"][1:]
     if etat["dbl"] or a.enchere != "passe" or d == "SA" or int(etat["dernier"][0]) < PUNIR_PALIER: return a
     if not any(camp(x) == camp(s) and b.enchere != "passe" for x, b in hist): return a     # nous n'avons rien dit

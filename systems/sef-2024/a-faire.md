@@ -921,3 +921,16 @@ irrégulière, sinon passe ; le surcontreur en réveil contre avec un honneur 3e
 Vu au banc, pas encore écrit : la paire contrée qui fuit encore (2SA « invitation » de celui qui s'est sauvé, donne 17
 du 18/12 ; le surcontre SOS du contreur) et nos contres punitifs suivants. Le reste du chapitre (1SA 8–10, 2SA
 Truscott, 3SA cinq atouts, splinters, rencontres sur 1M, soutiens barrages) : à comparer à « 1M | 1M (contre) ».
+
+## 2026-12-19 — notre fuite contrée après leur surcontre (donne 17 du 18/12, Ouest disait 2SA « invitation » avec 2 H)
+
+Écrit :
+- la fuite sur leur surcontre montre 0–9 H, donc le contreur ne compte plus rien en face ;
+- la fuite contrée : le fuyard passe avec 4 atouts, sinon une autre couleur 4e ; le contreur passe avec 3 atouts, sinon
+  sa couleur 4e la moins chère ;
+- l'ouvreur ne répète sa couleur sur le surcontre que d'une main faible (6e, 11- H) ou d'une couleur 7e (pas 6331 de
+  13 H) ;
+- l'ouvreur retire le contre punitif du partenaire au palier 1–2 avec un singleton dans leur couleur (le livre, 4.1 ;
+  punir() ne le force plus à passer).
+Banc contre le commit précédent : **+87 / +70 IMP** (23/8 et 20/15 donnes), gardé. Donne 17 : 3SA S, le par.
+Pas écrit : le surcontre SOS du contreur.

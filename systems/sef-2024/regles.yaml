@@ -565,10 +565,12 @@ ouverture:
 # irrégulière : il répète sa couleur 6e (RDX963 AX4 3 D62 : 1♠ X XX (passe) 2♠)
 "1x (contre) surcontre (1x) | 1x (contre) surcontre (2x)":
   - contre: { si: "Z 4+, H(Z) 1+, palier(SA) 2-", montre: "contre punitif : quatre cartes et un honneur dans leur couleur", nature: punitif, source: FFB }
-  - "*U": { si: "U 6+, irreg", montre: "couleur 6e, main faible ou très irrégulière : ne veut pas jouer leur contrat contré", nature: limite, source: FFB }
+  - "*U": { si: "U 6+, irreg, H 11-", montre: "couleur 6e, main faible : ne veut pas jouer leur contrat contré", nature: limite, source: FFB }
+  - "*U": { si: "U 7+", montre: "couleur 7e, main très irrégulière : ne veut pas jouer leur contrat contré", nature: limite, source: FFB }
   - passe: { montre: "prêt à laisser jouer leur contrat contré : le surcontreur va parler", source: FFB }
   - exemples:
       - { main: "RDX963 AX4 3 D62", apres: 1P (contre) surcontre (2K), attendu: 2P }
+      - { main: "4 V43 ARDX82 DV4", apres: 1K (contre) surcontre (1P), attendu: passe }   # donne 17 du 18/12 : 13 H, une ouverture normale
 # le surcontreur en réveil, l'ouvreur a passé : il ne passe pas (le livre, 4.3) ; contre avec un honneur 3e, sinon 1SA
 # 10–11 H, 2SA 11–12 avec l'arrêt, 3SA, le fit au palier de sa force, une couleur 5e au palier de 2 forcing
 # (donne 17 du 18/12 : 1♦ X XX (1♠) passe (passe), ♠A753 : contre)
@@ -590,6 +592,13 @@ ouverture:
       - { main: "A753 ARD9 9 X862", apres: 1K (contre) surcontre (1P) passe, attendu: contre }   # donne 17 du 18/12
       - { main: "X74 D6 RV83 A975", apres: 1C (contre) surcontre (1P) passe, attendu: 1SA }
       - { main: "A5 R2 X72 RDX873", apres: 1C (contre) surcontre (1P) passe, attendu: 2T }
+# l'ouvreur, après le contre punitif du surcontreur en réveil : il ne laisse jamais le contre avec un singleton dans
+# leur couleur (le livre, 4.1) : il répète sa couleur
+"1x (contre) surcontre (1x) passe contre | 1x (contre) surcontre (2x) passe contre":
+  - "*U": { si: "Z 1-, U 5+", montre: "singleton dans leur couleur : retire le contre dans sa couleur", nature: limite, source: FFB }
+  - passe: { montre: "laisse le contre punitif", source: FFB }
+  - exemples:
+      - { main: "4 V43 ARDX82 DV4", apres: 1K (contre) surcontre (1P) passe contre, attendu: 2K }   # donne 17 du 18/12
 # le surcontre d'une main passée sur le contre adverse (10–11 H, fitté ou non : avec le fit, il contient le Drury) ;
 # l'ouvreur en 3e ou 4e (le livre « Les 20 conventions essentielles », 2022 ; le SEF 2024 n'en dit rien) : passe avec
 # une vraie ouverture (prêt à contrer), 2M sans l'ouverture
@@ -2570,6 +2579,13 @@ ouverture:
 # après leur surcontre : on se sauve dans sa meilleure couleur (passe = longueur dans la couleur d'ouverture)
 "(1x) contre (surcontre)":
   - passe: { si: "U 5+", montre: "longueur dans leur couleur : on joue le surcontre" }
+  # la main faible (0–9 H : l'ouvreur, le surcontreur et le contreur ont les points) ; le contreur ne compte rien de plus
+  # (donne 17 du 18/12 : le contreur invitait à 3♠ sur la fuite à 1♠ contrée)
+  - "*P": { si: "H 9-, P 4+, P >= C, non U est P", montre: "4+ piques, main faible" }
+  - "*C": { si: "H 9-, C 4+, non U est C", montre: "4+ cœurs, main faible" }
+  - "*K": { si: "H 9-, K >= T, non U est K", montre: "meilleure couleur, carreaux, main faible" }
+  - "*T": { si: "H 9-, non U est T", montre: "meilleure couleur, trèfles, main faible" }
+  - "*K": { si: "H 9-, non U est K", montre: "meilleure couleur, carreaux, main faible" }
   - "*P": { si: "P 4+, P >= C, non U est P", montre: "4+ piques" }
   - "*C": { si: "C 4+, non U est C", montre: "4+ cœurs" }
   - "*K": { si: "K >= T, non U est K", montre: "meilleure couleur, carreaux" }
@@ -2585,6 +2601,27 @@ ouverture:
   - passe: { montre: "12–17 HLD : rien à ajouter", source: FFB }
   - exemples:
       - { main: "RD82 X52 73 AR97", apres: (1K) contre (surcontre) 1P, attendu: passe }   # donne 17 du 18/12
+# notre fuite contrée (punitif : après leur surcontre, tous leurs contres le sont, le livre chap. 2, 4.1) : le fuyard
+# passe avec quatre atouts, sinon se sauve dans une autre couleur 4e ; jamais d'invitation (donne 17 du 18/12 :
+# 1♦ X XX (1♠) passe passe X, Ouest disait 2SA « invitation » avec 2 H)
+"(1x) contre (surcontre) 1x passe (contre) | (1x) contre (surcontre) 2x passe (contre)":
+  - passe: { si: "Z 4+", montre: "quatre atouts : on joue le contre" }
+  - "*P": { si: "P 4+, non U est P, non Z est P", montre: "fuite : 4+ piques" }
+  - "*C": { si: "C 4+, non U est C, non Z est C", montre: "fuite : 4+ cœurs" }
+  - "*K": { si: "K 4+, K >= T, non U est K, non Z est K", montre: "fuite : 4+ carreaux" }
+  - "*T": { si: "T 4+, non U est T, non Z est T", montre: "fuite : 4+ trèfles" }
+  - "*K": { si: "K 4+, non U est K, non Z est K", montre: "fuite : 4+ carreaux" }
+  - passe: { montre: "pas de meilleure couleur : on joue le contre" }
+  - exemples:
+      - { main: "VX96 876 V654 53", apres: (1K) contre (surcontre) 1P passe (contre), attendu: passe }   # donne 17 du 18/12
+# le contreur, la fuite de son partenaire contrée : passe avec trois atouts, sinon sa couleur 4e la moins chère
+"(1x) contre (surcontre) 1x passe (contre) passe | (1x) contre (surcontre) 2x passe (contre) passe":
+  - passe: { si: "Z 3+", montre: "trois atouts : on joue le contre" }
+  - "*T": { si: "T 4+, non U est T, non Z est T", montre: "fuite : 4+ trèfles" }
+  - "*K": { si: "K 4+, non U est K, non Z est K", montre: "fuite : 4+ carreaux" }
+  - "*C": { si: "C 4+, non U est C, non Z est C", montre: "fuite : 4+ cœurs" }
+  - "*P": { si: "P 4+, non U est P, non Z est P", montre: "fuite : 4+ piques" }
+  - passe: { montre: "pas de meilleure couleur : on joue le contre" }
 "(1x) contre (1x) | (1x) contre (2x)":            # le répondant adverse a parlé : on n'est plus obligé
   - passe: { si: "H 5-", montre: "faible, libéré par l'enchère adverse" }
   - 4P:  { si: "H 12+, P 4+, P >= C, non U est P, non W est P", montre: "12+ H, 4+ piques : manche", nature: conclusion }
