@@ -11,7 +11,9 @@ dans `ffb/` avant de s'y fier.
   Sur un texas, rectification fittée avec quatre atouts et 16–17 H : 1SA – 2♦ – 3♥, 1SA – 2♥ – 3♠ ; le répondant
   dit la manche dès 5 H.
 - 2♣ : fort indéterminé (SEF 2024 : 22–23 HL régulier, ou une main forte de 8 levées et plus)
-- 2♦ : forcing de manche (24+ HL) ; le livre répond par les as, les robots répondent 2♥ d'attente **(à écrire)**
+- 2♦ : forcing de manche (24+ HL) ; réponses par As (SEF 2024 p. 34) : 2♥ pas d'As (0–7 H, ou 8+ avec une courte),
+  2♠ l'As de cœur ou de pique, 2SA pas d'As et 8+ H sans courte, 3♣ / 3♦ cet As, 3♥ deux As de même couleur,
+  3♠ deux As de même rang, 3SA deux As mélangés ; l'ouvreur redemande naturellement (SA par défaut).
 - 2♥ / 2♠ : faible, 6 belles cartes, 5–10 H (8 H vulnérable contre non vulnérable)
   Réponses au deux faible (2026-11-14) : 2SA relais forcing (15+ H ; avec un fit et 20+ points, toujours le relais d'abord, pour le chelem), l'ouvreur répond par paliers : 3♣ minimum
   (5–8 H) couleur sans deux des trois gros honneurs, 3♦ minimum bonne couleur, 3♥ maximum (9–10 H) mauvaise
@@ -21,6 +23,9 @@ dans `ffb/` avant de s'y fier.
   Réponses aux deux faibles et aux barrages majeurs : 4M avec dix atouts ensemble (4 sur un deux faible, 3 sur un
   barrage de 3), pour jouer, quels que soient les points (loi des levées) ; sur 3M, la manche aussi avec deux atouts et
   12 HLD (au lieu de 15). **(à confirmer)**
+  Après leur intervention (SEF 2024 p. 30) : contre punitif, couleur nouvelle naturelle et forcing un tour, 3SA avec
+  l'arrêt, la manche avec le fit (15+ HLD) ou dix atouts, le soutien reste un barrage ; après leur contre : la manche
+  avec le fit, surcontre = main forte sans fit.
 - 2SA : 20–21 H, régulier
 - 3♣ à 3♠ : barrage, sept cartes, 4–10 H ; 4♣ à 4♠ : huit cartes (ou 7-4), 5–10 H (SEF 2024)
 - En troisième position : ouverture légère dès 8 H avec la règle des 20, ou à 10 H avec neuf cartes dans les
@@ -37,6 +42,15 @@ dans `ffb/` avant de s'y fier.
   avec un jeu forcing de manche, la couleur la plus longue d'abord
   (ex. 1♦ – 2♣ – … – 2♠).
 
+## Réponses à 1♥ / 1♠ (SEF 2024 p. 17–18)
+- 2M : 6–10 HLD, trois atouts ou plus.
+- 2SA « fitté » : exactement trois atouts, 11–12 HLD, forcing ; l'ouvreur dit 3M minimum, 4M sinon.
+- 3M : quatre atouts, 11–12 HLD.
+- 3SA « fitté » : quatre atouts, 13–15 HLD, main régulière ; l'ouvreur dit 4M ou cherche le chelem par ses contrôles.
+- Splinter (double saut dans une couleur nouvelle) : quatre atouts, 13–15 HLD, singleton ou chicane dans cette couleur.
+- 4M : barrage, cinq atouts, 5–8 H, une main distribuée.
+- Trois atouts et 13–15 HLD : une couleur nouvelle, puis 4M ; 16+ HLD : une couleur nouvelle, puis 3M.
+
 ## Réponses d'une main passée à 1♥ / 1♠ (SEF 2024 p. 19–20)
 - 2♣ Drury : fitté, 11+ HLD (trois atouts, ou quatre sans courte) ; l'ouvreur 2M (faible), 2♦ (espoir de manche),
   3M (chelem), 4M, ou une couleur naturelle forcing de manche avec 15+ HL.
@@ -49,9 +63,14 @@ dans `ffb/` avant de s'y fier.
   bonne nouvelle. Le détail : `../conventions/drury.md`.
 
 ## Redemande de l'ouvreur
-- Deuxième couleur moins chère avec 18+ HL : saut dans cette couleur, forcing (SEF 2024 : 20–23 HL après une réponse
-  au palier de 1).
+- Après une réponse au palier de 1 (SEF 2024 p. 41–42) : répétition simple 12–16 HL, à saut 17–19 HL (six cartes) ;
+  bicolore cher 18–23 HL ; bicolore à saut 20–23 HL, forcing de manche ; après 1♣ – 1♦, la majeure 4e avant 2SA.
+- Après 1♦ – 2♣ : 2SA « mini-maxi » (12–14 ou 18–19 régulier, forcing de manche) ; 3SA = 4-4-4-1 avec un singleton
+  trèfle, 15–17 H.
 - Après 1♥ / 1♠ et une réponse au palier de 2 : 2SA = 15–17 H régulier, 3SA = 18–19 (SEF 2024).
+- Après 1M – 2M (et après 1m – 1M – 2M pour le répondant), SEF 2024 p. 36 : une couleur nouvelle = essai de manche
+  naturel (une couleur qui a besoin d'aide), 2SA = essai général, 3M = barrage ; le partenaire accepte avec 9+ HLD,
+  ou 7+ HLD et de l'aide dans la couleur d'essai.
 - Sur le soutien limite 1M – 3M : la manche dès 13 HL.
 - Après 1m – 1M – 2SA (18–19) : l'autre mineure au palier de 3 est un relais (cinq cartes dans la majeure) ;
   l'ouvreur dit la majeure avec trois cartes, sinon 3SA (SEF 2024).
@@ -86,8 +105,15 @@ dans `ffb/` avant de s'y fier.
   compte en HL du livre perd au banc)
 
 ## Après une intervention sur notre 1SA
+- Sur leur contre « mineure-majeure » : on enchérit comme s'ils avaient passé (SEF 2024 p. 27).
+- Sur 2♦ / 2♥ / 2♠ naturels, le Rubensohl (SEF 2024 p. 27) : une couleur au palier de 2 naturelle, non forcing ;
+  2SA texas trèfle, 3♣ texas carreau, 3♦ texas cœur, 3♥ texas pique (texas mineur : six cartes, faible ou fort ;
+  texas majeur : cinq cartes, la manche) ; le texas vers leur couleur = Stayman (une majeure 4e, une courte, la
+  manche) ; 3♠ demande l'arrêt pour 3SA ; 3SA avec l'arrêt.
 - Contre d'appel : 8+ H, court dans leur couleur, une majeure 4e ; l'ouvreur laisse le contre avec quatre cartes et
   l'arrêt dans leur couleur, sinon nomme une majeure 4e, les SA avec l'arrêt, ou une mineure (SEF 2024).
+- Sur leur Landy (2♣) : contre 8+ H régulier (les contres suivants punitifs) ; 2♦ naturel ; 2SA texas trèfle ;
+  3♣ texas carreau ; 3SA la manche.
 
 ## Après 2SA
 - 3♣ : Stayman (4+ H), réponses un palier plus haut, 3SA = les deux majeures ; le chassé-croisé sur 3♦ ; sur 3♥ / 3♠,
@@ -144,8 +170,16 @@ Là où le moteur garde autre chose que le SEF, c'est que le SEF perdait au banc
   une intervention à 2 avec cinq cartes en mineure. Sur 1♠, 2♥ avec cinq beaux cœurs ou deux piques, sinon le contre
   (le livre FFB « L'intervention », 1.3).
 - Réveil (après 1x – passe – passe) : mêmes enchères avec 3 points de moins ; 1SA 10–13 HL sans arrêt garanti,
-  2SA 17–19 HL avec arrêt (SEF 2024 p. 81) ; contre dès 7 H avec un tricolore court dans leur couleur, sinon dès 9 H
-- Pas d'intervention au palier de 4, ni de réveil au-dessus du palier de 2 ; au palier de 3, 3 points de plus
+  2SA 17–19 HL avec arrêt (SEF 2024 p. 81) ; contre dès 7 H avec un tricolore court dans leur couleur, sinon dès 9 H ;
+  le saut en réveil est constructif (six belles cartes, 11–14 HL). Face au contre de réveil : couleur sans saut
+  0–12 HL, à saut 12–14 H, 1SA 8–12 HL, 2SA 13–14, cue-bid 13+ ; le contreur reparle avec une ouverture.
+- Réveil sur 1SA : les mêmes conventions qu'en intervention, plus légères (contre mineure-majeure, Landy, 2SA mineur) ;
+  une main régulière passe, même forte.
+- Réveil après leur fit (1M – 2M – passe – passe) : contre d'appel dès 8 H, 2SA = les mineures, couleur 5e dès 7 H.
+- L'ouvreur après 1x – (intervention) – passe – passe : contre d'appel avec un singleton dans leur couleur (ou 17+ HL
+  et un doubleton) ; 1SA / 2SA sans saut = 18–19 H régulier, l'arrêt et trois cartes dans leur couleur.
+- Les bicolores de réveil du SEF (cue-bid, 2♦ sur une mineure) : pas joués par les robots (ils perdaient au banc).
+- Pas d'intervention au palier de 4 ; au palier de 3, 3 points de plus
 - Sur 1SA (SEF 2024 p. 77) : contre « mineure-majeure » (une mineure 5+, une majeure exactement 4 ; aussi un unicolore
   trop fort) ; 2♣ Landy, les deux majeures 5-4 au moins, au plus 6 perdantes en 5-4 et 7 en 5-5 ; 2SA les mineures 5-5 ;
   3♣ naturel sur une main irrégulière ; couleur 6e naturelle au palier de 2 (ou 5-5 avec une mineure) ; à 3, barrage
@@ -188,7 +222,7 @@ Là où le moteur garde autre chose que le SEF, c'est que le SEF perdait au banc
 - Après leur contre d'appel : surcontre avec 10+ H (SEF 2024) ; leur partenaire se sauve dans sa meilleure couleur
 - Couleur 5e : au palier de 1 avec 6+ H, au palier de 2 avec 11+ H (forcing)
 - SA avec arrêt : 1SA 8–10, 2SA 11–12, 3SA 13+
-- Après 1SA – (intervention) : couleur 5e naturelle, 2SA 8–9 avec arrêt, 3SA 10+ avec arrêt, contre d'appel (8+ H)
+- Après 1SA – (intervention) : le Rubensohl (voir « Après une intervention sur notre 1SA »)
 - L'ouvreur répond au Spoutnik par la majeure 4e (saut avec 16+), sinon SA avec arrêt, sinon sa couleur
 - Partenaire muet : l'ouvreur répète une 6e, conclut la manche avec 7 cartes en majeure et 19+ HL,
   ou recontre (appel) avec 17+ court dans la couleur adverse
