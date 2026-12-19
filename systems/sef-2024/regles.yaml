@@ -3909,11 +3909,42 @@ ouverture:
 "1M (1SA) 2SA 3U | 1M (1SA) 3x 3U":
   - 4U: { si: "HLD(U) 13+", montre: "la manche quand même", nature: conclusion, source: à confirmer }
   - passe: { montre: "pas de manche" }
+# l'ouvreur après la réponse 1 sur 1 et l'intervention du n°4 (SEF 2024 p. 45, le livre « enchères compétitives »
+# chap. 5) : enchère libre, il peut passer ; le cue-bid = fit de 4 cartes, main forte ; le contre = « contre de
+# soutien » (trois cartes dans la majeure du répondant, 14+ H), ou toute main forte sans enchère naturelle ;
+# 1SA libre = 14–15 HL ; 2SA = 18–19 HL avec l'arrêt, sans trois cartes dans la majeure ; le soutien à saut =
+# quatre atouts et une main irrégulière, plus faible que la manche directe
 "1x - 1x (1x) | 1x - 1x (2x)":
-  - "*Z": { si: "W 4+, reg, H 18-19, (W est C || W est P), palier(Z) 3-", montre: "cue-bid : 4 cartes de soutien, 18–19 H, régulier", nature: cue, atout: W }
-  - "*W+1": { si: "W 4+, HLD(W) 15-17, (W est C || W est P)", montre: "4 cartes, 15–17 : invitation", nature: invite }
-  - "*W": { si: "W 4+, (W est C || W est P), palier(W) 2-", montre: "4 cartes : soutien", nature: limite }
-  - "*SA": { si: "reg, H 11-14, arret Z, palier(SA) 1", montre: "12–14 H, régulier, arrêt dans leur couleur", nature: limite }
+  - "*Z": { si: "W 4+, HLD(W) 19+, (W est C || W est P)", montre: "cue-bid : fit de quatre cartes, main forte (forcing de manche)", nature: cue, atout: W, source: SEF }
+  - 4W:  { si: "W 4+, HLD(W) 16-18, (W est C || W est P)", montre: "quatre atouts : la manche", nature: conclusion, source: FFB }
+  - "*W+1": { si: "W 4+, irreg, HLD(W) 13-15, (W est C || W est P), palier(W) 2-", montre: "quatre atouts, main irrégulière : soutien à saut", nature: limite, source: FFB }
+  - "*W": { si: "W 4+, (W est C || W est P), palier(W) 2-", montre: "quatre cartes : soutien", nature: limite }
+  - contre: { si: "W 3, H 14+, (W est C || W est P), palier(W) 2-", montre: "contre de soutien : trois cartes dans votre majeure, 14+ H", nature: appel, alerte: oui, source: FFB }
+  - 2SA: { si: "reg, HL 18-19, arret Z, W 2-", montre: "18–19 HL, régulier, l'arrêt dans leur couleur", nature: invite, source: FFB }
+  - "*SA": { si: "reg, HL 14-15, arret Z, palier(SA) 1", montre: "14–15 HL, régulier, arrêt dans leur couleur (enchère libre)", nature: limite, source: FFB }
   - "*U+1": { si: "U 6+, HL 16-18, palier(U) 2-", montre: "6+ cartes, 16–18 HL : saut", nature: limite }
   - "*U": { si: "U 6+, palier(U) 2-", montre: "6+ cartes" }
-  - passe: { montre: "rien d'adapté : le partenaire reparlera" }
+  - "*P": { si: "P 5+, U 5+, non U est P, non W est P, non Z est P, palier(P) 2-", montre: "bicolore 5-5 : la 2e couleur", nature: limite, source: FFB }
+  - "*C": { si: "C 5+, U 5+, non U est C, non W est C, non Z est C, palier(C) 2-", montre: "bicolore 5-5 : la 2e couleur", nature: limite, source: FFB }
+  - "*K": { si: "K 5+, U 5+, non U est K, non W est K, non Z est K, palier(K) 2-", montre: "bicolore 5-5 : la 2e couleur", nature: limite, source: FFB }
+  - "*T": { si: "T 5+, U 5+, non U est T, non W est T, non Z est T, palier(T) 2-", montre: "bicolore 5-5 : la 2e couleur", nature: limite, source: FFB }
+  - contre: { si: "H 18+", montre: "main forte sans enchère naturelle", nature: appel, alerte: oui, source: SEF }
+  - passe: { montre: "rien de plus que l'ouverture : le partenaire reparlera" }
+  - exemples:
+      - { main: "A96 R73 84 ADV42", apres: 1T - 1C (1P), attendu: contre }     # 14 H, trois cœurs
+      - { main: "A96 R73 84 RD942", apres: 1T - 1C (1P), attendu: passe }      # 12 H : on passe
+      - { main: "A96 RV73 4 D9432", apres: 1T - 1C (1P), attendu: 3C }         # quatre atouts, singleton
+# le répondant après le contre de soutien de l'ouvreur : la majeure répétée avec cinq cartes, sinon SA avec
+# l'arrêt, sinon la préférence ; passe pour punir avec une belle tenue dans leur couleur
+"1x - 1x (1x) contre | 1x - 1x (2x) contre":
+  - passe: { si: "Z 4+, honneurs(Z) 3+, W 4-", montre: "pour punir : belle tenue dans leur couleur", nature: punitif, source: FFB }
+  - 4W:  { si: "W 5+, H 12+, palier(W) 3-", montre: "cinq cartes : la manche", nature: conclusion, source: FFB }
+  - 3SA: { si: "H 13+, arret Z", montre: "la manche à SA, l'arrêt", nature: conclusion, source: FFB }
+  - "*W+1": { si: "W 5+, H 10-11, palier(W) 2-", montre: "cinq cartes, invitation", nature: invite, source: FFB }
+  - "*W": { si: "W 5+", montre: "cinq cartes", nature: limite, source: FFB }
+  - 4W:  { si: "W 4, H 13+, palier(W) 3-", montre: "le fit 4-3 : la manche", nature: conclusion, source: FFB }
+  - 2SA: { si: "H 11-12, arret Z", montre: "11–12 H, l'arrêt : invitation", nature: invite, source: FFB }
+  - "*SA": { si: "H 10-, arret Z, palier(SA) 1", montre: "l'arrêt, sans cinq cartes", nature: limite, source: FFB }
+  - "*U": { si: "U 3+, palier(U) 2-", montre: "préférence pour votre couleur", nature: limite, source: FFB }
+  - "*W": { si: "palier(W) 2-", montre: "quatre cartes : le fit 4-3", nature: limite, source: FFB }
+  - "*U": { montre: "préférence", nature: limite }

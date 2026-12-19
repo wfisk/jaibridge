@@ -1001,3 +1001,16 @@ modérateur, 2SA à saut) est à comparer section par section.
 - 3M du répondant après 1m – 1M – 2M = barrage, l'ouvreur passe (le livre ; l'utilisateur, 2026-12-19 : le SEF
   décide, 3M y est plutôt un barrage). Les essais demandent aussi H 8+. 3M avec 5+ cartes, 5–9 H, irrégulier :
   −19 / −29 ; avec 6+ cartes, 5–9 H : **+9 / −9**, gardé.
+
+## 2026-12-19 — l'ouvreur après la réponse 1 sur 1 et l'intervention du n°4 (SEF 2024 p. 45 ; livre 3, chap. 5)
+
+Résumé privé (pp. 169–207) : ffb/ouvreur-apres-intervention-joueur-4-*. Section « 1x - 1x (1x) | 1x - 1x (2x) »
+réécrite : cue-bid = fit 4 cartes, forcing de manche (19+ HLD) ; 4M direct 16–18 HLD ; soutien à saut = quatre
+atouts, irrégulier, 13–15 HLD ; **contre de soutien** (trois cartes dans la majeure, 14+ H), ou toute main de 18+ H
+sans enchère naturelle (SEF) ; 1SA libre 14–15 HL (12–13 : passe) ; 2SA 18–19 HL avec l'arrêt, sans trois cartes dans
+la majeure ; bicolore 5-5 au palier de 2. Les réponses au contre de soutien : la majeure avec cinq cartes (2, 3 ou 4
+selon la force), passe pour punir, SA avec l'arrêt, sinon la préférence ou le fit 4-3. Banc contre bb19a09 :
+**+171 / +207**, gardé.
+Pas encore écrit : le surcontre de soutien (n°4 contre), le contre d'appel après la réponse 1SA, le contre punitif
+après un 2 sur 1, le contre « essai » après 1M – 2M – (3x) juste sous 3M (SEF p. 44), les Splinters, les SA après
+Stayman / Texas contrés.
