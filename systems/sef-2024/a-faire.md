@@ -1055,3 +1055,14 @@ Résumé privé : ffb/redemande-ouvreur-*. Écrit :
   3M = barrage, le répondant passe (l'invitation 15–17 par 3M est retirée). Banc contre 4596572 : **+2 / +30**, gardé.
   Le résumé du chapitre 4 est complet (pp. 94–135). Pas encore comparé : 1M – 2x – 3M (six très belles cartes),
   après 1x – 1SA (bicolore cher forcing de manche), 1m – 1SA – 2SA irrégulier, 1m – 2m et 1m – 3m (arrêts pour 3SA).
+
+## 2026-12-19 — les réponses à 1♥ / 1♠ (SEF 2024 p. 17–18 ; livre 1, chap. 2)
+
+Résumé privé : ffb/reponses-ouverture-palier-1-transcription.md (pp. 36–58 ; manquent 35 et 41). Écrit, main non passée :
+2SA fitté (trois atouts, 11–12 HLD, forcing ; l'ouvreur 3M minimum, 4M avec 13+ HL), 3M = quatre atouts 11–12 HLD,
+3SA fitté (quatre atouts, 13–15 HLD, régulier ; l'ouvreur dit 4M), Splinter à double saut (quatre atouts, 13–15 HLD, une
+courte ; l'ouvreur dit 4M, le chelem par le moteur), 4M barrage 5–8 H. Banc contre cb70620 : **−151 / −14** (sans le 3SA
+fitté −74 / −31 ; le 3SA fitté change de signe selon la graine). Gardé : c'est le texte du SEF. Pas écrit : le 3SA de
+l'ouvreur sur 2SA fitté (régulier, honneurs répartis) : avec huit atouts il perdait (−60 environ).
+À voir : la suite après le 3SA fitté et le Splinter (le moteur rate des chelems : donnes 2096 et 2252, graine 11), les
+réponses à 1m du livre (majeure 4e avant les carreaux, 1♦ – 2♣ 12+ HL, 1m – 2SA 11–12 régulier non forcing).
