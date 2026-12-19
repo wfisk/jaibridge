@@ -484,10 +484,16 @@ ouverture:
 "1M - 2U":
   # bicolore 6-5 : les courtes comptent (mains tirées au hasard, 2026-10-31) ; sur les autres formes, elles coûtent
   - 4U:  { si: "U 6+, (forme 6-5-1-1 || forme 6-5-2-0 || forme 7-5-1-0), HLD(U) 18+", montre: "6-5, 18+ avec les courtes : manche", nature: conclusion }
-  - 3U:  { si: "U 6+, (forme 6-5-1-1 || forme 6-5-2-0 || forme 7-5-1-0), HLD(U) 15-17", montre: "6-5, 15–17 avec les courtes : invitation", nature: invite }
+  # SEF 2024 p. 36 : une nouvelle couleur = essai naturel (une couleur qui a besoin d'aide), 2SA = essai généralisé,
+  # 3M = barrage (loi des atouts), pas une invitation
+  - 4U:  { si: "U 6+, (forme 6-5-1-1 || forme 6-5-2-0 || forme 7-5-1-0), HLD(U) 15-17", montre: "6-5, 15–17 avec les courtes : la manche", nature: conclusion }
   - passe: { si: "HL 14-", montre: "minimum, pas de manche" }
-  - 3U:  { si: "HL 15-17", montre: "15–17, invitation", nature: invite }
   - 4U:  { si: "HL 18+", montre: "18+, manche", nature: conclusion }
+  - "*P": { si: "P 4+, non U est P, honneurs(P) 2-, HL 15-17, palier(P) 3-", montre: "essai de manche : 4+ piques qui ont besoin d'aide", nature: invite, source: SEF }
+  - "*C": { si: "C 4+, non U est C, honneurs(C) 2-, HL 15-17, palier(C) 3-", montre: "essai de manche : 4+ cœurs qui ont besoin d'aide", nature: invite, source: SEF }
+  - "*K": { si: "K 4+, non U est K, honneurs(K) 2-, HL 15-17, palier(K) 3-", montre: "essai de manche : 4+ carreaux qui ont besoin d'aide", nature: invite, source: SEF }
+  - "*T": { si: "T 4+, non U est T, honneurs(T) 2-, HL 15-17, palier(T) 3-", montre: "essai de manche : 4+ trèfles qui ont besoin d'aide", nature: invite, source: SEF }
+  - 2SA: { si: "HL 15-17", montre: "essai généralisé de manche", nature: invite, source: SEF }
 # l'ouvreur après son soutien simple et l'intervention du n°4 (SEF 2024 p. 44 ; livre 3, chap. 5, situation 4) : le
 # contre est punitif ; 2SA est un essai ; 3M est compétitif (pas d'invitation) ; quand leur enchère est juste sous 3M,
 # plus de place pour un essai : le contre devient l'essai généralisé
@@ -3390,9 +3396,29 @@ ouverture:
   - passe: { montre: "minimum" }
 
 # l'ouvreur invite après un soutien simple (1M – 2M – 3M)
-"1M - 2U - 3U":
-  - 4U:  { si: "HLD 8+", montre: "maximum du soutien simple : manche", nature: conclusion }
-  - passe: { montre: "minimum : refuse" }
+"1M - 2U - 3U":                    # SEF 2024 p. 36 : un barrage
+  - passe: { montre: "le 3 de l'ouvreur est un barrage : on passe", source: SEF }
+"1M - 2U - 2SA":
+  - 4U:  { si: "HLD(U) 9+", montre: "maximum du soutien simple : la manche", nature: conclusion, source: SEF }
+  - 3U:  { montre: "minimum : refuse", nature: conclusion, source: SEF }
+"1C - 2C - 2P":
+  - 4U:  { si: "HLD(U) 9+ || HLD(U) 7+, (P 2- || honneurs(P) 2+)", montre: "accepte l'essai", nature: conclusion, source: SEF }
+  - 3U:  { montre: "refuse l'essai", nature: conclusion, source: SEF }
+"1C - 2C - 3T":
+  - 4U:  { si: "HLD(U) 9+ || HLD(U) 7+, (T 2- || honneurs(T) 2+)", montre: "accepte l'essai", nature: conclusion, source: SEF }
+  - 3U:  { montre: "refuse l'essai", nature: conclusion, source: SEF }
+"1C - 2C - 3K":
+  - 4U:  { si: "HLD(U) 9+ || HLD(U) 7+, (K 2- || honneurs(K) 2+)", montre: "accepte l'essai", nature: conclusion, source: SEF }
+  - 3U:  { montre: "refuse l'essai", nature: conclusion, source: SEF }
+"1P - 2P - 3T":
+  - 4U:  { si: "HLD(U) 9+ || HLD(U) 7+, (T 2- || honneurs(T) 2+)", montre: "accepte l'essai", nature: conclusion, source: SEF }
+  - 3U:  { montre: "refuse l'essai", nature: conclusion, source: SEF }
+"1P - 2P - 3K":
+  - 4U:  { si: "HLD(U) 9+ || HLD(U) 7+, (K 2- || honneurs(K) 2+)", montre: "accepte l'essai", nature: conclusion, source: SEF }
+  - 3U:  { montre: "refuse l'essai", nature: conclusion, source: SEF }
+"1P - 2P - 3C":
+  - 4U:  { si: "HLD(U) 9+ || HLD(U) 7+, (C 2- || honneurs(C) 2+)", montre: "accepte l'essai", nature: conclusion, source: SEF }
+  - 3U:  { montre: "refuse l'essai", nature: conclusion, source: SEF }
 
 # ------------------------------------------------------------------ 1.4 réponses aux deux faibles et aux barrages
 # Sur un deux faible (2026-11-14) : 2SA relais forcing (réponses par paliers, Ogust), changement de couleur forcing

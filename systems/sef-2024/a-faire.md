@@ -1050,3 +1050,8 @@ Résumé privé : ffb/redemande-ouvreur-*. Écrit :
 - Après une réponse au palier de 1 : bicolore cher 18–23 HL (17+ avant) ; répétition à saut 17–19 HL (16–18) ;
   répétition simple jusqu'à 16 ; bicolore à saut 20–23 HL, forcing de manche (nouveau) ; après 1♣ – 1♦, la majeure 4e
   avant 2SA avec 18–19. Banc : **+79 / +290**, gardé.
+- L'ouvreur après 1M – 2M (SEF 2024 p. 36 ; livre, chap. 4, 4.1.1) : nouvelle couleur = essai naturel (4+ cartes avec
+  au plus deux des A R D V X, 15–17 HL), 2SA = essai généralisé ; le répondant accepte avec 9+ HLD, ou 7+ et de l'aide ;
+  3M = barrage, le répondant passe (l'invitation 15–17 par 3M est retirée). Banc contre 4596572 : **+2 / +30**, gardé.
+  Le résumé du chapitre 4 est complet (pp. 94–135). Pas encore comparé : 1M – 2x – 3M (six très belles cartes),
+  après 1x – 1SA (bicolore cher forcing de manche), 1m – 1SA – 2SA irrégulier, 1m – 2m et 1m – 3m (arrêts pour 3SA).
