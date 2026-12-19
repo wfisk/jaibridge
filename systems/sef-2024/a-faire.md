@@ -934,3 +934,24 @@ Truscott, 3SA cinq atouts, splinters, rencontres sur 1M, soutiens barrages) : à
   punir() ne le force plus à passer).
 Banc contre le commit précédent : **+87 / +70 IMP** (23/8 et 20/15 donnes), gardé. Donne 17 : 3SA S, le par.
 Pas écrit : le surcontre SOS du contreur.
+
+## 2026-12-19 — l'intervention du joueur n°4 (livre « La défense », chap. 2, pp. 123–143)
+
+Résumé privé : ffb/intervention-joueur-4-*. Écrit, contre le commit 9e673d3 (banc 2 × 20 000) :
+- (1x) passe (1y) : 2SA = les deux couleurs restantes, 11 cartes, défensif ; le cue-bid de l'ouverture = 5-5 des deux
+  restantes (après 1m – 1♥, une mineure faible : 1♠) ; le cue-bid du répondant = naturel, six belles cartes ; 1SA
+  15–18 avec les deux arrêts, mais contre avec les deux autres couleurs ; le contre : quatre cartes dans la majeure
+  restante, trois dans la mineure (4-3 en majeures sur 1♣ – 1♦), pas régulier-minimum après une réponse à 2 ; une
+  mineure au palier de 2 : six cartes.
+- (1x) passe (2x soutien) : 2SA = mineures (ou cœurs + la mineure la moins chère sur un soutien mineur) ; contre court
+  dans leur couleur avec la majeure restante.
+- (1x) passe (1SA) : le cue-bid = majeures (sur mineure), l'autre majeure + une mineure (sur majeure, 2SA relais) ;
+  2SA = mineures ; contre avec les majeures 5-4.
+- Les réponses du partenaire à ces bicolores (la plus longue, 4M avec 4 atouts et 10+ H).
+Mesures : tout le livre −415 / −455 (le partenaire passait les cue-bids : sans réponses écrites) ; avec les réponses
+−158 / −72 ; sans le cue-bid à 3 après leur soutien −43 / −7 ; mineures 5e au palier de 2 −33 / +6 ; puis les couleurs
+6e à 3 avant le contre +6 et la mineure 5e sur 1SA : **−22 / +84, gardé** (version gardée : six cartes en mineure après
+une réponse à la couleur, le livre, −23 IMP ; cinq après 1SA, six y coûtaient −68).
+Écarts au livre, mesurés : le cue-bid à 3 sur leur soutien (perd même avec les réponses : pas écrit) ; la mineure
+6e sur 1SA (note dans la règle). Le contre plutôt que 1SA avec les deux autres couleurs : gardé (le livre), le double
+mort préfère 1SA de 27 IMP.
