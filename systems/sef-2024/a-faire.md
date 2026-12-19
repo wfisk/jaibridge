@@ -966,3 +966,11 @@ l'intervenant après le cue-bid répète sa couleur au minimum. Banc contre b36b
 Essayé, pas gardé : le contre d'appel du n°4 (la 4e couleur), −250 / −135 d'abord, encore −86 / −120 avec les réponses
 de l'intervenant. Ensuite : la suite après le cue-bid (le partenaire du cue-bid allait à la manche face au minimum,
 donne 16 : 4♥ après 3♥) ; le chapitre I (le n°3 a passé : section « (1x) 1x », la plupart déjà conforme) et II.
+
+## 2026-12-19 — le chelem avec une couleur autonome (livre, enchères de chelem, pp. 219–251)
+
+Résumé privé : ffb/encheres-de-chelem-*. Écrit dans chelem() (src/encheres) : une couleur 7e autonome (A R D, ou
+A R V X) vaut un fit implicite ; on cherche le chelem comme avec un fit, les contrôles seulement à partir du palier de 4,
+sinon Blackwood. Donne 1 du 18/12 : 1♥ 1♠ 2♣ 4SA 5♣ 6♠ (au lieu de 4♠). Banc contre 0cf7d9f : **+20 / +54**, gardé.
+Pas encore comparé au livre : le tableau des SA quantitatifs, la question à la Dame d'atout, 5SA Joséphine, la
+question de qualité d'atout par 5 de la majeure, 5SA Blackwood aux Rois.

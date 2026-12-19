@@ -473,6 +473,14 @@ def valeur_fit(m, atout, part_l=0):
     return m.hl + sum(COURTES_LONG.get(m.L[c], 0) for c in COULEURS if c != atout)
 
 
+AUTONOME = True               # une couleur 7e autonome vaut un fit pour chercher le chelem (donne 1 du 18/12)
+
+def autonome(m, d):
+    """Une couleur qui se joue seule face à une chicane : sept cartes et au plus une perdante (A R D, ou A R V X)."""
+    p = m.cartes[d]
+    return m.L[d] >= 7 and (all(h in p for h in "ARD") or all(h in p for h in "ARVX"))
+
+
 def chelem(m, s, a, hist, infos, etat):
     """Avant de conclure à la manche (ou de passer sur la manche du partenaire) : le chelem ?
     Avec un fit : Blackwood 3041 si le camp a 31+ points (les miens, HLD si j'ai l'atout court,
@@ -492,15 +500,17 @@ def chelem(m, s, a, hist, infos, etat):
     else: return a
     part = infos[PART[s]]; d = cible[1:]
     if part.pts[0] == 0: return a                       # le partenaire n'a rien montré
-    if d != "SA" and m.L[d] + max(part.L[d], 3 if d in [x.enchere[1:] for y, x in hist if y == s] and a.enchere == "passe" else 0) >= 8:
+    auto = AUTONOME and d != "SA" and autonome(m, d)   # une couleur autonome : le fit est implicite (le livre, chelems, 2.1)
+    if d != "SA" and (auto or m.L[d] + max(part.L[d], 3 if d in [x.enchere[1:] for y, x in hist if y == s] and a.enchere == "passe" else 0) >= 8):
         t = valeur_fit(m, d, part.L[d]) + part.pts[0] + int(PART_MARGE * (min(part.pts[1], 40) - part.pts[0]))
         mine = [b.enchere[1:] for x, b in hist if x == s]; lui = [b.enchere[1:] for x, b in hist if x == PART[s]]
         moi_i = infos[s]
         differe = (DIFFERE_PAS_ETABLI or _HUMAIN["siege"] in (s, PART[s])) and d not in mine \
             and any("fit différé" in (b.texte or "") for x, b in hist if x == s)
-        etabli = (d in mine and d in lui) or (FIT_MONTRE and moi_i.L[d] + part.L[d] >= 8 and not differe)
+        etabli = (d in mine and d in lui) or (FIT_MONTRE and moi_i.L[d] + part.L[d] >= 8 and not differe) or auto
         if SEUIL_CONTROLES and t >= SEUIL_CONTROLES and a.enchere != "passe" and etabli and not lent:
             c = prochain_controle(m, d, dernier, cible)
+            if c and auto and not (d in mine and d in lui) and rang(c) < rang("4♣"): c = None   # fit implicite : contrôles au palier de 4
             if c: return Appel(c, f"{m.hcp} H, fit à {d} : chelem possible, cue-bid de contrôle à {c[1:]}", (valeur_fit(m, d, part.L[d]), 40),
                                nature="controle", atout=d)
         elif SOUTIEN_LENT and not lent and SEUIL_CONTROLES and t >= SEUIL_CONTROLES and a.enchere != "passe" and d in lui and d in MAJEURES \
