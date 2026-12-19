@@ -51,20 +51,23 @@ LARGEUR_BARRE = 220                                        # la barre de gauche 
 PART_ANALYSE = .85                                         # la part de la barre pour l'analyse, le reste pour les PDF
 NB_PDF = 2                                                 # l'analyse, la comparaison
 RAPPORTS = (("analyse", "Analyse", "enchères, entame, plan de jeu et conseil du coach, avec « Pour aller plus loin » quand l'IA l'a écrit"),
-            ("developpeur", "Notes du développeur", "le coach puis l'expert, leurs deux séquences quand elles diffèrent"),
+            ("developpeur", "Rapport du développeur", "le coach puis l'expert, leurs deux séquences quand elles diffèrent"),
+            ("coach", "Le coach seul", "l'analyse du coach, sans rien de l'expert"),
             ("a-revoir", "Donnes à revoir", "seulement les donnes où vous pouviez faire mieux, la plus coûteuse d'abord"),
             ("donnes", "Donnes", "les donnes choisies"),
             ("resume", "Version courte", "sans commentaires : résultats, enchères aux tables, enchères recommandées, double mort et par"),
             ("resume-a-revoir", "Version courte des donnes à revoir", "sans commentaires"),
             ("resume-donnes", "Version courte des donnes choisies", "sans commentaires"),
             ("comparaison", "Comparaison", "le Coach face à l'Expert"))
-NIVEAUX = {"faits": "Version courte (sans commentaires)", "coach": "Le coach", "expert": "Avec les notes du développeur"}   # Rapports, l'analyse
+NIVEAUX = {"faits": "Version courte (sans commentaires)", "coach": "Le coach", "expert": "Rapport du développeur",
+            "seul": "Le coach seul (sans l'expert)"}   # Rapports, l'analyse
 PAGES_EN_PLUS = (("noms", "Liste des joueurs", "les noms complets, en première page"),   # dans l'ordre du rapport (l'utilisateur,
                  ("champ", "Vous face au champ", "votre % donne par donne face aux autres tables, et où vous pouviez faire mieux"),   # 2026-11-13)
                  ("parcours", "Votre parcours", "tour par tour : la table, les donnes, les adversaires"),
                  ("synthese", "Synthèse des contrats", "une ligne par donne : le contrat recommandé et ce qu'ont joué les tables"),
                  ("comparaison", "Le Coach face à l'Expert", "un rapport à part, quand l'expert a analysé la séance"))
-PAGES_DEFAUT = ["champ", "parcours", "synthese", "comparaison"]
+PAGES_DEFAUT = ["champ", "parcours"]
+PAGES_DEVELOPPEUR = ("synthese", "comparaison")   # d'office avec le rapport du développeur, jamais dans celui des joueurs (2026-12-19)
 TYPES_FICHIERS = ("Tournois (*.bws;*.pdf;*.pbn;*.json)", "Tous les fichiers (*.*)")
 TYPES_SEANCES = ("Séances (*.jb.json;*.bc.json;*.json)", "Tous les fichiers (*.*)")   # pywebview : lettres et espaces seulement avant la parenthèse (pas d'apostrophe)
 TYPES_BWS = ("Bridgemate feuille de route ou pages du site de la FFB (*.bws;*.pdf;*.html)", "Tous les fichiers (*.*)")
@@ -137,14 +140,15 @@ def rapports_de(chemin):
     debut = f"{d.isoformat()}-{rapport.nom_court(rapport.nom_seance(chemin))}-"
     trouves = {}
     for f in fichiers.pdfs(chemin):
-        m = re.match(r"(developpeur(?:-[a-z0-9-]+)?|(?:releve|resume)-a-revoir|(?:(?:releve|resume)-)?donnes?-[\d-]+|analyse|a-revoir|releve|resume|comparaison"
+        m = re.match(r"((?:developpeur|coach)(?:-[a-z0-9-]+)?|(?:releve|resume)-a-revoir|(?:(?:releve|resume)-)?donnes?-[\d-]+|analyse|a-revoir|releve|resume|comparaison"
                      r"|standard|expert|diff)(?:-(.+))?\.pdf$", os.path.basename(f)[len(debut):])
         if not m or ".provisoire" in f: continue           # (« analyse 2.pdf » : une copie d'iCloud, pas un rapport)
         m = [m[0], m[1].replace("releve", "resume"), m[2]] # « -releve » : l'ancien nom de la version courte (avant le 14/11)
         d_ = re.match(r"(resume-)?donnes?-([\d-]+)$", m[1])
-        if m[1].startswith("developpeur"):                 # le rapport du développeur, entier ou des donnes choisies
-            trouves.setdefault("developpeur", []).append((f, m[1][len("developpeur-"):].replace("donnes-", "donnes ")
-                                                          .replace("donne-", "donne ").replace("-", ", ")))
+        if m[1].split("-")[0] in ("developpeur", "coach"): # le rapport du développeur, ou du coach seul (2026-12-19),
+            k = m[1].split("-")[0]                         # entier ou des donnes choisies
+            trouves.setdefault(k, []).append((f, m[1][len(k) + 1:].replace("a-revoir", "à revoir").replace("donnes-", "donnes ")
+                                              .replace("donne-", "donne ").replace("-", ", ")))
         elif d_:                                             # des donnes choisies : leurs numéros à la place des initiales
             trouves.setdefault((d_[1] or "") + "donnes", []).append((f, ", ".join(d_[2].strip("-").split("-"))))
         else:
@@ -437,8 +441,9 @@ def niveau_rapport():
     # depuis le 13/11 : une case, « Version courte » ; depuis le 13/12, une seconde, « Avec les notes du développeur »
     # (rapport_niveau "developpeur" : le rapport à deux colonnes, coach et expert). Sinon le rapport des membres : le coach,
     # avec les paragraphes de l'IA quand l'expert les a écrits (rapport.py prend le coach seul sinon).
+    # « Le coach seul » (rapport_niveau "coach_seul", 2026-12-19) : le coach sans rien de l'expert, même quand il y en a un.
     n = e.get("rapport_niveau")
-    return "faits" if n == "faits" else "expert" if n == "developpeur" else "coach"
+    return "faits" if n == "faits" else "expert" if n == "developpeur" else "seul" if n == "coach_seul" else "coach"
 
 
 def avec_expert():
@@ -455,7 +460,9 @@ def pages_rapport():
 def args_rapports(quelles="toutes", nums=()):
     """Les options de rapport.py --rapports pour les choix de l'onglet Rapports : les donnes (toutes, « revoir » ou
     « choisir » avec leurs numéros), le niveau et les pages en plus (etat.json)."""
-    a = [f"--niveau={niveau_rapport()}", "--pages=" + ",".join(pages_rapport())]
+    pages = [p for p in pages_rapport() if p not in PAGES_DEVELOPPEUR]
+    if niveau_rapport() == "expert": pages += list(PAGES_DEVELOPPEUR)
+    a = [f"--niveau={niveau_rapport()}", "--pages=" + ",".join(pages)]
     if quelles == "revoir": a.append("--a-revoir")
     elif quelles == "choisir" and nums: a.append("--donnes=" + ",".join(str(n) for n in nums))
     return a

@@ -11,8 +11,8 @@ def panneau():
     def options_rapports():
         """Les options, légères (l'utilisateur, 2026-11-13) : une case à cocher pour chaque chose qu'on ajoute,
         rien d'expliqué sous chaque ligne ; ce qui demande « Vous êtes » est grisé sans lui, la raison à côté.
-        Les donnes : toutes, sauf « à revoir » ou « choisir » (l'une décoche l'autre), l'ordre joué ; l'analyse :
-        le coach, puis l'expert (sans le coach : les faits seulement) ; les pages en plus."""
+        Les donnes : toutes, ou seulement celles à revoir ; l'analyse : le coach (avec ce que l'IA a écrit pour les
+        joueurs), la version courte, le rapport du développeur ou le coach seul ; les pages en plus (2026-12-19)."""
         c = F.choix["chemin"]
         data = lire_seance(c) if c else None
         nums_seance = [d["n"] for d in (data or {}).get("donnes", []) if not d.get("a_completer")]
@@ -22,7 +22,7 @@ def panneau():
         niveau = niveau_rapport()
         pages = set(pages_rapport())
         F.choix_r["nums"] = [n for n in F.choix_r["nums"] if n in nums_seance]
-        if not vous and F.choix_r["quelles"] == "revoir": F.choix_r["quelles"] = "toutes"
+        if (not vous and F.choix_r["quelles"] == "revoir") or F.choix_r["quelles"] == "choisir": F.choix_r["quelles"] = "toutes"
         SANS_VOUS = "choisissez « Vous êtes »"
 
         def titre(t):
@@ -49,36 +49,25 @@ def panneau():
         titre("Les donnes")
         case("Seulement les donnes à revoir", F.choix_r["quelles"] == "revoir", lambda v: quelles_("revoir", v),
              "" if vous else SANS_VOUS)
-        case("Choisir les donnes", F.choix_r["quelles"] == "choisir", lambda v: quelles_("choisir", v))
-        if F.choix_r["quelles"] == "choisir":
-            def basculer(n):
-                ns = F.choix_r["nums"]
-                if n in ns: ns.remove(n)
-                else: ns.append(n)
-                F.options_rapports.refresh()
-            with ui.row().classes("gap-1 ml-7 flex-wrap max-w-lg"):
-                for n in nums_seance:
-                    ui.button(str(n), on_click=lambda n=n: basculer(n)) \
-                        .props(f"{'unelevated' if n in F.choix_r['nums'] else 'outline'} dense no-caps") \
-                        .classes("text-base min-w-[2.6rem]")
-        case("Dans l'ordre où vous les avez jouées", moi.ordre_joue(), lambda v: ecrire_etat(ordre_joue=v),
-             "" if vous else SANS_VOUS)
+        # « Choisir les donnes » et « Dans l'ordre où vous les avez jouées » retirés (l'utilisateur, 2026-12-19) : les
+        # donnes à revoir suffisent, et personne ne voulait l'ordre joué. « Imprimer cette donne » imprime toujours une donne.
 
         titre("L'analyse")                      # une case : l'analyse est là par défaut, celle de l'expert quand
         case("Version courte (sans commentaires)", niveau == "faits",   # il y en a une (l'utilisateur, 2026-11-13)
              lambda v: niveau_("faits" if v else "coach"))
-        case("Avec les notes du développeur", niveau == "expert",      # le coach et l'expert côte à côte (2026-12-13)
+        case("Rapport du développeur", niveau == "expert",             # le coach et l'expert côte à côte (2026-12-13),
+                                                                       # avec la synthèse et le Coach face à l'Expert (2026-12-19)
              lambda v: niveau_("developpeur" if v else "coach"),
              "pas encore d'analyse de l'expert" if not expert_ else "pas avec la version courte" if niveau == "faits" else "")
+        case("Le coach seul (sans l'expert)", niveau == "seul",      # rien de l'expert, même s'il y en a un (2026-12-19)
+             lambda v: niveau_("coach_seul" if v else "coach"),
+             "pas encore d'analyse de l'expert : c'est déjà le coach seul" if not expert_ else
+             "pas avec la version courte" if niveau == "faits" else "")
 
         titre("Pages en plus")
         for k, nom_, _ in PAGES_EN_PLUS:
-            raison = (SANS_VOUS if k in ("champ", "parcours") and not vous else
-                      "avec l'analyse seulement" if k == "synthese" and niveau == "faits" else
-                      "pas encore d'analyse de l'expert" if k == "comparaison" and not expert_ else
-                      "avec l'analyse seulement" if k == "comparaison" and niveau == "faits" else
-                      "toutes les donnes seulement" if k in ("synthese", "comparaison") and F.choix_r["quelles"] != "toutes"
-                      else "")
+            if k in PAGES_DEVELOPPEUR: continue            # elles vont d'office avec le rapport du développeur (2026-12-19)
+            raison = SANS_VOUS if k in ("champ", "parcours") and not vous else ""
             case(nom_, k in pages,
                  lambda v, k=k: page_(k, v), raison)
     F.options_rapports = options_rapports

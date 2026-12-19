@@ -33,8 +33,9 @@ d'espace dans les noms (remplacés par des tirets) :
 Avec --rapports, les options de l'onglet Rapports, en trois groupes (2026-11-13) :
   les donnes : toutes, --a-revoir (celles où vous pouviez faire mieux) ou --donnes=1,4,7 (celles-là ; une seule :
       <date>-<nom>-donne-N.pdf, plusieurs : -donnes-1-4-7.pdf) ; l'ordre (numéro ou ordre joué) est celui d'etat.json ;
-  --niveau=faits|coach|expert : la version courte, sans commentaires (résultats, enchères aux tables, enchères recommandées, double mort et par : -resume.pdf),
-      l'analyse du coach, ou le coach et l'expert (le défaut) ;
+  --niveau=faits|coach|seul|expert : la version courte, sans commentaires (résultats, enchères aux tables, enchères recommandées, double mort et par : -resume.pdf),
+      l'analyse du coach (avec ce que l'IA a écrit pour les membres), le coach seul sans rien de l'expert (-coach.pdf,
+      2026-12-19), ou le coach et l'expert (le défaut) ;
   --pages=champ,parcours,synthese,noms,comparaison : les pages en plus (« Vous face au champ », votre parcours,
       la synthèse des contrats, la page des joueurs, le rapport à part « Le Coach face à l'Expert ») ; sans --pages :
       toutes sauf noms (--avec-noms l'ajoute).
@@ -606,8 +607,9 @@ def main():
     sans = "--sans-analyse" in sys.argv; avec_noms = "--avec-noms" in sys.argv; importer = "--importer" in sys.argv
     rapports_seuls = "--rapports" in sys.argv; analyse_seule = "--analyse-seule" in sys.argv
     a_revoir = "--a-revoir" in sys.argv                    # avec --rapports : le rapport des donnes à revoir seulement
-    niveau = choisi.get("--niveau") or ("coach" if sans else "expert")   # faits | coach | expert
-    if niveau not in ("faits", "coach", "expert"): raise SystemExit(f"Niveau inconnu : {niveau} (faits, coach ou expert).")
+    niveau = choisi.get("--niveau") or ("coach" if sans else "expert")   # faits | coach | seul | expert
+    if niveau not in ("faits", "coach", "seul", "expert"):
+        raise SystemExit(f"Niveau inconnu : {niveau} (faits, coach, seul ou expert).")
     sans = niveau != "expert"
     choix_n = [seule] if seule else [int(x) for x in re.split(r"[ ,;]+", choisi.get("--donnes", "")) if x.isdigit()]
     pages = set(filter(None, choisi["--pages"].split(","))) if "--pages" in choisi \
@@ -620,7 +622,7 @@ def main():
         except ffb_html.ErreurFFB as ex: raise SystemExit(str(ex))
     if len(args) != 1 or not os.path.isfile(args[0]):
         raise SystemExit("Usage : ./rapport.sh [séance.bws] [--sans-analyse] [--avec-noms] [--importer] [--rapports] [--analyse-seule] "
-                         "[--a-revoir] [--donne=N] [--donnes=1,4,7] [--niveau=faits|coach|expert] [--pages=champ,parcours,synthese,noms,comparaison]")
+                         "[--a-revoir] [--donne=N] [--donnes=1,4,7] [--niveau=faits|coach|seul|expert] [--pages=champ,parcours,synthese,noms,comparaison]")
 
     bws = os.path.abspath(args[0])
     source = {".bws": "bws", ".pdf": "feuille-de-route", ".json": "simulation", ".pbn": "pbn", ".html": "ffb-html",
@@ -824,11 +826,16 @@ def main():
     if sans or not redigee:                                # l'analyse du programme et le conseil du coach
         print("Sans l'avis de l'expert (--sans-analyse)" if sans and redigee
               else "Pas d'analyse de l'expert", ": l'analyse du programme seulement.")
-        if choix_n or a_revoir:                            # des donnes choisies, ou celles à revoir : ce PDF-là, le reste ne
-            construire_pdf(donnes, dict(extra), auto, pdf(nom_pdf("analyse")))   # bouge pas (une seule : « Imprimer cette donne »)
+        seul = niveau == "seul"                            # « Le coach seul » (2026-12-19) : son propre PDF, -coach…, qui ne
+        if choix_n or a_revoir:                            # remplace pas le rapport des membres ; des donnes choisies, ou
+            q = nom_pdf("analyse")                         # celles à revoir : ce PDF-là, le reste ne bouge pas (une seule :
+            construire_pdf(donnes, dict(extra), auto, pdf("coach-" + q if seul else q))   # « Imprimer cette donne »)
             chrono.etape("rapport des donnes choisies"); chrono.ecrire(len(data["donnes"])); return
-        construire_pdf(donnes, dict(extra), auto, pdf("analyse")); anciens()
-        if not redigee or "comparaison" not in pages:
+        if seul:
+            construire_pdf(donnes, dict(extra), auto, pdf("coach"))
+        else:
+            construire_pdf(donnes, dict(extra), auto, pdf("analyse")); anciens()
+        if not redigee or seul or "comparaison" not in pages:
             chrono.etape("rapports PDF"); chrono.ecrire(len(data["donnes"]))
             return
     else:                                                  # avec l'avis de l'expert : son analyse, et le coach avant lui
@@ -845,7 +852,7 @@ def main():
         # le rapport du développeur (« Avec les notes du développeur », 2026-12-13) : le coach et l'expert côte à côte, les
         # deux séquences quand elles diffèrent, et ce que l'IA a écrit pour les membres ; à part du rapport des membres
         an = dict(an, donnes={n: avec_texte_membres(x, an["donnes"].get(n)) for n, x in an["donnes"].items()})
-        an = dict(an, titre_pied=f"Notes du développeur – séance du {data['session']['date']} – Système SEF, marque IMP")   # un autre nom
+        an = dict(an, titre_pied=f"Rapport du développeur – séance du {data['session']['date']} – Système SEF, marque IMP")   # un autre nom
                                                            # que le rapport des membres (l'utilisateur, 2026-12-13) ; build_pdf met la marque de la séance
         if choix_n or a_revoir:
             construire_pdf(donnes, dict(an, **extra), auto, pdf("developpeur-" + nom_pdf("analyse")))

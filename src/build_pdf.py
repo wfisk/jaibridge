@@ -1348,7 +1348,7 @@ def main():
             if doc._debut != c.getPageNumber():
                 c.saveState(); c.setFont("DVB", 12); c.setFillColor(colors.HexColor(INK))
                 c.drawString(1.7*cm, A4[1] - 1.1*cm, f"Donne n° {n} (suite)"); c.restoreState()
-    donnes = moi.ordre_des_donnes(data, MES) if moi.ordre_joue() else data["donnes"]   # Réglages : l'ordre joué
+    donnes = data["donnes"]                                # l'ordre joué : retiré des options le 2026-12-19
     tout = donnes                                   # « Vous face au champ » montre toujours toute la séance
     if an.get("a_revoir"):                          # Rapports, « Seulement les donnes à revoir » : celles du tableau, dans
         import couts                                # son ordre (la plus coûteuse d'abord), sans la synthèse de la séance

@@ -1460,6 +1460,18 @@ Tested on a copy of the 12/12 finale séance 2 (deals 1, 10, 13 with hand-writte
 6. The developer report labels the members' texts « Dans le rapport des joueurs (après | à la place du conseil du coach) »
    (was « Pour les membres » until 2026-12-13: the user finds « joueurs » clearer). build_pdf.MARQUE_IA matches it.
 
+7. **Le coach seul, and fewer options** (the user, 2026-12-19). « Le coach seul (sans l'expert) »: etat.json
+   rapport_niveau "coach_seul", niveau_rapport() "seul", `--niveau=seul`: the standard analysis alone, nothing from the
+   expert even when the séance has one (no `membres`, no expert auction); its own file `-coach` (`-coach-donne-N`,
+   `-coach-a-revoir`), so it never replaces the members' `-analyse`; listed in Rapports de la séance (RAPPORTS « coach »).
+   Greyed with « c'est déjà le coach seul » when there is no expert analysis. The same day the user removed « Choisir les
+   donnes » (the deals à revoir are enough; « Imprimer cette donne » still prints one deal) and « Dans l'ordre où vous les
+   avez jouées » (nobody wanted it: build_pdf no longer reads etat.json ordre_joue; moi.ordre_joue stays). « Avec les
+   notes du développeur » became « Rapport du développeur » (case, RAPPORTS, NIVEAUX, PDF footer), and the Synthèse des
+   contrats and Le Coach face à l'Expert are no longer « Pages en plus »: args_rapports adds them (PAGES_DEVELOPPEUR)
+   only with the developer report. fichiers.QUOI_PDF now matches -developpeur… and -coach… too: before, developer
+   reports were not renamed or binned with their séance.
+
 ### Votre score parmi les tables du club (2026-12-18)
 
 The user, after replaying deal 1 of the 17/12 tournament in Jouer: « my score using the application needs to be included

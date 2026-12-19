@@ -63,6 +63,21 @@ assert sorted(rp) == ["analyse", "comparaison", "donnes", "resume", "resume-donn
 assert rp["donnes"][0][1] == "3, 17, 5" and rp["resume-donnes"][0][1] == "12" and rp["resume"][0][1] == "AB/CD"   # -releve : l'ancien nom
 assert app.args_rapports("choisir", [3, 5])[-1] == "--donnes=3,5" and "--a-revoir" in app.args_rapports("revoir")
 assert app.titre_fenetre(c) == "J'ai bridge – Tournoi du jeudi"
+# « Le coach seul » (2026-12-19) : son propre PDF (-coach, -coach-donnes-…), listé à part du rapport des membres
+coach_pdfs = [os.path.join(r, f"2026-11-05-tournoi-jeudi-{n}.pdf") for n in ("coach", "coach-donnes-3-5")]
+for f in coach_pdfs: open(f, "w").write("%PDF")
+rp = app.rapports_de(c)
+assert sorted(x[1] for x in rp["coach"]) == ["", "donnes 3, 5"] and len(rp["analyse"]) == 1, rp
+for f in coach_pdfs: os.remove(f)
+app.ecrire_etat(rapport_niveau="coach_seul")
+assert app.niveau_rapport() == "seul" and not app.avec_expert() and "--niveau=seul" in app.args_rapports()
+app.ecrire_etat(rapport_niveau="developpeur"); assert app.niveau_rapport() == "expert"
+pages_de = lambda: set(next(x for x in app.args_rapports() if x.startswith("--pages="))[8:].split(","))
+assert {"synthese", "comparaison"} <= pages_de()        # d'office avec le rapport du développeur (2026-12-19)
+app.ecrire_etat(rapport_niveau=None); assert app.niveau_rapport() == "coach"
+app.ecrire_etat(rapport_pages=["champ", "synthese", "comparaison"])
+assert pages_de() == {"champ"}                          # jamais dans le rapport des joueurs
+app.ecrire_etat(rapport_pages=None)
 
 # renommer : tout suit
 n = F.renommer(c, "Jeudi au club")
