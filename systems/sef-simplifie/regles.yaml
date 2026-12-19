@@ -187,6 +187,18 @@ sans: [Roudi, Drury, Spoutnik, Bicolores, Landy, Contre mineure-majeure, 4e coul
       - { main: "D4 RV9 A984 R963", apres: 1P, attendu: 2SA }    # 11 H régulier sans fit
       - { main: "AD95 R852 AR4 A3", apres: 1C, attendu: 2K }     # 21 HLD : fit différé
 
+# l'ouvreur après 1M – 2SA / 3SA : ici ce sont des mains régulières sans fit (le résumé), pas le 2SA et le 3SA fittés du
+# SEF 2024 (l'utilisateur, 2026-12-19 : « dans le SEF, 13–15 HLD et quatre atouts ») ; ces sections remplacent celles
+# du SEF, sinon l'ouvreur répéterait sa majeure face à un doubleton
+"1M - 2SA":
+  - 3SA: { si: "H 14+ || H 13, (bonne T || bonne K || bonne C || bonne P)", montre: "accepte l'invitation", nature: conclusion }
+  - passe: { montre: "minimum : 2SA" }
+  - exemples:
+      - { main: "AR852 D84 R72 V2", apres: 1P - 2SA, attendu: 3SA }   # 13 H, un beau pique
+      - { main: "V8652 AD4 R72 V2", apres: 1P - 2SA, attendu: passe }  # 11 H
+"1M - 3SA":
+  - passe: { montre: "le partenaire a 13–15 H régulier sans fit : 3SA" }
+
 "1T | 1T (contre)":
   - passe: { si: "H 0-5", montre: "moins de 6 H" }
   - surcontre: { si: "H 10+, non (P 5+, non U est P), non (U 4+, HLD(U) 11-15)", montre: "surcontre : 10+ H (SEF 2024 p. 13 et 21)", nature: forcing, apres: 1T (contre) }
