@@ -1088,3 +1088,16 @@ diffère (2SA sur un deux faible : 14–17 HL au SEF, 13–16 au livre ; on gard
   cinquantaine de donnes ; le partenaire du réveil manque de place pour montrer ses points (donne 2950, graine 11 :
   2♠ au lieu de 4♠).
 Pas encore écrit : le contre punitif après 1x – 1y – 1SA passés ; le répondant qui réveille (livre 2.2).
+
+## 2026-12-19 — notre 1SA contré ou interféré (SEF 2024 p. 27 ; livre 3, chap. 4, I)
+
+Résumé privé : ffb/camp-ouvreur-sa-barrage-fort-transcription.md (pp. 126–167 ; manquent 157 et 165). Le SEF 2024
+prescrit lui-même le Rubensohl ; le livre le détaille. Écrit (nom: Rubensohl) :
+- Sur 2♦/2♥/2♠ naturels : de 2SA à 3♥ des texas (2SA → ♣, 3♣ → ♦, 3♦ → ♥, 3♥ → ♠) ; le texas vers leur couleur =
+  Stayman (une majeure 4e, une courte, la manche) ; 3♠ demande l'arrêt ; le 2SA naturel 8–9 retiré (le contre d'appel
+  le remplace) ; les réponses de l'ouvreur et les suites du répondant. **+89 / +38**, gardé.
+- Sur leur Landy (2♣) : contre 8+ H régulier (punitif ensuite), 3SA la manche régulière, 2SA texas trèfles, 3♣ texas
+  carreaux. **+6 / +27**, gardé.
+- Le SEF simplifié garde ses enchères naturelles (sa propre section « 1SA (2x) », l'ancienne).
+Vérifié : sur le contre de 1SA (mineure-majeure), les robots enchérissent comme sans le contre (SEF p. 27).
+Pas encore comparé : le livre sur nos barrages et nos ouvertures fortes interférés (II et III).

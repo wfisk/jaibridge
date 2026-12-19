@@ -2345,22 +2345,188 @@ ouverture:
       - { main: "V84 RDX65 D42 85", apres: 1K (2T), attendu: contre }   # p. 41 : une majeure 5e, 7–10 HL
       - { main: "RD72 R5 AV53 862", apres: 1K (2T), attendu: contre }   # ex. p. 50 : la majeure d'abord
 
+# ------------------------------------------------------------------ Rubensohl (SEF 2024 p. 27 ; livre 3, chap. 4, I)
+# Sur leur intervention naturelle à 2♦/2♥/2♠ : une couleur au palier de 2 est naturelle non forcing ; de 2SA à 3♥ des
+# texas (2SA → ♣, 3♣ → ♦, 3♦ → ♥, 3♥ → ♠) ; le texas vers leur couleur = Stayman (une majeure 4e, une courte, la manche) ;
+# 3♠ demande l'arrêt pour 3SA ; le contre d'appel. Texas mineur : faible (6+ cartes) ou fort ; texas majeur : la manche.
+"1SA (2K) 2SA":
+  - "*T": { montre: "rectifie", nom: Rubensohl }
+"1SA (2K) 2SA 3T":
+  - passe: { si: "H 11-", montre: "texas faible : on joue là", nom: Rubensohl }
+  - 3SA: { si: "arret Y", montre: "fort, l'arrêt : 3SA", nature: conclusion, nom: Rubensohl }
+  - 5T: { montre: "fort, sans arrêt : la manche en mineure", nature: conclusion, nom: Rubensohl }
+"1SA (2K) 3T":
+  - "*C": { si: "C 4+", montre: "quatre cœurs", nom: Rubensohl }
+  - "*P": { si: "P 4+", montre: "quatre piques", nom: Rubensohl }
+  - 3SA: { si: "arret Y", montre: "pas de majeure 4e, l'arrêt", nature: conclusion, nom: Rubensohl }
+  - "*K": { si: "K > T, non Y est K", montre: "pas de majeure, pas d'arrêt : les carreaux", nom: Rubensohl }
+  - "*T": { montre: "pas de majeure, pas d'arrêt : les trèfles", nom: Rubensohl }
+"1SA (2K) 3T 3C":
+  - 4C: { si: "C 4+", montre: "le fit : la manche", nature: conclusion, nom: Rubensohl }
+  - 3SA: { montre: "pas de fit", nature: conclusion, nom: Rubensohl }
+"1SA (2K) 3T 3P":
+  - 4P: { si: "P 4+", montre: "le fit : la manche", nature: conclusion, nom: Rubensohl }
+  - 3SA: { montre: "pas de fit", nature: conclusion, nom: Rubensohl }
+"1SA (2K) 3T 4T":
+  - 5T: { si: "T 3+", montre: "la manche à trèfle", nature: conclusion, nom: Rubensohl }
+  - 4K: { montre: "les carreaux", nom: Rubensohl }
+"1SA (2K) 3T 4K":
+  - 5K: { si: "K 3+", montre: "la manche à carreau", nature: conclusion, nom: Rubensohl }
+  - passe: { montre: "on joue là" }
+"1SA (2K) 3K":
+  - 4C: { si: "C 4+, H 16-17", montre: "maximum, quatre atouts : la manche", nature: conclusion, nom: Rubensohl }
+  - 3SA: { si: "C 2-, arret Y", montre: "pas de fit, l'arrêt", nature: conclusion, nom: Rubensohl }
+  - "*C": { montre: "rectifie : trois atouts, ou pas d'arrêt", nom: Rubensohl }
+"1SA (2K) 3K 3C":
+  - 3SA: { si: "C 5, arret Y", montre: "cinq cartes et l'arrêt : choisissez", nature: conclusion, nom: Rubensohl }
+  - 4C: { montre: "la manche", nature: conclusion, nom: Rubensohl }
+"1SA (2K) 3K 3SA":
+  - 4C: { si: "C 6+", montre: "six cartes : la manche à la couleur", nature: conclusion, nom: Rubensohl }
+  - passe: { montre: "3SA" }
+"1SA (2K) 3C":
+  - 4P: { si: "P 4+, H 16-17", montre: "maximum, quatre atouts : la manche", nature: conclusion, nom: Rubensohl }
+  - 3SA: { si: "P 2-, arret Y", montre: "pas de fit, l'arrêt", nature: conclusion, nom: Rubensohl }
+  - "*P": { montre: "rectifie : trois atouts, ou pas d'arrêt", nom: Rubensohl }
+"1SA (2K) 3C 3P":
+  - 3SA: { si: "P 5, arret Y", montre: "cinq cartes et l'arrêt : choisissez", nature: conclusion, nom: Rubensohl }
+  - 4P: { montre: "la manche", nature: conclusion, nom: Rubensohl }
+"1SA (2K) 3C 3SA":
+  - 4P: { si: "P 6+", montre: "six cartes : la manche à la couleur", nature: conclusion, nom: Rubensohl }
+  - passe: { montre: "3SA" }
+"1SA (2K) 3P":
+  - 3SA: { si: "arret Y", montre: "l'arrêt", nature: conclusion, nom: Rubensohl }
+  - 4K: { si: "K > T, non Y est K", montre: "pas d'arrêt : les carreaux", nom: Rubensohl }
+  - 4T: { montre: "pas d'arrêt : les trèfles", nom: Rubensohl }
+
+"1SA (2C) 2SA":
+  - "*T": { montre: "rectifie", nom: Rubensohl }
+"1SA (2C) 2SA 3T":
+  - passe: { si: "H 11-", montre: "texas faible : on joue là", nom: Rubensohl }
+  - 3SA: { si: "arret Y", montre: "fort, l'arrêt : 3SA", nature: conclusion, nom: Rubensohl }
+  - 5T: { montre: "fort, sans arrêt : la manche en mineure", nature: conclusion, nom: Rubensohl }
+"1SA (2C) 3T":
+  - "*K": { montre: "rectifie", nom: Rubensohl }
+"1SA (2C) 3T 3K":
+  - passe: { si: "H 11-", montre: "texas faible : on joue là", nom: Rubensohl }
+  - 3SA: { si: "arret Y", montre: "fort, l'arrêt : 3SA", nature: conclusion, nom: Rubensohl }
+  - 5K: { montre: "fort, sans arrêt : la manche en mineure", nature: conclusion, nom: Rubensohl }
+"1SA (2C) 3K":
+  - "*P": { si: "P 4+", montre: "quatre piques", nom: Rubensohl }
+  - 3SA: { si: "arret Y", montre: "pas de majeure 4e, l'arrêt", nature: conclusion, nom: Rubensohl }
+  - "*K": { si: "K > T, non Y est K", montre: "pas de majeure, pas d'arrêt : les carreaux", nom: Rubensohl }
+  - "*T": { montre: "pas de majeure, pas d'arrêt : les trèfles", nom: Rubensohl }
+"1SA (2C) 3K 3P":
+  - 4P: { si: "P 4+", montre: "le fit : la manche", nature: conclusion, nom: Rubensohl }
+  - 3SA: { montre: "pas de fit", nature: conclusion, nom: Rubensohl }
+"1SA (2C) 3K 4T":
+  - 5T: { si: "T 3+", montre: "la manche à trèfle", nature: conclusion, nom: Rubensohl }
+  - 4K: { montre: "les carreaux", nom: Rubensohl }
+"1SA (2C) 3K 4K":
+  - 5K: { si: "K 3+", montre: "la manche à carreau", nature: conclusion, nom: Rubensohl }
+  - passe: { montre: "on joue là" }
+"1SA (2C) 3C":
+  - 4P: { si: "P 4+, H 16-17", montre: "maximum, quatre atouts : la manche", nature: conclusion, nom: Rubensohl }
+  - 3SA: { si: "P 2-, arret Y", montre: "pas de fit, l'arrêt", nature: conclusion, nom: Rubensohl }
+  - "*P": { montre: "rectifie : trois atouts, ou pas d'arrêt", nom: Rubensohl }
+"1SA (2C) 3C 3P":
+  - 3SA: { si: "P 5, arret Y", montre: "cinq cartes et l'arrêt : choisissez", nature: conclusion, nom: Rubensohl }
+  - 4P: { montre: "la manche", nature: conclusion, nom: Rubensohl }
+"1SA (2C) 3C 3SA":
+  - 4P: { si: "P 6+", montre: "six cartes : la manche à la couleur", nature: conclusion, nom: Rubensohl }
+  - passe: { montre: "3SA" }
+"1SA (2C) 3P":
+  - 3SA: { si: "arret Y", montre: "l'arrêt", nature: conclusion, nom: Rubensohl }
+  - 4K: { si: "K > T, non Y est K", montre: "pas d'arrêt : les carreaux", nom: Rubensohl }
+  - 4T: { montre: "pas d'arrêt : les trèfles", nom: Rubensohl }
+
+"1SA (2P) 2SA":
+  - "*T": { montre: "rectifie", nom: Rubensohl }
+"1SA (2P) 2SA 3T":
+  - passe: { si: "H 11-", montre: "texas faible : on joue là", nom: Rubensohl }
+  - 3SA: { si: "arret Y", montre: "fort, l'arrêt : 3SA", nature: conclusion, nom: Rubensohl }
+  - 5T: { montre: "fort, sans arrêt : la manche en mineure", nature: conclusion, nom: Rubensohl }
+"1SA (2P) 3T":
+  - "*K": { montre: "rectifie", nom: Rubensohl }
+"1SA (2P) 3T 3K":
+  - passe: { si: "H 11-", montre: "texas faible : on joue là", nom: Rubensohl }
+  - 3SA: { si: "arret Y", montre: "fort, l'arrêt : 3SA", nature: conclusion, nom: Rubensohl }
+  - 5K: { montre: "fort, sans arrêt : la manche en mineure", nature: conclusion, nom: Rubensohl }
+"1SA (2P) 3K":
+  - 4C: { si: "C 4+, H 16-17", montre: "maximum, quatre atouts : la manche", nature: conclusion, nom: Rubensohl }
+  - 3SA: { si: "C 2-, arret Y", montre: "pas de fit, l'arrêt", nature: conclusion, nom: Rubensohl }
+  - "*C": { montre: "rectifie : trois atouts, ou pas d'arrêt", nom: Rubensohl }
+"1SA (2P) 3K 3C":
+  - 3SA: { si: "C 5, arret Y", montre: "cinq cartes et l'arrêt : choisissez", nature: conclusion, nom: Rubensohl }
+  - 4C: { montre: "la manche", nature: conclusion, nom: Rubensohl }
+"1SA (2P) 3K 3SA":
+  - 4C: { si: "C 6+", montre: "six cartes : la manche à la couleur", nature: conclusion, nom: Rubensohl }
+  - passe: { montre: "3SA" }
+"1SA (2P) 3C":
+  - "*C": { si: "C 4+", montre: "quatre cœurs", nom: Rubensohl }
+  - 3SA: { si: "arret Y", montre: "pas de majeure 4e, l'arrêt", nature: conclusion, nom: Rubensohl }
+  - "*K": { si: "K > T, non Y est K", montre: "pas de majeure, pas d'arrêt : les carreaux", nom: Rubensohl }
+  - "*T": { montre: "pas de majeure, pas d'arrêt : les trèfles", nom: Rubensohl }
+"1SA (2P) 3C 4C":
+  - passe: { si: "C 4+", montre: "le fit : la manche", nom: Rubensohl }
+"1SA (2P) 3C 4T":
+  - 5T: { si: "T 3+", montre: "la manche à trèfle", nature: conclusion, nom: Rubensohl }
+  - 4K: { montre: "les carreaux", nom: Rubensohl }
+"1SA (2P) 3C 4K":
+  - 5K: { si: "K 3+", montre: "la manche à carreau", nature: conclusion, nom: Rubensohl }
+  - passe: { montre: "on joue là" }
+"1SA (2P) 3P":
+  - 3SA: { si: "arret Y", montre: "l'arrêt", nature: conclusion, nom: Rubensohl }
+  - 4K: { si: "K > T, non Y est K", montre: "pas d'arrêt : les carreaux", nom: Rubensohl }
+  - 4T: { montre: "pas d'arrêt : les trèfles", nom: Rubensohl }
+
+"1SA (2T) 2SA":
+  - 3T: { montre: "rectifie", nom: Rubensohl }
+"1SA (2T) 2SA 3T":
+  - passe: { si: "H 11-", montre: "texas faible : on joue là", nom: Rubensohl }
+  - 3SA: { si: "arret C, arret P", montre: "fort, les arrêts : 3SA", nature: conclusion, nom: Rubensohl }
+  - 5T: { montre: "fort : la manche à trèfle", nature: conclusion, nom: Rubensohl }
+"1SA (2T) 3T":
+  - 3SA: { si: "arret C, arret P", montre: "les arrêts majeurs : 3SA", nature: conclusion, nom: Rubensohl }
+  - 3K: { montre: "rectifie", nom: Rubensohl }
+"1SA (2T) 3T 3K":
+  - 3SA: { si: "arret C, arret P", montre: "les arrêts : 3SA", nature: conclusion, nom: Rubensohl }
+  - 5K: { montre: "la manche à carreau", nature: conclusion, nom: Rubensohl }
+"1SA (2T) 3T 3SA":
+  - passe: { montre: "3SA" }
 "1SA (2x)":
   # une longue de six cartes au palier de 2 se dit même faible : pour jouer (donne 14 du 19/11)
   - "*P": { si: "P 6+, non Y est P, palier(P) 2, H 5-", montre: "6+ piques, faible : pour jouer", nature: conclusion }
   - "*C": { si: "C 6+, non Y est C, palier(C) 2, H 5-", montre: "6+ cœurs, faible : pour jouer", nature: conclusion }
   - "*K": { si: "K 6+, non Y est K, palier(K) 2, H 5-", montre: "6+ carreaux, faible : pour jouer", nature: conclusion }
+  - 2SA: { si: "Y est K, (T 6+, H 7- || T 6+, H 12+, non reg)", montre: "texas trèfles : 6+ cartes, faible (ou fort)", nature: relais, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3T: { si: "Y est K, (H 10+, Y 1-, (C 4 || P 4))", montre: "texas dans leur couleur : Stayman, une majeure 4e, une courte, la manche", nature: forcing, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3K: { si: "Y est K, (C 5+, H 10+)", montre: "texas cœurs : 5+ cartes, la manche", nature: forcing, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3C: { si: "Y est K, (P 5+, H 10+)", montre: "texas piques : 5+ cartes, la manche", nature: forcing, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3P: { si: "Y est K, (H 10+, non arret Y, (C 3- || Y est C), (P 3- || Y est P))", montre: "demande d'arrêt pour 3SA", nature: forcing, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 2SA: { si: "Y est C, (T 6+, H 7- || T 6+, H 12+, non reg)", montre: "texas trèfles : 6+ cartes, faible (ou fort)", nature: relais, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3T: { si: "Y est C, (K 6+, H 7- || K 6+, H 12+, non reg)", montre: "texas carreaux : 6+ cartes, faible (ou fort)", nature: relais, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3K: { si: "Y est C, (H 10+, Y 1-, (P 4))", montre: "texas dans leur couleur : Stayman, une majeure 4e, une courte, la manche", nature: forcing, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3C: { si: "Y est C, (P 5+, H 10+)", montre: "texas piques : 5+ cartes, la manche", nature: forcing, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3P: { si: "Y est C, (H 10+, non arret Y, (C 3- || Y est C), (P 3- || Y est P))", montre: "demande d'arrêt pour 3SA", nature: forcing, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 2SA: { si: "Y est P, (T 6+, H 7- || T 6+, H 12+, non reg)", montre: "texas trèfles : 6+ cartes, faible (ou fort)", nature: relais, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3T: { si: "Y est P, (K 6+, H 7- || K 6+, H 12+, non reg)", montre: "texas carreaux : 6+ cartes, faible (ou fort)", nature: relais, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3K: { si: "Y est P, (C 5+, H 10+)", montre: "texas cœurs : 5+ cartes, la manche", nature: forcing, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3C: { si: "Y est P, (H 10+, Y 1-, (C 4))", montre: "texas dans leur couleur : Stayman, une majeure 4e, une courte, la manche", nature: forcing, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3P: { si: "Y est P, (H 10+, non arret Y, (C 3- || Y est C), (P 3- || Y est P))", montre: "demande d'arrêt pour 3SA", nature: forcing, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  # sur leur Landy (2♣, les majeures) : SEF 2024 p. 27 et le livre (I, 1.4) : contre = 8+ H régulier, punitif ensuite ;
+  # 2♦ naturel ; 2SA texas trèfles ; 3♣ texas carreaux (la manche) ; 3SA la manche régulière
+  - contre: { si: "Y est T, H 8+, reg, (C 3+ || P 3+)", montre: "contre sur leur Landy : 8+ H, régulier, punitif ensuite", nature: punitif, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3SA: { si: "Y est T, H 10+, reg", montre: "la manche régulière", nature: conclusion, nom: Rubensohl, source: FFB }
+  - 2SA: { si: "Y est T, (T 6+, H 7- || T 5+, H 12+, non reg)", montre: "texas trèfles : faible (ou fort)", nature: relais, alerte: oui, nom: Rubensohl, source: SEF 2024 }
+  - 3T: { si: "Y est T, K 5+, H 10+", montre: "texas carreaux : la manche", nature: forcing, alerte: oui, nom: Rubensohl, source: SEF 2024 }
   - passe: { si: "H 5-", montre: "moins de 6 H" }
   - 3SA: { si: "H 10+, arret Y", montre: "10+ H, arrêt : manche", nature: conclusion }
   # SEF 2024 p. 27 : le contre est d'appel (8+ H, court dans leur couleur, une majeure libre 4e)
   - contre: { si: "H 8+, Y 2-, (C 4, non Y est C || P 4, non Y est P), palier(T) 3-", montre: "contre d'appel : 8+ H, court dans leur couleur, une majeure 4e", nature: appel }
-  - 2SA: { si: "H 8-9, arret Y, reg", montre: "8–9 H, arrêt : invitation", nature: invite }
-  - 3P: { si: "P 5+, non Y est P, H 10+, palier(P) 2", montre: "5+ piques, 10+ H", nature: forcing, source: à confirmer }
-  - 3C: { si: "C 5+, non Y est C, H 10+, palier(C) 2", montre: "5+ cœurs, 10+ H", nature: forcing, source: à confirmer }
-  - "*P": { si: "P 5+, non Y est P, (palier(P) 2- || palier(P) 3, H 10+)", montre: "5+ piques", nature: limite, source: à confirmer }
-  - "*C": { si: "C 5+, non Y est C, (palier(C) 2- || palier(C) 3, H 10+)", montre: "5+ cœurs", nature: limite, source: à confirmer }
-  - "*K": { si: "K 5+, non Y est K, (palier(K) 2- || palier(K) 3, H 10+)", montre: "5+ carreaux", nature: limite, source: à confirmer }
-  - "*T": { si: "T 5+, non Y est T, (palier(T) 2- || palier(T) 3, H 10+)", montre: "5+ trèfles", nature: limite, source: à confirmer }
+  - "*P": { si: "P 5+, non Y est P, (palier(P) 2- || palier(P) 3, H 10+, Y est T)", montre: "5+ piques", nature: limite, source: à confirmer }
+  - "*C": { si: "C 5+, non Y est C, (palier(C) 2- || palier(C) 3, H 10+, Y est T)", montre: "5+ cœurs", nature: limite, source: à confirmer }
+  - "*K": { si: "K 5+, non Y est K, (palier(K) 2- || palier(K) 3, H 10+, Y est T)", montre: "5+ carreaux", nature: limite, source: à confirmer }
+  - "*T": { si: "T 5+, non Y est T, (palier(T) 2- || palier(T) 3, H 10+, Y est T)", montre: "5+ trèfles", nature: limite, source: à confirmer }
   - passe: { montre: "rien d'adapté après l'intervention sur 1SA" }
 
 # ================================================================== le partenaire de l'intervenant (avance)

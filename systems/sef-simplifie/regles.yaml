@@ -190,6 +190,24 @@ sans: [Roudi, Drury, Spoutnik, Bicolores, Landy, Contre mineure-majeure, 4e coul
 # l'ouvreur après 1M – 2SA / 3SA : ici ce sont des mains régulières sans fit (le résumé), pas le 2SA et le 3SA fittés du
 # SEF 2024 (l'utilisateur, 2026-12-19 : « dans le SEF, 13–15 HLD et quatre atouts ») ; ces sections remplacent celles
 # du SEF, sinon l'ouvreur répéterait sa majeure face à un doubleton
+# après une intervention sur notre 1SA : les enchères naturelles (le SEF 2024 joue le Rubensohl, 2026-12-19)
+"1SA (2x)":
+  # une longue de six cartes au palier de 2 se dit même faible : pour jouer (donne 14 du 19/11)
+  - "*P": { si: "P 6+, non Y est P, palier(P) 2, H 5-", montre: "6+ piques, faible : pour jouer", nature: conclusion }
+  - "*C": { si: "C 6+, non Y est C, palier(C) 2, H 5-", montre: "6+ cœurs, faible : pour jouer", nature: conclusion }
+  - "*K": { si: "K 6+, non Y est K, palier(K) 2, H 5-", montre: "6+ carreaux, faible : pour jouer", nature: conclusion }
+  - passe: { si: "H 5-", montre: "moins de 6 H" }
+  - 3SA: { si: "H 10+, arret Y", montre: "10+ H, arrêt : manche", nature: conclusion }
+  # SEF 2024 p. 27 : le contre est d'appel (8+ H, court dans leur couleur, une majeure libre 4e)
+  - contre: { si: "H 8+, Y 2-, (C 4, non Y est C || P 4, non Y est P), palier(T) 3-", montre: "contre d'appel : 8+ H, court dans leur couleur, une majeure 4e", nature: appel }
+  - 2SA: { si: "H 8-9, arret Y, reg", montre: "8–9 H, arrêt : invitation", nature: invite }
+  - 3P: { si: "P 5+, non Y est P, H 10+, palier(P) 2", montre: "5+ piques, 10+ H", nature: forcing, source: à confirmer }
+  - 3C: { si: "C 5+, non Y est C, H 10+, palier(C) 2", montre: "5+ cœurs, 10+ H", nature: forcing, source: à confirmer }
+  - "*P": { si: "P 5+, non Y est P, (palier(P) 2- || palier(P) 3, H 10+)", montre: "5+ piques", nature: limite, source: à confirmer }
+  - "*C": { si: "C 5+, non Y est C, (palier(C) 2- || palier(C) 3, H 10+)", montre: "5+ cœurs", nature: limite, source: à confirmer }
+  - "*K": { si: "K 5+, non Y est K, (palier(K) 2- || palier(K) 3, H 10+)", montre: "5+ carreaux", nature: limite, source: à confirmer }
+  - "*T": { si: "T 5+, non Y est T, (palier(T) 2- || palier(T) 3, H 10+)", montre: "5+ trèfles", nature: limite, source: à confirmer }
+  - passe: { montre: "rien d'adapté après l'intervention sur 1SA" }
 "1M - 2SA":
   - 3SA: { si: "H 14+ || H 13, (bonne T || bonne K || bonne C || bonne P)", montre: "accepte l'invitation", nature: conclusion }
   - passe: { montre: "minimum : 2SA" }
