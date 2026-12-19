@@ -1079,11 +1079,12 @@ def page(d, a, date, expliquer=True):
                 droite = [Paragraph(txt(prog), S_notes)] + ([Spacer(1, 3)] + bloc_avis(coach, 8.4*cm, S_notes, "coach") if coach else []) + [Spacer(1, 6)]
             droite += colonne_avis("expert", notes, 8.4*cm)
         gauche = bidding(a["enc"], 2.1*cm)
-        if expert and a.get("enc_coach") and a["enc_coach"] != a["enc"]:   # le coach enchérit autrement : ses enchères aussi
-            legende = lambda qui, t: Paragraph(f"<font color='{AVIS[qui][1] if qui == 'expert' else INK}'><b>{t}</b></font>", S_notes)
-            cas = f"<img src='{CASQUETTE}' width='15' height='9.4' valign='-1.5'/> " if os.path.exists(CASQUETTE) else ""
-            gauche = [legende("coach", cas + "Le coach"), bidding(a["enc_coach"], 2.1*cm, "autre"), Spacer(1, 6),
-                      legende("expert", "✦ L'expert"), gauche]       # le coach d'abord, comme dans le plan (l'utilisateur)
+        legende = lambda qui, t: Paragraph(f"<font color='{AVIS[qui][1] if qui == 'expert' else INK}'><b>{t}</b></font>", S_notes)
+        cas = f"<img src='{CASQUETTE}' width='15' height='9.4' valign='-1.5'/> " if os.path.exists(CASQUETTE) else ""
+        if expert and a.get("enc_coach"):                  # le rapport du développeur : les enchères du coach, puis celles
+            gauche = [legende("coach", cas + "Le coach"), bidding(a["enc_coach"], 2.1*cm, "autre"), Spacer(1, 6)] + (   # de
+                [legende("expert", "✦ L'expert : les mêmes enchères")] if a["enc_coach"] == a["enc"] else   # l'expert, ou
+                [legende("expert", "✦ L'expert"), gauche])  # « les mêmes enchères » (toujours les deux, 2026-12-19)
         droite = [x for x in droite if not isinstance(x, Spacer)] or [""]   # une ligne par bloc à droite : la notice peut se couper
         side = Table([[gauche, droite[0]]] + [["", x] for x in droite[1:]], colWidths=[8.8*cm, 8.6*cm])   # entre deux pages (2026-12-19)
         side.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),

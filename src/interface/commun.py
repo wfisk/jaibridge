@@ -52,15 +52,13 @@ PART_ANALYSE = .85                                         # la part de la barre
 NB_PDF = 2                                                 # l'analyse, la comparaison
 RAPPORTS = (("analyse", "Analyse", "enchères, entame, plan de jeu et conseil du coach, avec « Pour aller plus loin » quand l'IA l'a écrit"),
             ("developpeur", "Rapport du développeur", "le coach puis l'expert, leurs deux séquences quand elles diffèrent"),
-            ("coach", "Le coach seul", "l'analyse du coach, sans rien de l'expert"),
             ("a-revoir", "Donnes à revoir", "seulement les donnes où vous pouviez faire mieux, la plus coûteuse d'abord"),
             ("donnes", "Donnes", "les donnes choisies"),
             ("resume", "Version courte", "sans commentaires : résultats, enchères aux tables, enchères recommandées, double mort et par"),
             ("resume-a-revoir", "Version courte des donnes à revoir", "sans commentaires"),
             ("resume-donnes", "Version courte des donnes choisies", "sans commentaires"),
             ("comparaison", "Comparaison", "le Coach face à l'Expert"))
-NIVEAUX = {"faits": "Version courte (sans commentaires)", "coach": "Le coach", "expert": "Rapport du développeur",
-            "seul": "Le coach seul (sans l'expert)"}   # Rapports, l'analyse
+NIVEAUX = {"faits": "Version courte (sans commentaires)", "coach": "Le coach", "expert": "Rapport du développeur"}   # Rapports, l'analyse
 PAGES_EN_PLUS = (("noms", "Liste des joueurs", "les noms complets, en première page"),   # dans l'ordre du rapport (l'utilisateur,
                  ("champ", "Vous face au champ", "votre % donne par donne face aux autres tables, et où vous pouviez faire mieux"),   # 2026-11-13)
                  ("parcours", "Votre parcours", "tour par tour : la table, les donnes, les adversaires"),
@@ -141,13 +139,13 @@ def rapports_de(chemin):
     debut = f"{d.isoformat()}-{rapport.nom_court(rapport.nom_seance(chemin))}-"
     trouves = {}
     for f in fichiers.pdfs(chemin):
-        m = re.match(r"((?:developpeur|coach)(?:-[a-z0-9-]+)?|(?:releve|resume)-a-revoir|(?:(?:releve|resume)-)?donnes?-[\d-]+|analyse|a-revoir|releve|resume|comparaison"
+        m = re.match(r"(developpeur(?:-[a-z0-9-]+)?|(?:releve|resume)-a-revoir|(?:(?:releve|resume)-)?donnes?-[\d-]+|analyse|a-revoir|releve|resume|comparaison"
                      r"|standard|expert|diff)(?:-(.+))?\.pdf$", os.path.basename(f)[len(debut):])
         if not m or ".provisoire" in f: continue           # (« analyse 2.pdf » : une copie d'iCloud, pas un rapport)
         m = [m[0], m[1].replace("releve", "resume"), m[2]] # « -releve » : l'ancien nom de la version courte (avant le 14/11)
         d_ = re.match(r"(resume-)?donnes?-([\d-]+)$", m[1])
-        if m[1].split("-")[0] in ("developpeur", "coach"): # le rapport du développeur, ou du coach seul (2026-12-19),
-            k = m[1].split("-")[0]                         # entier ou des donnes choisies
+        if m[1].startswith("developpeur"):                 # le rapport du développeur, entier ou des donnes choisies
+            k = "developpeur"
             trouves.setdefault(k, []).append((f, m[1][len(k) + 1:].replace("a-revoir", "à revoir").replace("donnes-", "donnes ")
                                               .replace("donne-", "donne ").replace("-", ", ")))
         elif d_:                                             # des donnes choisies : leurs numéros à la place des initiales
@@ -442,9 +440,8 @@ def niveau_rapport():
     # depuis le 13/11 : une case, « Version courte » ; depuis le 13/12, une seconde, « Avec les notes du développeur »
     # (rapport_niveau "developpeur" : le rapport à deux colonnes, coach et expert). Sinon le rapport des membres : le coach,
     # avec les paragraphes de l'IA quand l'expert les a écrits (rapport.py prend le coach seul sinon).
-    # « Le coach seul » (rapport_niveau "coach_seul", 2026-12-19) : le coach sans rien de l'expert, même quand il y en a un.
     n = e.get("rapport_niveau")
-    return "faits" if n == "faits" else "expert" if n == "developpeur" else "seul" if n == "coach_seul" else "coach"
+    return "faits" if n == "faits" else "expert" if n == "developpeur" else "coach"
 
 
 def avec_expert():

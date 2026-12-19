@@ -12,7 +12,7 @@ def panneau():
         """Les options, légères (l'utilisateur, 2026-11-13) : une case à cocher pour chaque chose qu'on ajoute,
         rien d'expliqué sous chaque ligne ; ce qui demande « Vous êtes » est grisé sans lui, la raison à côté.
         Les donnes : toutes, ou seulement celles à revoir ; l'analyse : le coach (avec ce que l'IA a écrit pour les
-        joueurs), la version courte, le rapport du développeur ou le coach seul ; les pages en plus (2026-12-19)."""
+        joueurs), la version courte ou le rapport du développeur ; les pages en plus (2026-12-19)."""
         c = F.choix["chemin"]
         data = lire_seance(c) if c else None
         nums_seance = [d["n"] for d in (data or {}).get("donnes", []) if not d.get("a_completer")]
@@ -56,13 +56,9 @@ def panneau():
         case("Version courte (sans commentaires)", niveau == "faits",   # il y en a une (l'utilisateur, 2026-11-13)
              lambda v: niveau_("faits" if v else "coach"))
         case("Rapport du développeur", niveau == "expert",             # le coach et l'expert côte à côte (2026-12-13),
-                                                                       # avec la synthèse et le Coach face à l'Expert (2026-12-19)
+                                                                       # avec le Coach face à l'Expert (2026-12-19)
              lambda v: niveau_("developpeur" if v else "coach"),
              "pas encore d'analyse de l'expert" if not expert_ else "pas avec la version courte" if niveau == "faits" else "")
-        case("Le coach seul (sans l'expert)", niveau == "seul",      # rien de l'expert, même s'il y en a un (2026-12-19)
-             lambda v: niveau_("coach_seul" if v else "coach"),
-             "pas encore d'analyse de l'expert : c'est déjà le coach seul" if not expert_ else
-             "pas avec la version courte" if niveau == "faits" else "")
 
         titre("Pages en plus")
         for k, nom_, _ in PAGES_EN_PLUS:

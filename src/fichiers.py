@@ -23,8 +23,8 @@ PETITS_MOTS = {"du", "de", "des", "la", "le", "les", "d", "l", "en", "au", "aux"
 # ce qui, à côté du .jb.json, porte le nom de la séance : les essais de Jouer, les anciens originaux et exports
 SUITES = ["-jeu.json", "-paires.json", ".bws", ".pbn", ".pdf", ".json", ".csv", ".xlsx",
           "-resultats.csv", "-donnes.csv", "-paires.csv"]
-# developpeur (2026-12-13) et coach (« Le coach seul », 2026-12-19) : entiers, des donnes à revoir ou choisies
-QUOI_PDF = r"(?:(?:developpeur|coach)(?:-a-revoir|-donnes?(?:-\d+)+)?|analyse|a-revoir|comparaison|standard|expert|archive|diff|(?:(?:releve|resume)-)?donnes?(?:-\d+)+|(?:releve|resume)-a-revoir|releve|resume)"
+# developpeur (2026-12-13) : entier, des donnes à revoir ou choisies (renommé et jeté avec sa séance depuis le 2026-12-19)
+QUOI_PDF = r"(?:developpeur(?:-a-revoir|-donnes?(?:-\d+)+)?|analyse|a-revoir|comparaison|standard|expert|archive|diff|(?:(?:releve|resume)-)?donnes?(?:-\d+)+|(?:releve|resume)-a-revoir|releve|resume)"
 
 
 def maintenant():
