@@ -1014,3 +1014,8 @@ selon la force), passe pour punir, SA avec l'arrêt, sinon la préférence ou le
 Pas encore écrit : le surcontre de soutien (n°4 contre), le contre d'appel après la réponse 1SA, le contre punitif
 après un 2 sur 1, le contre « essai » après 1M – 2M – (3x) juste sous 3M (SEF p. 44), les Splinters, les SA après
 Stayman / Texas contrés.
+- Après 1M – 2M – (intervention du n°4) (SEF p. 44 ; livre, situation 4) : contre punitif ; 2SA et les nouvelles
+  couleurs sous 3M = essais (le partenaire accepte avec 9+ HLD, ou 7+ et de l'aide) ; 3M compétitif, le partenaire
+  passe ; juste sous 3M (1♥ – 2♥ – 3♦, 1♠ – 2♠ – 3♥), le contre = essai généralisé. Banc contre 29836dc : **−27 / −1**,
+  gardé (le texte du SEF) : les pertes sont des 3M compétitifs que le partenaire montait à 4 et qui gagnaient au double
+  mort.
