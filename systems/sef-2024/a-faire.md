@@ -987,3 +987,14 @@ question de qualité d'atout par 5 de la majeure, 5SA Blackwood aux Rois.
   pas 5SA eux-mêmes : seulement la réponse à celui du joueur.
 - Déjà conformes : 4SA/5SA quantitatifs sur 1SA (le tableau du livre), la question à la dame (DAME_ATOUT, éteinte
   sur mesure : +10 / −9), les contrôles. Pas écrit : la qualité d'atout (5 en majeure, 5SA Joséphine).
+
+## 2026-12-19 — les essais de manche du répondant après 1m – 1M – 2M (SEF 2024 p. 44 ; livre 1, chap. 5, I)
+
+Résumé privé du chapitre 5 entier (pp. 137–206) : ffb/ouvreur-soutien-repondant-*. Écrit : la nouvelle couleur = essai
+naturel (4+ cartes avec au plus deux des A R D V X, 11–12 HLD), 2SA = essai généralisé ; l'ouvreur répond 3M ou 4M
+(4M avec 16+ HLD, ou 14+ et de l'aide : courte ou deux honneurs dans la couleur d'essai ; sur 2SA, 15+). Le 3M
+« invitation » est retiré (le livre : 3M n'invite pas). Banc contre 0cd1c98 : −36 / +29 en acceptant dès 15 / 13 HLD,
+**−23 / +50** à 16 / 14, gardé.
+Pas encore écrit : les réponses à 2SA qui montrent une concentration (nouvelle couleur à 3) ou une courte (à 4) ;
+3m d'ouverture = double fit forcing ; le reste du chapitre (Roudi « 3 réponses », 4e couleur, bicolore cher et 2SA
+modérateur, 2SA à saut) est à comparer section par section.
