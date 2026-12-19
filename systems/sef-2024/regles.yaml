@@ -424,13 +424,15 @@ ouverture:
 
 # ------------------------------------------------------------------ après une réponse au palier de 1
 "1T - 1K":
-  - 2SA: { si: "reg, H 18-19", montre: "18–19 H, régulier", nature: invite }
-  - 1C:  { si: "C 4+, C >= P, H 11-18", montre: "4+ cœurs", source: SA, note: "les majeures 4e d'abord, avant 1SA" }
-  - 1P:  { si: "P 4+, H 11-18", montre: "4+ piques", source: SA }
+  - "*C+1": { si: "C 4+, HL 20-23, irreg", montre: "bicolore à saut : 20–23 HL, forcing de manche", nature: forcing, source: SEF }
+  - "*P+1": { si: "P 4+, HL 20-23, irreg", montre: "bicolore à saut : 20–23 HL, forcing de manche", nature: forcing, source: SEF }
+  - 1C:  { si: "C 4+, C >= P, H 11-19", montre: "4+ cœurs", source: SA, note: "les majeures 4e d'abord, avant 1SA et 2SA" }
+  - 1P:  { si: "P 4+, H 11-19", montre: "4+ piques", source: SA }
+  - 2SA: { si: "reg, H 18-19", montre: "18–19 H, régulier, sans majeure 4e", nature: invite }
   - 1SA: { si: "reg, H 11-14", montre: "12–14 H, régulier, sans majeure 4e", nature: limite }
   - 2K:  { si: "K 4+, T 4-, H 11-14", montre: "12–14, fit carreau", nature: limite }
-  - 3T:  { si: "T 6+, HL 16-18", montre: "16–18, 6+ trèfles", nature: invite }
-  - 2T:  { si: "HL 11-15, T 6+", montre: "12–15, 6+ trèfles", nature: limite }
+  - 3T:  { si: "T 6+, HL 17-19", montre: "17+ HL, 6+ trèfles", nature: invite, source: SEF }
+  - 2T:  { si: "HL 11-16, T 6+", montre: "13–16, 6+ trèfles", nature: limite }
   - 2T:  { si: "H 11-17", montre: "trèfles répétés" }
   - exemples:
       - { main: "AV63 R4 D72 AV82", attendu: 1P }
@@ -444,15 +446,18 @@ ouverture:
   - 4W:  { si: "W 4+, HLD(W) 20+", montre: "quatre atouts, 20+ HLD : la manche", nature: conclusion }
   - 3W:  { si: "W 4+, HLD(W) 17-19, irreg", montre: "quatre atouts, 17–19 HLD, irrégulier", nature: invite, source: SEF }
   - 2W:  { si: "W 4+, HLD(W) 11-17", montre: "quatre atouts, 12–16 HLD", nature: limite, source: SEF }
-  - 1P:  { si: "P 4+, H 11-18", montre: "4 piques", apres: 1T - 1C | 1K - 1C }
+  - "*P+1": { si: "P 4+, non U est P, non W est P, HL 20-23, irreg", montre: "bicolore à saut : 20–23 HL, forcing de manche", nature: forcing, source: SEF }
+  - "*K+1": { si: "K 4+, non U est K, non W est K, HL 20-23, irreg", montre: "bicolore à saut : 20–23 HL, forcing de manche", nature: forcing, source: SEF }
+  - "*T+1": { si: "T 4+, non U est T, non W est T, HL 20-23, irreg", montre: "bicolore à saut : 20–23 HL, forcing de manche", nature: forcing, source: SEF }
+  - 1P:  { si: "P 4+, H 11-19", montre: "4 piques", apres: 1T - 1C | 1K - 1C }
   - 2SA: { si: "reg, H 18-19", montre: "18–19 H, régulier", nature: invite }
   - 1SA: { si: "reg, H 11-14", montre: "12–14 H, régulier", nature: limite }
-  - 2C:  { si: "HL 17-21, C 4+, C >= K, T 5-", montre: "bicolore cher, 17+ HL", nature: forcing, apres: 1T - 1P }
-  - 2K:  { si: "HL 17-21, K 4+, T 5-", montre: "bicolore cher, 17+ HL", nature: forcing, apres: 1T - 1C | 1T - 1P }
-  - 2C:  { si: "HL 17-21, C 4+, K 5-", montre: "bicolore cher, 17+ HL", nature: forcing, apres: 1K - 1P }
+  - 2C:  { si: "HL 18-23, C 4+, C >= K, T 5-", montre: "bicolore cher, 18–23 HL", nature: forcing, apres: 1T - 1P }
+  - 2K:  { si: "HL 18-23, K 4+, T 5-", montre: "bicolore cher, 18–23 HL", nature: forcing, apres: 1T - 1C | 1T - 1P }
+  - 2C:  { si: "HL 18-23, C 4+, K 5-", montre: "bicolore cher, 18–23 HL", nature: forcing, apres: 1K - 1P }
   - 2T:  { si: "T 4+, K 5-, H 11-17", montre: "deuxième couleur, 4+ trèfles", apres: 1K - 1C | 1K - 1P }
-  - 3U:  { si: "U 6+, HL 16-18", montre: "16–18, 6+ cartes", nature: invite }
-  - 2U:  { si: "HL 11-15, U 6+", montre: "12–15, 6+ cartes", nature: limite }
+  - 3U:  { si: "U 6+, HL 17-19", montre: "17+ HL, 6+ cartes", nature: invite, source: SEF }
+  - 2U:  { si: "HL 11-16, U 6+", montre: "13–16, 6+ cartes", nature: limite }
   - 2U:  { si: "H 11-17", montre: "couleur répétée" }
   - exemples:
       - { main: "R83 AV74 72 AV82", apres: 1T - 1C, attendu: 2C }   # 4 cœurs, 13 H + 1 : soutien simple
@@ -467,10 +472,12 @@ ouverture:
   - 2P:  { si: "P 4+, HLD(P) 11-17", montre: "quatre piques, 12–16 HLD", nature: limite, source: SEF }
   - 2SA: { si: "reg, H 18-19", montre: "18–19 H, régulier", nature: invite }
   - 1SA: { si: "reg, H 11-14", montre: "12–14 H, régulier", nature: limite }
+  - "*K+1": { si: "K 4+, HL 20-23, irreg", montre: "bicolore à saut : 20–23 HL, forcing de manche", nature: forcing, source: SEF }
+  - "*T+1": { si: "T 4+, HL 20-23, irreg", montre: "bicolore à saut : 20–23 HL, forcing de manche", nature: forcing, source: SEF }
   - 2T:  { si: "T 4+, T >= K, C 5-, H 11-17", montre: "deuxième couleur, 4+ trèfles" }
   - 2K:  { si: "K 4+, C 5-, H 11-17", montre: "deuxième couleur, 4+ carreaux" }
-  - 3C:  { si: "C 6+, HL 16-18", montre: "16–18, 6+ cœurs", nature: invite }
-  - 2C:  { si: "HL 11-15, C 6+", montre: "12–15, 6+ cœurs", nature: limite }
+  - 3C:  { si: "C 6+, HL 17-19", montre: "17+ HL, 6+ cœurs", nature: invite, source: SEF }
+  - 2C:  { si: "HL 11-16, C 6+", montre: "13–16, 6+ cœurs", nature: limite }
   - 2C:  { si: "H 11-17", montre: "cœurs répétés" }
 
 # ------------------------------------------------------------------ après un soutien
@@ -561,17 +568,21 @@ ouverture:
   - exemples:
       - { main: "ADX95 8 D8 AR95", apres: 1P - 2T, position: 3, attendu: 3T }   # Drury : 4+ trèfles, forcing de manche
 "1P - 2C":
+  # SEF 2024 p. 41 : 2SA = 15–17 H régulier, 3SA = 18–19. Le livre (chap. 4, 2.1) : 4♥ = quatre cœurs et le minimum,
+  # trois cœurs et un minimum : 2♠ d'abord ; essayé, −72 / −3 au banc avec le reste : pas écrit
   - passe: { si: "S 3-4, HL 15-", montre: "face à une main passée, non forcing : on s'arrête", nom: Couleur non forcing après Passe }
   - 3C:  { si: "C 3+, H 11-21", montre: "fit cœur", nature: forcing }
-  - 2SA: { si: "reg, H 11-14", montre: "12–14 H, régulier", nature: limite }
-  - 3SA: { si: "reg, H 15-17", montre: "15–17 H, régulier", nature: conclusion, source: SA }
+  - 2SA: { si: "reg, H 15-17", montre: "15–17 H, régulier", nature: forcing, source: SEF }
+  - 3SA: { si: "reg, H 18-19", montre: "18–19 H, régulier", nature: conclusion, source: SEF }
   - 3P:  { si: "P 6+, HL 16-18", montre: "16–18, 6+ piques" }
   - 2P:  { si: "HL 11-15, P 6+", montre: "12–15, 6+ piques" }
   - 2P:  { montre: "piques répétés" }
 "1K - 2T":
+  # SEF 2024 p. 41 : 2SA « mini-maxi » (12–14 ou 18–19 H régulier), forcing de manche ; 3SA = 4-4-4-1 avec le
+  # singleton trèfle, 15–17 H
+  - 3SA: { si: "T 1-, H 15-17, forme 4-4-4-1", montre: "4-4-4-1, singleton trèfle, 15–17 H", nature: conclusion, source: SEF }
   - 3T:  { si: "T 4+, H 11-21", montre: "fit trèfle", nature: forcing }
-  - 2SA: { si: "reg, H 11-14", montre: "12–14 H, régulier", nature: limite }
-  - 3SA: { si: "reg, H 15-17", montre: "15–17 H, régulier", nature: conclusion, source: SA }
+  - 2SA: { si: "reg, H 11-14 || reg, H 18-19", montre: "mini-maxi : 12–14 ou 18–19 H, régulier, forcing de manche", nature: forcing, alerte: oui, source: SEF }
   - 2P:  { si: "HL 17-21, P 4+, K 5-", montre: "bicolore cher, 17+ HL", nature: forcing }
   - 2C:  { si: "HL 17-21, C 4+, K 5-", montre: "bicolore cher, 17+ HL", nature: forcing }
   - 3K:  { si: "K 6+, HL 16-18", montre: "16–18, 6+ carreaux" }
@@ -3093,9 +3104,14 @@ ouverture:
   - 2SA: { montre: "sans enchère meilleure", nature: invite }
   - exemples:
       - { main: "RD85 DVX V AR532", attendu: 2P }       # donne 8 du 23/10 : la majeure avant 3SA
-"1K - 2T - 2SA":
-  - 3SA: { si: "H 12+", montre: "12+ H : manche", nature: conclusion }
-  - passe: { montre: "minimum" }
+"1K - 2T - 2SA":                   # le mini-maxi est forcing de manche (SEF 2024 p. 41)
+  - 3SA: { montre: "la manche : l'ouvreur reparlera avec 18–19 H", nature: forcing, source: SEF }
+"1K - 2T - 2SA - 3SA":
+  - 4SA: { si: "H 18-19", montre: "18–19 H (le maximum du mini-maxi) : quantitatif", nature: invite, source: SEF }
+  - passe: { montre: "12–14 H : 3SA" }
+"1K - 2T - 2SA - 3SA - 4SA":
+  - 6SA: { si: "H 14+", montre: "accepte le chelem", nature: conclusion }
+  - passe: { montre: "minimum : 4SA" }
 "1K - 2T - 2C | 1K - 2T - 2P":
   - 4UM: { si: "UM 4+, HLD(UM) 13+", montre: "fit dans la majeure de l'ouvreur : manche", nature: conclusion }
   - 3UM: { si: "UM 4+, HLD(UM) 11-12", montre: "fit dans la majeure de l'ouvreur : invitation", nature: invite }
@@ -3132,6 +3148,10 @@ ouverture:
   - 2SA: { si: "H 11-12", montre: "11–12 H : invitation", nature: invite }
   - 3W:  { si: "W 6+", montre: "6+ cartes", nature: limite }
   - 2SA: { montre: "sans enchère meilleure", nature: invite }
+"1P - 2C - 2SA":                   # 15–17 H en face : la manche
+  - 4P:  { si: "P 3+", montre: "fit pique : manche", nature: conclusion }
+  - 4C:  { si: "C 6+", montre: "six cœurs : manche", nature: conclusion }
+  - 3SA: { montre: "manche", nature: conclusion }
 "1M - 2N - 2SA":                  # 15–17 H en face : la manche
   - 4U:  { si: "U 3+", montre: "fit : manche", nature: conclusion }
   - 3SA: { montre: "manche", nature: conclusion }

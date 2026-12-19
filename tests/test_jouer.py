@@ -67,11 +67,12 @@ _d1 = {"n": 1, "donneur": "E", "vul": "Personne", "mains": {"N": "DVX9 VX8 986 R
 _seq = ["1♣", "passe", "1♥", "passe", "2♦", "passe", "4SA"]
 _r = _encherir(_d1, imposees=_seq)
 assert _r["encheres"][7:9] == ["passe", "5♣"], _r["encheres"]
-# avec trois carreaux, pas de couleur fixée : le 4SA du joueur est quantitatif (SEF 2024 p. 63) ; Est, maximum, 6SA
+# avec trois carreaux, pas de couleur fixée : le 4SA du joueur est quantitatif (SEF 2024 p. 63) ; Est (18 HL) est au
+# bas du bicolore cher (18–23 HL, SEF 2024 p. 42) : il passe
 _d1b = {"n": 1, "donneur": "E", "vul": "Personne", "mains": {"N": "VX9 VX8 9862 RVX", "E": "AR2 9 RV75 AD962",
                                                            "S": "85 5432 43 87543", "O": "D7643 ARD76 ADX -"}}
 _r = _encherir(_d1b, imposees=_seq)
-assert _r["encheres"][7:9] == ["passe", "6SA"], _r["encheres"]
+assert _r["encheres"][7:9] == ["passe", "passe"], _r["encheres"]
 assert _r["explications"][6][2].startswith("votre enchère : quantitative"), _r["explications"][6]
 # 1♦ – 1♠ – 1SA – 4SA : la dernière enchère naturelle est à SA, quantitatif (Nord, 13 H, passe)
 _d2 = {"n": 2, "donneur": "N", "vul": "Personne", "mains": {"N": "R5 AD4 RV854 D32", "E": "D84 V9852 X6 V54",

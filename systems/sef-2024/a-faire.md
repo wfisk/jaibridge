@@ -1039,3 +1039,14 @@ mineure (6 belles cartes + 4 atouts, 20–22 HLD).
   OUVREUR_12 : **−44 / −12**, gardé (le texte du SEF) : les pertes sont des passes de l'ouvreur qui les laissent
   jouer une partielle.
 - Donne 2 : l'explication du 4M après 2SA – texas – 3SA dit la vraie longueur (« 4 cartes à ♠ : le fit »).
+
+## 2026-12-19 — les redemandes de l'ouvreur (SEF 2024 p. 41–43 ; livre 1, chap. 4)
+
+Résumé privé : ffb/redemande-ouvreur-*. Écrit :
+- 1♦ – 2♣ – 2SA = « mini-maxi » (12–14 ou 18–19 H régulier), forcing de manche ; le répondant dit 3SA, l'ouvreur
+  18–19 continue par 4SA quantitatif ; 3SA = 4-4-4-1 singleton trèfle, 15–17 H. 1♠ – 2♥ – 2SA = 15–17 H régulier,
+  3SA = 18–19 (SEF). Banc contre dac46c8 : −15 / −44, gardé (le texte du SEF). Essayé, pas gardé : le 4♥ « minimum » et
+  2♠ d'abord avec trois cœurs du livre sur 1♠ – 2♥ (avec le reste : −72 / −3).
+- Après une réponse au palier de 1 : bicolore cher 18–23 HL (17+ avant) ; répétition à saut 17–19 HL (16–18) ;
+  répétition simple jusqu'à 16 ; bicolore à saut 20–23 HL, forcing de manche (nouveau) ; après 1♣ – 1♦, la majeure 4e
+  avant 2SA avec 18–19. Banc : **+79 / +290**, gardé.
