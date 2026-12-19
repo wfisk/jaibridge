@@ -560,6 +560,36 @@ ouverture:
   - 4U:  { si: "S 3-4", montre: "minimum, mais 3M n'est plus possible", nature: conclusion, nom: Rencontre après Passe }
 "1M - 2T - 3T":
   - 4U:  { si: "S 1-2", montre: "Drury : la manche dans la majeure de l'ouvreur", nature: conclusion, nom: Drury }
+# après notre surcontre et leur fuite (le livre, chap. 2, IV, 4.1 et 4.3) : tous nos contres sont punitifs. L'ouvreur,
+# devant la couleur, contre avec un honneur 4e ; sinon il passe (le surcontreur parlera), sauf main faible ou très
+# irrégulière : il répète sa couleur 6e (RDX963 AX4 3 D62 : 1♠ X XX (passe) 2♠)
+"1x (contre) surcontre (1x) | 1x (contre) surcontre (2x)":
+  - contre: { si: "Z 4+, H(Z) 1+, palier(SA) 2-", montre: "contre punitif : quatre cartes et un honneur dans leur couleur", nature: punitif, source: FFB }
+  - "*U": { si: "U 6+, irreg", montre: "couleur 6e, main faible ou très irrégulière : ne veut pas jouer leur contrat contré", nature: limite, source: FFB }
+  - passe: { montre: "prêt à laisser jouer leur contrat contré : le surcontreur va parler", source: FFB }
+  - exemples:
+      - { main: "RDX963 AX4 3 D62", apres: 1P (contre) surcontre (2K), attendu: 2P }
+# le surcontreur en réveil, l'ouvreur a passé : il ne passe pas (le livre, 4.3) ; contre avec un honneur 3e, sinon 1SA
+# 10–11 H, 2SA 11–12 avec l'arrêt, 3SA, le fit au palier de sa force, une couleur 5e au palier de 2 forcing
+# (donne 17 du 18/12 : 1♦ X XX (1♠) passe (passe), ♠A753 : contre)
+"1x (contre) surcontre (1x) passe | 1x (contre) surcontre (2x) passe":
+  - contre: { si: "Z 3+, H(Z) 1+, palier(SA) 2-", montre: "contre punitif : un honneur troisième dans leur couleur, en réveil", nature: punitif, source: FFB }
+  - "*U+1": { si: "U 4+, HLD(U) 16+, palier(U) 2-", montre: "surcontre puis saut dans le fit : 16+ HLD, chelem possible", nature: forcing, atout: U, source: FFB }
+  - "4U": { si: "U 3+, HLD(U) 13-15, (U est C || U est P)", montre: "surcontre puis la manche : fit, 13–15 HLD", nature: conclusion, source: FFB }
+  - "*P": { si: "P 6+, non Z est P, non U est P, palier(P) 2-", montre: "surcontre puis piques : 6+ cartes, forcing", nature: forcing, source: FFB }
+  - "*C": { si: "C 6+, non Z est C, non U est C, palier(C) 2-", montre: "surcontre puis cœurs : 6+ cartes, forcing", nature: forcing, source: FFB }
+  - "*K": { si: "K 6+, non Z est K, non U est K, palier(K) 2-", montre: "surcontre puis carreaux : 6+ cartes, forcing", nature: forcing, source: FFB }
+  - "*T": { si: "T 6+, non Z est T, non U est T, palier(T) 2-", montre: "surcontre puis trèfles : 6+ cartes, forcing", nature: forcing, source: FFB }
+  - 3SA: { si: "H 13+, arret Z", montre: "surcontre puis 3SA : la valeur d'une ouverture, l'arrêt", nature: conclusion, source: FFB }
+  - 2SA: { si: "H 11-12, arret Z, palier(SA) 2-", montre: "surcontre puis 2SA : 11–12 H, l'arrêt", nature: invite, source: FFB }
+  - "*U": { si: "U 3+, HLD(U) 11-12, palier(U) 2-", montre: "surcontre puis le fit au palier minimal : 11–12 HLD", nature: invite, atout: U, source: FFB }
+  - 1SA: { si: "palier(SA) 1", montre: "surcontre puis 1SA : 10–11 H, ni de quoi contrer, ni couleur, ni fit", nature: limite, source: FFB }
+  - "*U": { si: "U 2+, palier(U) 2-", montre: "surcontre, rien de mieux : retour dans la couleur d'ouverture", nature: limite, source: FFB }
+  - passe: { montre: "rien d'adapté" }
+  - exemples:
+      - { main: "A753 ARD9 9 X862", apres: 1K (contre) surcontre (1P) passe, attendu: contre }   # donne 17 du 18/12
+      - { main: "X74 D6 RV83 A975", apres: 1C (contre) surcontre (1P) passe, attendu: 1SA }
+      - { main: "A5 R2 X72 RDX873", apres: 1C (contre) surcontre (1P) passe, attendu: 2T }
 # le surcontre d'une main passée sur le contre adverse (10–11 H, fitté ou non : avec le fit, il contient le Drury) ;
 # l'ouvreur en 3e ou 4e (le livre « Les 20 conventions essentielles », 2022 ; le SEF 2024 n'en dit rien) : passe avec
 # une vraie ouverture (prêt à contrer), 2M sans l'ouverture

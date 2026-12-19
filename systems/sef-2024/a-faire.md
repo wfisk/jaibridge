@@ -910,3 +910,14 @@ Banc contre 23d8408 (2 × 20 000), chaque essai par rapport au précédent :
 Pas encore écrit : le surcontreur qui contre leur fuite pour punir (donne 17, S passe ou dit 2SA) ; le cue-bid et le
 saut-barrage du partenaire de l'intervenant après (1x) 1y (2x) et (1x) 1y (1x) (donnes 3 et 16, pages à scanner) ;
 la recherche de chelem avec une couleur 7e autonome (donne 1).
+
+## 2026-12-19 — après notre surcontre et leur fuite (le livre, chap. 2, IV, pp. 71–80)
+
+Le chapitre 2 (le répondant après le contre d'appel, pp. 55–85) est scanné et résumé (ffb/apres-contre-d-appel-*).
+Écrit : 1x (contre) XX (fuite) : l'ouvreur contre (punitif) avec un honneur 4e, répète une couleur 6e d'une main très
+irrégulière, sinon passe ; le surcontreur en réveil contre avec un honneur 3e, sinon le fit au palier de sa force
+(11–12 au palier minimal, 13–15 la manche en majeure, 16+ un saut), 3SA / 2SA avec l'arrêt, une couleur 6e forcing,
+1SA (10–11, rien d'autre). Banc contre l'état précédent (le contreur passe 12–17) : **+127 / +185 IMP**, gardé.
+Vu au banc, pas encore écrit : la paire contrée qui fuit encore (2SA « invitation » de celui qui s'est sauvé, donne 17
+du 18/12 ; le surcontre SOS du contreur) et nos contres punitifs suivants. Le reste du chapitre (1SA 8–10, 2SA
+Truscott, 3SA cinq atouts, splinters, rencontres sur 1M, soutiens barrages) : à comparer à « 1M | 1M (contre) ».
