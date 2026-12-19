@@ -73,10 +73,10 @@ app.ecrire_etat(rapport_niveau="coach_seul")
 assert app.niveau_rapport() == "seul" and not app.avec_expert() and "--niveau=seul" in app.args_rapports()
 app.ecrire_etat(rapport_niveau="developpeur"); assert app.niveau_rapport() == "expert"
 pages_de = lambda: set(next(x for x in app.args_rapports() if x.startswith("--pages="))[8:].split(","))
-assert {"synthese", "comparaison"} <= pages_de()        # d'office avec le rapport du développeur (2026-12-19)
+assert "comparaison" in pages_de()                      # d'office avec le rapport du développeur (2026-12-19)
 app.ecrire_etat(rapport_niveau=None); assert app.niveau_rapport() == "coach"
 app.ecrire_etat(rapport_pages=["champ", "synthese", "comparaison"])
-assert pages_de() == {"champ"}                          # jamais dans le rapport des joueurs
+assert pages_de() == {"champ", "synthese"}              # le Coach face à l'Expert : jamais dans le rapport des joueurs
 app.ecrire_etat(rapport_pages=None)
 
 # renommer : tout suit

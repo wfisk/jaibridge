@@ -1467,9 +1467,10 @@ Tested on a copy of the 12/12 finale séance 2 (deals 1, 10, 13 with hand-writte
    Greyed with « c'est déjà le coach seul » when there is no expert analysis. The same day the user removed « Choisir les
    donnes » (the deals à revoir are enough; « Imprimer cette donne » still prints one deal) and « Dans l'ordre où vous les
    avez jouées » (nobody wanted it: build_pdf no longer reads etat.json ordre_joue; moi.ordre_joue stays). « Avec les
-   notes du développeur » became « Rapport du développeur » (case, RAPPORTS, NIVEAUX, PDF footer), and the Synthèse des
-   contrats and Le Coach face à l'Expert are no longer « Pages en plus »: args_rapports adds them (PAGES_DEVELOPPEUR)
-   only with the developer report. fichiers.QUOI_PDF now matches -developpeur… and -coach… too: before, developer
+   notes du développeur » became « Rapport du développeur » (case, RAPPORTS, NIVEAUX, PDF footer), and Le Coach face
+   à l'Expert is no longer a « Page en plus »: args_rapports adds it (PAGES_DEVELOPPEUR) only with the developer
+   report. The Synthèse des contrats went there too, then came back the same day as a page for players, on by default
+   (the user: it was an option only because its use was unclear). fichiers.QUOI_PDF now matches -developpeur… and -coach… too: before, developer
    reports were not renamed or binned with their séance.
 
 ### Votre score parmi les tables du club (2026-12-18)

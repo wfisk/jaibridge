@@ -66,8 +66,9 @@ PAGES_EN_PLUS = (("noms", "Liste des joueurs", "les noms complets, en première 
                  ("parcours", "Votre parcours", "tour par tour : la table, les donnes, les adversaires"),
                  ("synthese", "Synthèse des contrats", "une ligne par donne : le contrat recommandé et ce qu'ont joué les tables"),
                  ("comparaison", "Le Coach face à l'Expert", "un rapport à part, quand l'expert a analysé la séance"))
-PAGES_DEFAUT = ["champ", "parcours"]
-PAGES_DEVELOPPEUR = ("synthese", "comparaison")   # d'office avec le rapport du développeur, jamais dans celui des joueurs (2026-12-19)
+PAGES_DEFAUT = ["champ", "parcours", "synthese"]
+PAGES_DEVELOPPEUR = ("comparaison",)   # d'office avec le rapport du développeur, jamais dans celui des joueurs (2026-12-19 ;
+                                       # la synthèse des contrats y est allée le même jour, puis revenue aux joueurs)
 TYPES_FICHIERS = ("Tournois (*.bws;*.pdf;*.pbn;*.json)", "Tous les fichiers (*.*)")
 TYPES_SEANCES = ("Séances (*.jb.json;*.bc.json;*.json)", "Tous les fichiers (*.*)")   # pywebview : lettres et espaces seulement avant la parenthèse (pas d'apostrophe)
 TYPES_BWS = ("Bridgemate feuille de route ou pages du site de la FFB (*.bws;*.pdf;*.html)", "Tous les fichiers (*.*)")

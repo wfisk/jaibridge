@@ -67,7 +67,9 @@ def panneau():
         titre("Pages en plus")
         for k, nom_, _ in PAGES_EN_PLUS:
             if k in PAGES_DEVELOPPEUR: continue            # elles vont d'office avec le rapport du développeur (2026-12-19)
-            raison = SANS_VOUS if k in ("champ", "parcours") and not vous else ""
+            raison = (SANS_VOUS if k in ("champ", "parcours") and not vous else
+                      "avec l'analyse seulement" if k == "synthese" and niveau == "faits" else
+                      "toutes les donnes seulement" if k == "synthese" and F.choix_r["quelles"] != "toutes" else "")
             case(nom_, k in pages,
                  lambda v, k=k: page_(k, v), raison)
     F.options_rapports = options_rapports
