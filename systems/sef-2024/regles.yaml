@@ -132,9 +132,9 @@ ouverture:
       - { main: "R75 D84 AX63 R92", attendu: 3SA }
       - { main: "8 954 V82 DX9763", attendu: 2P }                    # texas mineur, faible (SEF 2024 p. 26)
       - { main: "AV852 RD84 72 92", attendu: 2T }                    # 5-4 en majeures, 10 H : Stayman d'abord
-      - { main: "RX742 DV84 A5 73", attendu: 2T }                    # le livre : majeure 5e annexe, le fit cœur d'abord
-      - { main: "D973 8 R4 AVX876", attendu: 2T }                    # le livre : mineure longue annexe, le fit majeur d'abord
-      - { main: "AVX72 8 DX73 X84", attendu: 2T }                    # le livre : misère dorée (8 HL, irrégulier)
+      - { main: "RX943 DV53 A5 85", attendu: 2T }                    # d'après le livre : majeure 5e annexe, le fit cœur d'abord
+      - { main: "D972 3 R8 AVX842", attendu: 2T }                    # d'après le livre : mineure longue annexe, le fit majeur d'abord
+      - { main: "AVX87 3 DX53 X86", attendu: 2T }                    # d'après le livre : misère dorée (8 HL, irrégulier)
 
 "2SA":
   # SEF 2024 p. 35 : 4♦ = les deux majeures 5-5 (l'ouvreur choisit)
@@ -562,14 +562,14 @@ ouverture:
   - 4U:  { si: "S 1-2", montre: "Drury : la manche dans la majeure de l'ouvreur", nature: conclusion, nom: Drury }
 # après notre surcontre et leur fuite (le livre, chap. 2, IV, 4.1 et 4.3) : tous nos contres sont punitifs. L'ouvreur,
 # devant la couleur, contre avec un honneur 4e ; sinon il passe (le surcontreur parlera), sauf main faible ou très
-# irrégulière : il répète sa couleur 6e (RDX963 AX4 3 D62 : 1♠ X XX (passe) 2♠)
+# irrégulière : il répète sa couleur 6e (AVX985 AX9 3 D98 : 1♠ X XX (passe) 2♠)
 "1x (contre) surcontre (1x) | 1x (contre) surcontre (2x)":
   - contre: { si: "Z 4+, H(Z) 1+, palier(SA) 2-", montre: "contre punitif : quatre cartes et un honneur dans leur couleur", nature: punitif, source: FFB }
   - "*U": { si: "U 6+, irreg, H 11-", montre: "couleur 6e, main faible : ne veut pas jouer leur contrat contré", nature: limite, source: FFB }
   - "*U": { si: "U 7+", montre: "couleur 7e, main très irrégulière : ne veut pas jouer leur contrat contré", nature: limite, source: FFB }
   - passe: { montre: "prêt à laisser jouer leur contrat contré : le surcontreur va parler", source: FFB }
   - exemples:
-      - { main: "RDX963 AX4 3 D62", apres: 1P (contre) surcontre (2K), attendu: 2P }
+      - { main: "AVX985 AX9 3 D98", apres: 1P (contre) surcontre (2K), attendu: 2P }
       - { main: "4 V43 ARDX82 DV4", apres: 1K (contre) surcontre (1P), attendu: passe }   # donne 17 du 18/12 : 13 H, une ouverture normale
 # le surcontreur en réveil, l'ouvreur a passé : il ne passe pas (le livre, 4.3) ; contre avec un honneur 3e, sinon 1SA
 # 10–11 H, 2SA 11–12 avec l'arrêt, 3SA, le fit au palier de sa force, une couleur 5e au palier de 2 forcing
@@ -590,8 +590,8 @@ ouverture:
   - passe: { montre: "rien d'adapté" }
   - exemples:
       - { main: "A753 ARD9 9 X862", apres: 1K (contre) surcontre (1P) passe, attendu: contre }   # donne 17 du 18/12
-      - { main: "X74 D6 RV83 A975", apres: 1C (contre) surcontre (1P) passe, attendu: 1SA }
-      - { main: "A5 R2 X72 RDX873", apres: 1C (contre) surcontre (1P) passe, attendu: 2T }
+      - { main: "X82 D9 RV76 A987", apres: 1C (contre) surcontre (1P) passe, attendu: 1SA }
+      - { main: "A3 R7 X93 AVX932", apres: 1C (contre) surcontre (1P) passe, attendu: 2T }
 # l'ouvreur, après le contre punitif du surcontreur en réveil : il ne laisse jamais le contre avec un singleton dans
 # leur couleur (le livre, 4.1) : il répète sa couleur
 "1x (contre) surcontre (1x) passe contre | 1x (contre) surcontre (2x) passe contre":
@@ -613,7 +613,7 @@ ouverture:
   - "*U": { si: "S 3-4, (H 12+ || Z 1- || U 6+), palier(U) 2-", montre: "Drury : une bonne nouvelle (l'ouverture, une courte dans leur couleur ou un 6e atout)", nature: limite, nom: Drury }
   - passe: { si: "S 3-4", montre: "Drury : minimum, pas d'ouverture", nom: Drury }
   - exemples:
-      - { main: "AV765 9 RDX5 942", apres: 1P - 2T (2C), position: 3, attendu: 2P }   # minimum, singleton dans leur couleur (livre, 2022)
+      - { main: "RD875 3 RDX2 865", apres: 1P - 2T (2C), position: 3, attendu: 2P }   # minimum, singleton dans leur couleur (d'après le livre, 2022)
       - { main: "RD987 DX3 964 R4", apres: 1P - 2T (2C), position: 3, attendu: passe }
 "1M - 2SA - 3T":
   - 3K:  { si: "S 1-2, K 1-", montre: "courte à carreau", nature: relais, atout: U, nom: 2SA après Passe }
@@ -1073,11 +1073,11 @@ ouverture:
   - 3T:  { si: "T 6+, H 9+, (T 7+ || non KCP !1-)", montre: "6+ trèfles, naturel, main irrégulière", source: SEF 2024 }
   - passe: { montre: "rien à dire sur 1SA" }
   - exemples:
-      - { main: "AVX87 RV953 84 2", attendu: 2T }      # Landy, 5-5 et sept perdantes
-      - { main: "AV853 RX74 D2 52", attendu: passe }   # 5-4 et huit perdantes : trop osé (le livre)
+      - { main: "RDX72 RV653 65 4", attendu: 2T }      # Landy, 5-5 et sept perdantes
+      - { main: "AV864 RX96 D2 74", attendu: passe }   # 5-4 et huit perdantes : trop osé (d'après le livre)
       - { main: "5 72 AD953 RV1042", attendu: 2SA }
-      - { main: "2 AVX2 84 ARV965", attendu: contre }  # mineure-majeure
-      - { main: "AX4 96 A5 RV8642", attendu: passe }   # six trèfles mais une main plate
+      - { main: "4 AVX6 32 ARV965", attendu: contre }  # mineure-majeure
+      - { main: "AX2 53 A6 RV9762", attendu: passe }   # six trèfles mais une main plate
 
 # le partenaire du contre mineure-majeure (SEF 2024 p. 77-78)
 "(1SA) contre":
@@ -1204,13 +1204,13 @@ ouverture:
   - exemples:
       - { main: "R82 D75 RV73 X52", apres: 1C (1P), attendu: 2C }    # soutien simple
       - { main: "R82 AD75 RV73 52", apres: 1C (1P), attendu: 2P }    # 4 atouts, 13+ : cue-bid
-      - { main: "X2 D84 RX876 954", apres: 1C (1P), attendu: 2C }   # le livre, chap. 1, p. 14 : soutien de politesse
-      - { main: "72 RX876 DV643 5", apres: 1C (1P), attendu: 4C }   # le livre, p. 15 : barrage, cinq atouts
-      - { main: "4 DV876 AV95 842", apres: 1C (1P), attendu: 3P }   # le livre, p. 16 : splinter
-      - { main: "X RX87 965 AR874", apres: 1C (1P), attendu: 4T }   # le livre, p. 17 : rencontre plutôt que splinter
-      - { main: "RX4 85 AR652 953", apres: 1C (1P), attendu: 1SA }   # le livre, p. 24 : trop faible pour 2♦
-      - { main: "84 9 764 RDX6532", apres: 1C (1P), attendu: 3T }   # le livre, p. 26 : barrage, sept cartes au palier de 3
-      - { main: "RD5 X2 9876 V743", apres: 1C (1P), attendu: passe }   # le livre, p. 29 : 6–7 HL, pas de 1SA
+      - { main: "X5 D93 RX843 952", apres: 1C (1P), attendu: 2C }   # d'après le livre, chap. 1, p. 14 : soutien de politesse
+      - { main: "52 RX863 DV953 2", apres: 1C (1P), attendu: 4C }   # d'après le livre, p. 15 : barrage, cinq atouts
+      - { main: "4 DV874 AV75 743", apres: 1C (1P), attendu: 3P }   # d'après le livre, p. 16 : splinter
+      - { main: "X RX97 764 AR754", apres: 1C (1P), attendu: 4T }   # d'après le livre, p. 17 : rencontre plutôt que splinter
+      - { main: "RX7 53 AR432 873", apres: 1C (1P), attendu: 1SA }   # d'après le livre, p. 24 : trop faible pour 2♦
+      - { main: "86 2 432 RDX8764", apres: 1C (1P), attendu: 3T }   # d'après le livre, p. 26 : barrage, sept cartes au palier de 3
+      - { main: "AV6 X9 7642 V875", apres: 1C (1P), attendu: passe }   # d'après le livre, p. 29 : 6–7 HL, pas de 1SA
       - { main: "853 AV96 7 ARVX6", apres: 1C (1P), attendu: 2T }   # V, p. 44 : 11+ H, la belle couleur d'abord
       - { main: "D6 RV95 AD43 RX3", apres: 1C (1P), attendu: 2P }   # p. 45 : cue-bid, 4 atouts
 
@@ -1263,12 +1263,12 @@ ouverture:
   - contre: { si: "H 10+, U 2-", montre: "Spoutnik généralisé : 10+ H, sans fit ni enchère naturelle", nature: spoutnik, alerte: oui, nom: Spoutnik, source: SEF 2024 }
   - passe: { montre: "rien d'adapté après l'intervention" }
   - exemples:
-      - { main: "RX62 432 RX864 5", apres: 1P (2T), attendu: 3P }   # le livre, p. 14 : 4 atouts, court à trèfle
-      - { main: "RV62 X9653 4 AD5", apres: 1P (2K), attendu: 4K }   # le livre, p. 16 : splinter
-      - { main: "RX87 8 ADV95 X83", apres: 1P (2C), attendu: 4K }   # le livre, p. 16 : rencontre
-      - { main: "R864 85 AD942 73", apres: 1P (2T), attendu: 3K, position: 1 }   # le livre, p. 17 : après passe, rencontre
-      - { main: "A954 RDX64 V62 9", apres: 1P (2K), attendu: 3C, position: 1 }   # le livre, p. 17 : après passe, même en majeure
-      - { main: "R84 85 AV6 R9732", apres: 1C (2K), attendu: contre }   # SEF 2024 p. 21 (le livre, p. 30, dit 2SA naturel)
+      - { main: "RX82 654 RX862 3", apres: 1P (2T), attendu: 3P }   # d'après le livre, p. 14 : 4 atouts, court à trèfle
+      - { main: "RV73 X9542 7 AD5", apres: 1P (2K), attendu: 4K }   # d'après le livre, p. 16 : splinter
+      - { main: "RX94 6 ADV42 X96", apres: 1P (2C), attendu: 4K }   # d'après le livre, p. 16 : rencontre
+      - { main: "R754 75 AD754 94", apres: 1P (2T), attendu: 3K, position: 1 }   # d'après le livre, p. 17 : après passe, rencontre
+      - { main: "A943 AVX72 V72 2", apres: 1P (2K), attendu: 3C, position: 1 }   # d'après le livre, p. 17 : après passe, même en majeure
+      - { main: "R73 84 AV8 R9832", apres: 1C (2K), attendu: contre }   # SEF 2024 p. 21 (le livre, p. 30, dit 2SA naturel)
       - { main: "RV965 4 A62 AX84", apres: 1P (2T), attendu: 3T }   # p. 45 : cue-bid
       - { main: "RD42 AV AVX96 73", apres: 1P (2T), attendu: 2K }   # ex. p. 52 : la longue carreau d'abord
       - { main: "R9 R64 V74 AV876", apres: 1C (2K), attendu: 2SA }   # ex. p. 52 : 2SA fitté
@@ -1398,12 +1398,12 @@ ouverture:
       - { main: "85 AD2 RD2 D8632", apres: 1T (1P), attendu: 2P }       # 13 H, pas d'arrêt : cue-bid
       - { main: "X832 D754 5 AX74", apres: 1T (1K), attendu: 2T }       # donne 16 du 19/11 : 6 H, le Spoutnik demande 8 HL (SEF 2024 p. 14)
       - { main: "X832 D754 5 AR74", apres: 1T (1K), attendu: contre }   # 9 H : Spoutnik
-      - { main: "V94 873 AD5 R962", apres: 1T (1C), attendu: contre }   # le livre, chap. 1, IV, p. 33 : pas de majeure 4e, 8–12
-      # le livre (p. 33) contre aussi avec R85 A72 VX54 V95 (Axx, pour que l'ouvreur joue SA) : le 1SA 8–10 reste
+      - { main: "V42 743 AD5 R743", apres: 1T (1C), attendu: contre }   # d'après le livre, chap. 1, IV, p. 33 : pas de majeure 4e, 8–12
+      # le livre (p. 33) contre aussi avec une main comme R95 A72 VX63 V43 (Axx, pour que l'ouvreur joue SA) : le 1SA 8–10 reste
       - { main: "D62 2 RX876 AV42", apres: 1K (1C), attendu: 3K }   # p. 34 : soutien à saut, jolie distribution
       - { main: "D62 V5 AD874 V97", apres: 1K (1C), attendu: contre }   # p. 34 : main plus régulière, le soutien plus tard
       - { main: "RD5 842 AV5 RX76", apres: 1K (1C), attendu: contre }   # p. 34 : 12+ H, le contre puis le cue-bid
-      - { main: "V4 RX73 D5 ARV62", apres: 1K (1P), attendu: 2T }   # le livre, ex. p. 50 : 2♣ puis les cœurs plutôt que le Spoutnik
+      - { main: "V9 RX85 D3 ARV72", apres: 1K (1P), attendu: 2T }   # une main à nous, d'après le livre p. 50 : 2♣ puis les cœurs plutôt que le Spoutnik
       - { main: "A5 2 RD964 AX652", apres: 1T (1P), attendu: 2K }   # chap. 1, V, p. 44 : naturel, le fit ensuite
       - { main: "RD5 X64 AD86 D94", apres: 1K (1C), attendu: 2C }   # V, p. 48 : cue-bid, demande d'arrêt
 
@@ -1418,14 +1418,14 @@ ouverture:
 # passe entre-temps. 3♣ sur une majeure est ici le bicolore, pas un barrage. Les suites de l'ouvreur (« à confirmer »)
 # ne sont pas dans le livre.
 # ♣ – (2K : cœurs et piques) : nos couleurs trèfles (2C) et carreaux (2P)
-      - { main: "X4 7 DVX5 AVX652", apres: 1K (1P), attendu: 3K }   # le livre, p. 15 : quatre carreaux, trèfles impossibles à nommer
-      - { main: "X5 ADV864 D52 73", apres: 1T (1P), attendu: 2C }   # le livre, p. 23 : belle sixième, 10 H
-      - { main: "DV8764 2 D95 874", apres: 1K (1C), attendu: 2P }   # le livre, p. 26 : saut, barrage
-      - { main: "2 X53 RDX8763 V5", apres: 1T (1P), attendu: 3K }   # le livre, p. 26 : barrage
-      - { main: "V853 RX87642 42 -", apres: 1T (1K), attendu: 3C, position: 1 }   # le livre, p. 28 : double saut après passe, barrage
-      - { main: "V5 ARX87 92 DX86", apres: 1T (1K), attendu: 2C, position: 1 }   # le livre, p. 28 : saut après passe, rencontre
-      - { main: "974 854 RD3 RX52", apres: 1K (1P), attendu: passe }   # le livre, p. 29 : pas d'arrêt
-      - { main: "A2 RVX87 X54 962", apres: 1K (1C), attendu: passe }   # le livre, p. 29 : belle cinquième dans leur couleur
+      - { main: "X8 9 DVX6 AVX532", apres: 1K (1P), attendu: 3K }   # d'après le livre, p. 15 : quatre carreaux, trèfles impossibles à nommer
+      - { main: "X6 ADV852 D42 86", apres: 1T (1P), attendu: 2C }   # d'après le livre, p. 23 : belle sixième, 10 H
+      - { main: "DV9765 2 D84 765", apres: 1K (1C), attendu: 2P }   # d'après le livre, p. 26 : saut, barrage
+      - { main: "8 X86 AVX8742 V5", apres: 1T (1P), attendu: 3K }   # d'après le livre, p. 26 : barrage
+      - { main: "V954 RX98742 65 -", apres: 1T (1K), attendu: 3C, position: 1 }   # d'après le livre, p. 28 : double saut après passe, barrage
+      - { main: "V9 ARX84 94 DX52", apres: 1T (1K), attendu: 2C, position: 1 }   # d'après le livre, p. 28 : saut après passe, rencontre
+      - { main: "842 976 AV9 RX85", apres: 1K (1P), attendu: passe }   # d'après le livre, p. 29 : pas d'arrêt
+      - { main: "A6 RVX75 X86 753", apres: 1K (1C), attendu: passe }   # d'après le livre, p. 29 : belle cinquième dans leur couleur
 
 "1T (2K)":
   - passe:  { si: "C 3+, P 3+, C+P 8+, honneurs(C) 1+, honneurs(P) 1+, H 9+, T 2-", montre: "de la force dans leurs deux couleurs : on passe, pour contrer ensuite", nature: punitif, source: FFB }
@@ -1489,7 +1489,7 @@ ouverture:
   - 3P:     { si: "P 6+, H 5-10 || P 5, H 7-10", montre: "5+ piques, non forcing", nature: limite, source: FFB }
   - passe:  { montre: "rien d'adapté après leur bicolore" }
   - exemples:
-      - { main: "RVX863 R3 874 V2", attendu: 3P }   # le livre, p. 119 : la dernière couleur, non forcing
+      - { main: "RVX753 R8 962 V4", attendu: 3P }   # d'après le livre, p. 119 : la dernière couleur, non forcing
       - { main: "AV963 3 AD94 VX5", attendu: 3C }   # p. 120 : cue-bid cher, cinq piques, forcing de manche
       - { main: "AR3 V52 95 AD987", attendu: 3K }   # p. 124, exercice 3 : cue-bid économique, fit trèfle
 "1T (2SA) 3P":
@@ -2020,7 +2020,7 @@ ouverture:
   - "*U": { si: "U est T, U 5+, H 7-10 || U est K, U 4+, H 7-10", montre: "soutien de politesse : 7–10 H, plutôt irrégulier", nature: limite, source: FFB }
   - passe: { montre: "rien d'adapté" }
   - exemples:
-      - { main: "X2 RDX54 AV5 DX4", apres: 1K (2P), attendu: 3C }     # le livre, p. 93
+      - { main: "X2 RDX74 AV8 DX5", apres: 1K (2P), attendu: 3C }     # d'après le livre, p. 93
       - { main: "X3 V84 V6 AD9876", apres: 1K (2P), attendu: passe }  # 3♣ très exagéré
       - { main: "AV9763 4 DX5 D73", apres: 1K (2C), attendu: 2P }
       - { main: "RDX54 7 AD94 VX3", apres: 1K (2C), attendu: 3P }     # rencontre
@@ -2044,7 +2044,7 @@ ouverture:
   - "*C": { si: "C 6+, non Y est C, palier(C) 3- || C 5, bonne C, honneurs(C) 3+, non Y est C, palier(C) 3-", montre: "6 cœurs (ou 5 très beaux), non forcing", nature: conclusion, source: FFB }
   - "*P": { si: "P 6+, non Y est P, palier(P) 3- || P 5, bonne P, honneurs(P) 3+, non Y est P, palier(P) 3-", montre: "6 piques (ou 5 très beaux), non forcing", nature: conclusion, source: FFB }
   - exemples:
-      - { main: "753 RX9743 A3 VX", apres: 1K (2P) contre 3T, attendu: 3C }   # le livre, p. 96
+      - { main: "874 RX6542 A5 VX", apres: 1K (2P) contre 3T, attendu: 3C }   # d'après le livre, p. 96
 # 2.1.2 1♥ – (2♠) : 3♥ soutien forcé (trois atouts, 7+ H) ; 4♥ quatre atouts, une petite douzaine au plus ; 4♣/4♦
 # rencontre (une dizaine, 4 atouts, belle 5e, non forcing) ; 3♠ cue-bid quatre atouts 11–12+ ; 2SA fitté trois
 # atouts 11+ (pas limité ; exception 4-3-3-3) ; le contre Spoutnik dénie le fit (régulier 10–11+, ou orienté mineures).
@@ -2063,7 +2063,7 @@ ouverture:
   - "*U": { si: "U 3+, H 7-10", montre: "soutien forcé : trois atouts, 7+ H", nature: limite, source: FFB }
   - passe: { montre: "rien d'adapté" }
   - exemples:
-      - { main: "X53 RX64 AV82 D3", apres: 1C (2P), attendu: 4C }     # le livre, p. 101
+      - { main: "X87 RX97 RD87 D4", apres: 1C (2P), attendu: 4C }     # d'après le livre, p. 101
       - { main: "X2 RX64 53 ADV73", apres: 1C (2P), attendu: 4T }     # rencontre
       - { main: "V6 RVX2 AD5 V983", apres: 1C (2P), attendu: 3P }     # cue-bid minimum
       - { main: "R4 RX6 V73 ARX73", apres: 1C (2P), attendu: 3T }
@@ -2091,7 +2091,7 @@ ouverture:
   - "*U": { si: "(U est T || U est K), U 4+, H 7-10, palier(U) 4-", montre: "soutien mineur", nature: limite, source: à confirmer }
   - passe: { montre: "rien d'adapté" }
   - exemples:
-      - { main: "DV954 AD7 RX4 V6", apres: 1K (3T), attendu: 3P }     # le livre, p. 108
+      - { main: "DV943 AD9 RX4 V8", apres: 1K (3T), attendu: 3P }     # d'après le livre, p. 108
       - { main: "D72 RX6 5 ADV873", apres: 1K (3C), attendu: 3SA }
       - { main: "RX83 R75 AX4 DV6", apres: 1T (3C), attendu: 3SA }
       - { main: "D3 RX4 762 DV863", apres: 1C (3K), attendu: 3C }
@@ -2110,7 +2110,7 @@ ouverture:
   - 3SA: { si: "arret Y, palier(SA) 3", montre: "arrêt : 3SA", nature: conclusion, source: FFB }
   - "*U": { montre: "répète sa couleur", nature: conclusion, source: à confirmer }
   - exemples:
-      - { main: "RX3 AV83 83 RD92", apres: 1T (3P) contre, attendu: 3SA }   # le livre, p. 111
+      - { main: "RX4 AV83 32 RD53", apres: 1T (3P) contre, attendu: 3SA }   # d'après le livre, p. 111
       - { main: "85 RV83 AX3 RD92", apres: 1T (3P) contre, attendu: 4C }
 # 2.3 Barrage à 4♥ / 4♠ : le contre est optionnel (une dizaine de points ; l'ouvreur passe régulier, reparle avec un
 # unicolore ou un bicolore) ; 4♠ sur 4♥ : six piques et 9–10 H ; les autres enchères naturelles au jugement.
@@ -2123,14 +2123,14 @@ ouverture:
   - "*T": { si: "T 7+, Y 1-, non U est T, H 6+", montre: "une longue couleur : on se bat", nature: conclusion, source: FFB }
   - passe: { montre: "rien d'adapté" }
   - exemples:
-      - { main: "RDV93 5 AV92 D73", apres: 1T (4C), attendu: 4P }     # le livre, p. 115
+      - { main: "RDV94 8 RD54 D74", apres: 1T (4C), attendu: 4P }     # d'après le livre, p. 115
       - { main: "RX83 A2 X8743 V3", apres: 1T (4P), attendu: passe }
 "1T (4C) contre | 1K (4C) contre | 1P (4C) contre | 1T (4P) contre | 1K (4P) contre | 1C (4P) contre":
   - 4P: { si: "P 4+, Y est C", montre: "quatre piques", nature: conclusion, source: FFB }
   - "*U": { si: "U 6+, non reg, Y 1-", montre: "unicolore : plus utile en attaque", nature: conclusion, source: FFB }
   - passe: { montre: "main régulière : on transforme" }
   - exemples:
-      - { main: "D2 853 AR64 A975", apres: 1K (4C) contre, attendu: passe }   # le livre, p. 113
+      - { main: "D7 843 AR96 A765", apres: 1K (4C) contre, attendu: passe }   # d'après le livre, p. 113
       - { main: "8 A96 RDX965 RX2", apres: 1K (4P) contre, attendu: 5K }
 
 "1N (2x) | 1N (3x)":
@@ -3421,7 +3421,7 @@ ouverture:
   - 2C:  { montre: "4e couleur : ni soutien, ni arrêts", nature: forcing, apres: 1T - 1P - 2T - 2K, nom: 3e couleur forcing }
   - 3T:  { montre: "4e couleur : ni soutien, ni arrêts", nature: forcing, apres: 1K - 1P - 2K - 2C, nom: 3e couleur forcing }
   - exemples:
-      - { main: "7 RV4 RV9752 AD3", apres: 1K - 1P - 2K - 2C, attendu: 3SA }   # le livre : 14–16 H et les arrêts, singleton possible
+      - { main: "3 RV7 RV9632 AD5", apres: 1K - 1P - 2K - 2C, attendu: 3SA }   # d'après le livre : 14–16 H et les arrêts, singleton possible
 # le répondant après la réponse de l'ouvreur
 "1T - 1C - 2T - 2K - 2C | 1T - 1P - 2T - 2K - 2P | 1K - 1P - 2K - 2C - 2P":
   - 4W:  { si: "W 5+, H 13+", montre: "la manche", nature: conclusion, nom: 3e couleur forcing }
@@ -3680,12 +3680,12 @@ ouverture:
   - passe: { montre: "rien d'adapté" }
   - exemples:
       - { main: "2 D872 RX42 6543", apres: 1T (1SA), attendu: passe }   # donne 4 du 17/12 : 2♣ serait les majeures
-      - { main: "975 84 R65 RV543", apres: 1T (1SA), attendu: passe }   # le livre : 2♣ serait les majeures
-      - { main: "DV742 DX743 82 4", apres: 1T (1SA), attendu: 2T }      # le livre : 5-5, même avec 5 H
-      - { main: "RX75 RVX87 74 83", apres: 1K (1SA), attendu: 2T }      # le livre : 9 H, 5-4
-      - { main: "DV65 D874 V72 74", apres: 1T (1SA), attendu: passe }   # le livre : 4-4 trop régulier
-      - { main: "RV8764 4 VX82 54", apres: 1T (1SA), attendu: 2P }      # le livre
-      - { main: "64 V64 DX82 R754", apres: 1K (1SA), attendu: 2K }      # le livre
+      - { main: "965 54 R97 RV432", apres: 1T (1SA), attendu: passe }   # d'après le livre : 2♣ serait les majeures
+      - { main: "DV932 DX976 84 4", apres: 1T (1SA), attendu: 2T }      # d'après le livre : 5-5, même avec 5 H
+      - { main: "RX75 RVX75 63 42", apres: 1K (1SA), attendu: 2T }      # d'après le livre : 9 H, 5-4
+      - { main: "DV74 D875 V95 32", apres: 1T (1SA), attendu: passe }   # d'après le livre : 4-4 trop régulier
+      - { main: "RV8754 6 VX87 83", apres: 1T (1SA), attendu: 2P }      # d'après le livre
+      - { main: "53 V53 DX95 R973", apres: 1K (1SA), attendu: 2K }      # d'après le livre
       - { main: "8 R73 98 DX86542", apres: 1T (1SA), attendu: 3T }
 "1M (1SA)":
   - "*T+1": { si: "T 5+, honneurs(T) 2+, U 4+, HLD(U) 11+", montre: "enchère de rencontre : quatre atouts, belle 5e, 11+ HLD", nature: forcing, atout: U, source: SEF 2024 }
@@ -3702,15 +3702,15 @@ ouverture:
   - "*T": { si: "T 6+, H 4-8", montre: "belle 6e à trèfle, faible, non forcing", nature: conclusion, source: FFB }
   - passe: { montre: "rien d'adapté" }
   - exemples:
-      - { main: "64 D94 X82 R9754", apres: 1C (1SA), attendu: 2C }      # le livre
-      - { main: "V876 4 RVX82 V54", apres: 1P (1SA), attendu: 3P }      # le livre : quatre atouts, un singleton
-      - { main: "R863 654 982 R54", apres: 1P (1SA), attendu: 2P }      # le livre : trop régulier pour le saut
-      - { main: "RV76 R654 2 D875", apres: 1C (1SA), attendu: 2SA }     # le livre : 9 H irrégulier, la manche en vue
+      - { main: "93 D64 X86 R8654", apres: 1C (1SA), attendu: 2C }      # d'après le livre
+      - { main: "V865 8 RVX65 V75", apres: 1P (1SA), attendu: 3P }      # d'après le livre : quatre atouts, un singleton
+      - { main: "R875 873 972 R73", apres: 1P (1SA), attendu: 2P }      # d'après le livre : trop régulier pour le saut
+      - { main: "RV84 R643 2 D543", apres: 1C (1SA), attendu: 2SA }     # d'après le livre : 9 H irrégulier, la manche en vue
 "1x (1SA) contre":                  # le livre, 1.1.1 : l'ouvreur passe d'habitude ; irrégulier et minimum, il réfléchit
   - "*U": { si: "U 6+, non reg, H 14-", montre: "main irrégulière, plus utile en attaque qu'en défense", nature: conclusion, source: FFB }
   - passe: { montre: "laisse le contre punitif" }
   - exemples:
-      - { main: "RD64 4 72 AD9754", apres: 1T (1SA) contre, attendu: 2T }   # le livre
+      - { main: "RD64 2 86 AD9762", apres: 1T (1SA) contre, attendu: 2T }   # d'après le livre
 "1T (1SA) 2T":                     # le livre : la majeure la plus longue ; à égalité, 2♦ (pas de préférence)
   - 2C: { si: "C > P", montre: "plus de cœurs que de piques", nature: conclusion, source: FFB }
   - 2P: { si: "P > C", montre: "plus de piques que de cœurs", nature: conclusion, source: FFB }

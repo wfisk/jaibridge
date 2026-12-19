@@ -783,7 +783,7 @@ l'intervenant relance d'après ses perdantes.
 - Sans l'antipathie et avec les points (0–8, 9–11, 12+) face au bicolore majeur : +68 / +29, gardé. Les pages des
   couvrantes (pp. 80–84) sont surlignées : un avis de l'auteur. Le double mort aime les couvrantes face au 2♦ moins
   que les points (−58 ensemble).
-Pas faits : RV874 D5 AD743 5 sur 1♥ (1♠ pour l'antipathie : texte du livre, non surligné, mais la mesure n'est pas
+Pas faits : une main comme RV987 D7 AD854 4 sur 1♥ (1♠ pour l'antipathie : texte du livre, non surligné, mais la mesure n'est pas
 une règle) ; 3♣ sur 1♣ pique-carreau fort ; 3♥ cue-bid à saut avec une mineure affranchie (demande d'arrêt) ; neuf
 atouts : la loi des levées ; le cue-bid fort face au bicolore.
 - Le réveil sur un deux faible (« (2x) passe contre ») partageait la section du contre d'appel : le 3SA plus strict
@@ -893,7 +893,7 @@ Banc contre f141bfb (2 × 20 000) :
 - en plus sans aucune redemande de l'ouvreur après le Spoutnik : −121 / −64 (le livre les garde : écart de 20 IMP).
 Le double mort n'aime pas : le contre avant les soutiens sur 1m (2x) (−28 / −50), le Spoutnik généralisé après une
 majeure (−43 / +19), le contre 4.1.1 (≈ −10). Gardés : le livre et le SEF décident, les pertes sont faibles.
-Laissé : R85 A72 VX54 V95 après 1♣ (1♥) (le livre contre ; notre 1SA 8–10 avec l'arrêt reste) ; 4♣ bicolore 5-5 sur
+Laissé : une main comme R95 A72 VX63 V43 après 1♣ (1♥) (le livre contre ; notre 1SA 8–10 avec l'arrêt reste) ; 4♣ bicolore 5-5 sur
 1♦ (2♣) (le livre, ex. 3, hors SEF) ; le cue-bid 2♠ de l'ouvreur et la suite du répondant à écrire ensemble.
 
 ## 2026-12-19 — quatre écarts du coach sur la séance du 18/12 (comparaison avec l'expert)
