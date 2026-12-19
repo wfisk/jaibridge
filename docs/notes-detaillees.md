@@ -591,6 +591,11 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         FFBClubNet backups named .bws are password-protected 7z archives: not
                         readable, rapport.py says so
       build_pdf.py      donnes + analyse JSON -> PDF; when « Vous êtes » is set, a first page « Vous face au champ » (below; « La séance en un coup d'œil », page_ensemble, tried and left out)
+                        Long texts split across pages (2026-12-19, a LayoutError on the 18/12 developer report: the
+                        recommended-auction row, two grids beside the coach's notes and the expert's, was 886 pt in a
+                        745 pt frame, and a Table row never splits): the right column of that row is one table row per
+                        block, and colonne_avis puts one paragraph per row (title kept with the first), like bande.
+                        A single block taller than a page would still fail.
                         Above 24 tables (RESUME_AU_DELA; a national final has ~200), « Résultats à la table » is a summary
                         (resume_resultats, the user, 2026-12-13): one row per contract, side and result (4♠ Sud and 4♠ Nord
                         with the same result merge as « 4♠ N-S »), best first from your side, with the number of tables, their

@@ -891,10 +891,13 @@ def colonne_avis(qui, texte, largeur):
     el += [Paragraph(txt(p_), S_avis) for p_ in paragraphes(majuscule(texte))]   # le coach sans titre (l'utilisateur, 2026-12-13)
     el += blocs_ia(ia, largeur - (13 if fond else 0))
     if fond is None: return el
-    tb = Table([[el]], colWidths=[largeur])
+    lignes = [[e] for e in el]                     # un paragraphe par ligne : un long avis se coupe entre deux pages
+    if len(lignes) > 1: lignes[:2] = [[[el[0], el[1]]]]   # (2026-12-19, LayoutError) ; le titre reste avec la 1re ligne
+    tb = Table(lignes, colWidths=[largeur])
     tb.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor(fond)),
                             ("LINEBEFORE", (0, 0), (0, -1), 2 if qui == "expert" else 0, colors.HexColor(trait if qui == "expert" else fond)), ("LEFTPADDING", (0, 0), (-1, -1), 7),
-                            ("RIGHTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 2)]))
+                            ("RIGHTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+                            ("TOPPADDING", (0, 0), (-1, 0), 4), ("BOTTOMPADDING", (0, -1), (-1, -1), 2)]))
     tb.hAlign = "LEFT"
     return [tb]
 
@@ -1081,9 +1084,10 @@ def page(d, a, date, expliquer=True):
             cas = f"<img src='{CASQUETTE}' width='15' height='9.4' valign='-1.5'/> " if os.path.exists(CASQUETTE) else ""
             gauche = [legende("coach", cas + "Le coach"), bidding(a["enc_coach"], 2.1*cm, "autre"), Spacer(1, 6),
                       legende("expert", "✦ L'expert"), gauche]       # le coach d'abord, comme dans le plan (l'utilisateur)
-        side = Table([[gauche, droite]], colWidths=[8.8*cm, 8.6*cm])
+        droite = [x for x in droite if not isinstance(x, Spacer)] or [""]   # une ligne par bloc à droite : la notice peut se couper
+        side = Table([[gauche, droite[0]]] + [["", x] for x in droite[1:]], colWidths=[8.8*cm, 8.6*cm])   # entre deux pages (2026-12-19)
         side.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                                  ("RIGHTPADDING", (0, 0), (0, 0), 10)]))
+                                  ("RIGHTPADDING", (0, 0), (0, 0), 10), ("TOPPADDING", (0, 1), (-1, -1), 5)]))
         el.append(side)
     seul = a.get("plan") and (a.get("entame") or a.get("defense")) and \
         not any(MARQUE_AVIS in (a.get(k) or "") for k in ("plan", "defense"))
