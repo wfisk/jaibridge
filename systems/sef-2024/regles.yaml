@@ -1393,6 +1393,14 @@ ouverture:
 
 # l'ouvreur après le 2SA fitté de 11–15 HLD (SEF 2024 p. 21 ; la suite n'y est pas écrite) : 3M au minimum, le
 # répondant continue avec 13+
+# l'ouvreur après leur cue-bid (le n°4 a soutenu l'intervention par le cue-bid de notre couleur, après la réponse
+# libre du partenaire) : enchère libre, le partenaire reparlera ; le soutien avec trois cartes, sa couleur avec six
+"1x (1x) 1x (2U) | 1x (1x) 1x (3U)":
+  - "*W": { si: "W 3+, palier(W) 3-", montre: "soutien : trois cartes au moins", nature: limite }
+  - "*U": { si: "U 6+, palier(U) 3-", montre: "six cartes : la couleur d'ouverture, naturelle", nature: limite }
+  - passe: { montre: "rien de plus : enchère libre, le partenaire reparlera" }
+  - exemples:
+      - { main: "D3 AD3 7 RX86543", apres: 1T (1C) 1P (2T), attendu: 3T }   # donne 16 du 18/12
 "1M (1x) 2SA | 1M (2x) 2SA":
   - 4U:  { si: "HL 13+", montre: "13+ HL : la manche face à 11–15", nature: conclusion, source: à confirmer }
   - 3U:  { montre: "minimum : le répondant continue avec 13+", nature: limite, source: à confirmer }
@@ -2124,6 +2132,10 @@ ouverture:
   - 3SA: { si: "H 12-14, arret Y, honneurs(Y) 2+, non majeure libre", montre: "12–14 H, bon arrêt dans leur couleur, sans la majeure 4e", nature: conclusion, source: FFB }
   - "*P+1": { si: "P 5+, non Y est P, U 4+, H 11+", montre: "enchère de rencontre : 5 piques et 4 atouts, près de la manche", nature: forcing, atout: U, source: FFB }
   - "*C+1": { si: "C 5+, non Y est C, U 4+, H 11+", montre: "enchère de rencontre : 5 cœurs et 4 atouts, près de la manche", nature: forcing, atout: U, source: FFB }
+  - "*P+1": { si: "P 7+, non Y est P, non U est P, H 5-10, palier(P) 2", montre: "barrage naturel : 7+ piques, faible (SEF 2024 p. 14)", nature: conclusion, source: SEF }
+  - "*C+1": { si: "C 7+, non Y est C, non U est C, H 5-10, palier(C) 2", montre: "barrage naturel : 7+ cœurs, faible (SEF 2024 p. 14)", nature: conclusion, source: SEF }
+  - "*K+1": { si: "K 7+, non Y est K, non U est K, H 5-10, palier(K) 2", montre: "barrage naturel : 7+ carreaux, faible (SEF 2024 p. 14)", nature: conclusion, source: SEF }
+  - "*T+1": { si: "T 7+, non Y est T, non U est T, H 5-10, palier(T) 2", montre: "barrage naturel : 7+ trèfles, faible (SEF 2024 p. 14)", nature: conclusion, source: SEF }
   - "*P": { si: "P 5+, non Y est P, H 11+ || P 5+, bonne P, palier(P) 2, H 9+", montre: "5+ piques (forcing au palier de 3 ; au palier de 2, 9+ H, belle couleur)", nature: forcing, source: FFB }
   - "*C": { si: "C 5+, non Y est C, H 11+", montre: "5+ cœurs, 11+ H, forcing", nature: forcing, source: FFB }
   - "*Y": { si: "H 12+, non arret Y, non majeure libre, (reg || U 4+) || U 4+, H 13+, non majeure libre", montre: "cue-bid : 12+ H, forcing de manche (sans arrêt, ou fit mineur fort)", nature: cue, atout: U, source: FFB }
@@ -2152,6 +2164,7 @@ ouverture:
       - { main: "AD5 82 RD4 D8732", apres: 1K (2C), attendu: 3C }     # cue-bid
       - { main: "5 AV4 RD62 AX965", apres: 1T (2P), attendu: 3P }     # cue-bid, fit trèfle
       - { main: "V95 R4 X62 RD873", apres: 1K (2P), attendu: passe }
+      - { main: "DVX9843 X3 A6 95", apres: 1T (2C), attendu: 3P }       # donne 19 du 18/12 : barrage, sept piques
       - { main: "RV96 A53 X DX752", apres: 1K (2P), attendu: passe }  # le passe d'attente
 # Après le Spoutnik, la majeure (non forcing) seulement avec six cartes ou cinq vraiment belles (le livre, p. 96) ;
 # les autres suites restent au moteur.

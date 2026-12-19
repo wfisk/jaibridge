@@ -1183,6 +1183,7 @@ def moi_pts(m, moi):
     return max(m.hcp, moi.pts[0])
 
 
+OUVREUR_12 = True              # placer : le partenaire qui a ouvert d'un compte pour 12 H au moins
 INVITE_MINEURE_3SA = True      # sur une invitation dans une mineure, après mon contre d'appel : 3SA avec l'arrêt dans leur couleur et la manche à SA
 _HIST = []                     # les enchères de la donne en cours (posé par _encherir), pour placer
 CONCLUSION_DISPUTEE = False   # le « pour jouer » du partenaire est dépassé par eux : la loi des levées décide
@@ -1223,11 +1224,12 @@ def placer(m, s, nos, infos, dernier, adverse=False):
             maxi = val + part.pts[0] >= SEUIL_MANCHE[d] - (INVITE_VUL if vul else 0)
         if dp.nature == "choix":
             M = dp.atout
-            return Appel(e(4, M), f"3 cartes à {M}", nature="conclusion") if m.L[M] >= 3 else Appel("passe", f"pas 3 cartes à {M}")
+            return Appel(e(4, M), f"{m.L[M]} cartes à {M} : le fit, la manche à la couleur", nature="conclusion") if m.L[M] >= 3 \
+                else Appel("passe", f"{m.L[M]} cartes à {M} seulement : on joue 3SA")
         if dp.enchere == "4SA": return Appel("6SA", "maximum, accepte le chelem", nature="conclusion") if maxi else Appel("passe", "minimum")
         if d == "SA" and getattr(dp, "atout", None) and m.L[dp.atout] >= 3:
             M = dp.atout
-            return Appel(e(4 if maxi else 3, M), "3 cartes à " + M, nature="conclusion")
+            return Appel(e(4 if maxi else 3, M), f"{m.L[M]} cartes à {M} : le fit", nature="conclusion")
         mien = next((b for x, b in reversed(_HIST) if x == s), None)        # (seulement en réponse à mon contre d'appel)
         if INVITE_MINEURE_3SA and d in "♦♣" and rang("3SA") > rang(dernier) and mien and mien.enchere == "contre" \
                 and mien.nature == "appel":                                 # invitation dans une mineure : 3SA plutôt
@@ -1250,7 +1252,10 @@ def placer(m, s, nos, infos, dernier, adverse=False):
     pmax = part.pts[1]                  # le partenaire a passé sur leur enchère alors qu'il pouvait parler : sa main est limitée
     if PASSE_LIMITE and adverse and len(_SEQ) >= 3 and _SEQ[-2] == "passe" and _SEQ[-3] not in DOUBLES + ("passe",):
         pmax = min(pmax, part.pts[0] + PASSE_LIMITE)          # (donne 15 de la finale du 12/12 : 1♥ puis passe sur 3♦)
-    tmin, tmax = mes + part.pts[0], mes + min(pmax, 37)
+    pmin = part.pts[0]
+    if OUVREUR_12 and nos and nos[0][0] == PART[s] and nos[0][1].enchere[0] == "1" and nos[0][1].enchere[1:] != "SA":
+        pmin = max(pmin, 12)                            # le partenaire a ouvert d'un : 12 H au moins (donne 17 du 18/12)
+    tmin, tmax = mes + pmin, mes + min(pmax, 37)
     seuil = SEUIL_MANCHE[d]
     if d in "♦♣" and tmax >= 25 and tmin < 29:
         d, seuil = "SA", 25                         # mineure : préférer 3SA (ou l'inviter)

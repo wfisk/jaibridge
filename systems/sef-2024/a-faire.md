@@ -1028,3 +1028,14 @@ ffb/redemande-ouvreur-*. Écrit : 2M 12–16 HLD ; 3M 17–19 HLD irrégulier (l
 4M en attendant le Splinter. Banc contre 900d957 : +196 / +59 (acceptation dès 9 HLD), **+191 / +86** dès 7, gardé.
 Pas encore écrit : le Splinter de l'ouvreur (20–21 HLD) et le super-forcing (22+), la répétition à double saut de la
 mineure (6 belles cartes + 4 atouts, 20–22 HLD).
+
+## 2026-12-19 — quatre écarts des robots relevés dans l'analyse du 18/12
+
+- Donne 17 : placer compte l'ouvreur du partenaire (ouverture d'un) pour 12 H au moins (OUVREUR_12) : 13 H après le
+  surcontre disent 3SA, plus 2SA. Banc contre ef35be8 : **+94 / +69**, gardé.
+- Donne 16 : l'ouvreur après leur cue-bid (« 1x (1x) 1x (2U) ») : le soutien avec trois cartes, sa couleur avec six,
+  sinon passe (enchère libre) ; plus le 2SA « invitation » par défaut. Donne 19 : après leur intervention, le saut
+  dans une couleur nouvelle = barrage naturel, sept cartes, 5–10 H (SEF 2024 p. 14) : 1♣ (2♥) 3♠. Ensemble, contre
+  OUVREUR_12 : **−44 / −12**, gardé (le texte du SEF) : les pertes sont des passes de l'ouvreur qui les laissent
+  jouer une partielle.
+- Donne 2 : l'explication du 4M après 2SA – texas – 3SA dit la vraie longueur (« 4 cartes à ♠ : le fit »).
