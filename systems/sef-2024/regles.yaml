@@ -829,16 +829,18 @@ ouverture:
 # essai généralisé ; le livre : 3M n'invite pas (barrage), on ne l'écrit pas
 "1N - 1M - 2W | 1C - 1P - 2W":
   - 4W:  { si: "HLD 13-18", montre: "manche", nature: conclusion }
-  - "*P": { si: "P 4+, non W est P, honneurs(P) 2-, HLD(W) 11-12", montre: "essai de manche : 4+ piques qui ont besoin d'aide (honneurs ou courte)", nature: forcing, source: SEF }
-  - "*C": { si: "C 4+, non W est C, honneurs(C) 2-, HLD(W) 11-12", montre: "essai de manche : 4+ cœurs qui ont besoin d'aide (honneurs ou courte)", nature: forcing, source: SEF }
-  - "*K": { si: "K 4+, non W est K, honneurs(K) 2-, HLD(W) 11-12", montre: "essai de manche : 4+ carreaux qui ont besoin d'aide (honneurs ou courte)", nature: forcing, source: SEF }
-  - "*T": { si: "T 4+, non W est T, honneurs(T) 2-, HLD(W) 11-12", montre: "essai de manche : 4+ trèfles qui ont besoin d'aide (honneurs ou courte)", nature: forcing, source: SEF }
-  - 2SA: { si: "HLD(W) 11-12", montre: "essai généralisé de manche", nature: forcing, source: SEF }
+  - "*P": { si: "P 4+, non W est P, honneurs(P) 2-, HLD(W) 11-12, H 8+", montre: "essai de manche : 4+ piques qui ont besoin d'aide (honneurs ou courte)", nature: forcing, source: SEF }
+  - "*C": { si: "C 4+, non W est C, honneurs(C) 2-, HLD(W) 11-12, H 8+", montre: "essai de manche : 4+ cœurs qui ont besoin d'aide (honneurs ou courte)", nature: forcing, source: SEF }
+  - "*K": { si: "K 4+, non W est K, honneurs(K) 2-, HLD(W) 11-12, H 8+", montre: "essai de manche : 4+ carreaux qui ont besoin d'aide (honneurs ou courte)", nature: forcing, source: SEF }
+  - "*T": { si: "T 4+, non W est T, honneurs(T) 2-, HLD(W) 11-12, H 8+", montre: "essai de manche : 4+ trèfles qui ont besoin d'aide (honneurs ou courte)", nature: forcing, source: SEF }
+  - 2SA: { si: "HLD(W) 11-12, H 8+", montre: "essai généralisé de manche", nature: forcing, source: SEF }
+  - 3W:  { si: "W 6+, H 5-9", montre: "barrage : 6+ cartes, faible (pas une invitation)", nature: conclusion, source: FFB }
   - passe: { si: "HLD(W) 10-", montre: "pas de manche" }
   - exemples:
       - { main: "R7 DV853 9762 R4", apres: 1T - 1C - 2C, attendu: 3K }     # 12 HLD, ♦9762 : demande de l'aide
       - { main: "R7 AV853 R762 D4", apres: 1T - 1C - 2C, attendu: 4C }
-      - { main: "D97 AV853 R76 94", apres: 1T - 1C - 2C, attendu: 2SA }    # rien à demander : essai généralisé
+      - { main: "D97 AV853 R76 94", apres: 1T - 1C - 2C, attendu: 2SA }
+      - { main: "7 RV8653 D962 84", apres: 1T - 1C - 2C, attendu: 3C }     # 6 H, six cœurs : barrage    # rien à demander : essai généralisé
 
 # l'ouvreur répond à l'essai de manche du répondant (SEF 2024 p. 44 ; le livre, chap. 5, I) : 3 ou 4 de la majeure
 "1T - 1C - 2C - 2P":
@@ -902,6 +904,8 @@ ouverture:
   - 4W:  { si: "HLD(W) 15+", montre: "maximum : accepte", nature: conclusion, source: SEF }
   - 3W:  { montre: "minimum : refuse", nature: conclusion, source: SEF }
 
+"1N - 1M - 2W - 3W | 1C - 1P - 2W - 3W":
+  - passe: { montre: "le 3 du répondant est un barrage : on passe", source: FFB }
 "1N - 1M - 3W":
   - 4W:  { si: "HLD 9+", montre: "accepte l'invitation", nature: conclusion }
   - passe: { montre: "minimum, refuse" }

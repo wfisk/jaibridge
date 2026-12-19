@@ -998,3 +998,6 @@ naturel (4+ cartes avec au plus deux des A R D V X, 11–12 HLD), 2SA = essai g�
 Pas encore écrit : les réponses à 2SA qui montrent une concentration (nouvelle couleur à 3) ou une courte (à 4) ;
 3m d'ouverture = double fit forcing ; le reste du chapitre (Roudi « 3 réponses », 4e couleur, bicolore cher et 2SA
 modérateur, 2SA à saut) est à comparer section par section.
+- 3M du répondant après 1m – 1M – 2M = barrage, l'ouvreur passe (le livre ; l'utilisateur, 2026-12-19 : le SEF
+  décide, 3M y est plutôt un barrage). Les essais demandent aussi H 8+. 3M avec 5+ cartes, 5–9 H, irrégulier :
+  −19 / −29 ; avec 6+ cartes, 5–9 H : **+9 / −9**, gardé.
