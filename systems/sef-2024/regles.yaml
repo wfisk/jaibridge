@@ -2260,21 +2260,42 @@ ouverture:
   - "*Y": { si: "Y 6+, palier(Y) 3, HL 14+", montre: "six cartes, une belle intervention : on dispute", nature: limite }
   - passe: { montre: "le partenaire a montré 7–11 H : rien de plus à dire" }
 
-"(1x) 1x (2x) | (1x) 1x (3x) | (1x) 2x (3x)":     # le répondant adverse a nommé une couleur
-  - 4Y:  { si: "Y 3+, HLD 13+, (Y est C || Y est P)", montre: "fit et 13+ points : manche", nature: conclusion }
-  - "*Y+1": { si: "Y 3+, HLD 11-12, palier(Y) 2-", montre: "fit, 11–12 points : invitation", nature: invite }
-  - "*Y+1": { si: "Y 3+, HLD 13+, palier(Y) 2-, (Y est T || Y est K)", montre: "fit mineur, 13+ points", nature: forcing }
-  - "*Y": { si: "Y 3+, HLD 7-10, palier(Y) 3-", montre: "soutien, 7–10 points", nature: limite }
-  - "*Y": { si: "Y 3+, HLD 11-12, palier(Y) 3", montre: "soutien, 11–12 points (le saut est trop haut)", nature: invite }
-  - "*Y": { si: "Y 3+, HLD 13+, palier(Y) 3, (Y est T || Y est K)", montre: "fit mineur, 13+ points", nature: forcing }
+# le joueur n°3 a parlé (le livre « La défense », chap. 3, III) : le cue-bid de l'ouverture au palier de 2 garantit
+# trois atouts (main positive), au palier de 3 quatre atouts et une proposition de manche ; les soutiens directs
+# restent limités (2) ou barrages (saut, double saut) ; 1SA : les arrêts dans leurs deux couleurs ; une nouvelle
+# couleur au palier minimal n'est pas forcing. Pas écrit : le contre d'appel (la 4e couleur) ; avec ou sans les réponses de
+# l'intervenant, il perd au banc (−220 et −206 IMP, 2026-12-19)
+"(1x) 1x (1x) | (1x) 1x (2x) | (1x) 1x (3x) | (1x) 2x (2x) | (1x) 2x (3x)":
+  - "*U": { si: "Y 3+, HLD(Y) 11+, palier(U) 2", montre: "cue-bid : trois atouts au moins, main positive", nature: cue, atout: Y, source: FFB }
+  - "*U+1": { si: "Y 4+, HLD(Y) 12-14, palier(U) 2, (Y est C || Y est P)", montre: "cue-bid à saut : quatre atouts, proposition de manche", nature: cue, atout: Y, source: FFB }
+  - 4Y:  { si: "Y 3+, HLD(Y) 13+, (Y est C || Y est P)", montre: "fit, 13+ points : manche", nature: conclusion }
+  - "*U": { si: "Y 4+, HLD(Y) 11-12, palier(U) 3", montre: "cue-bid au palier de 3 : quatre atouts, proposition de manche", nature: cue, atout: Y, source: FFB }
+  - 4Y:  { si: "Y 5+, H 9-, irreg, (Y est C || Y est P), palier(Y) 2-", montre: "double saut : barrage, cinq atouts", nature: conclusion, source: FFB }
+  - "*Y+1": { si: "Y 4+, H 8-, irreg, palier(Y) 2-", montre: "saut : barrage, quatre atouts", nature: conclusion, source: FFB }
+  - "*Y+1": { si: "Y 3+, HLD(Y) 13+, palier(Y) 2-, (Y est T || Y est K)", montre: "fit mineur, 13+ points", nature: forcing }
+  - "*Y": { si: "Y 3+, HLD(Y) 13+, palier(Y) 3, (Y est T || Y est K)", montre: "fit mineur, 13+ points", nature: forcing }
+  - "*Y": { si: "Y 3+, HLD(Y) 7-10, palier(Y) 3-", montre: "soutien, 7–10 points", nature: limite, source: FFB }
+  - "*Y": { si: "Y 3+, HLD(Y) 11-12, palier(Y) 3", montre: "soutien, 11–12 points (le saut est trop haut)", nature: invite }
+  - "*Y": { si: "Y 3+, HLD(Y) 11-12, palier(Y) 2", montre: "soutien : trois atouts, sans le cue-bid au palier de 2", nature: limite }
   - passe: { si: "Y 3+", montre: "fit, mais trop faible" }
-  - 2SA: { si: "reg, arret W, H 12-14", montre: "12–14 H, arrêt : invitation", nature: invite }
-  - 3SA: { si: "reg, arret W, H 15+", montre: "15+ H, arrêt : manche", nature: conclusion }
-  - "*P": { si: "P 5+, non Y est P, non U est P, non W est P, palier(P) 2-, H 10+", montre: "5+ piques" }
-  - "*C": { si: "C 5+, non Y est C, non U est C, non W est C, palier(C) 2-, H 10+", montre: "5+ cœurs" }
-  - "*K": { si: "K 5+, non Y est K, non U est K, non W est K, palier(K) 2-, H 10+", montre: "5+ carreaux" }
-  - "*T": { si: "T 5+, non Y est T, non U est T, non W est T, palier(T) 2-, H 10+", montre: "5+ trèfles" }
+  - 1SA: { si: "reg, arret U, arret W, H 8-11", montre: "8–11 H, régulier, arrêts dans leurs deux couleurs", nature: limite, source: FFB }
+  - 2SA: { si: "reg, arret U, arret W, H 12-14", montre: "12–14 H, arrêts : invitation", nature: invite }
+  - 3SA: { si: "reg, arret U, arret W, H 15+", montre: "15+ H, arrêts : manche", nature: conclusion }
+  - "*P": { si: "P 5+, non Y est P, non U est P, non W est P, palier(P) 2-, (H 10+ || P 6+, bonne P)", montre: "5+ piques, naturel, non forcing", nature: limite, source: FFB }
+  - "*C": { si: "C 5+, non Y est C, non U est C, non W est C, palier(C) 2-, (H 10+ || C 6+, bonne C)", montre: "5+ cœurs, naturel, non forcing", nature: limite, source: FFB }
+  - "*K": { si: "K 5+, non Y est K, non U est K, non W est K, palier(K) 2-, (H 10+ || K 6+, bonne K)", montre: "5+ carreaux, naturel, non forcing", nature: limite, source: FFB }
+  - "*T": { si: "T 5+, non Y est T, non U est T, non W est T, palier(T) 2-, (H 10+ || T 6+, bonne T)", montre: "5+ trèfles, naturel, non forcing", nature: limite, source: FFB }
   - passe: { montre: "rien à ajouter" }
+  - exemples:
+      - { main: "RV5 X96 D842 AD3", apres: (1T) 1C (1P), attendu: 2T }       # trois atouts, 12 H : cue-bid
+      - { main: "AD62 R853 V92 74", apres: (1K) 1P (2C), attendu: 3K }       # quatre atouts, 11 HLD : cue-bid à 3
+      - { main: "X984 4 R8532 762", apres: (1K) 1P (2C), attendu: 3P }       # quatre atouts, 3 H : barrage
+      - { main: "A52 D74 RX86 V75", apres: (1K) 1C (1P), attendu: 2C }      # 10 H, trois atouts
+      - { main: "R52 D74 RX86 V75", apres: (1K) 1C (2P), attendu: 3C }      # 11–12 HLD au palier de 3 : invitation
+# l'intervenant après le cue-bid du partenaire (le joueur n°3 a parlé) : au minimum, il répète sa couleur
+"(1x) 1x (1x) 2U | (1x) 1x (1x) 3U | (1x) 1x (2x) 3U | (1x) 2x (2x) 3U":
+  - 4Y:  { si: "(Y est C || Y est P), (HL 14+ || HL 12+, Y 6+)", montre: "intervention maximale : la manche", nature: conclusion, source: FFB }
+  - "*Y": { montre: "intervention minimale : retour dans sa couleur", nature: limite, source: FFB }
 
 # ------------------------------------------------------------------ après une intervention bicolore du partenaire (à confirmer)
 # Les bicolores 5-5 (au moins), 8–18 H, alertés. Sur 1♣ ou 1♦ : 2♦ = les deux majeures, 2SA = les deux couleurs

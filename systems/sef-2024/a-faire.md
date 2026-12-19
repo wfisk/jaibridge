@@ -955,3 +955,14 @@ une réponse à la couleur, le livre, −23 IMP ; cinq après 1SA, six y coûtai
 Écarts au livre, mesurés : le cue-bid à 3 sur leur soutien (perd même avec les réponses : pas écrit) ; la mineure
 6e sur 1SA (note dans la règle). Le contre plutôt que 1SA avec les deux autres couleurs : gardé (le livre), le double
 mort préfère 1SA de 27 IMP.
+
+## 2026-12-19 — le partenaire de l'intervenant quand le joueur n°3 a parlé (livre « La défense », chap. 3, III)
+
+Résumé privé du chapitre 3 entier (pp. 145–209) : ffb/reponses-interventions-1-sur-1-*. Écrit (section « (1x) 1x
+(1x) | (1x) 1x (2x) | … », qui n'avait pas le palier de 1) : le cue-bid de l'ouverture au palier de 2 = trois atouts,
+main positive (donne 16 du 18/12 : 2♣) ; au palier de 3 (ou à saut) = quatre atouts, proposition de manche (donne 3 :
+3♦ au lieu de 3♠ « invitation ») ; les sauts = barrages ; 1SA avec leurs deux arrêts ; nouvelle couleur non forcing ;
+l'intervenant après le cue-bid répète sa couleur au minimum. Banc contre b36b9b3 : **+93 / +36**, gardé.
+Essayé, pas gardé : le contre d'appel du n°4 (la 4e couleur), −250 / −135 d'abord, encore −86 / −120 avec les réponses
+de l'intervenant. Ensuite : la suite après le cue-bid (le partenaire du cue-bid allait à la manche face au minimum,
+donne 16 : 4♥ après 3♥) ; le chapitre I (le n°3 a passé : section « (1x) 1x », la plupart déjà conforme) et II.
