@@ -437,9 +437,13 @@ ouverture:
       - { main: "A63 R74 D72 AV82", attendu: 1SA }
 
 "1N - 1M":                         # 1T - 1C, 1T - 1P, 1K - 1C, 1K - 1P
-  - 4W:  { si: "W 4+, HLD 18+", montre: "18+ points, 4 cartes dans la majeure du répondant", nature: conclusion }
-  - 3W:  { si: "W 4+, HLD 15-17, H 13+", montre: "15–17 points, 4 cartes, invitation", nature: invite }
-  - 2W:  { si: "W 4+, HLD 11-17", montre: "12–14 points, 4 cartes", nature: limite }
+  # les soutiens (SEF 2024 p. 41 ; le livre, chap. 4, 1.1) : 2M 12–16 HLD ; 3M 17–19 HLD irrégulier ; 4M 17–19 H en
+  # 5-4-2-2 ; 3SA 18–19 H régulier avec quatre atouts ; plus fort : la manche (pas encore de Splinter)
+  - 3SA: { si: "W 4+, reg, H 18-19", montre: "18–19 H, régulier, quatre cartes dans votre majeure", nature: soutien_sa, source: SEF }
+  - 4W:  { si: "W 4+, H 17-19, forme 5-4-2-2", montre: "quatre atouts, 17–19 H, 5-4-2-2", nature: conclusion, source: SEF }
+  - 4W:  { si: "W 4+, HLD(W) 20+", montre: "quatre atouts, 20+ HLD : la manche", nature: conclusion }
+  - 3W:  { si: "W 4+, HLD(W) 17-19, irreg", montre: "quatre atouts, 17–19 HLD, irrégulier", nature: invite, source: SEF }
+  - 2W:  { si: "W 4+, HLD(W) 11-17", montre: "quatre atouts, 12–16 HLD", nature: limite, source: SEF }
   - 1P:  { si: "P 4+, H 11-18", montre: "4 piques", apres: 1T - 1C | 1K - 1C }
   - 2SA: { si: "reg, H 18-19", montre: "18–19 H, régulier", nature: invite }
   - 1SA: { si: "reg, H 11-14", montre: "12–14 H, régulier", nature: limite }
@@ -456,9 +460,11 @@ ouverture:
       - { main: "R8 A7 AD732 RV82", apres: 1K - 1P, attendu: 2T }
 
 "1C - 1P":
-  - 4P:  { si: "P 4+, HLD 18+", montre: "18+ points, 4 piques", nature: conclusion }
-  - 3P:  { si: "P 4+, HLD 15-17", montre: "15–17 points, 4 piques", nature: invite }
-  - 2P:  { si: "P 4+, HLD 11-14", montre: "12–14 points, 4 piques", nature: limite }
+  - 3SA: { si: "P 4+, reg, H 18-19", montre: "18–19 H, régulier, quatre piques", nature: soutien_sa, source: SEF }
+  - 4P:  { si: "P 4+, H 17-19, forme 5-4-2-2", montre: "quatre piques, 17–19 H, 5-4-2-2", nature: conclusion, source: SEF }
+  - 4P:  { si: "P 4+, HLD(P) 20+", montre: "quatre piques, 20+ HLD : la manche", nature: conclusion }
+  - 3P:  { si: "P 4+, HLD(P) 17-19, irreg", montre: "quatre piques, 17–19 HLD, irrégulier", nature: invite, source: SEF }
+  - 2P:  { si: "P 4+, HLD(P) 11-17", montre: "quatre piques, 12–16 HLD", nature: limite, source: SEF }
   - 2SA: { si: "reg, H 18-19", montre: "18–19 H, régulier", nature: invite }
   - 1SA: { si: "reg, H 11-14", montre: "12–14 H, régulier", nature: limite }
   - 2T:  { si: "T 4+, T >= K, C 5-, H 11-17", montre: "deuxième couleur, 4+ trèfles" }
@@ -940,11 +946,12 @@ ouverture:
 
 "1N - 1M - 2W - 3W | 1C - 1P - 2W - 3W":
   - passe: { montre: "le 3 du répondant est un barrage : on passe", source: FFB }
-"1N - 1M - 3W":
-  - 4W:  { si: "HLD 9+", montre: "accepte l'invitation", nature: conclusion }
-  - passe: { montre: "minimum, refuse" }
-"1C - 1P - 3W":
-  - 4W:  { si: "HLD 9+", montre: "accepte l'invitation", nature: conclusion }
+# le répondant après le 3SA de soutien (18–19 H, quatre atouts) : passe en 4-3-3-3, sinon 4M ; le chelem par le moteur
+"1N - 1M - 3SA | 1C - 1P - 3SA":
+  - passe: { si: "forme 4-3-3-3, H 12-", montre: "4-3-3-3 : 3SA", source: SEF }
+  - 4W:  { si: "H 12-", montre: "la manche dans la majeure", nature: conclusion, source: SEF }
+"1N - 1M - 3W | 1C - 1P - 3W":      # l'ouvreur a 17–19 HLD : la manche dès 7 HLD
+  - 4W:  { si: "HLD(W) 7+", montre: "accepte l'invitation", nature: conclusion }
   - passe: { montre: "minimum, refuse" }
 "1N - 1M - 4W":
   - passe: { montre: "contrat atteint" }

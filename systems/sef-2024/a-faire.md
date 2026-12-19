@@ -1019,3 +1019,12 @@ Stayman / Texas contrés.
   passe ; juste sous 3M (1♥ – 2♥ – 3♦, 1♠ – 2♠ – 3♥), le contre = essai généralisé. Banc contre 29836dc : **−27 / −1**,
   gardé (le texte du SEF) : les pertes sont des 3M compétitifs que le partenaire montait à 4 et qui gagnaient au double
   mort.
+
+## 2026-12-19 — les soutiens de l'ouvreur après une réponse 1M (SEF 2024 p. 41 ; livre 1, chap. 4, 1.1)
+
+Résumé privé (le scan ne couvre que pp. 95–103, beaucoup de pages en double ; pp. 104–135 à rescanner) :
+ffb/redemande-ouvreur-*. Écrit : 2M 12–16 HLD ; 3M 17–19 HLD irrégulier (le répondant accepte dès 7 HLD) ; 4M
+17–19 H en 5-4-2-2 ; 3SA 18–19 H régulier avec quatre atouts (le répondant passe en 4-3-3-3, sinon 4M) ; 20+ HLD :
+4M en attendant le Splinter. Banc contre 900d957 : +196 / +59 (acceptation dès 9 HLD), **+191 / +86** dès 7, gardé.
+Pas encore écrit : le Splinter de l'ouvreur (20–21 HLD) et le super-forcing (22+), la répétition à double saut de la
+mineure (6 belles cartes + 4 atouts, 20–22 HLD).
