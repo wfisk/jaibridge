@@ -2609,6 +2609,48 @@ ouverture:
       - { main: "AV82 D74 X63 R52", apres: (1K) contre, attendu: 2P }
       - { main: "D82 R74 DV63 952", apres: (1C) contre, attendu: 1SA }      # arrêt R74, régulier
 
+# ------------------------------------------------------------------ le partenaire du contre de réveil (SEF 2024 p. 81)
+# Le réveil emprunte des points : les zones montent. Couleur sans saut 0–12 HL ; à saut 12–14 H (majeure 4e, mineure 5e) ;
+# 1SA 8–12 HL, 2SA 13–14 HL (arrêt, sans majeure 4e) ; cue-bid 13+ sans meilleure enchère ; passe : 5 beaux atouts.
+"(1x) passe contre":
+  - passe: { si: "U 5+, honneurs(U) 3+, H 7+", montre: "cinq beaux atouts : on transforme le contre", nature: punitif, source: SEF 2024 }
+  - "*P+1": { si: "H 12-14, P 4+, P >= C, non U est P, palier(P) 2-", montre: "12–14 H, 4+ piques", nature: invite, source: SEF 2024 }
+  - "*C+1": { si: "H 12-14, C 4+, non U est C, palier(C) 2-", montre: "12–14 H, 4+ cœurs", nature: invite, source: SEF 2024 }
+  - 2SA: { si: "reg, HL 13-14, arret U, (C 3- || U est C), (P 3- || U est P)", montre: "13–14 HL, régulier, arrêt", nature: invite, source: SEF 2024 }
+  - "*K+1": { si: "H 12-14, K 5+, K >= T, non U est K, palier(K) 2-", montre: "12–14 H, 5+ carreaux", nature: invite, source: SEF 2024 }
+  - "*T+1": { si: "H 12-14, T 5+, non U est T, palier(T) 2-", montre: "12–14 H, 5+ trèfles", nature: invite, source: SEF 2024 }
+  - "*U": { si: "HL 13+", montre: "cue-bid : 13+ HL sans meilleure enchère", nature: forcing, source: SEF 2024 }
+  - 1SA: { si: "HL 8-12, arret U, (C 3- || U est C), (P 3- || U est P)", montre: "8–12 HL, arrêt, sans majeure 4e", nature: limite, source: SEF 2024 }
+  - "*P": { si: "P 4+, P >= C, non U est P", montre: "0–12 HL, 4+ piques", nature: limite }
+  - "*C": { si: "C 4+, non U est C", montre: "0–12 HL, 4+ cœurs", nature: limite }
+  - "*K": { si: "K > T, non U est K", montre: "0–12 HL, carreaux", nature: limite }
+  - "*T": { si: "non U est T", montre: "0–12 HL, trèfles", nature: limite }
+  - "*K": { si: "non U est K", montre: "0–12 HL, carreaux", nature: limite }
+  - "*C": { si: "non U est C", montre: "0–12 HL, cœurs", nature: limite }
+  - "*P": { si: "non U est P", montre: "0–12 HL, piques", nature: limite }
+  - exemples:
+      - { main: "R852 D74 X63 V52", apres: (1K) passe contre, attendu: 1P }
+      - { main: "RV82 A74 X63 R52", apres: (1K) passe contre, attendu: 1P }    # 11 H : encore la réponse simple
+      - { main: "RV82 A74 X63 RD2", apres: (1K) passe contre, attendu: 2P }    # 13 H : le saut
+
+"(1T) passe contre 1K | (1T) passe contre 1C | (1T) passe contre 1P | (1K) passe contre 2T | (1K) passe contre 1C | (1K) passe contre 1P | (1C) passe contre 2T | (1C) passe contre 2K | (1C) passe contre 1P | (1P) passe contre 2T | (1P) passe contre 2K | (1P) passe contre 2C":
+  # le contreur de réveil reparle avec une ouverture (le partenaire a jusqu'à 12 HL) ; le livre (réveils, 1.1.1) :
+  # 14–16 HL régulier : contre puis SA au plus bas
+  - passe: { si: "H 11-", montre: "contre de réveil léger : rien à ajouter" }
+  - "*Y+1": { si: "Y 4+, HLD(Y) 16+, (Y est C || Y est P)", montre: "fit, 16+ HLD : invitation", nature: invite, source: SEF 2024 }
+  - "*Y": { si: "Y 4+, HLD(Y) 13+, palier(Y) 2, (Y est C || Y est P)", montre: "fit, une ouverture", nature: limite, source: SEF 2024 }
+  - "*SA": { si: "reg, HL 14-16, arret U", montre: "14–16 HL régulier, arrêt", nature: limite, source: FFB }
+  - "*P": { si: "P 5+, HL 13+, non U est P, non Y est P", montre: "5+ piques, une ouverture", source: SEF 2024 }
+  - "*C": { si: "C 5+, HL 13+, non U est C, non Y est C", montre: "5+ cœurs, une ouverture", source: SEF 2024 }
+  - "*K": { si: "K 5+, HL 13+, non U est K, non Y est K", montre: "5+ carreaux, une ouverture", source: SEF 2024 }
+  - "*T": { si: "T 5+, HL 13+, non U est T, non Y est T", montre: "5+ trèfles, une ouverture", source: SEF 2024 }
+  - passe: { montre: "rien de plus" }
+
+"(1x) passe contre 1SA":                 # le partenaire a 8–12 HL : la manche ensemble vers 24–25
+  - 3SA: { si: "HL 16+", montre: "la manche", nature: conclusion, source: SEF 2024 }
+  - 2SA: { si: "HL 14-15", montre: "invitation", nature: invite, source: SEF 2024 }
+  - passe: { montre: "pas de manche" }
+
 # ------------------------------------------------------------------ le contreur après une réponse simple (0–7 H) : FFB, L'intervention, 1.3.3 A
 "(1T) contre 1K | (1T) contre 1C | (1T) contre 1P | (1K) contre 2T | (1K) contre 1C | (1K) contre 1P | (1C) contre 2T | (1C) contre 2K | (1C) contre 1P | (1P) contre 2T | (1P) contre 2K | (1P) contre 2C":
   - "4Z": { si: "Z 5+, HLD(Z) 24+, (Z est C || Z est P)", montre: "24+ HLD et cinq atouts : la manche", nature: conclusion, source: FFB }
@@ -2822,6 +2864,9 @@ ouverture:
 "(1x) passe":
   - 2SA: { si: "reg, HL 17-19, arret U", montre: "17–19 HL en réveil, régulier, arrêt", source: SEF 2024 }
   - 1SA: { si: "reg, HL 10-13", montre: "10–13 HL en réveil, régulier, l'arrêt n'est pas garanti", source: SEF 2024 }
+  # Pas écrit : les bicolores de réveil du SEF 2024 p. 82 (2♦ sur une mineure = les majeures, 1♣ – 2♣ = cœurs-carreaux,
+  # cue-bid d'une majeure = l'autre majeure et une mineure) : avec les réponses, −117 / −59 au banc (2026-12-19), le
+  # partenaire d'un réveil (jusqu'à 12 HL) manque de place pour montrer ses points
   # SEF 2024 p. 81 : le saut en réveil est constructif (six belles cartes, 11–14 HL), pas un barrage
   - "*P+1": { si: "P 6+, bonne P, non U est P, HL 11-14, palier(P) 3-", montre: "réveil à saut : 6+ beaux piques, 11–14 HL, constructif", nature: invite, source: SEF 2024 }
   - "*C+1": { si: "C 6+, bonne C, non U est C, HL 11-14, palier(C) 3-", montre: "réveil à saut : 6+ beaux cœurs, 11–14 HL, constructif", nature: invite, source: SEF 2024 }

@@ -1080,6 +1080,11 @@ diffère (2SA sur un deux faible : 14–17 HL au SEF, 13–16 au livre ; on gard
 - L'ouvreur après 1x (intervention) passe passe : contre avec une courte (singleton) dans leur couleur, ou 17+ HL avec
   un doubleton ; 1SA / 2SA sans saut = 18–19 H régulier avec l'arrêt et trois cartes dans leur couleur. **+40 / +27**
   (avec l'arrêt sur doubleton : +29 / +12, et le passe embusqué de la donne 18 du 12/11 perdu).
-Pas encore écrit : les bicolores de réveil (cue-bid d'une majeure = l'autre majeure et une mineure, 2♦ sur une mineure =
-les majeures, 1♣ – passe – passe – 2♣ = cœurs et carreaux) ; les réponses au contre de réveil (SEF p. 81 : 1SA 8–12 HL,
-2SA 13–14, saut 12–14, cue-bid 13+) ; le contre punitif après 1x – 1y – 1SA ; le répondant qui réveille.
+- Les réponses au contre de réveil (SEF p. 81) : couleur sans saut 0–12 HL, à saut 12–14 H, 1SA 8–12 HL, 2SA 13–14,
+  cue-bid 13+, passe avec cinq beaux atouts ; le contreur reparle avec une ouverture (fit : soutien, 16+ à saut ; 14–16
+  régulier : SA au plus bas ; une couleur 5e) ; sur 1SA, 2SA 14–15 / 3SA 16+. **+59 / +97**, gardé.
+- Essayé, pas gardé : les bicolores de réveil (2♦ sur une mineure = les majeures, 1♣ – 2♣ = cœurs-carreaux, cue-bid d'une
+  majeure = l'autre majeure et une mineure, avec les réponses) : −117 / −59 (six perdantes : −122 / −59), sur une
+  cinquantaine de donnes ; le partenaire du réveil manque de place pour montrer ses points (donne 2950, graine 11 :
+  2♠ au lieu de 4♠).
+Pas encore écrit : le contre punitif après 1x – 1y – 1SA passés ; le répondant qui réveille (livre 2.2).
