@@ -263,14 +263,17 @@ def quatrieme_couleur(m, hist, dernier):
     return a
 
 
-def interpreter(cle, enchere, a_dire=""):
+def interpreter(cle, enchere, a_dire="", position=None, vul=()):
     """Ce que montre une enchère choisie par un joueur et non par le moteur : la règle du fichier qui la propose pour
-    cette séquence (la première), sinon une lecture naturelle. Le partenaire du joueur continue avec elle."""
+    cette séquence (la première que la séquence, le siège et la vulnérabilité permettent, sans regarder la main),
+    sinon une lecture naturelle. Le partenaire du joueur continue avec elle."""
     sy = systeme()
     if sy:
         from regles import sequence
         k = cle if isinstance(cle, tuple) else sequence(cle)
-        r = next((r for r in sy.sequences.get(k, []) if r.enchere == enchere), None)
+        ctx = {"position": position, "vul": vul}
+        r = next((r for r in sy.sequences.get(k, []) if r.enchere == enchere
+                  and (position is None or r.condition.possible(ctx) is not False)), None)
         if r:
             mo = r.condition.montre()
             if mo["pts"] and mo["pts"][1] >= 37: mo["pts"] = (mo["pts"][0], 40)
@@ -345,7 +348,7 @@ def _encherir(donne, bruit=None, imposees=None, arret=None):
         if k < len(imposees) and imposees[k] != a.enchere:   # l'enchère faite à la table, pas celle du moteur
             ecarts.append(k)
             if not legal(imposees[k], s, etat): raise ValueError(f"{imposees[k]} n'est pas possible ici")
-            a = interpreter("ouverture" if ouvreur is None else cle_regles(seq, i0, s), imposees[k])
+            a = interpreter("ouverture" if ouvreur is None else cle_regles(seq, i0, s), imposees[k], position=k % 4 + 1, vul=v)
             if a.enchere == "4SA" and not a.nature:          # 4SA du joueur, une couleur fixée : Blackwood 3041
                 atout = couleur_fixee(s, hist)
                 if atout: a = Appel("4SA", f"votre enchère : Blackwood 3041, les clés à {atout}", nature="blackwood", atout=atout)

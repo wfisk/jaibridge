@@ -895,3 +895,18 @@ Le double mort n'aime pas : le contre avant les soutiens sur 1m (2x) (−28 / �
 majeure (−43 / +19), le contre 4.1.1 (≈ −10). Gardés : le livre et le SEF décident, les pertes sont faibles.
 Laissé : R85 A72 VX54 V95 après 1♣ (1♥) (le livre contre ; notre 1SA 8–10 avec l'arrêt reste) ; 4♣ bicolore 5-5 sur
 1♦ (2♣) (le livre, ex. 3, hors SEF) ; le cue-bid 2♠ de l'ouvreur et la suite du répondant à écrire ensemble.
+
+## 2026-12-19 — quatre écarts du coach sur la séance du 18/12 (comparaison avec l'expert)
+
+Banc contre 23d8408 (2 × 20 000), chaque essai par rapport au précédent :
+- La lecture d'une enchère tapée (encheres.interpreter) respecte maintenant le siège, la séquence et la vulnérabilité
+  de la règle (Condition.possible) : 2♣ n'est plus lu « Drury » d'une main non passée (donne 5), ni « 5+ trèfles »
+  à la place du soutien de 1♣ (donne 4). Les enchères des robots ne changent pas : 0 / 0.
+- Après le contre d'appel, 4-4 en mineures : la moins chère (2♣, systeme.md ; donne 13) : **+0 / +7**, gardé.
+- 1m (1x) : une majeure 5e nommée avant le soutien mineur (donne 3 : 1♦ (1♠) 2♥ avec six cœurs, pas 3♦ fitté) :
+  **+89 / +31**, gardé. Le même ordre après 1m (2x) : 0 / −5 (une séquence), pas gardé.
+- Le contreur après la réponse forcée par leur surcontre ((1x) X (XX) 1y) : passe avec 12–17 HLD, soutien 18–20,
+  saut 21–23 (le livre, 1.3.3 A ; donne 17 : 3♠ avec 12 H) : **+141 / +174**, gardé.
+Pas encore écrit : le surcontreur qui contre leur fuite pour punir (donne 17, S passe ou dit 2SA) ; le cue-bid et le
+saut-barrage du partenaire de l'intervenant après (1x) 1y (2x) et (1x) 1y (1x) (donnes 3 et 16, pages à scanner) ;
+la recherche de chelem avec une couleur 7e autonome (donne 1).

@@ -1332,6 +1332,9 @@ ouverture:
   # le livre (chap. 1, IV, 4.1.1) : sur une intervention à 1♦ ou 1♥, le contre dénie une majeure 4e : 8–12 H sans
   # enchère naturelle (aussi le soutien mineur d'une main moyenne, ou 12+ H pour un cue-bid ensuite)
   - contre: { si: "H 8+, palier(P) 1, non Y est P, non Y 5+, non majeure libre, non P 5+, non (C 5+, non Y est C), non (U 5+, irreg, H 7-10)", montre: "contre : 8+ H, pas de majeure quatrième ni d'enchère naturelle", nature: appel, source: FFB }
+  # une majeure 5e nommée avant le soutien mineur (donne 3 du 18/12 : 1♦ (1♠) 2♥ avec six cœurs, pas 3♦)
+  - "*P": { si: "P 5+, non Y est P, (palier(P) 1, H 6+ || palier(P) 2, H 11+ || palier(P) 2, P 6+, bonne P, H 9+)", montre: "5+ piques", nature: forcing }
+  - "*C": { si: "C 5+, non Y est C, (palier(C) 1, H 6+ || palier(C) 2, H 11+ || palier(C) 2, C 6+, bonne C, H 9+)", montre: "5+ cœurs", nature: forcing }
   # le livre (chap. 1, I, 1.2) : le soutien à saut en mineure, plutôt cinq atouts et une main joliment distribuée de
   # 9–10 H (sur 1♦, quatre atouts avec une longue à trèfle impossible à nommer) ; avec 11+ et le fit : le cue-bid
   - "*U+1": { si: "U 5+, H 7-10, irreg, palier(U) 2- || U est K, K 4, T 5+, H 7-10, irreg, palier(U) 2-", montre: "soutien à saut : 5 atouts (ou 4 carreaux et des trèfles), main distribuée, 7–10 H", nature: limite, source: FFB }
@@ -1340,8 +1343,6 @@ ouverture:
   - "*U": { si: "U 4+, HLD 11+, palier(U) 3", montre: "soutien, 11+ points (le saut est trop haut)", nature: invite }
   - passe: { si: "U 4+", montre: "fit, mais trop faible pour monter" }
   - passe: { si: "H 5-", montre: "moins de 6 H" }
-  - "*P": { si: "P 5+, non Y est P, (palier(P) 1, H 6+ || palier(P) 2, H 11+ || palier(P) 2, P 6+, bonne P, H 9+)", montre: "5+ piques", nature: forcing }
-  - "*C": { si: "C 5+, non Y est C, (palier(C) 1, H 6+ || palier(C) 2, H 11+ || palier(C) 2, C 6+, bonne C, H 9+)", montre: "5+ cœurs", nature: forcing }
   - "*K": { si: "K 5+, non U est K, non Y est K, (palier(K) 1, H 6+ || palier(K) 2, H 11+ || palier(K) 2, K 6+, bonne K, H 9+)", montre: "5+ carreaux", nature: forcing }
   - "*T": { si: "T 5+, non U est T, non Y est T, (palier(T) 1, H 6+ || palier(T) 2, H 11+ || palier(T) 2, T 6+, bonne T, H 9+)", montre: "5+ trèfles", nature: forcing }
   - "*Y": { si: "H 12+, non arret Y, palier(Y) 3-, non majeure libre", montre: "cue-bid : 12+ H, forcing de manche, demande l'arrêt pour jouer à SA", nature: cue, atout: U }
@@ -2378,10 +2379,11 @@ ouverture:
   - "*C": { si: "H 8-, non U est C", montre: "0–7 H, cœurs", nature: limite }
   - "*P": { si: "non U est P, P 4+", montre: "meilleure couleur, piques" }
   - "*C": { si: "non U est C, C 4+", montre: "meilleure couleur, cœurs" }
-  - "*K": { si: "non U est K, K >= T", montre: "meilleure couleur, carreaux" }   # la plus longue mineure (donne 11 du 12/11 :
-  - "*T": { si: "non U est T", montre: "meilleure couleur, trèfles" }               # 3♦ avec trois carreaux et quatre trèfles)
-  - "*K": { si: "non U est K", montre: "meilleure couleur, carreaux" }
+  - "*K": { si: "non U est K, K > T", montre: "meilleure couleur, carreaux" }    # la plus longue mineure (donne 11 du 12/11 :
+  - "*T": { si: "non U est T", montre: "meilleure couleur, trèfles" }               # 3♦ avec trois carreaux et quatre trèfles) ;
+  - "*K": { si: "non U est K", montre: "meilleure couleur, carreaux" }             # à longueur égale, la moins chère (donne 13 du 18/12)
   - exemples:
+      - { main: "A6 953 D983 DV93", apres: (1C) contre, attendu: 2T }      # donne 13 du 18/12 : 4-4 en mineures, 2♣
       - { main: "V852 D74 X63 952", apres: (1K) contre, attendu: 1P }
       - { main: "AV82 D74 X63 R52", apres: (1K) contre, attendu: 2P }
       - { main: "D82 R74 DV63 952", apres: (1C) contre, attendu: 1SA }      # arrêt R74, régulier
@@ -2543,6 +2545,16 @@ ouverture:
   - "*K": { si: "K >= T, non U est K", montre: "meilleure couleur, carreaux" }
   - "*T": { si: "non U est T", montre: "meilleure couleur, trèfles" }
   - "*K": { si: "non U est K", montre: "meilleure couleur, carreaux" }
+# le contreur après la réponse forcée par leur surcontre : comme après une réponse simple (FFB, L'intervention, 1.3.3 A),
+# passe avec 12–17 HLD (donne 17 du 18/12 : 1♦ X XX 1♠, le contreur disait 3♠ avec 12 H)
+"(1x) contre (surcontre) 1x | (1x) contre (surcontre) 2x":
+  - "4Z": { si: "Z 5+, HLD(Z) 24+, (Z est C || Z est P)", montre: "24+ HLD et cinq atouts : la manche", nature: conclusion, source: FFB }
+  - "*Z+1": { si: "Z 4+, HLD(Z) 21-23", montre: "soutien à saut : 21–23 HLD", nature: invite, source: FFB }
+  - "*Z": { si: "Z 4+, HLD(Z) 18-20", montre: "soutien simple : 18–20 HLD, quatre atouts", nature: invite, source: FFB }
+  - "*U": { si: "H 18+", montre: "cue-bid : 18+ H", nature: forcing, source: FFB }
+  - passe: { montre: "12–17 HLD : rien à ajouter", source: FFB }
+  - exemples:
+      - { main: "RD82 X52 73 AR97", apres: (1K) contre (surcontre) 1P, attendu: passe }   # donne 17 du 18/12
 "(1x) contre (1x) | (1x) contre (2x)":            # le répondant adverse a parlé : on n'est plus obligé
   - passe: { si: "H 5-", montre: "faible, libéré par l'enchère adverse" }
   - 4P:  { si: "H 12+, P 4+, P >= C, non U est P, non W est P", montre: "12+ H, 4+ piques : manche", nature: conclusion }

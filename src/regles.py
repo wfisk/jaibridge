@@ -246,7 +246,7 @@ class Condition:
     def _clause(self, c, defs):
         ligne = self.ligne
         if sans_accents(c).startswith("non "):
-            f = self._clause(c[4:].strip(), defs); return ("non", lambda m, ctx: not f[1](m, ctx), None)
+            f = self._clause(c[4:].strip(), defs); return ("non", lambda m, ctx: not f[1](m, ctx), f)
         nom = next((k for k in defs if sans_accents(k) == sans_accents(c)), None)
         if nom:
             sous = defs[nom]; return ("déf", lambda m, ctx: sous.vraie(m, ctx), sous)
@@ -367,6 +367,26 @@ class Condition:
         if n[0] == "non": return not self.vraie(main, ctx, n[1])
         if n[0] == "ou": return any(self.vraie(main, ctx, x) for x in n[1])
         return all(self.vraie(main, ctx, x) for x in n[1])
+
+    PUBLIC = ("fixe", "position", "vul")                    # ce qui se voit sans la main : la séquence, le siège, la vulnérabilité
+
+    def possible(self, ctx, n=None):
+        """Sans la main : False si la séquence, le siège ou la vulnérabilité l'excluent, True s'ils suffisent, None si
+        la main décide. Pour lire l'enchère d'un joueur (encheres.interpreter) sans regarder sa main (2026-12-19 :
+        2♣ « Drury » lu après une main non passée, 2♣ « 5+ trèfles » lu à la place du soutien de 1♣)."""
+        n = n or self.arbre
+        if n[0] == "c":
+            genre, f, info = n[1]
+            if genre in self.PUBLIC: return bool(f(None, ctx))
+            if genre == "déf" and info: return info.possible(ctx)
+            if genre == "non" and info:                    # « non Y est C » écrit dans une seule clause
+                v = Condition.possible(self, ctx, ("c", info)); return None if v is None else not v
+            return None
+        if n[0] == "non":
+            v = self.possible(ctx, n[1]); return None if v is None else not v
+        vs = [self.possible(ctx, x) for x in n[1]]
+        if n[0] == "ou": return True if True in vs else (None if None in vs else False)
+        return False if False in vs else (None if None in vs else True)
 
     def montre(self, n=None):
         """Ce que la condition garantit, pour lire les enchères :
