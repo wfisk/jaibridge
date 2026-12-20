@@ -23,6 +23,15 @@ class Main:
         moteur les comptait dès la 6e jusqu'au 2026-11-21 : +74 / +318 IMP en SEF 2024 sur 2 × 20 000 donnes)."""
         return self.hcp + sum(max(0, n - 4) for n in self.L.values())
 
+    @property
+    def hl_utiles(self):
+        """HL moins un point par dame ou valet court : dans un singleton ou un doubleton sans l'as ni le roi (♠D10, ♥V3),
+        il fait rarement une levée (l'utilisateur, 2026-12-20 : une intervention en 5-4-2-2 se juge sur les honneurs
+        utiles, pas sur la forme ; ♠D10 ♥V3 ♦DV865 ♣D852 vaut 8 − 2 = 6 H)."""
+        courts = sum(1 for c, p in self.cartes.items() if len(p) <= 2 and not set(p) & set("AR")
+                     for x in p if x in "DV")
+        return self.hl - courts
+
     def dh(self, atout):
         """Points H + points de distribution avec un fit à `atout` (chicane 3, singleton 2, doubleton 1)."""
         court = sum({0: 3, 1: 2, 2: 1}.get(self.L[c], 0) for c in COULEURS if c != atout)

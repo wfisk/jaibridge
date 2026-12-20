@@ -149,7 +149,8 @@ Là où le moteur garde autre chose que le SEF, c'est que le SEF perdait au banc
 
 ### Intervention sur une ouverture à la couleur
 - 1SA : 16–18 HL, régulier, sans majeure 5e, arrêt dans la couleur adverse (SEF 2024)
-- Couleur au palier de 1 : 5+ cartes, 8–18 H (10+ si la couleur est pauvre ; le SEF dit 8–18 HL sans condition de qualité)
+- Couleur au palier de 1 : 5+ cartes, 8–18 HL (SEF 2024) ; à 8–12 HL, une belle couleur ou une main irrégulière (livre
+  FFB « L'intervention », 1.2), et 8+ HL utiles : un point de moins par dame ou valet sec ou second sans l'as ni le roi
 - Couleur au palier de 2 : six cartes, 11–18 HL ; 2♥ sur 1♠ aussi avec cinq beaux cœurs et 14–18 HL ; 2♣ sur 1♣ est
   naturel (SEF 2024)
 - Saut faible : 6 cartes, 6–10 H (sauf 2♦ sur 1♣ et 3♣ sur une majeure : bicolores, ci-dessous) ; le SEF veut sept

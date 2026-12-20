@@ -338,7 +338,7 @@ class Condition:
         #   couleurs (T K C P, une ou plusieurs ; M, m) : TKCP !1-   points (H, HL, HLD) : H 12+
         m = re.fullmatch(r"S\s*([!\d].*)", c)                 # siège : S1, S 1-2, S 3+
         if m: c = "position " + m[1]
-        m = re.fullmatch(r"(HLD|HL|H)(?:\[([TKCP♣♦♥♠])\])?\s*([!\d].*)|([TKCP♣♦♥♠]+|M|N|m)\s*([!\d].*)", c)
+        m = re.fullmatch(r"(HLD|HLU|HL|H)(?:\[([TKCP♣♦♥♠])\])?\s*([!\d].*)|([TKCP♣♦♥♠]+|M|N|m)\s*([!\d].*)", c)
         if m and (m[1] or _couleurs(m[4]) or m[4] in ("M", "N", "m")):
             ctxt, z = (m[1], m[3]) if m[1] else (m[4], m[5])
             if len(z.split()) > 1:
@@ -353,9 +353,9 @@ class Condition:
                 if ctxt == "H" and m[2]:                  # H(K) : les points d'honneur de cette couleur
                     k = _couleur(m[2])
                     return ("points", lambda mm, ctx: dans(sum({"A": 4, "R": 3, "D": 2, "V": 1}.get(x, 0) for x in mm.cartes[k])), None)
-                val = {"H": lambda mm: mm.hcp, "HL": lambda mm: mm.hl,
+                val = {"H": lambda mm: mm.hcp, "HL": lambda mm: mm.hl, "HLU": lambda mm: mm.hl_utiles,   # HLU : sans D/V courts
                        "HLD": lambda mm: hld(mm, atout)}[ctxt]
-                return ("points", lambda mm, ctx: dans(val(mm)), None if neg else (ctxt, lo, min(hi, 37)))
+                return ("points", lambda mm, ctx: dans(val(mm)), None if neg or ctxt == "HLU" else (ctxt, lo, min(hi, 37)))
             if ctxt in ("M", "N", "m"):
                 return ("longueur", lambda mm, ctx: dans(_valeur(ctxt, mm)), None)
             cs = _couleurs(ctxt)                          # chaque couleur citée respecte la zone

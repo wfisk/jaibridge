@@ -1211,3 +1211,11 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   chap. 2, 1.2.2 : 12 voire 13 H, parce que 2♣ puis 2♠ est forcing de manche), 1♠ en dessous, comme sur 1♣ / 1♦. Le
   répondant nomme ses piques ensuite. Banc : +13 (4 gagnées, 1 perdue) / +11 (2 / 2), une trentaine de séquences sur
   20 000 : gardé. (La mineure 6e d'abord quelle que soit la force, essayée en novembre, perdait : −79, −28, +130.)
+- 2026-12-20 (l'utilisateur, la finale BBO donne 4 : ♠D10 ♥V3 ♦DV865 ♣D852, tous vulnérables, les deux salles passent sur
+  1♣, les robots disaient 1♦). L'intervention au palier de 1, sur 1♣ / 1♦ / 1♥ (six règles) : 8–18 HL comme le SEF 2024
+  (p. 66 ; le livre FFB disait 9), et dans la zone 8–12 HL, en plus d'une belle couleur ou d'une main irrégulière,
+  8+ HL utiles (HLU, Main.hl_utiles : un point de moins par dame ou valet sec ou second sans l'as ni le roi). Cette
+  main vaut 8 − 2 = 6 H (7 HL utiles) : passe. L'utilisateur : le 5-4-2-2 est une bonne forme pour intervenir, ce
+  sont les honneurs courts qui ne servent à rien. Bancs contre l'ancienne règle (9 HL, 5-4-2-2 irrégulier) :
+  le 5-4-2-2 compté régulier −59 / −1 ; HLU 9+ en retirant toute la valeur des D/V courts −24 / −117 ; un point
+  chacun −4 / −46 ; puis 8 HL (gardé) −162 / +124, environ 190 séquences sur 20 000 : du bruit, le SEF décide.

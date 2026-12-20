@@ -291,9 +291,10 @@ def atome(a, definitions=()):
     if m: return f"{_zone(m[2], 'honneurs')} " + (f"à {NOM_COUL[m[1]][0]}" if m[1] in COUL else f"dans la couleur {JOUEUR.get(m[1], m[1])}")
     m = re.fullmatch(r"H\(([TKCP])\) (!?[\d+\-=]+)", a)       # les points d'honneurs de la couleur : sa qualité
     if m: return f"{_zone(m[2], 'H')} à {NOM_COUL[m[1]][0]}"
-    m = re.fullmatch(r"(H|HL|HLD)(?:\((\w+)\))? (!?[\d+\-=]+)", a)
+    m = re.fullmatch(r"(H|HLU|HL|HLD)(?:\((\w+)\))? (!?[\d+\-=]+)", a)
     if m:
-        t = _zone(m[3], {"H": "H", "HL": "points HL", "HLD": "points HLD"}[m[1]])
+        t = _zone(m[3], {"H": "H", "HL": "points HL", "HLU": "points HL utiles (dames et valets courts : un de moins)",
+                         "HLD": "points HLD"}[m[1]])
         if t and m[2]: t += f" (atout {NOM_COUL[m[2]][0] if m[2] in COUL else 'la couleur ' + JOUEUR.get(m[2], m[2])})"
         return t
     m = re.fullmatch(r"camp (H|HL|HLD)(?:\((\w+)\))? (!?[\d+\-=]+)", a)
