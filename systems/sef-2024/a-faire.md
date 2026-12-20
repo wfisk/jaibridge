@@ -1186,3 +1186,4 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   de longs trèfles, 3M invitation, 4M, Landy en réveil plus faible). Essayé : 5-4 avec sept perdantes et un singleton
   mineur, 4-4 avec 13+ H et un singleton (hors SEF, qui dit 5-4 au moins), l'invitation 3M de l'intervenant après la
   préférence avec cinq perdantes : −7 / +21 ; sans le 4-4 : −16 / +24. Pas un gain net : non gardé.
+- 2026-12-20, l'utilisateur : le Cachalot reste une option des robots, non cochée par défaut.
