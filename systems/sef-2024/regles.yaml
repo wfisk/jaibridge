@@ -52,9 +52,9 @@ options:
     groupe: hors SEF
     texte: "1SA – 2♣ avec 8–9 HL, une majeure cinquième et une main irrégulière, pour finir à deux dans la majeure."
   Contre mineure-majeure:
-    defaut: non         # le banc, décochée contre cochée : +58 / +40 (2026-12-20) : le contre perd face aux enchères naturelles
-    groupe: hors SEF
-    texte: "En réveil sur leur 1SA : le contre montre une mineure et une majeure."
+    defaut: oui         # SEF 2024 p. 77 ; le banc, décochée contre cochée : +58 / +40 (2026-12-20), une perte modeste : le SEF l'emporte
+    groupe: SEF
+    texte: "Sur leur 1SA, directement ou en réveil : le contre montre une mineure cinquième et une majeure quatrième exactement (SEF 2024 p. 77)."
   Cachalot:
     defaut: non
     groupe: hors SEF

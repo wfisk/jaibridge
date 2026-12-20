@@ -1174,3 +1174,10 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   réponses (retour dans sa couleur, manche au maximum, le double fit) ne sont pas écrites. Le reste du chapitre est
   déjà joué : rencontre après Passe (option « Rencontre après Passe »), 4♣/4♦ rencontre après leur intervention sur 1M,
   sauts non forcing (barrages) du répondant non passé après intervention.
+- 2026-12-20, correction : le contre mineure-majeure sur 1SA est du SEF 2024 (p. 77, direct et en réveil), pas « hors
+  SEF » ; il revient coché par défaut dans le groupe SEF (perte modeste au banc, +58 / +40 sans lui : le SEF l'emporte).
+- 2026-12-20, interventions sur 1SA fort (Les 20 conventions essentielles chap. 15, résumé privé dans conventions/ffb/) :
+  le système de l'auteur, pas le SEF (contre mineure-majeure, 2♦ multi majeur 6e, 2♥/2♠ majeure 5e + mineure 4e, pas
+  de Landy). Les robots jouent le SEF 2024 p. 77 (contre mineure-majeure, Landy, 2SA mineures, naturel ailleurs) et
+  ses réponses (2♣ passe ou corrige, 2♦ la majeure, 2SA cue-bid). Non écrit : une défense complète différente, pour
+  une option si l'utilisateur la veut (le banc a déjà montré que les bicolores artificiels sur 1SA gagnent peu).
