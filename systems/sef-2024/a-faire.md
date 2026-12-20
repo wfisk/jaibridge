@@ -1168,3 +1168,9 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   +68 / −554 ; avec les suites du répondant +119 / −557 (le banc double mort compte peu le bon déclarant, et les
   suites en compétition ne sont pas écrites). Reste une option pour qui la joue ; pas jouée par défaut.
   Les exemples du SEF pour ces séquences ne sont plus vérifiés quand l'option est cochée (regles.charger).
+- 2026-12-20, enchères de rencontre (Les 20 conventions essentielles chap. 14, résumé privé dans conventions/ffb/ ;
+  SEF 2024 p. 70) : le partenaire de l'intervenant, couleur nouvelle à saut (au plus 4♦) = 5+ belles cartes, 4+ atouts,
+  7–10 H. Essayé : −129 / −34 (52 séquences) : l'intervenant lit le saut comme naturel et passe ; non gardé tant que ses
+  réponses (retour dans sa couleur, manche au maximum, le double fit) ne sont pas écrites. Le reste du chapitre est
+  déjà joué : rencontre après Passe (option « Rencontre après Passe »), 4♣/4♦ rencontre après leur intervention sur 1M,
+  sauts non forcing (barrages) du répondant non passé après intervention.
