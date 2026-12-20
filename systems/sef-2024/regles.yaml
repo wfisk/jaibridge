@@ -2707,9 +2707,14 @@ ouverture:
       - { main: "A52 D74 RX86 V75", apres: (1K) 1C (1P), attendu: 2C }      # 10 H, trois atouts
       - { main: "R52 D74 RX86 V75", apres: (1K) 1C (2P), attendu: 3C }      # 11–12 HLD au palier de 3 : invitation
 # l'intervenant après le cue-bid du partenaire (le joueur n°3 a parlé) : au minimum, il répète sa couleur
-"(1x) 1x (1x) 2U | (1x) 1x (1x) 3U | (1x) 1x (2x) 3U | (1x) 2x (2x) 3U":
+"(1x) 1x (1x) 2U | (1x) 1x (1x) 3U | (1x) 1x (2x) 3U | (1x) 2x (2x) 3U | (1x) 1x - 2U | (1x) 2x - 3U":
+  # le joueur n°3 a passé aussi (Les 20 conventions essentielles, chap. 13) : au minimum la couleur répétée au plus
+  # bas (non forcing), au maximum la manche
   - 4Y:  { si: "(Y est C || Y est P), (HL 14+ || HL 12+, Y 6+)", montre: "intervention maximale : la manche", nature: conclusion, source: FFB }
   - "*Y": { montre: "intervention minimale : retour dans sa couleur", nature: limite, source: FFB }
+  - exemples:
+      - { main: "R4 AD975 852 D73", apres: (1T) 1C - 2T, attendu: 2C }        # 11 H : minimum
+      - { main: "R4 AD9753 A52 D7", apres: (1T) 1C - 2T, attendu: 4C }        # six cœurs, 15 HL : la manche
 
 # ------------------------------------------------------------------ après une intervention bicolore du partenaire (à confirmer)
 # Les bicolores 5-5 (au moins), 8–18 H, alertés. Sur 1♣ ou 1♦ : 2♦ = les deux majeures, 2SA = les deux couleurs

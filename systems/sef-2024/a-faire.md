@@ -1154,3 +1154,9 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   4M barrage ; sur 1m, cue-bid sans arrêt ni majeure 4e (ou fit mineur fort), le Spoutnik pour la majeure libre.
   Seul manque : sur 1m, le cue-bid à saut 4-3-3-3 avec As troisième dans leur couleur (3SA ou 5m) — main rare, pas
   écrit. Rien pour les options : c'est le SEF.
+- 2026-12-20, cue-bids du camp de l'intervenant (Les 20 conventions essentielles, chap. 13, résumé privé dans
+  conventions/ffb/) : les robots jouaient déjà le soutien faible (loi des levées), le cue-bid fitté 11+, le cue-bid à
+  saut 4 atouts, le changement de couleur sans fit. Manquait la réponse de l'intervenant au cue-bid quand le n° 3 a
+  passé : sa couleur au plus bas au minimum, la manche au maximum (les clés « (1x) 1x - 2U | (1x) 2x - 3U » ajoutées à la
+  section du n° 3 qui parle). Banc +29 / +25 : gardé. Non écrits : le splinter par le cue-bid à saut au palier de 4,
+  le bicolore économique / cher de l'intervenant, le cue-bid d'anti-description, l'option « fitté à 100 % ».
