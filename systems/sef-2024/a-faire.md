@@ -1111,3 +1111,8 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   3SA, le fit 4-3 en majeure ou le fit mineur (placer, QUATRIEME_SANS_ARRET ; l'utilisateur, entraînement 4e couleur du
   19/12, donne 1 : 3SA −2 sur l'entame carreau, 4♠ fait). Banc : −11 / +4 (une quarantaine de séquences), gardé :
   c'est le sens de la 4e couleur.
+- Après Passe (Les enchères au bridge, chap. 6, 2026-12-20) : le 1SA du répondant passé va jusqu'à 11–12 H ; essayé
+  l'ouvreur régulier 15–17 en 3e/4e qui reparle par sa mineure de trois cartes, le répondant de 11–12 H qui invite par
+  2SA, l'ouvreur qui accepte avec 14+ H. Banc : −9 / +5 (24 séquences sur 40 000), pas gardé (avis du livre, pas le
+  SEF). Le reste du chapitre (ouverture légère en 3e, règle de 15 en 4e, Drury fitté, rencontre, 2SA avec une courte
+  et le relais 3♣) est déjà dans les règles, comme au SEF 2024 p. 19–20.
