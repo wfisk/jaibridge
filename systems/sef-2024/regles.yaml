@@ -34,6 +34,11 @@ definitions:
 ouverture:
   - 2K:  { si: "reg, H 24+ || HL 25+", montre: "forcing de manche", source: à confirmer, phrase: "Avec {H} points d'honneurs : 2♦, forcing de manche, la seule ouverture qui dise une main aussi forte" }
   - 2T:  { si: "reg, H 22-23 || irreg, HL 21-24", montre: "fort indéterminé", source: à confirmer, phrase: "Avec {H} points d'honneurs ({HL} en comptant la longueur), trop fort pour ouvrir au palier de 1 : 2♣, fort indéterminé ; la nature de la main viendra ensuite" }
+  # SEF 2024 p. 32 : le 2♣ se compte aussi en levées de jeu : six cartes en majeure et 8 levées (2♥/2♠ ensuite), sept
+  # très belles cartes et 8 levées en majeure, 9 en mineure (3 de la couleur ensuite), un bicolore majeur à trois
+  # perdantes (3SA, 4♣, 4♦ ensuite). La mineure septième (9 levées) n'est pas ouverte de 2♣ : avec nos suites encore
+  # sommaires sur 2♣ – 2♦ – 3♣/3♦, elle perdait (banc −19 / −23, 2026-12-20)
+  - 2T:  { si: "irreg, H 14+, (P 7+, bonne P, levees 8+ || C 7+, bonne C, levees 8+ || C 5+, P 5+, levees 10+)", montre: "fort indéterminé : des levées de jeu", source: SEF 2024 }
   - 2SA: { si: "reg, H 20-21", montre: "20–21 H, régulier", phrase: ["Avec {H} points d'honneurs et une main régulière : 2SA, qui montre 20 ou 21 points", "Avec une main régulière de {H} points d'honneurs : l'ouverture de 2SA décrit tout d'un coup, 20 ou 21 points"] }
   - 1SA: { si: "reg, H 15-17, M 4-", montre: "15–17 H, régulier", phrase: ["Avec {H} points d'honneurs et une main régulière sans majeure cinquième : 1SA, qui montre 15 à 17 points", "Avec une main régulière de {H} points d'honneurs : l'ouverture de 1SA décrit la force et la forme d'un seul coup (15 à 17 points)"] }
   - 1SA: { si: "H 15-16, forme 5-3-3-2, M 5", montre: "15–16 H, 5-3-3-2 avec la majeure 5e", phrase: "Avec {H} points d'honneurs et une majeure cinquième dans une main 5-3-3-2 : 1SA plutôt que la majeure, pour dire d'un coup la force et la forme (15 ou 16 points)" }
@@ -3749,6 +3754,14 @@ ouverture:
 "2T":
   - 2K:  { montre: "relais d'attente sur le 2♣ fort", nature: relais }
 "2T - 2K":
+  # SEF 2024 p. 32 : les bicolores majeurs à trois perdantes, puis la couleur 7e très belle (8 levées en majeure, 9 en mineure)
+  - 3SA: { si: "C 5, P 5", montre: "5♠-5♥, trois perdantes", alerte: oui, source: SEF 2024 }
+  - 4T:  { si: "C 6+, P 5", montre: "6♥-5♠, trois perdantes", alerte: oui, source: SEF 2024 }
+  - 4K:  { si: "P 6+, C 5", montre: "6♠-5♥, trois perdantes", alerte: oui, source: SEF 2024 }
+  - 3P:  { si: "P 7+, bonne P, H 21-", montre: "sept très beaux piques, 8 levées de jeu", source: SEF 2024 }
+  - 3C:  { si: "C 7+, bonne C, H 21-", montre: "sept très beaux cœurs, 8 levées de jeu", source: SEF 2024 }
+  - 3K:  { si: "K 7+, bonne K, H 21-", montre: "sept très beaux carreaux, 9 levées de jeu", source: SEF 2024 }
+  - 3T:  { si: "T 7+, bonne T, H 21-", montre: "sept très beaux trèfles, 9 levées de jeu", source: SEF 2024 }
   - 2SA: { si: "reg, H 22-23", montre: "22–23 H, régulier", nature: invite }
   - 2P:  { si: "P 5+, P >= C, P >= K, P >= T", montre: "5+ piques" }
   - 2C:  { si: "C 5+, C >= K, C >= T", montre: "5+ cœurs" }
@@ -3779,6 +3792,26 @@ ouverture:
   - "*T": { si: "T 6+ || T 5, non reg", montre: "trèfles, forcing de manche", nature: forcing, source: SEF 2024 }
   - "*SA": { montre: "redemande par défaut, souvent régulière", source: SEF 2024 }
 # Après 2♣ – 2♦ – 2♥, quatre piques se nomment avant 3SA (le fit 4-4 à pique) ; le reste, le code.
+"2T - 2K - 3C":                         # SEF 2024 p. 33 : le fit au palier de 4 conclut
+  - 4SA: { si: "C 2+, as(TKCP) 2+", montre: "fit et deux As : Blackwood, pour le chelem", nature: blackwood, atout: C }
+  - 4C:  { si: "C 1+, H 3+ || C 2+, HLD(C) 4+", montre: "une levée ou deux en face : la manche", nature: conclusion, source: SEF 2024 }
+  - passe: { montre: "rien pour l'ouvreur : on s'arrête" }
+"2T - 2K - 3P":
+  - 4SA: { si: "P 2+, as(TKCP) 2+", montre: "fit et deux As : Blackwood, pour le chelem", nature: blackwood, atout: P }
+  - 4P:  { si: "P 1+, H 3+ || P 2+, HLD(P) 4+", montre: "une levée ou deux en face : la manche", nature: conclusion, source: SEF 2024 }
+  - passe: { montre: "rien pour l'ouvreur : on s'arrête" }
+"2T - 2K - 3T | 2T - 2K - 3K":          # neuf levées de jeu en mineure : 3SA avec un arrêt ou deux à côté
+  - 3SA: { si: "H 4+", montre: "de quoi arrêter une couleur : 3SA", nature: conclusion }
+  - passe: { montre: "rien pour l'ouvreur : on s'arrête" }
+"2T - 2K - 3SA":
+  - 4P:  { si: "P >= C", montre: "choisit les piques", nature: conclusion, source: SEF 2024 }
+  - 4C:  { montre: "choisit les cœurs", nature: conclusion, source: SEF 2024 }
+"2T - 2K - 4T":
+  - 4P:  { si: "P > C", montre: "choisit les piques", nature: conclusion, source: SEF 2024 }
+  - 4C:  { montre: "choisit les cœurs", nature: conclusion, source: SEF 2024 }
+"2T - 2K - 4K":
+  - 4C:  { si: "C > P", montre: "choisit les cœurs", nature: conclusion, source: SEF 2024 }
+  - 4P:  { montre: "choisit les piques", nature: conclusion, source: SEF 2024 }
 "2T - 2K - 2C":
   - 2P:  { si: "P 4+, C 2-", montre: "4+ piques, forcing", nature: forcing, source: à confirmer }
   - exemples:

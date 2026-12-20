@@ -11,6 +11,9 @@ dans `ffb/` avant de s'y fier.
   Sur un texas, rectification fittée avec quatre atouts et 16–17 H : 1SA – 2♦ – 3♥, 1SA – 2♥ – 3♠ ; le répondant
   dit la manche dès 5 H.
 - 2♣ : fort indéterminé (SEF 2024 : 22–23 HL régulier, ou une main forte de 8 levées et plus)
+  Après 2♣ – 2♦ (SEF 2024 p. 32) : 3♥ / 3♠ = sept très belles cartes, 8 levées de jeu (le répondant dit la manche
+  avec une levée, Blackwood avec un fit et deux As) ; 3SA = 5♠-5♥, 4♣ = 6♥-5♠, 4♦ = 6♠-5♥, trois perdantes (le
+  répondant choisit la majeure). La mineure septième n'est pas encore ouverte de 2♣.
 - 2♦ : forcing de manche (24+ HL) ; réponses par As (SEF 2024 p. 34) : 2♥ pas d'As (0–7 H, ou 8+ avec une courte),
   2♠ l'As de cœur ou de pique, 2SA pas d'As et 8+ H sans courte, 3♣ / 3♦ cet As, 3♥ deux As de même couleur,
   3♠ deux As de même rang, 3SA deux As mélangés ; l'ouvreur redemande naturellement (SA par défaut).

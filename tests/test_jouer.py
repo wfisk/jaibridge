@@ -139,3 +139,11 @@ _d4c = {"n": 1, "donneur": "N", "vul": "Personne", "mains": {"N": "VX9 V6 DV97 8
 _r = _encherir(_d4c)
 assert _r["contrat"] == "4♠", _r["encheres"]
 print("ok")
+
+# Le 2♣ en levées de jeu (SEF 2024 p. 32) : huit très beaux piques, 2♣ puis 3♠ ; le répondant fitté avec deux As
+# demande les clés et le chelem est demandé
+_d2t = {"n": 1, "donneur": "N", "vul": "Personne", "mains": {"N": "ARDV8642 A5 R4 7", "S": "93 R74 A9862 A52",
+                                                           "E": "X75 DV9 DV5 RV98", "O": "- X8632 VX73 DX643"}}
+_r = _encherir(_d2t)
+assert _r["encheres"][:5] == ["2♣", "passe", "2♦", "passe", "3♠"] and _r["contrat"] == "6♠", _r["encheres"]
+print("ok")

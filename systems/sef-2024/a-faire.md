@@ -1121,3 +1121,9 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   au palier de 4 (4♥ sur 2♥ = courte à pique), sinon 3SA ; le répondant conclut (nouvelle condition gros(XY) N).
   Remplace les paliers minimum/maximum × couleur bonne/non (« à confirmer » depuis le 14/11). Banc : −21 / +17, gardé
   (texte du SEF).
+- 2♣ fort indéterminé en levées de jeu (SEF 2024 p. 32, Les enchères au bridge chap. 3) : l'ouverture avec sept très
+  belles cartes en majeure et 8 levées de jeu, ou 5-5 majeur à trois perdantes (10 levées) ; après 2♦ : 3♥/3♠, 3SA
+  (5-5), 4♣ (6♥-5♠), 4♦ (6♠-5♥) ; le répondant conclut, ou Blackwood avec le fit et deux As. Banc : +223 / +13
+  (le Blackwood seul −9 / +61), gardé. Essayé et pas gardé : six cartes en majeure et 8 levées (667 séquences
+  changées, notre compte de levées est trop large : de simples ouvertures de 16 H), la mineure septième et 9 levées
+  (−19 / −23 : nos suites sur 2♣ – 2♦ – 3♣/3♦ sont sommaires ; à reprendre avec les forces au palier de 3 du SEF p. 33).
