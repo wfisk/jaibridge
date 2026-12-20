@@ -4461,7 +4461,8 @@ ouverture:
   - 4W:  { si: "W 4+, HLD(W) 16-18, (W est C || W est P)", montre: "quatre atouts : la manche", nature: conclusion, source: FFB }
   - "*W+1": { si: "W 4+, irreg, HLD(W) 13-15, (W est C || W est P), palier(W) 2-", montre: "quatre atouts, main irrégulière : soutien à saut", nature: limite, source: FFB }
   - "*W": { si: "W 4+, (W est C || W est P), palier(W) 2-", montre: "quatre cartes : soutien", nature: limite }
-  - contre: { si: "W 3, H 14+, (W est C || W est P), palier(W) 2-", montre: "contre de soutien : trois cartes dans votre majeure, 14+ H", nature: appel, alerte: oui, source: FFB }
+  # Les 20 conventions essentielles (chap. 11) : aussi 12–13 H avec une main irrégulière (un singleton à côté)
+  - contre: { si: "W 3, (H 14+ || H 12-13, irreg), (W est C || W est P), palier(W) 2-", montre: "contre de soutien : trois cartes dans votre majeure (14+ H, ou une main irrégulière)", nature: appel, alerte: oui, source: FFB }
   - 2SA: { si: "reg, HL 18-19, arret Z, W 2-", montre: "18–19 HL, régulier, l'arrêt dans leur couleur", nature: invite, source: FFB }
   - "*SA": { si: "reg, HL 14-15, arret Z, palier(SA) 1", montre: "14–15 HL, régulier, arrêt dans leur couleur (enchère libre)", nature: limite, source: FFB }
   - "*U+1": { si: "U 6+, HL 16-18, palier(U) 2-", montre: "6+ cartes, 16–18 HL : saut", nature: limite }
@@ -4488,5 +4489,6 @@ ouverture:
   - 2SA: { si: "H 11-12, arret Z", montre: "11–12 H, l'arrêt : invitation", nature: invite, source: FFB }
   - "*SA": { si: "H 10-, arret Z, palier(SA) 1", montre: "l'arrêt, sans cinq cartes", nature: limite, source: FFB }
   - "*U": { si: "U 3+, palier(U) 2-", montre: "préférence pour votre couleur", nature: limite, source: FFB }
+  - "*W": { si: "W 4, palier(W) 2-", montre: "quatre cartes : le fit 4-3, sans promettre la cinquième", nature: limite, source: FFB }
   - "*W": { si: "palier(W) 2-", montre: "quatre cartes : le fit 4-3", nature: limite, source: FFB }
   - "*U": { montre: "préférence", nature: limite }

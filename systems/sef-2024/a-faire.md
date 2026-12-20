@@ -1143,3 +1143,8 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   Landy −76 / −114 ; 4e couleur forcing −31 / −87 ; 3e couleur forcing −82 / −72 ; 2SA après Passe +11 / −10 ;
   Rencontre après Passe −16 / −7 ; Couleur non forcing après Passe −38 / −88. Toutes cochées par défaut sauf le
   contre mineure-majeure en réveil sur 1SA (il perd face aux enchères naturelles : décoché par défaut).
+- 2026-12-20, contre de soutien de l'ouvreur (Les 20 conventions essentielles, chap. 11, résumé privé dans
+  conventions/ffb/) : le livre contre aussi avec 12–13 H et une main irrégulière (un singleton à côté), et le
+  répondant dit 2M avec quatre cartes seulement (le fit 4-3, sans promettre la cinquième). Banc +35 / +66
+  (46 séquences changées) : gardé. Le reste du chapitre (passe avec une régulière minimum, XX = trois cartes sur
+  leur contre) était déjà joué ou se rattache aux règles de SEF 2024 p. 45.
