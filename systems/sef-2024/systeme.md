@@ -46,6 +46,8 @@ dans `ffb/` avant de s'y fier.
   (ex. 1♦ – 2♣ – … – 2♠).
 
 ## Réponses à 1♥ / 1♠ (SEF 2024 p. 17–18)
+- Un changement de couleur : les mêmes règles que sur une mineure, la plus longue d'abord ; sur 1♥, quatre piques et
+  une mineure plus longue : la mineure d'abord seulement avec 12+ H (une main qui vaut la manche même sans fit), sinon 1♠.
 - 2M : 6–10 HLD, trois atouts ou plus.
 - 2SA « fitté » : exactement trois atouts, 11–12 HLD, forcing ; l'ouvreur dit 3M minimum, 4M sinon.
 - 3M : quatre atouts, 11–12 HLD.

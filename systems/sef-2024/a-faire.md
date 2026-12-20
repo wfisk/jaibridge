@@ -1206,3 +1206,8 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   Essayé : la cinquième carte de la deuxième couleur (5-5) avant SA, comme le livre : −20 / +6 (cinq séquences) : non
   gardé. Non écrits : le soutien de la 4e couleur (4 cartes, 15+ H, court chez le répondant), le 4CF à saut 5-5,
   l'option « ni-ni ».
+- 2026-12-20 (l'utilisateur, une donne d'un match BBO : 1♥ – 1♠ avec ♠D1053 ♥A2 ♦102 ♣RDV86) : sur 1♥, quatre piques
+  et une mineure plus longue, 12+ H : la mineure d'abord (SEF 2024 p. 11–12 et 18, la plus longue d'abord ; livre 1,
+  chap. 2, 1.2.2 : 12 voire 13 H, parce que 2♣ puis 2♠ est forcing de manche), 1♠ en dessous, comme sur 1♣ / 1♦. Le
+  répondant nomme ses piques ensuite. Banc : +13 (4 gagnées, 1 perdue) / +11 (2 / 2), une trentaine de séquences sur
+  20 000 : gardé. (La mineure 6e d'abord quelle que soit la force, essayée en novembre, perdait : −79, −28, +130.)

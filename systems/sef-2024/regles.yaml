@@ -431,6 +431,12 @@ ouverture:
   - 2K:  { si: "S 3-4, U 3+, HLD 13+, K > T", montre: "13+ points, fit différé" }
   - 2T:  { si: "S 3-4, U 3+, HLD 13+", montre: "13+ points, fit différé" }
   - passe: { si: "H 5-", montre: "moins de 6 H" }
+  # SEF 2024 p. 11–12 et 18 (les mêmes règles que sur une mineure) : la couleur la plus longue d'abord. Quatre piques et
+  # une mineure plus longue : la mineure d'abord seulement avec une main qui vaut la manche même sans fit, 12 (voire
+  # 13) H (livre 1, chap. 2, 1.2.2, p. 46–47 : 1♥ – 2♣ puis 2♠ est forcing de manche) ; sinon 1♠, comme sur 1♣ / 1♦
+  # (l'utilisateur, 2026-12-20)
+  - 2K:  { si: "S 3-4, H 12+, P 4, K 5+, K > T", montre: "12+ H, forcing : la plus longue d'abord (les piques ensuite)", apres: 1C }
+  - 2T:  { si: "S 3-4, H 12+, P 4, T 5+", montre: "12+ H, forcing : la plus longue d'abord (les piques ensuite)", apres: 1C }
   - 1P:  { si: "H 6+, P 4+", montre: "6+ H, 4+ piques" }
   # une couleur sans saut, non forcing : six cartes ou cinq très belles, 8–10 H, pas de fit (après un contre, 2♣ aussi)
   - 2C:  { si: "S 1-2, H 8-11, U 2-, (C 6+ || C 5, bonne C)", montre: "main passée : 6 cœurs (ou 5 très beaux), 8–10 H, non forcing", nature: limite, nom: Couleur non forcing après Passe, apres: 1P | 1P (contre) }
@@ -448,6 +454,10 @@ ouverture:
   - exemples:
       - { main: "R82 D75 RV73 X52", apres: 1C, attendu: 2U }     # 9 H, 3 cœurs
       - { main: "AV82 75 RV73 X52", apres: 1C, attendu: 1P }
+      - { main: "DX53 A2 X2 RDV86", apres: 1C, attendu: 2T }     # 12 H, 4 piques et 5 trèfles : la plus longue d'abord
+      - { main: "DX53 82 X2 RDV86", apres: 1C, attendu: 1P }     # 8 H : 1♠
+      - { main: "RV82 7 V54 AD873", apres: 1C, attendu: 1P }     # 11 H : 1♠ (2♣ puis 2♠ serait forcing de manche)
+      - { main: "RV82 7 V4 AD8732", apres: 1C, attendu: 1P }     # 11 H, six trèfles : pas la manche sans fit, 1♠
       - { main: "AV82 75 RV73 X52", apres: 1P, attendu: 2U }     # 4 piques, 9 H + 1 (doubleton)
       - { main: "V82 R7 RV73 DV52", apres: 1P, attendu: 2SA }    # trois atouts, 11–12 : 2SA fitté (SEF 2024 p. 18)
       - { main: "V872 R7 RV73 D52", apres: 1P, attendu: 3U }     # quatre atouts
