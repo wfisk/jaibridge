@@ -55,6 +55,10 @@ options:
     defaut: non         # le banc, décochée contre cochée : +58 / +40 (2026-12-20) : le contre perd face aux enchères naturelles
     groupe: hors SEF
     texte: "En réveil sur leur 1SA : le contre montre une mineure et une majeure."
+  Cachalot:
+    defaut: non
+    groupe: hors SEF
+    texte: "Sur 1♣ – (1♦), 1♣ – (1♥) et 1♦ – (1♥) : à la place du Spoutnik, le contre et 1♥ sont des texas (4+ cartes dans la majeure au-dessus), 1♠ est un contre d'appel sans majeure 4e, 2♦ / 2♥ montrent six cartes (6–10 H), 2♠ remplace le cue-bid. L'ouvreur joue la majeure. Pas dans le SEF 2024 (Les 20 conventions essentielles, FFB)."
   Roudi:
     defaut: oui
     groupe: SEF
@@ -1575,6 +1579,16 @@ ouverture:
   - 4U:  { montre: "la manche dans la majeure", nature: conclusion, source: FFB }
 
 "1N (1x)":
+  # l'option Cachalot (« Spoutnik rotatif », Les 20 conventions essentielles chap. 10, résumé privé dans conventions/ffb/) :
+  # sur 1♣ – (1♦), 1♣ – (1♥), 1♦ – (1♥), des texas pour que l'ouvreur joue la majeure ; priorité : la majeure 4e, puis
+  # le soutien mineur 5e, puis SA (avec l'arrêt), puis 1♠ d'appel ; coupée quand l'option n'est pas cochée
+  - 2K:  { si: "C 6+, C > P, H 6-10", montre: "Cachalot : texas, 6+ cœurs, 6–10 H", nature: relais, alerte: oui, nom: Cachalot, apres: 1T (1K) }
+  - 2C:  { si: "P 6+, H 6-10", montre: "Cachalot : texas, 6+ piques, 6–10 H", nature: relais, alerte: oui, nom: Cachalot, apres: 1T (1K) | 1T (1C) | 1K (1C) }
+  - contre: { si: "C 4+, C >= P, H 6+", montre: "Cachalot : texas, 4+ cœurs, 6+ H", nature: relais, alerte: oui, nom: Cachalot, apres: 1T (1K) }
+  - 1C:  { si: "P 4+, H 6+", montre: "Cachalot : texas, 4+ piques, 6+ H", nature: relais, alerte: oui, nom: Cachalot, apres: 1T (1K) }
+  - contre: { si: "P 4+, H 6+", montre: "Cachalot : texas, 4+ piques, 6+ H", nature: relais, alerte: oui, nom: Cachalot, apres: 1T (1C) | 1K (1C) }
+  - 2P:  { si: "U 5+, H 12+, P 3-, C 3-", montre: "Cachalot : le cue-bid, 5+ cartes dans votre mineure, 12+ H, forcing de manche", nature: cue, atout: U, alerte: oui, nom: Cachalot, apres: 1T (1K) | 1T (1C) | 1K (1C) }
+  - 1P:  { si: "H 8+, P 3-, C 3-, U 4-, non arret Y", montre: "Cachalot : contre d'appel, sans majeure 4e, 8+ H, forcing", nature: appel, alerte: oui, nom: Cachalot, apres: 1T (1K) | 1T (1C) | 1K (1C) }
   # après un passe initial, les sauts dans une couleur nouvelle sont fittés (le livre, chap. 1, I, 1.3.2 et II, 2.3)
   - "*P+1": { si: "S 1-2, P 5+, U 4+, HLD(U) 11+, non U est P, non Y est P, palier(P) 3-", montre: "après passe : rencontre, 5+ piques et 4+ atouts, 11+ HLD", nature: forcing, atout: U, source: FFB }
   - "*C+1": { si: "S 1-2, C 5+, U 4+, HLD(U) 11+, non U est C, non Y est C, palier(C) 3-", montre: "après passe : rencontre, 5+ cœurs et 4+ atouts, 11+ HLD", nature: forcing, atout: U, source: FFB }
@@ -3169,7 +3183,65 @@ ouverture:
   - passe: { montre: "rien à ajouter" }
 
 # ------------------------------------------------------------------ après le Spoutnik du partenaire
+# l'ouvreur après les autres enchères du Cachalot (vides quand l'option n'est pas cochée)
+"1T (1K) 1C":
+  - 4P:  { si: "P 4+, HL 19+", montre: "quatre piques, 19+ : la manche", nature: conclusion, nom: Cachalot }
+  - 3P:  { si: "P 4+, HL 16-18", montre: "quatre piques, 16–18", nature: invite, nom: Cachalot }
+  - 2P:  { si: "P 4+", montre: "quatre piques, 12–15", nature: limite, nom: Cachalot }
+  - 1P:  { si: "P 3", montre: "trois piques : la rectification", nature: limite, nom: Cachalot }
+  - 1SA: { si: "reg, H 11-14", montre: "12–14 H, régulier", nature: limite, nom: Cachalot }
+  - 2SA: { si: "reg, H 18-19", montre: "18–19 H, régulier", nature: invite, nom: Cachalot }
+  - 2T:  { si: "T 6+", montre: "six trèfles", nature: limite, nom: Cachalot }
+  - 1SA: { montre: "sans trois piques", nature: limite, nom: Cachalot }
+"1T (1K) 1P | 1T (1C) 1P | 1K (1C) 1P":
+  - 1SA: { si: "reg, H 11-14", montre: "12–14 H, régulier", nature: limite, nom: Cachalot }
+  - 2SA: { si: "reg, H 18-19", montre: "18–19 H, régulier", nature: invite, nom: Cachalot }
+  - 3U:  { si: "U 6+, HL 16+", montre: "six cartes, 16+", nature: invite, nom: Cachalot }
+  - 2K:  { si: "K 4+, non Y est K", montre: "quatre carreaux", nature: limite, nom: Cachalot, apres: 1T (1C) 1P }
+  - 2T:  { si: "T 4+", montre: "quatre trèfles", nature: limite, nom: Cachalot, apres: 1K (1C) 1P }
+  - 2U:  { montre: "répète sa couleur", nature: limite, nom: Cachalot }
+"1T (1K) 2K":
+  - 4C:  { si: "C 4+ || C 3, HL 17+", montre: "le fit : la manche", nature: conclusion, nom: Cachalot }
+  - 3C:  { si: "C 3, HL 15-16", montre: "trois cœurs, une belle main : invitation", nature: invite, nom: Cachalot }
+  - 3T:  { si: "T 6+, C 1-", montre: "six trèfles, sans fit", nature: limite, nom: Cachalot }
+  - 2C:  { montre: "la rectification : tout minimum", nature: limite, nom: Cachalot }
+"1T (1K) 2C | 1T (1C) 2C | 1K (1C) 2C":
+  - 4P:  { si: "P 4+ || P 3, HL 17+", montre: "le fit : la manche", nature: conclusion, nom: Cachalot }
+  - 3P:  { si: "P 3, HL 15-16", montre: "trois piques, une belle main : invitation", nature: invite, nom: Cachalot }
+  - 3U:  { si: "U 6+, P 1-", montre: "six cartes, sans fit", nature: limite, nom: Cachalot }
+  - 2P:  { montre: "la rectification : tout minimum", nature: limite, nom: Cachalot }
+"1T (1K) 2P | 1T (1C) 2P | 1K (1C) 2P":
+  - 3SA: { si: "reg, arret Y", montre: "régulier, l'arrêt : la manche à SA", nature: conclusion, nom: Cachalot }
+  - 2SA: { si: "arret Y", montre: "l'arrêt dans leur couleur", nature: forcing, nom: Cachalot }
+  - 3U:  { montre: "pas d'arrêt : la mineure", nature: forcing, nom: Cachalot }
+# le répondant du Cachalot après la réponse de l'ouvreur : la rectification simple montre trois cartes (fit de 7 ou 8),
+# le saut quatre cartes (12–15), une autre enchère moins de trois cartes
+"1T (1K) contre 1C | 1T (1C) contre 1P | 1K (1C) contre 1P | 1T (1K) 1C 1P":
+  - 4C:  { si: "C 4+, H 13+, non (reg, arret Y, C 4) || C 5+, H 11+", montre: "le fit : la manche", nature: conclusion, nom: Cachalot, apres: 1T (1K) contre 1C }
+  - 4P:  { si: "P 4+, H 13+, non (reg, arret Y, P 4) || P 5+, H 11+", montre: "le fit : la manche", nature: conclusion, nom: Cachalot, apres: 1T (1C) contre 1P | 1K (1C) contre 1P | 1T (1K) 1C 1P }
+  - 3SA: { si: "reg, arret Y, H 13+", montre: "13+ H, régulier, l'arrêt : la manche à SA", nature: conclusion, nom: Cachalot }
+  - 2SA: { si: "reg, arret Y, H 11-12", montre: "11–12 H, l'arrêt : invitation", nature: invite, nom: Cachalot }
+  - 3C:  { si: "C 4+, H 10-12", montre: "le fit, 10–12 H : invitation", nature: invite, nom: Cachalot, apres: 1T (1K) contre 1C }
+  - 3P:  { si: "P 4+, H 10-12", montre: "le fit, 10–12 H : invitation", nature: invite, nom: Cachalot, apres: 1T (1C) contre 1P | 1K (1C) contre 1P | 1T (1K) 1C 1P }
+  - 2C:  { si: "C 5+, H 8-9", montre: "le fit de huit cartes, 8–9 H", nature: limite, nom: Cachalot, apres: 1T (1K) contre 1C }
+  - 2P:  { si: "P 5+, H 8-9", montre: "le fit de huit cartes, 8–9 H", nature: limite, nom: Cachalot, apres: 1T (1C) contre 1P | 1K (1C) contre 1P | 1T (1K) 1C 1P }
+  - passe: { montre: "le fit, une main faible : on joue là", nom: Cachalot }
+"1T (1K) contre 2C | 1T (1C) contre 2P | 1K (1C) contre 2P | 1T (1K) 1C 2P":
+  - 4C:  { si: "H 10+ || C 5+, H 8+", montre: "quatre atouts en face : la manche", nature: conclusion, nom: Cachalot, apres: 1T (1K) contre 2C }
+  - 4P:  { si: "H 10+ || P 5+, H 8+", montre: "quatre atouts en face : la manche", nature: conclusion, nom: Cachalot, apres: 1T (1C) contre 2P | 1K (1C) contre 2P | 1T (1K) 1C 2P }
+  - 3C:  { si: "H 8-9", montre: "8–9 H : invitation", nature: invite, nom: Cachalot, apres: 1T (1K) contre 2C }
+  - 3P:  { si: "H 8-9", montre: "8–9 H : invitation", nature: invite, nom: Cachalot, apres: 1T (1C) contre 2P | 1K (1C) contre 2P | 1T (1K) 1C 2P }
+  - passe: { montre: "minimum : on joue là", nom: Cachalot }
 "1x (1x) contre | 1x (2x) contre":
+  # Cachalot : le contre était un texas ; l'ouvreur dit la majeure avec trois cartes, saute avec quatre
+  - 4C:  { si: "C 4+, HL 19+", montre: "quatre cœurs, 19+ : la manche", nature: conclusion, nom: Cachalot, apres: 1T (1K) contre }
+  - 3C:  { si: "C 4+, HL 16-18", montre: "quatre cœurs, 16–18", nature: invite, nom: Cachalot, apres: 1T (1K) contre }
+  - 2C:  { si: "C 4+", montre: "quatre cœurs, 12–15", nature: limite, nom: Cachalot, apres: 1T (1K) contre }
+  - 1C:  { si: "C 3", montre: "trois cœurs : la rectification", nature: limite, nom: Cachalot, apres: 1T (1K) contre }
+  - 4P:  { si: "P 4+, HL 19+", montre: "quatre piques, 19+ : la manche", nature: conclusion, nom: Cachalot, apres: 1T (1C) contre | 1K (1C) contre }
+  - 3P:  { si: "P 4+, HL 16-18", montre: "quatre piques, 16–18", nature: invite, nom: Cachalot, apres: 1T (1C) contre | 1K (1C) contre }
+  - 2P:  { si: "P 4+", montre: "quatre piques, 12–15", nature: limite, nom: Cachalot, apres: 1T (1C) contre | 1K (1C) contre }
+  - 1P:  { si: "P 3", montre: "trois piques : la rectification", nature: limite, nom: Cachalot, apres: 1T (1C) contre | 1K (1C) contre }
   - "*P+1": { si: "P 4+, HL 16+, non U est P, non Y est P", montre: "4 piques, 16+", nature: invite }
   - "*P": { si: "P 4+, HL 11-15, non U est P, non Y est P", montre: "4 piques, 12–15", nature: limite }
   - "*C+1": { si: "C 4+, HL 16+, non U est C, non Y est C", montre: "4 cœurs, 16+", nature: invite }

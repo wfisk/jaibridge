@@ -637,6 +637,10 @@ def charger(chemin, avec=None):
         avant = {k: len(v) for k, v in sequences.items()}
         sequences = {k: [r for r in v if gardee(r)] for k, v in sequences.items()}
         exemples = [x for x in exemples if len(sequences.get(x[0], [])) == avant.get(x[0])]   # les exemples d'une séquence touchée : plus sûrs
+    hors_defaut = {x.lower() for x in options if x.lower() in choisies and x not in defauts}
+    if hors_defaut:                                       # une option cochée en plus (le Cachalot) : les exemples du système
+        exemples = [x for x in exemples                   # pour ses séquences ne tiennent plus (2026-12-20)
+                    if not any((r.nom or "").lower() in hors_defaut for r in sequences.get(x[0], []))]
     s = Systeme(doc.get("systeme"), sequences, exemples, chemin)
     s.sans = sans | sans_base
     s.options = options                                   # toutes les options du système, choisies ou non

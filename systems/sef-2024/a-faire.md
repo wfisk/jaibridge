@@ -1160,3 +1160,11 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   passé : sa couleur au plus bas au minimum, la manche au maximum (les clés « (1x) 1x - 2U | (1x) 2x - 3U » ajoutées à la
   section du n° 3 qui parle). Banc +29 / +25 : gardé. Non écrits : le splinter par le cue-bid à saut au palier de 4,
   le bicolore économique / cher de l'intervenant, le cue-bid d'anti-description, l'option « fitté à 100 % ».
+- 2026-12-20, le Cachalot (« Spoutnik rotatif », Les 20 conventions essentielles chap. 10, résumé privé dans
+  conventions/ffb/), choisi par l'utilisateur : écrit comme option des robots, hors SEF, non cochée par défaut (nom:
+  Cachalot sur chaque règle). Sur 1♣ – (1♦), 1♣ – (1♥), 1♦ – (1♥) : contre / 1♥ texas (4+ cartes, 6+ H), 2♦ / 2♥ texas
+  six cartes 6–10 H, 2♠ le cue-bid (mineure 5e, 12+ H), 1♠ d'appel sans majeure 4e ; l'ouvreur rectifie avec trois
+  cartes, saute avec quatre (2M 12–15, 3M 16–18, 4M 19+) ; les suites du répondant. Banc, cochée contre non cochée :
+  +68 / −554 ; avec les suites du répondant +119 / −557 (le banc double mort compte peu le bon déclarant, et les
+  suites en compétition ne sont pas écrites). Reste une option pour qui la joue ; pas jouée par défaut.
+  Les exemples du SEF pour ces séquences ne sont plus vérifiés quand l'option est cochée (regles.charger).
