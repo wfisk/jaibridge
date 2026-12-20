@@ -629,10 +629,13 @@ def charger(chemin, avec=None):
     choisies = {str(x).strip().lower() for x in (defauts if avec is None else avec)}
     sans = {str(x).strip() for x in (doc.get("sans") or [])}   # les conventions coupées : leurs règles disparaissent,
     sans |= {x for x in options if x.lower() not in choisies and x.lower() not in {y.lower() for y in sans_base}}
-    if sans:                                              # l'enchère naturelle d'après les remplace
-        coupees = {x.lower() for x in sans}
+    coupees = {x.lower() for x in sans | sans_base}
+    def gardee(r):                                       # « nom: Sans X » : une règle jouée seulement quand X est coupée
+        n = (r.nom or "").lower()                         # (les réponses naturelles quand Rubensohl n'est pas coché)
+        return n[5:] in coupees if n.startswith("sans ") else n not in coupees
+    if any(not gardee(r) for v in sequences.values() for r in v):   # l'enchère naturelle d'après les remplace
         avant = {k: len(v) for k, v in sequences.items()}
-        sequences = {k: [r for r in v if (r.nom or "").lower() not in coupees] for k, v in sequences.items()}
+        sequences = {k: [r for r in v if gardee(r)] for k, v in sequences.items()}
         exemples = [x for x in exemples if len(sequences.get(x[0], [])) == avant.get(x[0])]   # les exemples d'une séquence touchée : plus sûrs
     s = Systeme(doc.get("systeme"), sequences, exemples, chemin)
     s.sans = sans | sans_base

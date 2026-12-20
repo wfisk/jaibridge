@@ -1130,3 +1130,9 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
 - 2026-12-20 : la rectification fittée devient une option des robots (« options: » en tête de regles.yaml, une case
   dans Système › Vue d'ensemble, cochée par défaut comme le 29/11), étendue à 2♣ – 2♦ – 2SA. Pas de banc : la règle
   par défaut ne change pas (sauf après 2♣ – 2♦ – 2SA).
+- 2026-12-20 : Rubensohl devient une option des robots (cochée par défaut : SEF 2024 p. 27). Décochée, les réponses
+  naturelles d'avant reviennent (règles « nom: Sans Rubensohl » : jouées seulement quand Rubensohl est coupé ; 2SA 8–9
+  invitant, la majeure 5e forcing). Banc, Rubensohl contre les réponses naturelles : +45 / −15. Le SEF simplifié coupe
+  Rubensohl (il a sa propre section naturelle). Le livre de M. Kerlero (Les 20 conventions essentielles, chap. 17,
+  ffb/ de conventions) dit la même chose que le SEF 2024 sur 1SA – (2♦/2♥/2♠) ; ses détails (le contre qui ne promet
+  pas l'autre majeure, le texas au-dessus de leur couleur forcing de manche) ne sont pas repris : le SEF décide.

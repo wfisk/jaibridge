@@ -27,6 +27,9 @@ options:
   Rectification fittée:
     defaut: oui         # l'utilisateur, 2026-11-29 : jouée par défaut ; une option depuis le 2026-12-20
     texte: "Sur 2SA – 3♦ / 3♥ (texas), l'ouvreur ne complète qu'avec trois cartes ; avec deux, il dit 3SA. Pas dans le SEF 2024 (recommandée par Les enchères au bridge, FFB)."
+  Rubensohl:
+    defaut: oui         # SEF 2024 p. 27 ; décoché : les réponses naturelles (2SA 8–9 invitant, la majeure 5e forcing)
+    texte: "Après leur intervention sur notre 1SA : des texas à partir de 2SA (3♣, 3♦, 3♥), le texas dans leur couleur comme Stayman, 3♠ pour demander l'arrêt. Dans le SEF 2024. Décochée : 2SA naturel (8–9 H) et la majeure cinquième forcing."
 
 definitions:
   # la règle des 15 ne tranche que les mains limites en quatrième : 10-11 H sans couleur de 6 cartes.
@@ -2535,6 +2538,14 @@ ouverture:
   - 3SA: { si: "H 10+, arret Y", montre: "10+ H, arrêt : manche", nature: conclusion }
   # SEF 2024 p. 27 : le contre est d'appel (8+ H, court dans leur couleur, une majeure libre 4e)
   - contre: { si: "H 8+, Y 2-, (C 4, non Y est C || P 4, non Y est P), palier(T) 3-", montre: "contre d'appel : 8+ H, court dans leur couleur, une majeure 4e", nature: appel }
+  # sans Rubensohl (décoché dans Système) : les réponses naturelles d'avant (2SA invitant, la majeure 5e forcing)
+  - 2SA: { si: "H 8-9, arret Y, reg", montre: "8–9 H, arrêt : invitation", nature: invite, nom: Sans Rubensohl }
+  - 3P: { si: "P 5+, non Y est P, H 10+, palier(P) 2", montre: "5+ piques, 10+ H", nature: forcing, nom: Sans Rubensohl }
+  - 3C: { si: "C 5+, non Y est C, H 10+, palier(C) 2", montre: "5+ cœurs, 10+ H", nature: forcing, nom: Sans Rubensohl }
+  - "*P": { si: "P 5+, non Y est P, palier(P) 3, H 10+", montre: "5+ piques", nature: limite, nom: Sans Rubensohl }
+  - "*C": { si: "C 5+, non Y est C, palier(C) 3, H 10+", montre: "5+ cœurs", nature: limite, nom: Sans Rubensohl }
+  - "*K": { si: "K 5+, non Y est K, palier(K) 3, H 10+", montre: "5+ carreaux", nature: limite, nom: Sans Rubensohl }
+  - "*T": { si: "T 5+, non Y est T, palier(T) 3, H 10+", montre: "5+ trèfles", nature: limite, nom: Sans Rubensohl }
   - "*P": { si: "P 5+, non Y est P, (palier(P) 2- || palier(P) 3, H 10+, Y est T)", montre: "5+ piques", nature: limite, source: à confirmer }
   - "*C": { si: "C 5+, non Y est C, (palier(C) 2- || palier(C) 3, H 10+, Y est T)", montre: "5+ cœurs", nature: limite, source: à confirmer }
   - "*K": { si: "K 5+, non Y est K, (palier(K) 2- || palier(K) 3, H 10+, Y est T)", montre: "5+ carreaux", nature: limite, source: à confirmer }
