@@ -51,7 +51,8 @@ def choisir_options(noms):
 
 
 def options_du_systeme(nom=None):
-    """{nom de l'option: (ce qu'elle fait, jouée par défaut)} : les options du regles.yaml du système (et de sa base)."""
+    """{nom de l'option: (ce qu'elle fait, jouée par défaut, groupe « SEF » ou « hors SEF »)} : les options du regles.yaml
+    du système (et de sa base), dans l'ordre du fichier."""
     import os
     racine = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     out, nom, coupees = {}, nom or systeme_actif(), set()
@@ -63,7 +64,8 @@ def options_du_systeme(nom=None):
             for k, v in (y.get("options") or {}).items():
                 v = v if isinstance(v, dict) else {"texte": v}
                 if str(k).lower() not in coupees:
-                    out.setdefault(str(k), (str(v.get("texte") or ""), str(v.get("defaut", "")).lower() in ("oui", "true")))
+                    out.setdefault(str(k), (str(v.get("texte") or ""), str(v.get("defaut", "")).lower() in ("oui", "true"),
+                                            str(v.get("groupe") or "SEF")))
             nom = y.get("base")
     except Exception:
         pass
@@ -73,7 +75,7 @@ def options_du_systeme(nom=None):
 def options_jouees(nom=None):
     """Les options que les robots jouent maintenant : celles choisies, sinon celles par défaut."""
     o = options_du_systeme(nom)
-    return {k for k, (_t, d) in o.items() if (k in OPTIONS if OPTIONS is not None else d)}
+    return {k for k, (_t, d, _g) in o.items() if (k in OPTIONS if OPTIONS is not None else d)}
 
 
 def systeme_actif():

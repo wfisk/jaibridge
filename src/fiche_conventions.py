@@ -719,7 +719,9 @@ def ecrire(x):
 
 # les lignes de la fiche qui sont une option des robots (Système › Vue d'ensemble ; regles.yaml « options: ») : les
 # écarts comparent alors votre fiche à ce que les robots jouent vraiment, pas au défaut de la fiche
-OPTION_ROBOTS = {"rectif_fittee": "Rectification fittée"}
+OPTION_ROBOTS = {"rectif_fittee": "Rectification fittée", "rubensohl": "Rubensohl", "convention_2012": "Convention 2012",
+                 "misere_doree": "Misère dorée", "roudi": "Roudi", "drury": "Drury", "spoutnik": "Spoutnik",
+                 "michaels": "Bicolores", "landy": "Landy", "quatrieme": "4e couleur forcing", "troisieme": "3e couleur forcing"}
 
 
 def valeur(cle, fiche=None):

@@ -26,11 +26,75 @@ titre: "SEF 2024"
 options:
   Rectification fittée:
     defaut: oui         # l'utilisateur, 2026-11-29 : jouée par défaut ; une option depuis le 2026-12-20
+    groupe: hors SEF
     texte: "Sur 2SA – 3♦ / 3♥ (texas), l'ouvreur ne complète qu'avec trois cartes ; avec deux, il dit 3SA. Pas dans le SEF 2024 (recommandée par Les enchères au bridge, FFB)."
   Rubensohl:
     defaut: oui         # SEF 2024 p. 27 ; décoché : les réponses naturelles (2SA 8–9 invitant, la majeure 5e forcing)
+    groupe: SEF
     texte: "Après leur intervention sur notre 1SA : des texas à partir de 2SA (3♣, 3♦, 3♥), le texas dans leur couleur comme Stayman, 3♠ pour demander l'arrêt. Dans le SEF 2024. Décochée : 2SA naturel (8–9 H) et la majeure cinquième forcing."
 
+  # 2026-12-20 (l'utilisateur : « both groups ») : les autres conventions nommées, cochées par défaut ; décochée, une
+  # convention laisse la place à l'enchère naturelle d'après (comme dans le SEF simplifié, qui les coupe presque toutes)
+  Développements SA:
+    defaut: oui
+    groupe: hors SEF
+    texte: "Les ajouts du livre sur 1SA et 2SA : 3♥ / 3♠ (six belles cartes, chelem), 4♦ (5-5 majeur), 4♥ / 4♠ pour jouer, 5SA (grand chelem proposé)."
+  Convention 2012:
+    defaut: oui
+    groupe: hors SEF
+    texte: "Après 1SA – 2♣ – 2♥ / 2♠ : 3 de l'autre majeure montre le fit et une main de chelem."
+  Texas mineur fort:
+    defaut: oui
+    groupe: hors SEF
+    texte: "Sur 1SA, le texas mineur aussi avec une main forte : un singleton ou 5-5 mineur, la manche ou le chelem."
+  Misère dorée:
+    defaut: oui
+    groupe: hors SEF
+    texte: "1SA – 2♣ avec 8–9 HL, une majeure cinquième et une main irrégulière, pour finir à deux dans la majeure."
+  Contre mineure-majeure:
+    defaut: non         # le banc, décochée contre cochée : +58 / +40 (2026-12-20) : le contre perd face aux enchères naturelles
+    groupe: hors SEF
+    texte: "En réveil sur leur 1SA : le contre montre une mineure et une majeure."
+  Roudi:
+    defaut: oui
+    groupe: SEF
+    texte: "Après 1♣ / 1♦ – 1♥ / 1♠ – 1SA : 2♣ demande à l'ouvreur s'il a trois cartes dans la majeure du répondant."
+  Drury:
+    defaut: oui
+    groupe: SEF
+    texte: "Une main passée répond 2♣ sur 1♥ / 1♠ avec le fit (trois atouts, ou quatre sans courte) et 11+ HLD."
+  Spoutnik:
+    defaut: oui
+    groupe: SEF
+    texte: "Après leur intervention, le contre du répondant montre la ou les majeures non nommées."
+  Bicolores:
+    defaut: oui
+    groupe: SEF
+    texte: "Les interventions bicolores 5-5 (Michaels précisés) : sur une mineure 2♦ = les majeures ; sur une majeure, le cue-bid = l'autre majeure et ♣, 3♣ = l'autre majeure et ♦ ; 2SA = les deux couleurs les moins chères."
+  Landy:
+    defaut: oui
+    groupe: SEF
+    texte: "Sur leur 1SA : 2♣ montre les deux majeures."
+  4e couleur forcing:
+    defaut: oui
+    groupe: SEF
+    texte: "La quatrième couleur nommée par le répondant : artificielle, forcing de manche, elle demande l'arrêt."
+  3e couleur forcing:
+    defaut: oui
+    groupe: SEF
+    texte: "La troisième couleur nommée par la paire : forcing, parfois artificielle."
+  2SA après Passe:
+    defaut: oui
+    groupe: SEF
+    texte: "Une main passée répond 2SA sur 1♥ / 1♠ avec quatre atouts et une courte ; 3♣ demande la courte."
+  Rencontre après Passe:
+    defaut: oui
+    groupe: SEF
+    texte: "Une main passée qui saute dans une couleur montre cinq belles cartes et le fit (enchère de rencontre)."
+  Couleur non forcing après Passe:
+    defaut: oui
+    groupe: SEF
+    texte: "Une main passée qui nomme une couleur sans saut : non forcing, l'ouvreur peut passer."
 definitions:
   # la règle des 15 ne tranche que les mains limites en quatrième : 10-11 H sans couleur de 6 cartes.
   # À 12 H+, ou avec une 6e, on ouvre (mains tirées au hasard, 2026-10-31 : ouvrir rapporte même sans la règle)

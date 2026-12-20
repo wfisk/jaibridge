@@ -94,19 +94,27 @@ def choix_systeme_robots():
 
 
 def options_robots():
-    """Sous le choix du système : les options des robots (regles.yaml « options: », des conventions hors du SEF 2024),
-    une case chacune ; gardées dans etat.json (options_robots), reprises à l'ouverture (app.precharger)."""
+    """Sous le choix du système : les options des robots (regles.yaml « options: »), une case chacune, en deux groupes :
+    les conventions hors du SEF 2024, puis celles du SEF 2024 qu'un partenaire de club ne joue pas toujours. Gardées
+    dans etat.json (options_robots), reprises à l'ouverture (app.precharger)."""
     import encheres
     opts = encheres.options_du_systeme()
     if not opts: return
     jouees = encheres.options_jouees()
     with ui.column().classes("gap-1"):
         ui.label("Options des robots").classes("text-lg font-bold")
-        for nom_, (texte_, _d) in opts.items():
-            with ui.row().classes("items-start gap-2 no-wrap"):
-                ui.checkbox(nom_, value=nom_ in jouees,
-                            on_change=lambda e, n=nom_: F.changer_option_robots(n, e.value)).classes("text-base font-bold whitespace-nowrap")
-                ui.label(texte_).classes("text-base text-gray-800 max-w-3xl").style("padding-top:8px")
+        ui.label("Décochée, une convention laisse la place à l'enchère naturelle. Les robots en tiennent compte dès la "
+                 "donne suivante.").classes("text-base text-gray-800 max-w-3xl")
+        for groupe_, titre_ in (("hors SEF", "Hors du SEF 2024"), ("SEF", "Du SEF 2024")):
+            noms_ = [n for n, (_t, _d, g) in opts.items() if g == groupe_]
+            if not noms_: continue
+            ui.label(titre_).classes("text-base font-bold").style("margin-top:var(--sp-2)")
+            for nom_ in noms_:
+                with ui.row().classes("items-start gap-2 no-wrap"):
+                    ui.checkbox(nom_, value=nom_ in jouees,
+                                on_change=lambda e, n=nom_: F.changer_option_robots(n, e.value)) \
+                        .classes("text-base font-bold whitespace-nowrap").style("min-width:260px")
+                    ui.label(opts[nom_][0]).classes("text-base text-gray-800 max-w-3xl").style("padding-top:8px")
 
 
 def changer_option_robots(nom, oui):

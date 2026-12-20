@@ -45,7 +45,8 @@ with tempfile.TemporaryDirectory() as d:
     open(os.path.join(d, "simple", "regles.yaml"), "w", encoding="utf-8").write(
         'systeme: simple\ntitre: "Simple"\nbase: sef-2024\nsans: [Roudi, Stayman, Spoutnik, Blackwood]\n')
     simple = regles.charger(os.path.join(d, "simple", "regles.yaml"))
-assert simple.sans == {"Roudi", "Stayman", "Spoutnik", "Blackwood"} and simple.verifier() == []
+# (et les options de la base non cochées par défaut, coupées de la même façon : « Contre mineure-majeure », 2026-12-20)
+assert simple.sans == {"Roudi", "Stayman", "Spoutnik", "Blackwood", "Contre mineure-majeure"} and simple.verifier() == []
 assert sef.choisir("1K - 1P - 1SA", Main("RV972 AR2 A9 643")).enchere == "2♣"            # le SEF : Roudi
 assert simple.choisir("1K - 1P - 1SA", Main("RV972 AR2 A9 643")).enchere != "2♣"         # sans Roudi : naturel
 assert simple.choisir("1SA", Main("AD95 R852 RV4 63")).enchere != "2♣"                    # sans Stayman

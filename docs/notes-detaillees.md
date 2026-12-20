@@ -1204,6 +1204,9 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         on by default (the user's choice of 2026-11-29), also after 2♣ – 2♦ – 2SA.
                         Second option: Rubensohl (on by default, SEF 2024 p. 27). A rule named « Sans X » is played only
                         when X is cut (regles.charger, gardee): the natural answers come back when Rubensohl is unticked.
+                        Then 15 more (the user: « both groups »), each with `groupe: SEF` or `hors SEF`, shown in two lists;
+                        all ticked by default except Contre mineure-majeure (it lost to natural bids on the bench). The card's
+                        lines tied to an option (OPTION_ROBOTS) now show as écarts when the card says Non and the robots play it.
                         2024 and the user's summary win over it. Then the user dropped SEF's game-forcing 2♦: 2♣ = every
                         strong hand (22+ H balanced, 21+ HL unbalanced as in SEF), after 2♣ – 2♦ the level shows strength
                         (2SA 22–23, 3SA 24–25; a suit 22–23 passable, a jump 24–25 game-forcing, 4M 26–27), and 2♦ is a weak

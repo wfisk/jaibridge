@@ -1136,3 +1136,10 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   Rubensohl (il a sa propre section naturelle). Le livre de M. Kerlero (Les 20 conventions essentielles, chap. 17,
   ffb/ de conventions) dit la même chose que le SEF 2024 sur 1SA – (2♦/2♥/2♠) ; ses détails (le contre qui ne promet
   pas l'autre majeure, le texas au-dessus de leur couleur forcing de manche) ne sont pas repris : le SEF décide.
+- 2026-12-20 (l'utilisateur : « both groups ») : quinze autres conventions deviennent des options des robots, en deux
+  groupes dans Système (hors du SEF 2024 / du SEF 2024). Banc, chacune décochée contre tout coché (2 × 20 000) :
+  Développements SA −123 / −231 ; Convention 2012 −64 / −27 ; Texas mineur fort −91 / −122 ; Misère dorée +13 / −1 ;
+  Contre mineure-majeure +58 / +40 ; Roudi −38 / −84 ; Drury −111 / −43 ; Spoutnik −28 / −347 ; Bicolores −199 / +76 ;
+  Landy −76 / −114 ; 4e couleur forcing −31 / −87 ; 3e couleur forcing −82 / −72 ; 2SA après Passe +11 / −10 ;
+  Rencontre après Passe −16 / −7 ; Couleur non forcing après Passe −38 / −88. Toutes cochées par défaut sauf le
+  contre mineure-majeure en réveil sur 1SA (il perd face aux enchères naturelles : décoché par défaut).
