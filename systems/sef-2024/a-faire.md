@@ -1187,3 +1187,10 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   mineur, 4-4 avec 13+ H et un singleton (hors SEF, qui dit 5-4 au moins), l'invitation 3M de l'intervenant après la
   préférence avec cinq perdantes : −7 / +21 ; sans le 4-4 : −16 / +24. Pas un gain net : non gardé.
 - 2026-12-20, l'utilisateur : le Cachalot reste une option des robots, non cochée par défaut.
+- 2026-12-20, le 4SA d'appel (Les 20 conventions essentielles chap. 19, résumé privé dans conventions/ffb/), demandé par
+  l'utilisateur : option des robots hors SEF, cochée par défaut. Quand l'adversaire saute à 4 dans sa couleur :
+  1x (1x/2x) passe (4Y) 4SA = l'ouvreur, six cartes et une deuxième couleur cachée (court dans la leur, six perdantes au
+  plus) ; le partenaire nomme la moins chère qu'il accepte (la couleur principale avec trois cartes), l'ouvreur corrige ;
+  1x (1x) 2x (4Y) 4SA = choisir entre nos deux couleurs. Banc +11 / +18 (quatre séquences sur 40 000 donnes : rare, jamais
+  perdant). Déjà joués avant : Blackwood avec un atout fixé, 4SA bicolore comme première enchère du camp. Non écrits :
+  le « faux choix » (invitation au chelem), le 4SA pour enlever un contre optionnel.

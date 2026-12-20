@@ -55,6 +55,10 @@ options:
     defaut: oui         # SEF 2024 p. 77 ; le banc, décochée contre cochée : +58 / +40 (2026-12-20), une perte modeste : le SEF l'emporte
     groupe: SEF
     texte: "Sur leur 1SA, directement ou en réveil : le contre montre une mineure cinquième et une majeure quatrième exactement (SEF 2024 p. 77)."
+  4SA d'appel:
+    defaut: oui
+    groupe: hors SEF
+    texte: "En compétition, quand l'adversaire a sauté à 4 dans sa couleur : 4SA de l'ouvreur montre une couleur sixième et une deuxième couleur cachée (le partenaire nomme la moins chère qu'il accepte), 4SA après deux couleurs nommées par le camp demande de choisir entre elles. Pas dans le SEF 2024 (Les 20 conventions essentielles, FFB)."
   Cachalot:
     defaut: non
     groupe: hors SEF
@@ -3438,6 +3442,37 @@ ouverture:
   - passe: { montre: "pas d'intervention au palier de 4" }
 # après 4♠ 4SA, le partenaire nomme sa mineure préférée ; l'intervenant qui ne l'a pas nomme la moins chère des siennes,
 # le partenaire comprend qu'il a aussi les cœurs
+# ------------------------------------------------------------------ le 4SA d'appel (option, hors SEF)
+# Les 20 conventions essentielles, chap. 19 (résumé privé dans conventions/ffb/) : quand aucun atout n'est fixé et que
+# le camp n'a pas cherché 3SA, 4SA n'est ni Blackwood ni naturel : il demande au partenaire de choisir l'atout au
+# palier de 5. Deuxième enchère du camp (l'ouvreur) : sa couleur sixième et une deuxième couleur, cachée, plus courte ;
+# troisième enchère, après deux couleurs nommées par le camp : le choix entre elles. Le partenaire nomme la moins chère
+# qu'il accepte, ou la couleur principale avec un soutien ; une correction veut dire « pas celle-là, l'autre ».
+"1x (1x) passe (4Y) | 1x (2x) passe (4Y)":
+  - 4SA: { si: "U 6, Y 1-, levees 7+, (T 4+, non U est T, non Y est T || K 4+, non U est K, non Y est K || C 4+, non U est C, non Y est C || P 4+, non U est P, non Y est P)", montre: "4SA d'appel : six cartes dans ma couleur et une deuxième couleur plus courte ; choisissez", nature: forcing, alerte: oui, nom: 4SA d'appel }
+  - exemples:
+      - { main: "4 AD72 ARV852 R3", apres: 1K (1P) passe (4P), attendu: 4SA }   # six carreaux et quatre cœurs cachés
+"1x (1x) passe (4Y) 4SA | 1x (2x) passe (4Y) 4SA | 1x (1x) passe (4Y) 4SA (contre) | 1x (2x) passe (4Y) 4SA (contre)":
+  - "*U": { si: "U 3+", montre: "un soutien dans votre couleur principale", nature: conclusion, nom: 4SA d'appel }
+  - "*T": { si: "T 4+, non U est T, non Y est T", montre: "la moins chère que j'accepte : trèfle", nature: limite, nom: 4SA d'appel }
+  - "*K": { si: "K 4+, non U est K, non Y est K", montre: "la moins chère que j'accepte : carreau", nature: limite, nom: 4SA d'appel }
+  - "*C": { si: "C 4+, non U est C, non Y est C", montre: "la moins chère que j'accepte : cœur", nature: limite, nom: 4SA d'appel }
+  - "*P": { si: "P 4+, non U est P, non Y est P", montre: "la moins chère que j'accepte : pique", nature: limite, nom: 4SA d'appel }
+  - "*U": { montre: "rien de mieux : votre couleur principale", nature: conclusion, nom: 4SA d'appel }
+"1x (1x) passe (4Y) 4SA 5x | 1x (2x) passe (4Y) 4SA 5x":
+  - passe: { si: "W 4+", montre: "votre couleur me convient", nom: 4SA d'appel }
+  - "*U": { si: "palier(U) 5", montre: "pas celle-là : ma couleur principale", nature: conclusion, nom: 4SA d'appel }
+  - passe: { montre: "on joue là", nom: 4SA d'appel }
+"1x (1x) 2x (4Y) | 1x (2x) 3x (4Y)":
+  - 4SA: { si: "Y 1-, U 5+, W 3+, levees 7+", montre: "4SA d'appel : choisissez entre nos deux couleurs", nature: forcing, alerte: oui, nom: 4SA d'appel }
+  - exemples:
+      - { main: "AX3 4 RDV852 A73", apres: 1K (1C) 2P (4C), attendu: 4SA }   # carreaux ou piques : à vous de choisir
+"1x (1x) 2x (4Y) 4SA | 1x (2x) 3x (4Y) 4SA | 1x (1x) 2x (4Y) 4SA (contre) | 1x (2x) 3x (4Y) 4SA (contre)":
+  - "*W": { si: "W 6+ || U 1-", montre: "ma couleur", nature: conclusion, nom: 4SA d'appel }
+  - "*U": { montre: "votre couleur", nature: conclusion, nom: 4SA d'appel }
+"1x (1x) 2x (4Y) 4SA 5x | 1x (2x) 3x (4Y) 4SA 5x":
+  - passe: { montre: "le partenaire a choisi", nom: 4SA d'appel }
+
 "(4P) 4SA 5T":
   - 5K:  { si: "T 4-", montre: "pas les trèfles : carreaux et cœurs", nature: bicolore }
   - passe: { montre: "les trèfles me vont" }
