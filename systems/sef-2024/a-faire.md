@@ -1148,3 +1148,9 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   répondant dit 2M avec quatre cartes seulement (le fit 4-3, sans promettre la cinquième). Banc +35 / +66
   (46 séquences changées) : gardé. Le reste du chapitre (passe avec une régulière minimum, XX = trois cartes sur
   leur contre) était déjà joué ou se rattache aux règles de SEF 2024 p. 45.
+- 2026-12-20, cue-bids du répondant (Les 20 conventions essentielles, chap. 12, résumé privé dans conventions/ffb/) :
+  déjà joué tel quel, d'après le livre des réponses (chap. 1) et SEF 2024 p. 21 : sur 1M, cue-bid 4+ atouts 12+ H
+  forcing de manche, splinter par le cue-bid à saut, la belle 5e d'abord puis le fit, 2SA fitté avec trois atouts,
+  4M barrage ; sur 1m, cue-bid sans arrêt ni majeure 4e (ou fit mineur fort), le Spoutnik pour la majeure libre.
+  Seul manque : sur 1m, le cue-bid à saut 4-3-3-3 avec As troisième dans leur couleur (3SA ou 5m) — main rare, pas
+  écrit. Rien pour les options : c'est le SEF.
