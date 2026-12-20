@@ -1200,3 +1200,9 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   1M – 2SA – 3 de l'autre majeure (la manche, quatre cartes, un fit 4-4 peut-être meilleur), le partenaire choisit :
   −3 / +7 (66 séquences) : pas un gain, non gardé. Non écrits : 3♣/3♦ de l'ouvreur (bicolore, chelem), le 2SA puis
   3SA avec 4-3-3-3 de 12–14 H (le 3SA régulier avait déjà perdu au banc).
+- 2026-12-20, la 4e couleur forcing (Les 20 conventions essentielles chap. 2, résumé privé dans conventions/ffb/) :
+  les robots la jouent déjà comme le livre (11+ H forcing, 12+ H et forcing de manche après un bicolore cher ; l'ouvreur
+  montre trois cartes, puis l'arrêt à SA selon sa force, puis une sixième, sinon répète ; pas de 3SA sans arrêt).
+  Essayé : la cinquième carte de la deuxième couleur (5-5) avant SA, comme le livre : −20 / +6 (cinq séquences) : non
+  gardé. Non écrits : le soutien de la 4e couleur (4 cartes, 15+ H, court chez le répondant), le 4CF à saut 5-5,
+  l'option « ni-ni ».
