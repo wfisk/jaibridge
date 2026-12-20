@@ -1194,3 +1194,9 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   1x (1x) 2x (4Y) 4SA = choisir entre nos deux couleurs. Banc +11 / +18 (quatre séquences sur 40 000 donnes : rare, jamais
   perdant). Déjà joués avant : Blackwood avec un atout fixé, 4SA bicolore comme première enchère du camp. Non écrits :
   le « faux choix » (invitation au chelem), le 4SA pour enlever un contre optionnel.
+- 2026-12-20, le 2SA fitté (Les 20 conventions essentielles chap. 1, résumé privé dans conventions/ffb/) : les robots
+  le jouent déjà comme le livre et SEF 2024 p. 17–18 et 21 (trois atouts 11–12 HLD sans intervention, 11–15 après ;
+  3M minimum, 4M la manche ; 3M direct = quatre atouts ; le cue-bid avec quatre atouts après intervention). Essayé :
+  1M – 2SA – 3 de l'autre majeure (la manche, quatre cartes, un fit 4-4 peut-être meilleur), le partenaire choisit :
+  −3 / +7 (66 séquences) : pas un gain, non gardé. Non écrits : 3♣/3♦ de l'ouvreur (bicolore, chelem), le 2SA puis
+  3SA avec 4-3-3-3 de 12–14 H (le 3SA régulier avait déjà perdu au banc).
