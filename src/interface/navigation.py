@@ -18,9 +18,17 @@ def aller_sequence(cle, famille=None):
 
 def ecarts_fiche():
     """[(section, point, votre fiche, les robots)] : les lignes de votre fiche qui diffèrent du système des robots."""
+    import encheres
     x = fiche_conventions.lire(); out = []
+    jouees = encheres.options_jouees()
     for sec, titre_sec, _, items in fiche_conventions.TOUTES:
         for it in items:
+            opt = fiche_conventions.OPTION_ROBOTS.get(it["cle"])
+            if opt:                                       # une option des robots : ce qu'ils jouent maintenant
+                if bool(fiche_conventions.valeur(it["cle"], x)[0]) != (opt in jouees):
+                    out.append((titre_sec, it["titre"], fiche_conventions.texte(it["cle"], x) or "—",
+                                ("Oui" if opt in jouees else "Non") + " (option des robots, Système)"))
+                continue
             if fiche_conventions.valeur(it["cle"], x)[1]:
                 out.append((titre_sec, it["titre"], fiche_conventions.texte(it["cle"], x) or "—",
                             fiche_conventions.texte(it["cle"], defaut=True) or "—"))

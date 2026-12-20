@@ -1193,6 +1193,15 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         choix_systeme_robots, shown when two systems are ready; changer_systeme_robots: choisir_systeme,
                         etat systeme_robots, rules read ahead in a thread); a line names the switched-off conventions; the
                         family pages still show the full SEF 2024. Help: « Le système des robots ». The 2003 SIF is old: SEF
+                        Options (2026-12-20, the user: « the rectification fittée should be an option that we can select
+                        under système »): a regles.yaml may list `options: {Name: {defaut: oui, texte: "…"}}`, conventions
+                        outside SEF 2024 named by their `nom:`; an option not chosen is cut like `sans:`. regles.charger(chemin,
+                        avec) (None = the defaults), encheres.choisir_options / options_du_systeme / options_jouees (env
+                        BRIDGE_COACH_OPTIONS for rapport.py and the bench; the rules cache is cleared), a checkbox per option
+                        under « Les robots jouent » (onglet_systeme.options_robots, etat options_robots, read back in
+                        app.precharger). « Écarts fiche / robots » compares a card line tied to an option
+                        (fiche_conventions.OPTION_ROBOTS) with what the robots play now. First option: Rectification fittée,
+                        on by default (the user's choice of 2026-11-29), also after 2♣ – 2♦ – 2SA.
                         2024 and the user's summary win over it. Then the user dropped SEF's game-forcing 2♦: 2♣ = every
                         strong hand (22+ H balanced, 21+ HL unbalanced as in SEF), after 2♣ – 2♦ the level shows strength
                         (2SA 22–23, 3SA 24–25; a suit 22–23 passable, a jump 24–25 game-forcing, 4M 26–27), and 2♦ is a weak

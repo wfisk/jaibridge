@@ -1127,3 +1127,6 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   (le Blackwood seul −9 / +61), gardé. Essayé et pas gardé : six cartes en majeure et 8 levées (667 séquences
   changées, notre compte de levées est trop large : de simples ouvertures de 16 H), la mineure septième et 9 levées
   (−19 / −23 : nos suites sur 2♣ – 2♦ – 3♣/3♦ sont sommaires ; à reprendre avec les forces au palier de 3 du SEF p. 33).
+- 2026-12-20 : la rectification fittée devient une option des robots (« options: » en tête de regles.yaml, une case
+  dans Système › Vue d'ensemble, cochée par défaut comme le 29/11), étendue à 2♣ – 2♦ – 2SA. Pas de banc : la règle
+  par défaut ne change pas (sauf après 2♣ – 2♦ – 2SA).

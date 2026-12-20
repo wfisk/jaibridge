@@ -20,6 +20,13 @@
 
 systeme: sef-2024
 titre: "SEF 2024"
+# Les options : des conventions hors du SEF 2024 que l'utilisateur coche ou décoche dans Système › Vue d'ensemble
+# (etat.json « options_robots ») ; « defaut: oui » les fait jouer tant que rien n'est choisi. Décochée, une option est
+# coupée comme par « sans: » (ses règles, par leur « nom: », disparaissent).
+options:
+  Rectification fittée:
+    defaut: oui         # l'utilisateur, 2026-11-29 : jouée par défaut ; une option depuis le 2026-12-20
+    texte: "Sur 2SA – 3♦ / 3♥ (texas), l'ouvreur ne complète qu'avec trois cartes ; avec deux, il dit 3SA. Pas dans le SEF 2024 (recommandée par Les enchères au bridge, FFB)."
 
 definitions:
   # la règle des 15 ne tranche que les mains limites en quatrième : 10-11 H sans couleur de 6 cartes.
@@ -275,8 +282,8 @@ ouverture:
 "2SA - 3T - 3SA - 4T - 4C | 2SA - 3T - 3SA - 4K - 4P":
   - passe: { montre: "contrat atteint" }
 # La « rectification fittée » (le livre, 2.2.2 ; recommandée par les auteurs, pas encore du SEF officiel ; jouée par
-# défaut, l'utilisateur, 2026-11-29) : l'ouvreur ne rectifie le texas qu'avec trois cartes au moins, sinon 3SA. Pour la
-# couper : « sans: [Rectification fittée] » (l'ouvreur rectifie toujours).
+# défaut, l'utilisateur, 2026-11-29 ; une option depuis le 2026-12-20, en tête du fichier) : l'ouvreur ne rectifie le
+# texas qu'avec trois cartes au moins, sinon 3SA. Décochée dans Système, l'ouvreur rectifie toujours.
 "2SA - 3K":
   - 3SA: { si: "C 2-", montre: "rectification fittée : deux cœurs seulement, 3SA", nature: choix, alerte: oui, nom: Rectification fittée }
   - 3C:  { montre: "réponse au texas : complète le texas", nature: relais }
@@ -3836,10 +3843,20 @@ ouverture:
   - 3C:  { si: "C 4+", montre: "réponse au Stayman : 4 cœurs, peut avoir 4 piques", source: à confirmer }
   - 3P:  { si: "P 4+", montre: "réponse au Stayman : 4 piques, pas 4 cœurs", source: à confirmer }
   - 3K:  { montre: "réponse au Stayman : pas de majeure 4e", source: à confirmer }
-"2T - 2K - 2SA - 3K":
+"2T - 2K - 2SA - 3K":                     # la rectification fittée aussi ici (Les enchères au bridge : les mêmes suites qu'après 2SA)
+  - 3SA: { si: "C 2-", montre: "rectification fittée : deux cœurs seulement, 3SA", nature: choix, alerte: oui, nom: Rectification fittée }
   - 3C:  { montre: "réponse au texas : complète le texas", nature: relais }
 "2T - 2K - 2SA - 3C":
+  - 3SA: { si: "P 2-", montre: "rectification fittée : deux piques seulement, 3SA", nature: choix, alerte: oui, nom: Rectification fittée }
   - 3P:  { montre: "réponse au texas : complète le texas", nature: relais }
+"2T - 2K - 2SA - 3K - 3SA":
+  - 6SA: { si: "H 11+", montre: "pas de fit, assez pour le chelem : 6SA", nature: conclusion, nom: Rectification fittée }
+  - 4C:  { si: "C 6+", montre: "six cœurs : la manche à cœur", nature: conclusion, nom: Rectification fittée }
+  - passe: { montre: "pas de fit : 3SA", nom: Rectification fittée }
+"2T - 2K - 2SA - 3C - 3SA":
+  - 6SA: { si: "H 11+", montre: "pas de fit, assez pour le chelem : 6SA", nature: conclusion, nom: Rectification fittée }
+  - 4P:  { si: "P 6+", montre: "six piques : la manche à pique", nature: conclusion, nom: Rectification fittée }
+  - passe: { montre: "pas de fit : 3SA", nom: Rectification fittée }
 "2T - 2K - 2SA - 3T - 3C | 2T - 2K - 2SA - 3T - 3P":
   - 4UM: { si: "UM 4+, HLD(UM) 3-10", montre: "fit : manche", nature: conclusion }
   - 6SA: { si: "non UM 4+, H 11+", montre: "pas de fit : petit chelem", nature: conclusion }

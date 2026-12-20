@@ -25,8 +25,8 @@ nomme la majeure, qui sera jouée de sa main.
 ## Après 2SA
 - 3♦ : texas cœur ; 3♥ : texas pique
 - La **rectification fittée** : l'ouvreur ne nomme la majeure qu'avec trois cartes au moins ; avec deux, il dit 3SA (le
-  répondant dit alors la manche avec six cartes, sinon passe). Jouée par défaut dans le SEF 2024 ; pour la couper :
-  `sans: [Rectification fittée]`.
+  répondant dit alors la manche avec six cartes, sinon passe). Elle n'est pas dans le SEF 2024 : c'est une option des
+  robots (Système › Vue d'ensemble, cochée par défaut), aussi après 2♣ – 2♦ – 2SA.
 - 3♠ : texas trèfle, 4♣ : texas carreau, six cartes et un espoir de chelem. Bien fitté (un gros honneur troisième au
   moins), l'ouvreur nomme la mineure au palier de 4 ; sinon 3SA sur le texas trèfle, 4SA (le frein) sur le texas carreau.
 - 4♦ : cinq cœurs et cinq piques, l'ouvreur choisit la majeure

@@ -60,7 +60,7 @@ working: bridge-coach.ini, the settings / program folders, bridge-coach.sh / .ba
 Bidding systems: a regles.yaml may say `base: sef-2024` and write only its differences, `sans: [Roudi, …]` switches
 conventions off by their `nom:` (about 110 calls named: Stayman, Texas, Roudi, Drury, Spoutnik, Bicolores, Landy, 4e couleur
 forcing, Convention 2012, Misère dorée, Texas mineur fort, Rectification fittée, and « Développements SA » for the book's
-other 1SA/2SA additions of 2026-11-29; Blackwood and Spoutnik also in the code, encheres.convention_active), `pret: non` hides it. The robots' system:
+other 1SA/2SA additions of 2026-11-29; Blackwood and Spoutnik also in the code, encheres.convention_active), `pret: non` hides it, `options: {Rectification fittée: …}` lists conventions the user ticks in Système (etat options_robots). The robots' system:
 donne["systeme"] or encheres.choisir_systeme. systems/sef-simplifie/ (« SEF simplifié », hidden; BRIDGEZ until 2026-11-21):
 SEF without the hard conventions, natural bids after an overcall, the user's summary; its ffb/ holds the SIF pages. Its resume.yaml is the printable summary (Système › « Imprimer le résumé du système »).
 

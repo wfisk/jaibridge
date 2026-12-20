@@ -21,6 +21,7 @@ def panneau():
             F.resultats_sy()
             if cle == "sy-vue":
                 F.choix_systeme_robots()
+                F.options_robots()
                 F.bouton_resume()
                 n_seq, n_enc, n_ex = systeme_vue.compter(SYSTEME_DATA)
                 ui.html(f"<div class='syst'><p>Les robots de J'ai bridge jouent le <b>{html_.escape(SYSTEME_DATA['titre'])}</b>, tel qu'il est écrit "
@@ -92,6 +93,33 @@ def choix_systeme_robots():
                  on_change=lambda e: F.changer_systeme_robots(e.value)).props("inline").classes("text-base")
 
 
+def options_robots():
+    """Sous le choix du système : les options des robots (regles.yaml « options: », des conventions hors du SEF 2024),
+    une case chacune ; gardées dans etat.json (options_robots), reprises à l'ouverture (app.precharger)."""
+    import encheres
+    opts = encheres.options_du_systeme()
+    if not opts: return
+    jouees = encheres.options_jouees()
+    with ui.column().classes("gap-1"):
+        ui.label("Options des robots").classes("text-lg font-bold")
+        for nom_, (texte_, _d) in opts.items():
+            with ui.row().classes("items-start gap-2 no-wrap"):
+                ui.checkbox(nom_, value=nom_ in jouees,
+                            on_change=lambda e, n=nom_: F.changer_option_robots(n, e.value)).classes("text-base font-bold whitespace-nowrap")
+                ui.label(texte_).classes("text-base text-gray-800 max-w-3xl").style("padding-top:8px")
+
+
+def changer_option_robots(nom, oui):
+    """Les robots jouent (ou non) cette option dès la donne suivante, et aux prochaines ouvertures de J'ai bridge."""
+    import threading, encheres
+    jouees = encheres.options_jouees()
+    jouees = (jouees | {nom}) if oui else (jouees - {nom})
+    encheres.choisir_options(jouees); ecrire_etat(options_robots=sorted(jouees))
+    threading.Thread(target=encheres.systeme, daemon=True).start()    # les règles relues d'avance (2 à 3 secondes)
+    try: F.page_ecarts.refresh()
+    except Exception: pass
+
+
 def changer_systeme_robots(nom):
     """Les robots jouent ce système dès la donne suivante, et aux prochaines ouvertures de J'ai bridge."""
     import threading, encheres
@@ -131,4 +159,4 @@ def imprimer_resume(court=False):
     ui.notify(f"Le résumé est ouvert : imprimez-le depuis là. Il est gardé dans {f_}", multi_line=True, timeout=8000)
 
 
-NOMS = ("choix_systeme_robots", "changer_systeme_robots", "bouton_resume", "imprimer_resume")
+NOMS = ("choix_systeme_robots", "changer_systeme_robots", "options_robots", "changer_option_robots", "bouton_resume", "imprimer_resume")

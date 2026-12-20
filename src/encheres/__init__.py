@@ -35,6 +35,47 @@ def choisir_systeme(nom):
     SYSTEME_DEFAUT = nom or "sef-2024"; _os.environ["BRIDGE_COACH_SYSTEME"] = SYSTEME_DEFAUT
 
 
+# Les options des robots (« options: » d'un regles.yaml, cochées dans Système, etat.json « options_robots ») : la
+# variable d'environnement les passe aux processus de rapport.py et des bancs, comme le système.
+# None : rien n'est choisi, les robots jouent les options marquées « defaut: oui ».
+OPTIONS = ({x.strip() for x in _os.environ["BRIDGE_COACH_OPTIONS"].split(",") if x.strip()}
+           if "BRIDGE_COACH_OPTIONS" in _os.environ else None)
+
+
+def choisir_options(noms):
+    """Les options que jouent les robots, pour tout le programme : les règles sont relues à la prochaine donne."""
+    global OPTIONS
+    OPTIONS = {str(x).strip() for x in (noms or ()) if str(x).strip()}
+    _os.environ["BRIDGE_COACH_OPTIONS"] = ",".join(sorted(OPTIONS))
+    with _VERROU: _SYSTEME.clear()
+
+
+def options_du_systeme(nom=None):
+    """{nom de l'option: (ce qu'elle fait, jouée par défaut)} : les options du regles.yaml du système (et de sa base)."""
+    import os
+    racine = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    out, nom, coupees = {}, nom or systeme_actif(), set()
+    try:
+        from ruamel.yaml import YAML
+        while nom:                                       # le système, puis sa base : ce qu'il coupe n'est pas une option
+            y = YAML(typ="safe").load(open(os.path.join(racine, "systems", nom, "regles.yaml"), encoding="utf-8"))
+            coupees |= {str(x).lower() for x in (y.get("sans") or [])}
+            for k, v in (y.get("options") or {}).items():
+                v = v if isinstance(v, dict) else {"texte": v}
+                if str(k).lower() not in coupees:
+                    out.setdefault(str(k), (str(v.get("texte") or ""), str(v.get("defaut", "")).lower() in ("oui", "true")))
+            nom = y.get("base")
+    except Exception:
+        pass
+    return out
+
+
+def options_jouees(nom=None):
+    """Les options que les robots jouent maintenant : celles choisies, sinon celles par défaut."""
+    o = options_du_systeme(nom)
+    return {k for k, (_t, d) in o.items() if (k in OPTIONS if OPTIONS is not None else d)}
+
+
 def systeme_actif():
     return _COURANT.get() or SYSTEME_DEFAUT
 
@@ -64,7 +105,7 @@ def _systeme(nom):
         sys.path.insert(0, os.path.join(racine, "src"))
         try:
             from regles import charger
-            _SYSTEME[nom] = charger(os.path.join(racine, "systems", nom, "regles.yaml"))
+            _SYSTEME[nom] = charger(os.path.join(racine, "systems", nom, "regles.yaml"), OPTIONS)
         except Exception as ex:                          # ImportError, ErreurRegles…
             print(f"(règles {nom} non lues : {ex} ; le moteur utilise son code)", file=sys.stderr)
             _SYSTEME[nom] = None

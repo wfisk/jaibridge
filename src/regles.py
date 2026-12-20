@@ -479,6 +479,8 @@ class Systeme:
     def __init__(self, nom, sequences, exemples, chemin):
         self.nom, self.sequences, self.exemples, self.chemin = nom, sequences, exemples, chemin
         self.sans = set()                                  # les conventions coupées (« sans: » d'un regles.yaml)
+        self.options = set()                               # les options du système (« options: »), choisies ou non
+        self.defauts = set()                               # celles jouées par défaut (« defaut: oui »)
 
     def choisir(self, seq, main, position=None, vul=(), partenaire=None):
         """Première règle de la séquence (« ouverture », « 1K - 1C » ou un tuple) vraie pour la main.
@@ -524,9 +526,12 @@ def montre_texte(texte):
     return out
 
 
-def charger(chemin):
+def charger(chemin, avec=None):
     """Lit regles.yaml. Les tabulations en début de ligne sont remplacées par deux espaces ;
-    toute erreur est signalée en français avec son numéro de ligne."""
+    toute erreur est signalée en français avec son numéro de ligne.
+    avec : les options choisies (« options: » d'un regles.yaml, des conventions hors du SEF que les robots ne jouent que
+    si l'utilisateur les coche dans Système ; 2026-12-20, la rectification fittée) ; les autres sont coupées comme « sans: ».
+    None : les options marquées « defaut: oui »."""
     from ruamel.yaml import YAML
     from ruamel.yaml.error import YAMLError
     texte = open(chemin, encoding="utf-8").read()
@@ -613,11 +618,17 @@ def charger(chemin):
             exemples.append((seq, exs))
     base = doc.get("base"); sans_base = set()
     if base:                                              # un système bâti sur un autre : ses sections remplacent
-        b = charger(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(chemin))), str(base), "regles.yaml"))
+        b = charger(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(chemin))), str(base), "regles.yaml"), avec)
         exemples = [x for x in b.exemples if x[0] not in sequences] + exemples   # celles de la base, les autres restent
         sequences = {**b.sequences, **sequences}
         sans_base = set(b.sans)
+    opts = doc.get("options") or {}
+    options = {str(x).strip() for x in opts} | (set(b.options) if base else set())
+    defauts = {str(k).strip() for k, v in opts.items() if isinstance(v, dict) and str(v.get("defaut", "")).lower() in ("oui", "true")}
+    defauts |= set(b.defauts) if base else set()
+    choisies = {str(x).strip().lower() for x in (defauts if avec is None else avec)}
     sans = {str(x).strip() for x in (doc.get("sans") or [])}   # les conventions coupées : leurs règles disparaissent,
+    sans |= {x for x in options if x.lower() not in choisies and x.lower() not in {y.lower() for y in sans_base}}
     if sans:                                              # l'enchère naturelle d'après les remplace
         coupees = {x.lower() for x in sans}
         avant = {k: len(v) for k, v in sequences.items()}
@@ -625,12 +636,14 @@ def charger(chemin):
         exemples = [x for x in exemples if len(sequences.get(x[0], [])) == avant.get(x[0])]   # les exemples d'une séquence touchée : plus sûrs
     s = Systeme(doc.get("systeme"), sequences, exemples, chemin)
     s.sans = sans | sans_base
+    s.options = options                                   # toutes les options du système, choisies ou non
+    s.defauts = defauts                                   # celles que les robots jouent tant que rien n'est choisi
     s.titre = str(doc.get("titre") or doc.get("systeme") or ""); s.base = str(base or ""); s.pret = doc.get("pret", True) is not False \
         and str(doc.get("pret", "oui")) != "non"
     return s
 
 
-INFOS_SYSTEME = ("base", "titre", "pret", "sans")                  # en tête d'un regles.yaml : pas des séquences
+INFOS_SYSTEME = ("base", "titre", "pret", "sans", "options")                  # en tête d'un regles.yaml : pas des séquences
 
 
 def systemes(racine=None):

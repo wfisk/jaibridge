@@ -717,6 +717,11 @@ def ecrire(x):
     os.replace(provisoire, chemin())
 
 
+# les lignes de la fiche qui sont une option des robots (Système › Vue d'ensemble ; regles.yaml « options: ») : les
+# écarts comparent alors votre fiche à ce que les robots jouent vraiment, pas au défaut de la fiche
+OPTION_ROBOTS = {"rectif_fittee": "Rectification fittée"}
+
+
 def valeur(cle, fiche=None):
     """(ce que joue la paire : un texte, ou True / False pour une convention ; changé par rapport au système des robots ?)."""
     it = ITEMS[cle]

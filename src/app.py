@@ -48,6 +48,10 @@ def precharger():
         from regles import systemes
         nom = lire_etat().get("systeme_robots")             # un autre système choisi (prêt : « pret: oui »), sinon le SEF 2024
         if nom and any(n == nom and pret for n, _t, _b, pret in systemes()): choisir_systeme(nom)
+        opts = lire_etat().get("options_robots")         # les options cochées dans Système (sinon : celles par défaut)
+        if opts is not None:
+            from encheres import choisir_options
+            choisir_options(opts)
         systeme()
     except Exception:
         pass                                               # il sera lu au premier besoin, comme avant
