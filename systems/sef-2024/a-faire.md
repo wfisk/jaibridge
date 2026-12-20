@@ -28,7 +28,7 @@ le moteur prend alors son code Python. Les fréquences guident l'ordre.
       (le surcontre et les soutiens de barrage, essayés, coûtaient des points)
 - [x] 3.2 Le répondant après 1m – 1M (1M') et autres interventions au 2e tour (31)
 - [x] 3.3 Contre de l'adversaire sur nos deux faibles : 2M passe (contre) (28)
-- [~] 3.4 (2026-11-22) La « Décision compétitive » de l'analyse (competition.py) contredit les robots deux fois le
+- [x] 3.4 (2026-11-22) La « Décision compétitive » de l'analyse (competition.py) contredit les robots deux fois le
       20/11 : donne 9, ils passent sur 4♥ qui gagne 40 % du temps (contrer, +2,9 IMP) ; donne 17, la défense à la
       couleur 5♥ sur 4♠ (qui gagne 70 % du temps) coûte 7,5 IMP de plus que passer (5♥X chute trop). À essayer
       au banc (2 × 20 000) : contre punitif des manches adverses (PUNIR_PALIER, levées de défense) et la condition
@@ -1234,3 +1234,9 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   +631 / +872 mais 165 et 150 perdues. Gardé à 0 : le double mort défend parfaitement, ce qui flatte le contre. Le
   premier essai contrait aussi les réponses au Blackwood (5♦ « une clé ») : corrigé avant ces chiffres. Les FFB
   « enchères compétitives », chap. 2 (pp. 54–86), pas encore scannés, diront peut-être autre chose.
+- 2026-12-20, 3.4, deuxième partie : la défense à la couleur (`sacrifier`). Le seuil SACRIFICE_DEF (la défense du camp,
+  en levées, sous ce qu'il faut pour les faire chuter) contre 0eb3b32 (1,5) : 2,5 −35 / −88 ; 2 −41 / −73 ; 1 +46 / +37 ;
+  0,5 +93 / +81 ; 0 +180 / +114 (≈ 80 séquences, 51 gagnées, 33 perdues). Une levée de prudence de plus dans la loi
+  (SACRIFICE_PRUDENCE = 1) : +21 / −51. Gardé : 0. La note de 3.4 attendait moins de sacrifices (la donne 17 du 20/11) ;
+  le banc dit le contraire sur les donnes neuves. Les conditions restent : neuf atouts, jamais vulnérable contre non
+  vulnérable, à égalité seulement tous non vulnérables. À revoir avec les FFB « enchères compétitives », chap. 2.

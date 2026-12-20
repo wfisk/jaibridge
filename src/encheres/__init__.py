@@ -756,7 +756,9 @@ SACRIFICE_SA = False           # aussi contre leur 3SA (la loi des levées ne s'
 SACRIFICE_PRUDENCE = 0         # levées de chute ajoutées à l'estimation de la loi (elle se trompe souvent d'une levée)
 SACRIFICE_PRUDENCE_5 = 1       # …et celles-ci en plus au palier de 5 ou plus (la loi y promettait une levée de trop)
 SACRIFICE_MARGE = 0            # le sacrifice contré doit coûter au moins cela de moins que leur contrat
-SACRIFICE_DEF = 1.5            # levées de défense du camp, en dessous de ce qu'il faut pour les faire chuter, moins cela
+SACRIFICE_DEF = 0.0            # levées de défense du camp, en dessous de ce qu'il faut pour les faire chuter, moins cela
+                               # (2026-12-20, a-faire 3.4 : 2,5 −35 / −88 ; 2 −41 / −73 ; 1,5 avant ; 1 +46 / +37 ;
+                               # 0,5 +93 / +81 ; 0 +180 / +114 : en dessous, on se sacrifierait en pensant les battre)
 PART_DEF = 0.15                # levées de défense par point montré par le partenaire
 CONTRE_SACRIFICE = True        # ils passent au-dessus de notre manche : on contre (avec SACRIFICE)
 CONTRE_SACRIFICE_POINTS = 18   # …si notre camp a ce total (mes H + le minimum du partenaire) : une manche de barrage
