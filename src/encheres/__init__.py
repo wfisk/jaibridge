@@ -695,6 +695,10 @@ def suite_controles(m, s, hist, infos, etat):
 PUNIR_PALIER = 3               # contre punitif de leur contrat à la couleur dès ce palier (0 : jamais)
 PUNIR_POINTS = 20              # …si notre camp a ce total (mes H + le minimum du partenaire)
 PUNIR_LEVEES = 2               # …et ce nombre de levées d'atout dans ma main
+PUNIR_MANCHE_DEF = 0           # leur manche (ou plus) à la couleur, une enchère naturelle : contre punitif quand mes
+                               # levées de défense rapides, mes levées d'atout et celles que promettent les points du
+                               # partenaire font au moins les levées de chute plus cela (None : jamais). 2026-12-20,
+                               # a-faire 3.4 : 0 +506 / +574 ; −0,5 +631 / +872 mais trois fois plus de pertes ; 0,5 et 1 moins
 
 
 def levees_atout(m, d):
@@ -715,6 +719,25 @@ def punir(m, s, a, hist, infos, etat):
     d = etat["dernier"][1:]
     if etat["dbl"] or a.enchere != "passe" or d == "SA" or int(etat["dernier"][0]) < PUNIR_PALIER: return a
     if not any(camp(x) == camp(s) and b.enchere != "passe" for x, b in hist): return a     # nous n'avons rien dit
+    leur = next((b for x, b in reversed(hist) if camp(x) != camp(s) and b.enchere == etat["dernier"]), None)
+    naturel = leur is not None and leur.nature not in ARTIFICIELLES + ("blackwood",) \
+        and not (leur.texte or "").startswith("réponse au Blackwood")            # pas une réponse aux clés ni un contrôle
+    if PUNIR_MANCHE_DEF is not None and naturel and rang(etat["dernier"]) >= rang(e(MANCHE[d], d)):
+        besoin = 13 - (6 + int(etat["dernier"][0])) + 1                   # les levées qui les font chuter
+        eux_c = {b.enchere[1:] for x, b in hist if camp(x) != camp(s) and b.enchere[0].isdigit()}
+        nos_c = [b.enchere[1:] for x, b in hist if camp(x) == camp(s) and b.enchere[0].isdigit() and b.enchere[1:] != "SA"]
+        notre = nos_c[-1] if nos_c else None
+        cote = 0                                                          # hors atout : AR 2, AD 1,5, A 1, RD 1, Rx 0,5 ;
+        for x in COULEURS:                                                # dans notre couleur, l'as seul
+            if x == d: continue
+            p = m.cartes[x]
+            if x == notre: cote += ("A" in p); continue
+            if "A" in p: cote += 2 if "R" in p else 1.5 if "D" in p else 1
+            elif "R" in p: cote += 1 if "D" in p else 0.5 if len(p) >= 2 else 0
+        defense = cote + levees_atout(m, d) + PART_DEF * min(infos[PART[s]].pts[0], 20)
+        if defense >= besoin + PUNIR_MANCHE_DEF:
+            return Appel("contre", f"{m.hcp} H : {defense:.1f} levées de défense contre leur {etat['dernier']} : contre punitif",
+                         nature="punitif")
     if m.L[d] < 4 or levees_atout(m, d) < PUNIR_LEVEES or m.hcp + infos[PART[s]].pts[0] < PUNIR_POINTS: return a
     return Appel("contre", f"{m.hcp} H, {m.L[d]} cartes à {d} : contre punitif", nature="punitif")
 

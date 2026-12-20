@@ -28,7 +28,7 @@ le moteur prend alors son code Python. Les fréquences guident l'ordre.
       (le surcontre et les soutiens de barrage, essayés, coûtaient des points)
 - [x] 3.2 Le répondant après 1m – 1M (1M') et autres interventions au 2e tour (31)
 - [x] 3.3 Contre de l'adversaire sur nos deux faibles : 2M passe (contre) (28)
-- [ ] 3.4 (2026-11-22) La « Décision compétitive » de l'analyse (competition.py) contredit les robots deux fois le
+- [~] 3.4 (2026-11-22) La « Décision compétitive » de l'analyse (competition.py) contredit les robots deux fois le
       20/11 : donne 9, ils passent sur 4♥ qui gagne 40 % du temps (contrer, +2,9 IMP) ; donne 17, la défense à la
       couleur 5♥ sur 4♠ (qui gagne 70 % du temps) coûte 7,5 IMP de plus que passer (5♥X chute trop). À essayer
       au banc (2 × 20 000) : contre punitif des manches adverses (PUNIR_PALIER, levées de défense) et la condition
@@ -1225,3 +1225,12 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   palier de 1, 3M = 11–12 HLD (invitation), 4M = 13–15, Splinter, ou la 4e couleur avec plus. LENT_PAS_AU_PALIER_1 :
   pas de soutien lent quand le partenaire a nommé la majeure au palier de 1 hors ouverture ; la donne : 1♣ – 1♦ –
   1♠ – 4♠. Banc : −24 (0 gagnée, 2 perdues) / +15 (2 / 1), quatre ou cinq séquences sur 20 000 : rare, gardé (le SEF).
+- 2026-12-20, 3.4 (l'utilisateur : « start with the competitive decisions »), première partie : le contre punitif de
+  leur manche. `punir()` ne contrait qu'avec quatre atouts et deux levées d'atout ; il contre aussi leur manche (ou plus)
+  à la couleur, une enchère naturelle (pas une réponse au Blackwood, un contrôle ou un cue-bid), quand nous avons parlé et
+  que mes levées rapides hors atout (AR 2, AD 1,5, A 1, RD 1, Rx 0,5 ; dans notre couleur, l'as seul), mes levées d'atout
+  et 0,15 levée par point montré par le partenaire font au moins les levées de chute (PUNIR_MANCHE_DEF = 0). Banc contre
+  6fd94d1 : marge 1 +176 / +114 (30 séquences) ; 0,5 +390 / +269 ; 0 +506 / +574 (≈ 180, 118 gagnées, 48 perdues) ; −0,5
+  +631 / +872 mais 165 et 150 perdues. Gardé à 0 : le double mort défend parfaitement, ce qui flatte le contre. Le
+  premier essai contrait aussi les réponses au Blackwood (5♦ « une clé ») : corrigé avant ces chiffres. Les FFB
+  « enchères compétitives », chap. 2 (pp. 54–86), pas encore scannés, diront peut-être autre chose.
