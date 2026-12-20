@@ -1219,3 +1219,9 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   sont les honneurs courts qui ne servent à rien. Bancs contre l'ancienne règle (9 HL, 5-4-2-2 irrégulier) :
   le 5-4-2-2 compté régulier −59 / −1 ; HLU 9+ en retirant toute la valeur des D/V courts −24 / −117 ; un point
   chacun −4 / −46 ; puis 8 HL (gardé) −162 / +124, environ 190 séquences sur 20 000 : du bruit, le SEF décide.
+- 2026-12-20 (l'utilisateur, la même donne 4 de la finale BBO : ♠RV86 ♥R86 ♦X4 ♣AVX7 / ♠A743 ♥D94 ♦AR732 ♣R, les
+  experts jouent 4♠ ou 3SA, les robots 6♠) : 1♣ – 1♦ – 1♠ – 3♠ était le soutien lent du moteur (forcing, chelem
+  possible), et l'ouvreur minimum partait aux contrôles. Le SEF 2024 (p. 53) : après une redemande à la couleur au
+  palier de 1, 3M = 11–12 HLD (invitation), 4M = 13–15, Splinter, ou la 4e couleur avec plus. LENT_PAS_AU_PALIER_1 :
+  pas de soutien lent quand le partenaire a nommé la majeure au palier de 1 hors ouverture ; la donne : 1♣ – 1♦ –
+  1♠ – 4♠. Banc : −24 (0 gagnée, 2 perdues) / +15 (2 / 1), quatre ou cinq séquences sur 20 000 : rare, gardé (le SEF).

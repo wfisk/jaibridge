@@ -474,6 +474,9 @@ SEUIL_CHELEM_FIT = 31          # points du camp (les miens + le minimum du parte
 SEUIL_CONTROLES = 28           # dès ce total avec un fit : on nomme ses contrôles avant de conclure (0 : jamais)
 FIT_MONTRE = True              # le fit se lit aussi sur les longueurs montrées (Spoutnik, réponse 4e…)
 SOUTIEN_LENT = True            # fit et chelem possible : soutien forcing au palier de 3 plutôt que la manche
+LENT_PAS_AU_PALIER_1 = True    # sauf quand le partenaire a nommé la majeure au palier de 1 hors ouverture (1♣ – 1♦ – 1♠ ;
+                               # 1♣ – 1♠ pour l'ouvreur) : là le SEF 2024 (p. 53) fait du soutien à 3 une invitation
+                               # (11–12 HLD) ; la manche, ou la 4e couleur avec plus (l'utilisateur, 2026-12-20)
 # Un fit montré seulement par une enchère de « fit différé » (1♥ – 2♦ : 13+, trois cœurs) n'est pas établi pour le
 # partenaire, qui a entendu des carreaux : avant de nommer un contrôle, on fixe l'atout au palier de 3, forcing (soutien
 # lent). Sinon le moteur nommait un contrôle (1♥ – 2♦ – 2SA – 3♦ « fit à ♥, contrôle à ♦ ») qu'aucun partenaire ne
@@ -592,6 +595,7 @@ def chelem(m, s, a, hist, infos, etat):
             if c: return Appel(c, f"{m.hcp} H, fit à {d} : chelem possible, cue-bid de contrôle à {c[1:]}", (valeur_fit(m, d, part.L[d]), 40),
                                nature="controle", atout=d)
         elif SOUTIEN_LENT and not lent and SEUIL_CONTROLES and t >= SEUIL_CONTROLES and a.enchere != "passe" and d in lui and d in MAJEURES \
+                and not (LENT_PAS_AU_PALIER_1 and _nommee_au_palier_1(hist, PART[s], d)) \
                 and moi_i.pts[0] >= 11 and rang(e(3, d)) > rang(dernier):
             return Appel(e(3, d), f"{m.hcp} H, {m.L[d]} cartes à {d} : fit, forcing, chelem possible", (valeur_fit(m, d, part.L[d]), 40),
                          {d: 3}, nature="soutien_lent", atout=d)
@@ -628,6 +632,15 @@ def chelem(m, s, a, hist, infos, etat):
             return Appel("4SA", f"{m.hcp} H : {t}–{m.hcp + part.pts[1]} points ensemble, quantitatif : "
                          "invite au chelem", nature="invite")
     return a
+
+
+def _nommee_au_palier_1(hist, x, d):
+    """x a nommé d pour la première fois au palier de 1, et ce n'était pas l'ouverture de la donne."""
+    for i, (y, b) in enumerate(hist):
+        if y == x and b.enchere[1:] == d and b.enchere[0].isdigit():
+            ouverture = not any(c.enchere[0].isdigit() for _, c in hist[:i])
+            return b.enchere[0] == "1" and not ouverture
+    return False
 
 
 def controle(m, c):
