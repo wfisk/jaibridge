@@ -1052,6 +1052,8 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         lost on the bench and are not played: +68 / +29. Parts 2 and 3 together: +369 / +115. systeme_vue also renders honneurs(X)/H(X) with a role letter.
                         2026-12-19: the condition `as(XY) N` (regles.py and systeme_vue: the aces in those suits) for SEF 2024's
                         ace-showing answers to 2♦ (p. 34).
+                        2026-12-20: `gros(XY) N` (the aces and kings in those suits) for the opener's answer to the 2SA relay
+                        over a weak two (SEF 2024 p. 29: a big honour in a new suit).
                         Checkers: 1SA 20/20, part 1 34/34, part 2 81/81, part 3 35/35 (a-faire.md lists what is not done).
                         Both séances: 23/36 contracts, 302/343 calls. The engine keeps the auction in the global _SEQ.
       essai_encheres.py test bench: python3 -I src/outils/essai_encheres.py <name>.bc.json [deal…]

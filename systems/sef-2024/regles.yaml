@@ -3681,24 +3681,42 @@ ouverture:
       - { main: "8 R4 AR9763 AD72", apres: 2P, attendu: 3K }
 "2M - 3U | 2M - 4U":
   - passe: { montre: "le partenaire a décidé" }
-# l'ouvreur répond au relais 2SA, par paliers : minimum ou maximum (5–8 / 9–10 H), couleur bonne (deux des trois
-# gros honneurs) ou non ; 3SA avec ARD sixième
+# l'ouvreur répond au relais 2SA (SEF 2024 p. 29–30) : minimum, il répète sa couleur au palier de 3 ; maximum, un gros
+# honneur (As ou Roi) dans une nouvelle couleur au palier de 3, sinon une courte au palier de 4 (sur 2♥, 4♥ = la courte
+# à pique), sinon 3SA. Le gros honneur passe avant la courte (Les enchères au bridge, FFB). Jusqu'au 2026-12-20 : des
+# paliers minimum/maximum × couleur bonne/non, qui ne sont pas le SEF.
 "2M - 2SA":
-  - 3SA: { si: "H(U) 9+", montre: "couleur pleine (ARD) : 3SA pour jouer", nature: conclusion }
-  - 3T:  { si: "H 8-, H(U) 4-", montre: "minimum (5–8 H), couleur sans deux gros honneurs" }
-  - 3K:  { si: "H 8-, H(U) 5+", montre: "minimum (5–8 H), deux des trois gros honneurs" }
-  - 3C:  { si: "H 9+, H(U) 4-", montre: "maximum (9–10 H), couleur sans deux gros honneurs" }
-  - 3P:  { si: "H 9+, H(U) 5+", montre: "maximum (9–10 H), deux des trois gros honneurs" }
+  - 3U:  { si: "H 8-", montre: "minimum : la couleur répétée", nature: limite, source: SEF 2024 }
+  - 3T:  { si: "gros(T) 1+", montre: "maximum, un gros honneur (As ou Roi) à trèfle", source: SEF 2024 }
+  - 3K:  { si: "gros(K) 1+", montre: "maximum, un gros honneur (As ou Roi) à carreau", source: SEF 2024 }
+  - 3P:  { si: "gros(P) 1+", montre: "maximum, un gros honneur (As ou Roi) à pique", apres: 2C - 2SA, source: SEF 2024 }
+  - 3C:  { si: "gros(C) 1+", montre: "maximum, un gros honneur (As ou Roi) à cœur", apres: 2P - 2SA, source: SEF 2024 }
+  - 4T:  { si: "T 1-", montre: "maximum, une courte à trèfle", source: SEF 2024 }
+  - 4K:  { si: "K 1-", montre: "maximum, une courte à carreau", source: SEF 2024 }
+  - 4C:  { si: "C 1-", montre: "maximum, une courte à cœur", apres: 2P - 2SA, source: SEF 2024 }
+  - 4C:  { si: "P 1-", montre: "maximum, une courte à pique (4♥ pour ne pas dépasser la manche)", apres: 2C - 2SA, source: SEF 2024 }
+  - 3SA: { montre: "maximum, sans gros honneur à côté ni courte", source: SEF 2024 }
   - exemples:
-      - { main: "84 D97532 R95 82", apres: 2C 2SA, attendu: 3T }
-      - { main: "84 AD9753 V95 82", apres: 2C 2SA, attendu: 3K }
-      - { main: "A4 D97532 R95 82", apres: 2C 2SA, attendu: 3C }
-# le répondant place le contrat après la réponse au relais
-"2M - 2SA - 3T | 2M - 2SA - 3K | 2M - 2SA - 3C | 2M - 2SA - 3P":
-  - 4U:  { si: "U 2+, camp HLD(U) 25+", montre: "fit : la manche", nature: conclusion }   # « *U » restait sous la manche (2026-11-17)
-  - 3SA: { si: "camp H 25+", montre: "assez pour la manche à SA", nature: conclusion }
-  - "*U": { montre: "pas de manche : la partielle dans la couleur du deux faible", nature: conclusion }
+      - { main: "84 D97532 R95 82", apres: 2C 2SA, attendu: 3C }
+      - { main: "A4 D97532 V95 82", apres: 2C 2SA, attendu: 3C }       # 7 H : minimum
+      - { main: "D4 AV9753 V95 D2", apres: 2C 2SA, attendu: 3SA }
+      - { main: "R4 DV9753 R95 82", apres: 2C 2SA, attendu: 3K }
+      - { main: "4 RV9753 D953 82", apres: 2C 2SA, attendu: 3C }
+      - { main: "4 RV9753 DV53 A2", apres: 2C 2SA, attendu: 3T }
+      - { main: "4 ADV953 DV53 82", apres: 2C 2SA, attendu: 4C }
+# le répondant : sur le minimum, la manche seulement avec beaucoup ; sur le maximum, la manche (forcing)
+"2M - 2SA - 3U":
+  - 4U:  { si: "U 2+, HLD(U) 18+", montre: "fit et assez de points même face au minimum : la manche", nature: conclusion }
+  - 3SA: { si: "U 1-, H 19+", montre: "pas de fit, assez de points : 3SA", nature: conclusion }
+  - passe: { montre: "minimum en face : on s'arrête" }
+"2M - 2SA - 3T | 2M - 2SA - 3K | 2C - 2SA - 3P | 2P - 2SA - 3C | 2M - 2SA - 4T | 2M - 2SA - 4K | 2P - 2SA - 4C":
+  - 4U:  { si: "U 2+", montre: "fit : la manche", nature: conclusion }
+  - 3SA: { montre: "pas de fit : 3SA", nature: conclusion }
+  - 4U:  { montre: "la manche dans la couleur du deux faible", nature: conclusion }
+"2C - 2SA - 4C":
+  - passe: { montre: "la manche est atteinte" }
 "2M - 2SA - 3SA":
+  - 4U:  { si: "U 3+", montre: "fit : la manche à la couleur", nature: conclusion }
   - passe: { montre: "3SA pour jouer" }
 # l'ouvreur après le changement de couleur forcing : soutien avec trois cartes ou un doubleton honneur, sinon il
 # répète sa couleur

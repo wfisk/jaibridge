@@ -1116,3 +1116,8 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   2SA, l'ouvreur qui accepte avec 14+ H. Banc : −9 / +5 (24 séquences sur 40 000), pas gardé (avis du livre, pas le
   SEF). Le reste du chapitre (ouverture légère en 3e, règle de 15 en 4e, Drury fitté, rencontre, 2SA avec une courte
   et le relais 3♣) est déjà dans les règles, comme au SEF 2024 p. 19–20.
+- Deux faible, la réponse au relais 2SA comme le SEF 2024 p. 29–30 (et Les enchères au bridge, chap. 3) : minimum,
+  la couleur répétée ; maximum, un gros honneur (As ou Roi) dans une nouvelle couleur au palier de 3, sinon une courte
+  au palier de 4 (4♥ sur 2♥ = courte à pique), sinon 3SA ; le répondant conclut (nouvelle condition gros(XY) N).
+  Remplace les paliers minimum/maximum × couleur bonne/non (« à confirmer » depuis le 14/11). Banc : −21 / +17, gardé
+  (texte du SEF).

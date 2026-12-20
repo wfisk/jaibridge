@@ -211,7 +211,7 @@ class Condition:
     def _arbre(self, texte, defs):
         """« H 20+, (C 9+ || P 9+) » -> arbre : virgule = et, || (ou « ou ») = ou (plus faible),
         parenthèses pour grouper, « non » devant une condition ou une parenthèse."""
-        texte = re.sub(r"\b(HLD|HL|H|palier|honneurs|couvrantes|as|fit)\(\s*([^)\s]+)\s*\)", r"\1[\2]", texte)   # HLD(P) n'est pas un groupe
+        texte = re.sub(r"\b(HLD|HL|H|palier|honneurs|couvrantes|as|gros|fit)\(\s*([^)\s]+)\s*\)", r"\1[\2]", texte)   # HLD(P) n'est pas un groupe
         toks = [("ou" if t.strip() == "||" else t.strip())
                 for t in re.split(r"(\(|\)|,|\|\||\bou\b)", texte) if t.strip()]
         pos = [0]
@@ -271,6 +271,11 @@ class Condition:
             ks = {_couleur(x) for x in m[1]}; neg = m[2].startswith("!")
             lo, hi = _zone(m[2].lstrip("!").strip(), ligne, "as")
             return ("as", lambda mm, ctx: (lo <= sum("A" in mm.cartes[k] for k in ks) <= hi) != neg, None)
+        m = re.fullmatch(r"gros\[([TKCP♣♦♥♠]+)\]\s*([!\d].*)", c)   # As et Rois de ces couleurs (réponse au relais
+        if m:                                                          # sur le deux faible, SEF 2024 p. 29)
+            ks = {_couleur(x) for x in m[1]}; neg = m[2].startswith("!")
+            lo, hi = _zone(m[2].lstrip("!").strip(), ligne, "gros")
+            return ("gros", lambda mm, ctx: (lo <= sum(sum(x in "AR" for x in mm.cartes[k]) for k in ks) <= hi) != neg, None)
         m = re.fullmatch(r"palier\[([TKCP♣♦♥♠]|SA)\]\s*([!\d].*)", c)  # palier le plus bas dans la séquence
         if m:
             d = "SA" if m[1] == "SA" else _couleur(m[1])

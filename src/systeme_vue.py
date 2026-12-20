@@ -283,6 +283,10 @@ def atome(a, definitions=()):
         if n.isdigit() and int(n) == len(noms): return " et ".join(f"l'As de {x}" for x in noms)
         if n == "1": return "un As, à " + " ou à ".join(noms)
         return f"{_zone(m[2], 'As')} à " + ", ".join(noms)
+    m = re.fullmatch(r"gros\(([TKCP]+)\) (!?[\d+\-=]+)", a)     # As et Rois de ces couleurs
+    if m:
+        noms = " ou à ".join(NOM_COUL[x][0] for x in m[1])
+        return f"un gros honneur (As ou Roi) à {noms}" if m[2] in ("1+", "1") else f"{_zone(m[2], 'As ou Rois')} à {noms}"
     m = re.fullmatch(r"honneurs\((\w+)\) (!?[\d+\-=]+)", a)     # honneurs (A R D V X) dans la couleur
     if m: return f"{_zone(m[2], 'honneurs')} " + (f"à {NOM_COUL[m[1]][0]}" if m[1] in COUL else f"dans la couleur {JOUEUR.get(m[1], m[1])}")
     m = re.fullmatch(r"H\(([TKCP])\) (!?[\d+\-=]+)", a)       # les points d'honneurs de la couleur : sa qualité

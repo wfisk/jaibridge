@@ -15,11 +15,11 @@ dans `ffb/` avant de s'y fier.
   2♠ l'As de cœur ou de pique, 2SA pas d'As et 8+ H sans courte, 3♣ / 3♦ cet As, 3♥ deux As de même couleur,
   3♠ deux As de même rang, 3SA deux As mélangés ; l'ouvreur redemande naturellement (SA par défaut).
 - 2♥ / 2♠ : faible, 6 belles cartes, 5–10 H (8 H vulnérable contre non vulnérable)
-  Réponses au deux faible (2026-11-14) : 2SA relais forcing (15+ H ; avec un fit et 20+ points, toujours le relais d'abord, pour le chelem), l'ouvreur répond par paliers : 3♣ minimum
-  (5–8 H) couleur sans deux des trois gros honneurs, 3♦ minimum bonne couleur, 3♥ maximum (9–10 H) mauvaise
-  couleur, 3♠ maximum bonne couleur, 3SA avec ARD ; changement de couleur forcing un tour (5+ piques sur 2♥, 6+
+  Réponses au deux faible (2026-11-14) : 2SA relais forcing (15+ H ; avec un fit et 20+ points, toujours le relais d'abord, pour le chelem), l'ouvreur (SEF 2024 p. 29–30) : minimum (5–8 H), sa couleur au palier de 3 ; maximum, un
+  gros honneur (As ou Roi) dans une nouvelle couleur au palier de 3, sinon une courte au palier de 4 (sur 2♥, 4♥ = la
+  courte à pique), sinon 3SA ; changement de couleur forcing un tour (5+ piques sur 2♥, 6+
   cartes en mineure au palier de 3, 14+ H, pas de fit), l'ouvreur soutient avec trois cartes ou Hx, sinon répète ;
-  3M barrage avec trois atouts (neuf ensemble), pour jouer. **(à confirmer : les paliers du relais)**
+  3M barrage avec trois atouts (neuf ensemble), pour jouer.
   Réponses aux deux faibles et aux barrages majeurs : 4M avec dix atouts ensemble (4 sur un deux faible, 3 sur un
   barrage de 3), pour jouer, quels que soient les points (loi des levées) ; sur 3M, la manche aussi avec deux atouts et
   12 HLD (au lieu de 15). **(à confirmer)**
