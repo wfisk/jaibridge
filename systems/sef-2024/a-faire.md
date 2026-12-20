@@ -1181,3 +1181,8 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   de Landy). Les robots jouent le SEF 2024 p. 77 (contre mineure-majeure, Landy, 2SA mineures, naturel ailleurs) et
   ses réponses (2♣ passe ou corrige, 2♦ la majeure, 2SA cue-bid). Non écrit : une défense complète différente, pour
   une option si l'utilisateur la veut (le banc a déjà montré que les bicolores artificiels sur 1SA gagnent peu).
+- 2026-12-20, le 2♣ Landy (Les 20 conventions essentielles chap. 16, résumé privé dans conventions/ffb/) : les robots
+  jouent déjà tout l'essentiel (2♦ relais à égalité, 2♥ de l'intervenant à égalité, préférence même à 0 H, passe avec
+  de longs trèfles, 3M invitation, 4M, Landy en réveil plus faible). Essayé : 5-4 avec sept perdantes et un singleton
+  mineur, 4-4 avec 13+ H et un singleton (hors SEF, qui dit 5-4 au moins), l'invitation 3M de l'intervenant après la
+  préférence avec cinq perdantes : −7 / +21 ; sans le 4-4 : −16 / +24. Pas un gain net : non gardé.
