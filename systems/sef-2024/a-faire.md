@@ -1232,11 +1232,38 @@ Pas écrit : le 2♣ / 2♦ fort interféré (le livre, III : contre informatif,
   et 0,15 levée par point montré par le partenaire font au moins les levées de chute (PUNIR_MANCHE_DEF = 0). Banc contre
   6fd94d1 : marge 1 +176 / +114 (30 séquences) ; 0,5 +390 / +269 ; 0 +506 / +574 (≈ 180, 118 gagnées, 48 perdues) ; −0,5
   +631 / +872 mais 165 et 150 perdues. Gardé à 0 : le double mort défend parfaitement, ce qui flatte le contre. Le
-  premier essai contrait aussi les réponses au Blackwood (5♦ « une clé ») : corrigé avant ces chiffres. Les FFB
-  « enchères compétitives », chap. 2 (pp. 54–86), pas encore scannés, diront peut-être autre chose.
+  premier essai contrait aussi les réponses au Blackwood (5♦ « une clé ») : corrigé avant ces chiffres. (Le chap. 2
+  des « enchères compétitives », scanné le 19/12, traite du répondant après le contre d'appel, pas de ce contre.)
 - 2026-12-20, 3.4, deuxième partie : la défense à la couleur (`sacrifier`). Le seuil SACRIFICE_DEF (la défense du camp,
   en levées, sous ce qu'il faut pour les faire chuter) contre 0eb3b32 (1,5) : 2,5 −35 / −88 ; 2 −41 / −73 ; 1 +46 / +37 ;
   0,5 +93 / +81 ; 0 +180 / +114 (≈ 80 séquences, 51 gagnées, 33 perdues). Une levée de prudence de plus dans la loi
   (SACRIFICE_PRUDENCE = 1) : +21 / −51. Gardé : 0. La note de 3.4 attendait moins de sacrifices (la donne 17 du 20/11) ;
   le banc dit le contraire sur les donnes neuves. Les conditions restent : neuf atouts, jamais vulnérable contre non
-  vulnérable, à égalité seulement tous non vulnérables. À revoir avec les FFB « enchères compétitives », chap. 2.
+  vulnérable, à égalité seulement tous non vulnérables.
+
+## 2026-12-21 — le répondant après leur contre d'appel (SEF 2024 p. 13 et 20–21 ; le livre, chap. 2, I–III)
+
+Les réponses après un contre d'appel avaient leur propre sens dans le SEF, mais le moteur les lisait comme sans le
+contre (« 1M | 1M (contre) »). Écrit, sections « 1M (contre) » et « 1T (contre) | 1K (contre) » : sur une majeure,
+Splinter et 3SA fitté inchangés, saut en mineure = rencontre (4 atouts, 5 belles cartes, 11+ HLD), 2SA Truscott (4
+atouts, 11+ HLD), surcontre 10+ H (pas sur 1♥ avec cinq piques ; aussi trois atouts et 11+ HLD), 3M et 4M barrages
+(loi des atouts), 2M 7–10 HLD, couleur au palier de 2 non forcing (cinq belles ou six cartes, 8–10 H), 2♠ à saut
+barrage, 1SA 8–10 HL sans fit ni singleton ; sur une mineure, 3SA naturel (12–15, fit, les arrêts), 2SA Truscott (5
+atouts, 9–11 H), surcontre 10+ H sans couleur 5e au palier de 1, couleurs au palier de 1 dès 7 HL, 3m barrage avec une
+courte, couleur au palier de 2 (six cartes, 7–10 H) non forcing, sauts en majeure barrages, 1SA 8–10 HL. Les suites de
+l'ouvreur : sur Truscott, 3M minimum / 4M 14+ HL (3SA 15+ régulier sur une mineure) ; sur la rencontre, 4M 14+ HL ;
+sur les barrages, passe (la manche à 18+) ; sur la couleur non forcing, passe, 2U six cartes, 3W fitté 16+.
+Exemples du livre (ffb/apres-contre-d-appel-exemples.py) : 17/35 → 30/35 (restent : le 1SA plutôt qu'une majeure 4e
+médiocre, le 1♠ à 6 HL, et trois mains où notre HLD compte un ou deux points de moins que le livre). Banc contre 2.6.0 :
+**−50 / +44** (276 et 298 séquences), neutre : gardé, c'est le texte du SEF (en novembre, Truscott seul −25 / −13 et le
+3M barrage seul −46 / −54).
+
+## 2026-12-21 — le chelem après un contrôle et la manche du partenaire
+
+Sur 2.6.0 (graine 11) : 115 séquences 1M – Splinter ou 3SA fitté, 32 avec 12+ levées, 10 chelems gagnés, 6 chutés.
+Souvent l'ouvreur nommait un contrôle, le partenaire concluait à la manche, et l'ouvreur passait avec 19–20 H en face de
+13–15 (`chelem()` s'arrêtait dès le premier contrôle). Écrit (`cles_apres_arret`) : sur la manche du partenaire après mon
+contrôle, 4SA si chaque couleur est contrôlée chez moi ou montrée par lui et si le camp a SEUIL_CHELEM_FIT points (+ la
+marge ARRET_PUIS_CLES). Marge 2 sans la condition des contrôles : +27 / −18 ; 0 : −12 / −57 ; 4 : +0 / +2. Avec tous les
+contrôles : marge 0 **+14 / +25** (15 séquences), marge 2 +39 / 0 (3). Gardé : 0 avec tous les contrôles.
+

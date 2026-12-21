@@ -394,12 +394,98 @@ ouverture:
       - { main: "AD3 R4 A82 RDV52", apres: 1T - 1SA, attendu: 2SA }
       - { main: "R4 A3 AD9752 V82", apres: 1K - 1SA, attendu: 2U }
 
+# ------------------------------------------------------------------ le répondant après leur contre d'appel
+# SEF 2024 p. 13 (ouverture mineure) et p. 20–21 (majeure) : le contre rend la parole à l'ouvreur, les enchères changent
+# de sens. Le livre de la FFB (enchères compétitives, chap. 2, pp. 55–85) précise les zones ; résumé privé dans ffb/.
+"1M (contre)":
+  # les soutiens qui ne changent pas : Splinter et 3SA fitté (quatre atouts, 13–15 HLD)
+  - "*P+2": { si: "S 3-4, U 4+, P 1-, non U est P, HLD(U) 13-15", montre: "Splinter : 4+ atouts, 13–15 HLD, singleton ou chicane ici", nature: cue, atout: U, alerte: oui, source: SEF }
+  - "*K+2": { si: "S 3-4, U 4+, K 1-, non U est K, HLD(U) 13-15", montre: "Splinter : 4+ atouts, 13–15 HLD, singleton ou chicane ici", nature: cue, atout: U, alerte: oui, source: SEF }
+  - "*T+2": { si: "S 3-4, U 4+, T 1-, non U est T, HLD(U) 13-15", montre: "Splinter : 4+ atouts, 13–15 HLD, singleton ou chicane ici", nature: cue, atout: U, alerte: oui, source: SEF }
+  - "*C+2": { si: "S 3-4, U 4+, C 1-, non U est C, HLD(U) 13-15", montre: "Splinter : 4+ atouts, 13–15 HLD, singleton ou chicane ici", nature: cue, atout: U, alerte: oui, source: SEF }
+  - 3SA: { si: "S 3-4, U 4+, HLD(U) 13-15, TKCP !1-", montre: "3SA fitté : 4+ atouts, 13–15 HLD, régulier", nature: forcing, atout: U, alerte: oui, source: SEF }
+  # le saut en mineure : enchère de rencontre, quatre atouts, cinq belles cartes, 11+ HLD (SEF 2024 p. 21)
+  - "*K+1": { si: "S 3-4, U 4+, K 5+, bonne K, HLD(U) 11-15", montre: "rencontre : 4+ atouts, 5 beaux carreaux, 11+ HLD", nature: forcing, atout: U, alerte: oui, source: SEF, nom: Rencontre après contre }
+  - "*T+1": { si: "S 3-4, U 4+, T 5+, bonne T, HLD(U) 11-15", montre: "rencontre : 4+ atouts, 5 beaux trèfles, 11+ HLD", nature: forcing, atout: U, alerte: oui, source: SEF, nom: Rencontre après contre }
+  # 2SA Truscott : quatre atouts, 11–12 HLD (le livre : jusqu'à 13–14 sans singleton)
+  - 2SA: { si: "U 4+, HLD(U) 11-15", montre: "2SA Truscott : 4+ atouts, 11+ HLD, forcing", nature: relais, atout: U, alerte: oui, source: SEF, nom: Truscott }
+  # le surcontre : 10+ H, sauf sur 1♥ avec cinq piques (SEF) ; avec trois atouts et 11+ HLD aussi, le fit ensuite (le livre)
+  - surcontre: { si: "H 10+, non (P 5+, U est C) || U 3, HLD(U) 11+", montre: "surcontre : 10+ H (SEF 2024 p. 21)", nature: forcing, source: SEF }
+  # les soutiens barrages, au palier du nombre d'atouts (loi des atouts)
+  - 4U:  { si: "U 5+, H 7-, irreg", montre: "barrage : 5+ atouts, moins de 8 H, distribution (SEF 2024 p. 20)", nature: barrage, source: SEF }
+  - 3U:  { si: "U 4+, HLD(U) 10-, irreg || U 5+, HLD(U) 10-", montre: "barrage : 4 atouts, moins de 11 HLD (SEF 2024 p. 21)", nature: barrage, source: SEF }
+  - 2U:  { si: "U 3+, HLD(U) 7-10", montre: "soutien simple, 7–10 HLD, 3+ cartes" }
+  - 1P:  { si: "HL 6+, P 4+", montre: "6+ HL, 4+ piques, forcing" }
+  # le changement de couleur au palier de 2 : cinq belles ou six cartes, 8–10 H, non forcing, sans fit (SEF 2024 p. 21)
+  - 2C:  { si: "U 2-, (C 6+, H 7-10 || C 5, bonne C, H 8-10)", montre: "6 cœurs (ou 5 beaux), 8–10 H, non forcing", nature: limite, source: SEF, nom: Couleur non forcing après contre }
+  - 2K:  { si: "U 2-, (K 6+, H 7-10 || K 5, bonne K, H 8-10)", montre: "6 carreaux (ou 5 beaux), 8–10 H, non forcing", nature: limite, source: SEF, nom: Couleur non forcing après contre }
+  - 2T:  { si: "U 2-, (T 6+, H 7-10 || T 5, bonne T, H 8-10)", montre: "6 trèfles (ou 5 beaux), 8–10 H, non forcing", nature: limite, source: SEF, nom: Couleur non forcing après contre }
+  - "*P+1": { si: "P 6+, H 7-, U 2-", montre: "barrage : 6 piques, faible (SEF 2024 p. 13)", nature: barrage, source: SEF }
+  # 1SA : 8–10 HL, sans trois atouts, jamais avec un singleton dans l'ouverture (le livre)
+  - 1SA: { si: "HL 8-10, U 2, (reg || forme 5-4-2-2)", montre: "8–10 HL, régulier, sans fit", nature: limite, source: SEF }
+  - passe: { si: "H 0+", montre: "rien à dire : l'ouvreur reparlera" }
+  - exemples:
+      - { main: "V82 R7 RV73 DV52", apres: 1P (contre), attendu: surcontre }   # trois atouts, 11+ HLD : surcontre, le fit ensuite
+      - { main: "V872 R7 RV73 D52", apres: 1P (contre), attendu: 2SA }         # quatre atouts, 11–12 : Truscott
+      - { main: "R872 7 V73 D8652", apres: 1P (contre), attendu: 3U }          # quatre atouts, une courte, 5 H : barrage
+      - { main: "R8742 7 V73 D652", apres: 1P (contre), attendu: 4U }          # cinq atouts, 6 H : barrage à 4
+      - { main: "72 D5 RDX863 V52", apres: 1C (contre), attendu: 2K }          # six carreaux, 8 H : non forcing
+      - { main: "R73 85 AV83 V962", apres: 1C (contre), attendu: 1SA }
+      - { main: "A72 8 V73 RDX653", apres: 1C (contre), attendu: surcontre }   # 11 H : trop fort pour 2♣ non forcing
+      - { main: "D82 9 R8632 R652", apres: 1C (contre), attendu: passe }       # singleton cœur : pas 1SA
+      - { main: "72 RDX4 A8 VX763", apres: 1C (contre), attendu: 3T }          # rencontre
+
+"1T (contre) | 1K (contre)":
+  # 3SA naturel : bon fit, les arrêts (le livre) ; sinon le surcontre
+  - 3SA: { si: "U 4+, reg, H 12-15, C 3-, P 3-, arret C, arret P, (arret T || U est T), (arret K || U est K)", montre: "3SA : 12–15 H, régulier, fit, les arrêts", nature: conclusion }
+  # 2SA Truscott : cinq atouts, 9+ H (SEF 2024 p. 13 ; le livre : jusqu'à 10–11)
+  - 2SA: { si: "U 5+, H 9-11, C 3-, P 3-", montre: "2SA Truscott : 5+ atouts, 9–11 H, forcing", nature: relais, atout: U, alerte: oui, source: SEF, nom: Truscott }
+  # le surcontre : 10+ H sans couleur cinquième à dire au palier de 1 (SEF) ; pas avec une majeure 4e et quatre atouts (le livre)
+  - surcontre: { si: "H 10+, C 4-, P 4-, non (K 5+, U est T), non (U 4+, (C 4 || P 4))", montre: "surcontre : 10+ H (SEF 2024 p. 13)", nature: forcing, source: SEF }
+  - 3U:  { si: "U 5+, H 8-, (T 1- || K 1- || C 1- || P 1-)", montre: "barrage : 5+ atouts, 8 H au plus (SEF 2024 p. 13)", nature: barrage, source: SEF }
+  - 1K:  { si: "HL 7+, U est T, K 4+, K > C, K > P, C 3-, P 3-", montre: "7+ HL, 4+ carreaux, forcing" }
+  - 1P:  { si: "HL 7+, P 5+, P > C", montre: "7+ HL, 5+ piques, forcing" }
+  - 1C:  { si: "HL 7+, C 4+", montre: "7+ HL, 4+ cœurs, forcing" }
+  - 1P:  { si: "HL 7+, P 4+", montre: "7+ HL, 4+ piques, forcing" }
+  # les soutiens : 3m barrage (7–8 H au plus, une courte), 2m sinon (cinq cartes ; 2♦ avec quatre dans une main irrégulière)
+  - 2U:  { si: "U 5+, H 5-9 || U est K, K 4, H 6-9, irreg", montre: "soutien, 6–9 H, 5+ cartes" }
+  # le changement de couleur : au palier de 2, six cartes, 7–10 H, non forcing ; à saut, barrage (SEF 2024 p. 13)
+  - "*P+1": { si: "P 6+, H 7-", montre: "barrage : 6 piques, faible (SEF 2024 p. 13)", nature: barrage, source: SEF }
+  - "*C+1": { si: "C 6+, H 7-", montre: "barrage : 6 cœurs, faible (SEF 2024 p. 13)", nature: barrage, source: SEF }
+  - 2T:  { si: "U est K, T 6+, H 7-10", montre: "6 trèfles, 7–10 H, non forcing (SEF 2024 p. 13)", nature: limite, source: SEF, nom: Couleur non forcing après contre }
+  - 2K:  { si: "U est T, K 6+, H 7-10", montre: "6 carreaux, 7–10 H, non forcing (SEF 2024 p. 13)", nature: limite, source: SEF, nom: Couleur non forcing après contre }
+  - 1SA: { si: "HL 8-10, reg", montre: "8–10 HL, régulier (SEF 2024 p. 13)", nature: limite, source: SEF }
+  - passe: { si: "H 0+", montre: "rien à dire : l'ouvreur reparlera" }
+  - exemples:
+      - { main: "V8 AX98 A4 RDV52", apres: 1T (contre), attendu: 1C }          # 14 H, quatre cœurs et cinq trèfles : la majeure (le livre)
+      - { main: "R83 AX6 V82 RX75", apres: 1K (contre), attendu: surcontre }
+      - { main: "7 V82 D63 RVX853", apres: 1T (contre), attendu: 3T }          # 7 H, six atouts, singleton : barrage
+      - { main: "R7 82 A863 DV852", apres: 1T (contre), attendu: 2SA }         # cinq atouts, 10 H : Truscott
+
+# la suite de l'ouvreur
+"1M (contre) 2SA":
+  - 4U:  { si: "HL 14+", montre: "14+ HL : la manche en face du Truscott" }
+  - 3U:  { si: "HL 0+", montre: "minimum : arrêt" }
+"1T (contre) 2SA | 1K (contre) 2SA":
+  - 3SA: { si: "reg, H 15+", montre: "15+ H, régulier" }
+  - 3U:  { si: "H 0+", montre: "minimum : arrêt" }
+"1M (contre) 3T | 1M (contre) 3K":
+  - 4U:  { si: "HL 14+", montre: "14+ HL : la manche" }
+  - 3U:  { si: "HL 0+", montre: "minimum" }
+"1M (contre) 3U | 1T (contre) 3U | 1K (contre) 3U":
+  - 4U:  { si: "HL 18+, U est C || HL 18+, U est P", montre: "18+ HL : la manche malgré le barrage" }
+  - 3SA: { si: "reg, H 18+, non U est C, non U est P", montre: "18+ H, régulier" }
+  - passe: { si: "H 0+", montre: "le barrage du partenaire" }
+"1C (contre) 2T | 1C (contre) 2K | 1P (contre) 2T | 1P (contre) 2K | 1P (contre) 2C | 1K (contre) 2T | 1T (contre) 2K":
+  - 3W:  { si: "W 3+, HL 16+", montre: "16+ HL, le fit : invitation" }
+  - 2U:  { si: "U 6+, HL 12-16", montre: "six cartes, minimum" }
+  - passe: { si: "H 0+", montre: "le changement de couleur du partenaire est non forcing" }
+
 # ------------------------------------------------------------------ réponses à 1♥ / 1♠ (adversaires silencieux)
 # « 1M » vaut pour 1C et 1P ; U = la couleur de l'ouvreur. Une enchère impossible
 # (1P après 1P) est sautée ; « apres: 1P » réserve une règle à une seule des séquences.
-"1M | 1M (contre)":
+"1M":
   - passe: { si: "U 3+, HLD(U) 5-", montre: "moins de 6 points" }
-  - surcontre: { si: "H 10+, non (P 5+, non U est P), non (U 4+, HLD(U) 11-15)", montre: "surcontre : 10+ H (SEF 2024 p. 13 et 21)", nature: forcing, apres: 1C (contre) | 1P (contre) }
   - 4U:  { si: "U 5+, H 5-8, (T 1- || K 1- || C 1- || P 1-)", montre: "barrage : 5+ atouts, 8 H au plus, distribution (SEF 2024 p. 18)", source: SEF }
   # SEF 2024 p. 17–18 (main non passée) : 2SA fitté = trois atouts, 11–12 HLD, forcing ; 3M = quatre atouts, 11–12 ;
   # 3SA fitté = quatre atouts, 13–15 HLD, régulier ; Splinter (double saut) = quatre atouts, 13–15 HLD, une courte
@@ -439,9 +525,8 @@ ouverture:
   - 2T:  { si: "S 3-4, H 12+, P 4, T 5+", montre: "12+ H, forcing : la plus longue d'abord (les piques ensuite)", apres: 1C }
   - 1P:  { si: "H 6+, P 4+", montre: "6+ H, 4+ piques" }
   # une couleur sans saut, non forcing : six cartes ou cinq très belles, 8–10 H, pas de fit (après un contre, 2♣ aussi)
-  - 2C:  { si: "S 1-2, H 8-11, U 2-, (C 6+ || C 5, bonne C)", montre: "main passée : 6 cœurs (ou 5 très beaux), 8–10 H, non forcing", nature: limite, nom: Couleur non forcing après Passe, apres: 1P | 1P (contre) }
+  - 2C:  { si: "S 1-2, H 8-11, U 2-, (C 6+ || C 5, bonne C)", montre: "main passée : 6 cœurs (ou 5 très beaux), 8–10 H, non forcing", nature: limite, nom: Couleur non forcing après Passe, apres: 1P }
   - 2K:  { si: "S 1-2, H 8-11, U 2-, (K 6+ || K 5, bonne K)", montre: "main passée : 6 carreaux (ou 5 très beaux), 8–10 H, non forcing", nature: limite, nom: Couleur non forcing après Passe }
-  - 2T:  { si: "S 1-2, H 8-11, U 2-, (T 6+ || T 5, bonne T)", montre: "main passée : 6 trèfles (ou 5 très beaux), 8–10 H, non forcing", nature: limite, nom: Couleur non forcing après Passe, apres: 1C (contre) | 1P (contre) }
   - 1SA: { si: "H 6-10", montre: "6–10 H, sans fit" }
   # main passée (SEF 2024 p. 20) : 1SA « poubelle » jusqu'à 11 H, avec un unicolore trèfle aussi ; jamais de 2 sur 1
   # forcing (le 2♣ d'une main passée est toujours Drury)
@@ -473,9 +558,8 @@ ouverture:
       - { main: "7 DX32 ARX94 V72", apres: 1C, position: 2, attendu: 3K }    # main passée : enchère de rencontre
 
 # ------------------------------------------------------------------ réponses à 1♣ (adversaires silencieux)
-"1T | 1T (contre)":
+"1T":
   - passe: { si: "H 0-5", montre: "moins de 6 H" }
-  - surcontre: { si: "H 10+, non (P 5+, non U est P), non (U 4+, HLD(U) 11-15)", montre: "surcontre : 10+ H (SEF 2024 p. 13 et 21)", nature: forcing, apres: 1T (contre) }
   - 1K:  { si: "H 12+, M 4+, K 5+, K > M", montre: "12+ H, forcing de manche : la plus longue d'abord" }
   - 1P:  { si: "H 6+, P 5+, P > C", montre: "6+ H, 5+ piques" }
   - 1C:  { si: "H 6+, C 4+", montre: "6+ H, 4+ cœurs" }
@@ -493,16 +577,14 @@ ouverture:
       - { main: "X82 D75 RV7 DV53", attendu: 1SA }
       - { main: "X8 D7 V73 RDV853", attendu: 2T }
       - { main: "V8 AX98 A4 RDV52", apres: 1T, attendu: 1C }
-      - { main: "V8 AX98 A4 RDV52", apres: 1T (contre), attendu: surcontre }   # 14 H après leur contre d'appel     # 12+ H : la majeure, pas 2T (soutien faible)
       - { main: "D32 DV3 AR AR865", apres: 1T, attendu: 1K }     # 19 H sans majeure : forcing
       - { main: "D3 V8 A32 DV9652", apres: 1T, attendu: 3T }       # 10 H, six trèfles : à saut (p. 12)
       - { main: "93 V8 A32 DV9652", apres: 1T, attendu: 2T }       # 8 H : soutien simple
       - { main: "D3 V82 A32 DV952", apres: 1T, attendu: 1SA }      # 10 H, régulière : Sans-Atout d'abord (p. 12)
 
 # ------------------------------------------------------------------ réponses à 1♦ (adversaires silencieux)
-"1K | 1K (contre)":
+"1K":
   - passe: { si: "H 0-5", montre: "moins de 6 H" }
-  - surcontre: { si: "H 10+, non (P 5+, non U est P), non (U 4+, HLD(U) 11-15)", montre: "surcontre : 10+ H (SEF 2024 p. 13 et 21)", nature: forcing, apres: 1K (contre) }
   - 2T:  { si: "H 12+, M 4+, T 5+, T > M", montre: "12+ H, forcing de manche : la plus longue d'abord" }
   - 1P:  { si: "H 6+, P 5+, P > C", montre: "6+ H, 5+ piques" }
   - 1C:  { si: "H 6+, C 4+", montre: "6+ H, 4+ cœurs" }

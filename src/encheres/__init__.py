@@ -489,6 +489,13 @@ _HUMAIN = {"siege": None}       # le siège du joueur humain pendant un appel d'
 # Après son propre soutien lent (fit fixé au palier de 3, forcing), si le partenaire conclut à la manche, on peut encore
 # demander les clés quand le camp a le compte du chelem (SEUIL_CHELEM_FIT) : le soutien lent n'éteint plus la recherche.
 LENT_PUIS_CLES = True
+# Après mon contrôle, le partenaire conclut à la manche (minimum, ou sans contrôle à montrer sous la manche) : je demande
+# encore les clés si chaque couleur qu'il a sautée est contrôlée dans ma main et si le camp a le compte du chelem plus
+# cette marge (None : jamais). Donnes 2096 et 2252 (graine 11) : 1♥ – 3SA fitté – 4♣ – 4♥ passe avec 19–20 H en face de 13–15.
+# 2026-12-21, banc contre les réponses après contre : marge 2 +27 / −18, 0 −12 / −57, 4 +0 / +2 ; avec toutes les couleurs
+# contrôlées : marge 0 +14 / +25 (15 séquences), 2 +39 / 0 (3). Gardé : 0, contrôles complets.
+ARRET_PUIS_CLES = 0
+ARRET_TOUT_CONTROLE = True     # …et seulement si toutes les couleurs sont contrôlées chez moi ou montrées par le partenaire
 DRURY_PLACE = True             # après le 2♣ Drury du partenaire, pas de recherche de chelem
 FIT_MINEUR = 8                 # avant 3SA, un fit de 8+ cartes dans la mineure du partenaire… (0 : jamais)
 SEUIL_FIT_MINEUR = 29          # …et ce total : 4 de la mineure, forcing, au lieu de 3SA
@@ -566,6 +573,8 @@ def chelem(m, s, a, hist, infos, etat):
     + le minimum montré par le partenaire). Sans fit, à SA : 6SA avec 33+ H, 4SA quantitatif
     avec 31–32 H. Rien si le camp a déjà parlé au palier de 4SA ou plus."""
     nos = [b for x, b in hist if camp(x) == camp(s)]
+    r = cles_apres_arret(m, s, a, hist, infos, etat)
+    if r: return r
     bloque = ("blackwood", "controle") if LENT_PUIS_CLES else ("blackwood", "controle", "soutien_lent")
     if not nos or any(b.nature in bloque or (b.enchere[0].isdigit() and rang(b.enchere) >= rang("4SA")) for b in nos):
         return a
@@ -632,6 +641,29 @@ def chelem(m, s, a, hist, infos, etat):
             return Appel("4SA", f"{m.hcp} H : {t}–{m.hcp + part.pts[1]} points ensemble, quantitatif : "
                          "invite au chelem", nature="invite")
     return a
+
+
+def cles_apres_arret(m, s, a, hist, infos, etat):
+    """J'ai nommé un contrôle, le partenaire a conclu à la manche dans l'atout : 4SA (Blackwood) si les couleurs qu'il a
+    sautées sont contrôlées chez moi et si le camp a SEUIL_CHELEM_FIT + ARRET_PUIS_CLES points ; sinon None."""
+    if ARRET_PUIS_CLES is None or a.enchere != "passe" or etat["par"] != PART[s] or etat["dbl"]: return None
+    nos = [(i, x, b) for i, (x, b) in enumerate(hist) if camp(x) == camp(s)]
+    if any(b.nature == "blackwood" or (b.enchere[0].isdigit() and rang(b.enchere) >= rang("4SA")) for _, _, b in nos): return None
+    mes_ctl = [(i, b) for i, x, b in nos if x == s and b.nature == "controle"]
+    if not mes_ctl: return None
+    i0, moi = mes_ctl[-1]; d = moi.atout
+    if not d or etat["dernier"] != e(MANCHE[d], d) or hist[-1][0] != PART[s] or hist[-1][1].enchere != etat["dernier"]: return None
+    if len(hist) - 1 <= i0: return None
+    sautes = {c for c in COULEURS if c != d and rang(moi.enchere) < rang(e(S.plus_bas(c, moi.enchere), c)) < rang(etat["dernier"])}
+    if any(not controle(m, c) for c in sautes): return None
+    if ARRET_TOUT_CONTROLE:
+        montres = {b.enchere[1:] for _, x, b in nos if x == PART[s] and b.nature == "controle"}
+        if any(not controle(m, c) and c not in montres for c in COULEURS if c != d): return None
+    part = infos[PART[s]]
+    t = valeur_fit(m, d, part.L[d]) + part.pts[0]
+    if t < SEUIL_CHELEM_FIT + ARRET_PUIS_CLES or rang("4SA") <= rang(etat["dernier"]): return None
+    return Appel("4SA", f"{m.hcp} H, fit à {d} : {t} points ensemble malgré la manche du partenaire, Blackwood 3041",
+                 nature="blackwood", atout=d)
 
 
 def _nommee_au_palier_1(hist, x, d):
