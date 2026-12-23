@@ -69,7 +69,7 @@ def _carte(pos, pool, vides, need, k, rnd, details=None):
     """La carte du déclarant ou du mort qui gagne le contrat dans le plus de mondes ; à égalité, la plus
     prudente, puis celle qui fait le plus de levées, puis la plus petite. details (un dict) reçoit le nombre de
     mondes et, pour chaque carte, (mondes où le contrat gagne, levées au total) : les pensées du déclarant."""
-    from endplay.dds import solve_all_boards
+    from dds_verrou import solve_all_boards
     from endplay.types import Card
     leg = pos.legales()
     if len(leg) == 1: return leg[0]

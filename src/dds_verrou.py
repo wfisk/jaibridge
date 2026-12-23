@@ -3,9 +3,11 @@
 
 L'application calcule en tâche de fond (la Démo d'avance, l'avis du coach, la revue de Revoir) pendant que la page en
 demande d'autres : deux appels au solveur en même temps, depuis deux fils, ont fait planter le serveur (2026-11-18 :
-« Sum 8 is not four », puis erreur de segmentation). Importer ce module (app.py le fait) enveloppe chaque fonction
-d'endplay.dds dans un même verrou. Les modules du programme importent le solveur au moment de l'appel
-(« from endplay.dds import solve_board » dans la fonction) : ils prennent la version enveloppée.
+« Sum 8 is not four », puis erreur de segmentation). Parfois rien ne tombe : le solveur rend les cartes de l'autre
+donne, et l'erreur sort plus loin (« Trying to play card not in hand », le site, 2026-12-20). Importer ce module
+enveloppe chaque fonction d'endplay.dds dans un même verrou. Les modules du moteur prennent le solveur ici, au moment
+de l'appel (« from dds_verrou import solve_board » dans la fonction), jamais dans endplay.dds : le verrou est là quel
+que soit le programme qui se sert d'eux. Sans endplay, l'importer lève ImportError, comme endplay.
 """
 import functools, threading
 
@@ -32,3 +34,4 @@ def installer():
 
 
 installer()
+from endplay.dds import calc_all_tables, calc_dd_table, solve_all_boards, solve_board   # noqa: E402, F401 — enveloppées

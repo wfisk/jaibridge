@@ -69,7 +69,7 @@ class Position:
     def valeurs(self):
         """{(couleur, rang): levées finales du déclarant} pour les cartes jouables (une par groupe
         de cartes équivalentes)."""
-        from endplay.dds import solve_board
+        from dds_verrou import solve_board
         s = self.au_trait()
         rest = max(sum(len(p) for p in self.reste[x].values()) for x in ROT)
         out = {}
@@ -80,7 +80,7 @@ class Position:
 
     def en_tete(self, tete):
         """Levées finales du déclarant si tete menait la position (début de pli seulement)."""
-        from endplay.dds import solve_board
+        from dds_verrou import solve_board
         rest = max(sum(len(p) for p in self.reste[x].values()) for x in ROT)
         t = max(t for _, t in solve_board(_donne_dds_reste(self.reste, self.den, tete)))
         return self.gagnes + (t if self.camp(tete) else rest - t)

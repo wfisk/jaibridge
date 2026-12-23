@@ -115,7 +115,7 @@ def lire_ligne(rang):
 def double_mort(mains):
     """Levées au double mort, au format de HandEvaluation."""
     from endplay.types import Deal
-    from endplay.dds import calc_dd_table
+    from dds_verrou import calc_dd_table
     en = {s: [x.translate(EN_RANG).replace("10", "T") for x in mains[s]] for s in "NESO"}
     pbn = "N:" + " ".join(".".join(en[s]) for s in "NESO")
     table = calc_dd_table(Deal(pbn)).to_list()             # lignes ♠ ♥ ♦ ♣ SA, colonnes N E S O

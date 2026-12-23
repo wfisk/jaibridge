@@ -92,7 +92,7 @@ class Essai:
 
 def double_mort(mains):
     from endplay.types import Deal
-    from endplay.dds import calc_dd_table
+    from dds_verrou import calc_dd_table
     table = calc_dd_table(Deal(_pbn(mains))).to_list()     # lignes ♠ ♥ ♦ ♣ SA, colonnes N E S O
     return {den: dict(zip("NESO", ligne)) for den, ligne in zip(("♠", "♥", "♦", "♣", "SA"), table)}
 
@@ -123,7 +123,7 @@ def pbn(data):
 def taux_contrat(d, contrat, decl, seq, n=MONDES):
     """La part des n donnes imaginées (fidèles aux enchères) où contrat gagne au double mort ; None sans donnes."""
     from endplay.types import Deal, Denom
-    from endplay.dds import calc_all_tables
+    from dds_verrou import calc_all_tables
     mondes = donnes_du_declarant(d, decl, seq, None, n)
     if len(mondes) < n // 2: return None
     den = contrat[1:]; need = int(contrat[0]) + 6
@@ -368,7 +368,7 @@ def levees_dm(mondes, dens):
     """[{dénomination: {siège: levées}}] au double mort, seulement pour les dénominations dens."""
     if not mondes: return []
     from endplay.types import Deal, Denom
-    from endplay.dds import calc_all_tables
+    from dds_verrou import calc_all_tables
     D_ = dict(zip(DENS, (Denom.spades, Denom.hearts, Denom.diamonds, Denom.clubs, Denom.nt)))
     tables = calc_all_tables([Deal(_pbn(m)) for m in mondes], exclude=[D_[x] for x in DENS if x not in dens])
     return [{x: dict(zip(SIEGES, t.to_list()[DENS.index(x)])) for x in dens} for t in tables]

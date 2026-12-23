@@ -289,7 +289,7 @@ def _compte(p, s, decl):
     imaginées, ou quand le contrat gagne presque toujours."""
     import carte
     from endplay.types import Deal, Denom, Player
-    from endplay.dds import solve_board
+    from dds_verrou import solve_board
     mondes = getattr(p, "_vus_mondes", None) or []
     if len(mondes) < 8 or len(p.plis) != 1: return ""
     lettre = dict(zip("SHDC", COULEURS))

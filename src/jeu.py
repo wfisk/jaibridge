@@ -254,7 +254,7 @@ def _en_francais(resolu, main_meneur):
 def levees_par_entame(mains, den, decl):
     """{carte française: levées de la défense} pour chaque entame possible, ou None sans endplay."""
     try:
-        from endplay.dds import solve_board
+        from dds_verrou import solve_board
     except ImportError:
         return None
     return _en_francais(solve_board(_donne_dds(mains, den, decl)), mains[LHO[decl]])

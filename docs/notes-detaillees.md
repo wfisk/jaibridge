@@ -1407,6 +1407,10 @@ user's folder, never in git. Only `--avec-noms` shows full names in a report: an
   main; « Suivant »), the costly card outlined red on the table and the card that kept the trick green (a <style> on data-c).
   The « Qu'aurait joué le coach ? » button is gone. src/dds_verrou.py wraps every endplay.dds function in one lock
   (imported by app.py): two solver calls from two threads crashed the server (« Sum 8 is not four », segfault).
+  Since 2026-12-23 the engine's modules take the solver from it (`from dds_verrou import solve_board`, inside the
+  function), never from endplay.dds, so the lock holds whoever uses the engine: without it two threads also got each
+  other's cards, and the error came out later as « Trying to play card not in hand » in coups.py (the website's worker,
+  2026-12-20). tests/test_dds_verrou.py.
 - Jouer, keyboard bidding (2026-11-12, encheres_clavier): a digit 1–7 then T K C P S (♣ ♦ ♥ ♠ SA), Enter = passe, X = contre,
   R = surcontre, Escape clears; the digit typed shows under the box. Start-up: a tournament in the Bridgemate folder not yet
   imported opens its import form once per file (etat bws_propose); « Ouvrir une séance » reminds to back up after 30 days

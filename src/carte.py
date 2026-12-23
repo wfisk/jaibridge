@@ -204,7 +204,7 @@ class Partie:
     def _scores(self, mondes, leg):
         """Chaque carte légale jouée dans chaque monde, résolu au double mort : {carte: chutes}, {carte: levées de la
         défense}, nombre de mondes résolus."""
-        from endplay.dds import solve_all_boards
+        from dds_verrou import solve_all_boards
         from endplay.types import Card
         dd = []
         for m in mondes:
@@ -339,7 +339,7 @@ class Partie:
         """Ce que veut le défenseur s, lu dans ses donnes imaginées (pas une règle fixe : selon la situation) : si son
         partenaire avait la main au début de ce pli, quelle couleur rapporterait le plus à la défense au double mort.
         {couleur: levées moyennes de la défense}, la meilleure entame du partenaire dans chaque couleur."""
-        from endplay.dds import solve_board
+        from dds_verrou import solve_board
         from endplay.types import Player
         import signaux
         lettre = dict(zip("SHDC", COULEURS))
@@ -541,7 +541,7 @@ class Partie:
 
     def reclamer(self):
         """True si le déclarant fait toutes les levées qui restent, quoi que fasse la défense (double mort)."""
-        from endplay.dds import solve_board
+        from dds_verrou import solve_board
         s = self.au_trait(); reste = max(sum(len(p) for p in self.pos.reste[x].values()) for x in ROT)
         t = max(t for _, t in solve_board(self.pos._deal()))
         ok = (t == reste) if self.camp(s) else (t == 0)
