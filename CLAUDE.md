@@ -2,7 +2,7 @@
 
 J'ai bridge (Bridge Coach until 2.0, Je bridge in 2.0.x, J'ai bridge since 2.1, 2026-11-29; jaibridge.fr) : « le compagnon du cours de bridge au club ». A Python program for a French bridge club: it imports club
 tournaments (Bridgemate `.bws`, FFB pages, PBN), analyses each deal, writes PDF reports, lets members replay and practise
-against bidding and card-playing robots (SEF 2024), and helps a teacher in class (Démo, quiz). Users are mostly seniors;
+against bidding and card-playing robots (SEF 2024), and helps a teacher in class (Revoir, its stop points). Users are mostly seniors;
 the app may be shown on a classroom TV.
 
 This file is the map. **The detailed history of every file and the reasons behind each choice are in
@@ -39,7 +39,10 @@ The code comes from earlier sessions: build on it rather than rewriting it.
                                      and F, the page's shared names (state dicts and every module's functions)
         fenetre.py                   construire(): the page (header, tabs, dialogs); binds each module's NOMS into F
         vues_donnes.py               Donnes / Analyse views, the expert, the Brouillon, a deal's right panel
-        jouer_encheres.py, jouer_carte.py, table.py, onglet_jouer.py, demo_quiz.py      the Jouer tab
+        jouer_encheres.py, jouer_carte.py, table.py, onglet_jouer.py, demo_quiz.py      playing a deal, Revoir
+                                     (the coach's bidding and play, once « Démo »); one Donnes tab since 2026-12-27: modes Jouer,
+                                     Revoir, Analyse, Modifier (onglet_jouer.MODES, editeur.vue_montree): Jouer = members play the hand (keep it simple),
+                                     Revoir = the prof talks the class through it, Analyse = to read, Modifier = change the deal; the analysis starts by itself
         editeur.py, navigation.py, onglet_fichier.py, onglet_rapports.py, onglet_systeme.py, onglet_reglages.py
       encheres/                    the bidding engine: encherir(), rules first (regles.py reads regles.yaml), then sef2024.py
       outils/                      developer tools run by hand: banc_encheres, essai_*, simuler, bilan, captures_aide, expert
@@ -123,7 +126,7 @@ a line marked **(à confirmer)** without saying the treatment is uncertain.
 - `membres` (since 2026-12-13): the members' report shows the coach plus these texts, never the expert (« ajout » after the coach, « remplace » instead); the developer report (Rapports › « Avec les notes du développeur ») keeps coach and expert side by side. See CONSIGNE rule 10.
 - `jeu` (optional, since 2026-12-08): the recommended play, trick by trick, each card chosen from what that player sees;
   `jeu_notes` {trick: reason}. construire checks it can be replayed and lists cards that lose a trick double dummy
-  (to re-read, not to replace by hindsight); Démo plays it, then the robots.
+  (to re-read, not to replace by hindsight); Revoir plays it, then the robots.
 
 The full rules, with the reasons and the history of each, are in docs/notes-detaillees.md (the paragraphs after « Layout »,
 and the build_pdf / rapport / coach entries).

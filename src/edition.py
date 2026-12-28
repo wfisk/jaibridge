@@ -168,7 +168,7 @@ def finir(d):
     d["hcp"] = {s: points(d["mains"][s]) for s in SIEGES}
     n_cartes, doubles, _ = etat(d)
     complete = n_cartes == 52 and not doubles and all(len(cartes(d["mains"][s])) == 13 for s in SIEGES)
-    for k in ("dm", "par"): d.pop(k, None)
+    for k in ("dm", "par", "chances", "cas", "presque", "accord"): d.pop(k, None)   # ce que le thème disait des mains d'avant
     d.pop("a_completer", None)
     if complete:
         d.update({k: v for k, v in donne_complete(d["n"], d.get("theme") or SAISIE, d["mains"], True, d["donneur"], d["vul"]).items()
@@ -261,7 +261,7 @@ def renumeroter_jeu(c, ancien, retirees=()):
         x = json.load(open(f, encoding="utf-8"))
     except (OSError, ValueError):
         return
-    for cle in ("donnes", "en_cours"):
+    for cle in ("donnes", "en_cours", "arrets"):
         v = x.get(cle)
         if isinstance(v, dict):
             x[cle] = {str(ancien[int(k)]): e for k, e in v.items() if k.isdigit() and int(k) in ancien and int(k) not in retirees}

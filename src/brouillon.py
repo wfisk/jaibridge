@@ -86,6 +86,9 @@ def ajouter(c, n):
         cible = ans.get(quoi) or {k: v for k, v in an.items() if k != "donnes"}
         ans[quoi] = dict(cible, donnes=dict(cible.get("donnes") or {}, **{str(nouveau): copy.deepcopy(e)}))
     edition.enregistrer(b, data)                           # une copie gardée au plus toutes les 10 minutes
+    import jouer                                 # les points d'arrêt du professeur dans Revoir suivent aussi
+    a = (jouer.lire_essais(c[:-len(rapport.BC)]).get("arrets") or {}).get(str(n))
+    if a: jouer.garder_arrets(b[:-len(rapport.BC)], nouveau, a["seq"], a["pas"])
     if edition.par_numero(b): edition.appliquer_numero(b)
     return nouveau
 
@@ -128,6 +131,9 @@ def enregistrer_sous(nom, titre):
     fichiers.journal(data, f"Enregistrée depuis le Brouillon ({len(data['donnes'])} donnes)")
     os.makedirs(dossier, exist_ok=True)
     rapport.ecrire_bc(data, cible)
+    import jouer                                           # le cours préparé garde ses points d'arrêt (Revoir)
+    for n, a in (jouer.lire_essais(chemin()[:-len(rapport.BC)]).get("arrets") or {}).items():
+        jouer.garder_arrets(cible[:-len(rapport.BC)], n, a["seq"], a["pas"])
     return cible
 
 

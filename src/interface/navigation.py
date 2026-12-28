@@ -39,7 +39,7 @@ def retenir_page():
     """La page ouverte (onglet, entrée de la barre, version de l'analyse, page de l'aide) : rouverte au prochain lancement.
     Une autre page s'ouvre en haut (l'utilisateur, 2026-11-17 : Jouer s'ouvrait défilé, le haut de la table caché)."""
     o = F.onglets.value; nom = o if isinstance(o, str) else o.props.get("name", "Donnes")
-    cle_ = (nom, F.vue.get("entree"), F.vue_aide["k"], F.vue_page["Fichier"], F.vue_page["Rapports"], F.vue_page["Réglages"], F.vue_page["Système"])
+    cle_ = (nom, F.vue.get("entree"), F.jeu.get("mode"), F.jeu.get("partie_de"), F.vue.get("edition"), F.vue_aide["k"], F.vue_page["Fichier"], F.vue_page["Rapports"], F.vue_page["Réglages"], F.vue_page["Système"])
     if F.vue_haut["cle"] is not None and cle_ != F.vue_haut["cle"]:
         ui.run_javascript("window.scrollTo(0, 0)")
     F.vue_haut["cle"] = cle_
@@ -93,18 +93,19 @@ def cle_aide():
         if (nom, pg) == ("Fichier", "infos") and brouillon.est_brouillon(F.choix["chemin"]): return (nom, pg, "brouillon")
         return (nom, pg, F.facon["k"]) if (nom, pg) == ("Fichier", "nouveau") else (nom, pg)
     e = F.vue.get("entree") or ""
-    if nom == "Jouer":
+    if F.sur_jouer():
+        nom = "Jouer"
         if e in ("options", "classement"): return (nom, e)
         m = F.jeu.get("mode") or "jouer"
-        if m in ("revoir", "demo"): return (nom, m)
+        if m == "revoir": return (nom, m)
+        if F.jeu.get("partie_de"): return (nom, "partie")
         p_ = F.jeu.get("partie")
         if p_: return (nom, "defense" if p_.en_defense() else "carte")
         return (nom, "encheres")
-    if nom == "Analyse": return (nom, e if e in ("standard", "expert") else "donne")
+    if F.sur_analyse(): return ("Analyse", "expert" if e == "expert" else "donne")
     if nom == "Donnes":
         if e in ("seance", "joueurs"): return (nom, e)
-        c = F.choix["chemin"]
-        return (nom, "saisie") if c and e.startswith("d") and edition.modifiable(c)[0] else (nom, "donne")
+        return (nom, "saisie") if e.startswith("d") else (nom, "seance")
     return (nom,)
 
 
@@ -139,16 +140,14 @@ def page_aide():
 
 
 def entrees_de(data):
-    """Les entrées de la barre latérale : la séance, puis (onglet Donnes) les joueurs et les alertes, puis chaque donne."""
-    if F.sur_jouer():                                   # Jouer : les donnes seules, et celles déjà enchéries
-        faits = jouer.lire_essais(base_seance(F.choix["chemin"]))["donnes"]
-        donnes = data["donnes"]                   # par numéro, toujours (l'ordre joué : Options et « Donne suivante »)
-        return [("options", "Options"), ("classement", "Classement")] + [(f"d{d['n']}", f"Donne {d['n']}" + (" · jouée" if classement.dernier_fini(faits.get(str(d["n"])))
-                                                                                   else " · enchérie" if faits.get(str(d["n"])) else ""))
-                                            for d in donnes if not d.get("a_completer")]
-    haut = [("standard", "Analyse du coach"), ("expert", "Analyse expert")] if F.sur_analyse() else \
-        [("seance", "Séance"), ("joueurs", "Joueurs")]   # toujours deux entrées : Donne 1 à la même hauteur partout
-    return haut + [(f"d{d['n']}", f"Donne {d['n']}") for d in data["donnes"]]
+    """Les entrées de la barre latérale de Donnes, les mêmes dans tous les modes (l'utilisateur, 2026-12-27) : la séance, les
+    joueurs, le classement et les options du jeu, puis chaque donne, par numéro (l'ordre joué : Options, « Donne suivante »)."""
+    faits = jouer.lire_essais(base_seance(F.choix["chemin"]))["donnes"]
+    def suite(d):
+        es = faits.get(str(d["n"]))
+        return " · à compléter" if d.get("a_completer") else " · jouée" if classement.dernier_fini(es) else " · enchérie" if es else ""
+    return [("seance", "Séance"), ("joueurs", "Joueurs"), ("classement", "Classement"), ("options", "Options")] \
+        + [(f"d{d['n']}", f"Donne {d['n']}{suite(d)}") for d in data["donnes"]]
 
 
 def etapes_expert(c):
@@ -180,8 +179,8 @@ def etapes_expert(c):
 
 
 def maj_rapports():
-    if T.actif or D.actif or I.actif or not F.choix["chemin"]: return
-    F.vu["fini"] = None; F.faute.text = ""; F.faute_r.text = ""; F.fait_a.text = ""
+    if not F.choix["chemin"] or not libre(): return
+    F.vu["fini"] = None; F.faute.text = ""; F.faute_r.text = ""
     if F.choix_r["quelles"] == "choisir" and not F.choix_r["nums"]:
         F.faute_r.text = "Choisissez au moins une donne, ou « Toutes les donnes »."; return
     lancer_rapports(F.choix["chemin"], F.choix_r["quelles"], sorted(F.choix_r["nums"]))
@@ -227,25 +226,23 @@ async def recu_x(e):
 
 
 def entree_effective(data):
-    """L'entrée montrée : celle choisie si elle existe dans cet onglet, sinon la première."""
-    es = F.entrees_de(data)
-    if F.vue["entree"] in dict(es): return F.vue["entree"]
-    if F.sur_jouer():                                   # Jouer : la première donne, pas les options ni le classement
-        return next((k for k, _ in es if k.startswith("d")), es[0][0])
-    return es[0][0]
+    """L'entrée montrée : celle choisie si elle existe, sinon la séance. « expert » : la page de l'analyse de l'expert, ouverte
+    depuis la page Séance, sans entrée à elle dans la barre."""
+    e = F.vue["entree"]
+    return e if e in ("seance", "joueurs", "classement", "options", "expert") or e in {f"d{d['n']}" for d in data["donnes"]} else "seance"
 
 
 def montrer_controles():
-    """« Lancer l'analyse » : sur la page Analyse standard, ou partout pendant qu'une analyse tourne."""
+    """L'avance de l'analyse du coach (et ce qui l'a arrêtée), en haut de la page Séance."""
     try: F.controles
     except (NameError, AttributeError): return                           # la page se construit encore : l'onglet change avant la barre
     data = lire_seance(F.choix["chemin"])
-    F.controles.set_visibility(bool(data) and ((T.actif and T.genre == "analyse") or (F.sur_analyse() and F.entree_effective(data) == "standard")))
+    F.controles.set_visibility(bool(data) and F.sur_donnes() and F.entree_effective(data) == "seance"
+                               and ((T.actif and T.genre == "analyse") or bool(F.faute.text)))
 
 
 def aller(k):
-    F.vue["entree"] = k; F.vue["edition"] = None; F.montrer_barre(); F.barre_seance.refresh(); F.vue_seance.refresh(); F.vue_analyse.refresh(); F.vue_jouer.refresh(); F.montrer_controles()
-    F.retenir_page()
+    F.vue["entree"] = k; F.vue["edition"] = None; F.redessiner()
 
 
 @ui.refreshable
@@ -274,12 +271,10 @@ def barre_seance():
         return
     data = lire_seance(F.choix["chemin"])
     if not data: return
-    a_finir = {f"d{d['n']}" for d in data["donnes"] if d.get("a_completer")}
     es = F.entrees_de(data); haut = [x for x in es if not x[0].startswith("d")]
     for k, (cle, nom) in enumerate(es):
-        if cle in a_finir: nom += " · à compléter"
-        choisie = cle == F.entree_effective(data)            # comme la barre de Claude : un fond un peu plus soutenu
-        if F.vue.get("reorg") and cle.startswith("d") and F.sur_donnes():   # Réorganiser : ↑ ↓ au bout de chaque donne
+        choisie = cle == {"expert": "seance"}.get(F.entree_effective(data), F.entree_effective(data))   # comme la barre de Claude : un fond un peu plus soutenu
+        if F.vue.get("reorg") and cle.startswith("d"):   # Réorganiser : ↑ ↓ au bout de chaque donne
             n_ = int(cle[1:]); dernier = max(x["n"] for x in data["donnes"])
             with ui.row().classes("w-full items-center no-wrap gap-0"):
                 ui.button(nom, on_click=lambda k=cle: F.aller(k)).props("flat no-caps align=left dense color=grey-10") \
@@ -291,13 +286,12 @@ def barre_seance():
             continue
         ui.button(nom, on_click=lambda k=cle: F.aller(k)).props("flat no-caps align=left dense color=grey-10") \
             .classes("entree-barre" + (" choisie" if choisie else ""))
-        if k == len(haut) - 1:                            # deux places en haut, puis un trait : Donne 1 ne bouge pas
-            for _ in range(2 - len(haut)): ui.element("div").classes("entree-barre")
+        if k == len(haut) - 1:                            # les pages de la séance, un trait, les donnes
             ui.separator().classes("my-2")
     importe = edition.importee(data)
-    if not F.sur_analyse() and not F.sur_jouer() and importe:
+    if importe:
         F.verrou_tournoi(data)                           # un tournoi importé : verrouillé, ou déverrouillé pour le modifier
-    if not F.sur_analyse() and not F.sur_jouer() and edition.modifiable(F.choix["chemin"])[0]:
+    if edition.modifiable(F.choix["chemin"])[0]:
         ui.button("Ajouter une donne", icon="add", on_click=lambda: F.ajouter()).props("flat no-caps align=left dense no-wrap") \
             .classes("entree-barre mt-2 text-primary")
         if len(data["donnes"]) > 1 and not importe:     # un tournoi garde l'ordre de ses étuis
@@ -333,43 +327,66 @@ def verrou_tournoi(data):
 
 
 def changer_verrou(c, oui):
-    if T.actif or D.actif or I.actif: ui.notify("Un calcul est en cours : attendez qu'il se termine."); return
+    if not libre(): ui.notify("Un calcul est en cours : attendez qu'il se termine."); return
     edition.deverrouiller(c, oui)
     if not oui: F.vue.pop("edition", None); F.vue.pop("reorg", None)
-    ui.notify("Tournoi déverrouillé : « Ajouter une donne » et « Modifier la donne » sont là." if oui else "Tournoi verrouillé.")
-    F.barre_seance.refresh(); F.vue_seance.refresh(); F.vue_analyse.refresh()
+    ui.notify("Tournoi déverrouillé : « Ajouter une donne » et le mode « Modifier » sont là." if oui else "Tournoi verrouillé.")
+    F.redessiner()
 
 
 def deplacer_(n, vers):
     """Donnes, Réorganiser : la donne n va à la place vers ; la donne montrée la suit."""
     c = F.choix["chemin"]
-    if T.actif or D.actif or I.actif: ui.notify("Un calcul est en cours : attendez qu'il se termine."); return
-    ch = edition.deplacer(c, n, vers)
+    if not libre(): ui.notify("Un calcul est en cours : attendez qu'il se termine."); return
+    ch = edition.deplacer(c, n, vers); F.jeu["cle"] = None   # les numéros ont changé
     if F.vue.get("entree") == f"d{n}": F.vue["entree"] = f"d{vers}"
     if ch: ui.notify(f"Donneur et vulnérabilité selon le numéro : donne{'s' if len(ch) > 1 else ''} {', '.join(map(str, ch))} "
                      "changée(s) ; l'analyse de l'expert y est « à revoir ».", multi_line=True)
-    F.barre_seance.refresh(); F.vue_seance.refresh(); F.vue_analyse.refresh(); F.badge_brouillon.refresh()
+    F.redessiner(); F.badge_brouillon.refresh()
 
 
 def basculer_liste(cachee=None):
     """La barre de gauche, cachée ou montrée, sur toutes les pages, par le bouton tout à gauche de la barre de menus
     (gardé dans etat.json, d'une fois sur l'autre ; l'utilisateur, 2026-11-11, puis 2026-11-13 : le bouton ne bouge
-    plus et ne prend plus de ligne dans la barre)."""
-    if cachee is None: cachee = not lire_etat().get("liste_cachee")
-    ecrire_etat(liste_cachee=cachee); F.montrer_barre(); F.vue_jouer.refresh()
+    plus et ne prend plus de ligne dans la barre). Pendant une donne, où elle se cache d'elle-même (donne_en_cours), le
+    bouton ne vaut que pour cette donne."""
+    en_cours = F.donne_en_cours()
+    if cachee is None: cachee = not F.liste_cachee()
+    if en_cours: F.vue["liste_voulue"] = None if cachee else en_cours
+    if not en_cours or not cachee: ecrire_etat(liste_cachee=cachee)
+    F.montrer_barre(); F.vue_jouer.refresh()
+
+
+def donne_en_cours():
+    """(séance, numéro) de la donne montrée si elle est commencée et pas finie, dans Jouer, Revoir ou votre partie rejouée."""
+    x = F.jeu.get("en_cours")
+    return x if x and F.sur_jouer() and x == (F.choix["chemin"], x[1]) and F.vue.get("entree") == f"d{x[1]}" else None
+
+
+def liste_cachee():
+    """La liste est-elle cachée ? Par vous, ou parce que la donne est commencée : la table et ses cartes prennent sa place,
+    comme sur le site, et la liste revient à la fin de la donne (l'utilisateur, 2026-12-27)."""
+    x = F.donne_en_cours()
+    return bool(lire_etat().get("liste_cachee")) or bool(x and F.vue.get("liste_voulue") != x)
+
+
+def noter_en_cours(c, d, oui):
+    """La vue d'une donne se dessine : commencée et pas finie (oui), ou non ; la liste suit."""
+    x = (c, d["n"]) if oui else None
+    if F.jeu.get("en_cours") != x: F.jeu["en_cours"] = x; F.montrer_barre()
 
 
 def montrer_barre():
-    """La barre latérale : sur les onglets Donnes, Jouer et Analyse quand une séance est ouverte ; toujours sur
+    """La barre latérale : sur l'onglet Donnes quand une séance est ouverte ; toujours sur
     Rapports, Réglages et l'aide."""
-    cachee = bool(lire_etat().get("liste_cachee"))
+    cachee = F.liste_cachee()
     F.icone_barre.set_content(icone_panneau(cachee))   # le bouton de la barre de menus suit l'état
     F.bouton_barre._props["title"] = "Montrer la barre de gauche" if cachee else "Cacher la barre de gauche"
     F.bouton_barre.update()
     if F.plein["on"] and F.sur_jouer(): F.tiroir.set_value(False); return   # Jouer, table seule
     if cachee: F.tiroir.set_value(False); return          # cachée par vous (le bouton tout à gauche de la barre de menus)
-    F.tiroir.set_value(F.sur_aide() or bool(F.onglet_a_pages()) or (F.onglets.value in (F.o_donnes, "Donnes", F.o_jouer, "Jouer", F.o_analyse, "Analyse")
+    F.tiroir.set_value(F.sur_aide() or bool(F.onglet_a_pages()) or (F.onglets.value in (F.o_donnes, "Donnes")
                                     and lire_seance(F.choix["chemin"]) is not None))   # l'aide a toujours sa barre
 
 
-NOMS = ("aller_sequence", "ecarts_fiche", "retenir_page", "onglet_a_pages", "montrer_pages", "voir_page", "rafraichir_fichier", "voir_aide", "cle_aide", "ouvrir_aide", "page_aide", "entrees_de", "etapes_expert", "maj_rapports", "preparer_expert", "copier_consigne", "importer_expert_de", "choisir_expert", "recu_x", "entree_effective", "montrer_controles", "aller", "barre_seance", "verrou_tournoi", "changer_verrou", "deplacer_", "basculer_liste", "montrer_barre",)   # rangés dans F par fenetre.construire
+NOMS = ("aller_sequence", "ecarts_fiche", "retenir_page", "onglet_a_pages", "montrer_pages", "voir_page", "rafraichir_fichier", "voir_aide", "cle_aide", "ouvrir_aide", "page_aide", "entrees_de", "etapes_expert", "maj_rapports", "preparer_expert", "copier_consigne", "importer_expert_de", "choisir_expert", "recu_x", "entree_effective", "montrer_controles", "aller", "barre_seance", "verrou_tournoi", "changer_verrou", "deplacer_", "basculer_liste", "donne_en_cours", "liste_cachee", "noter_en_cours", "montrer_barre",)   # rangés dans F par fenetre.construire

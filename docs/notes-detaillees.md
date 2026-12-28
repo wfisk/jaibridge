@@ -43,6 +43,17 @@ The table's proportions (2026-11-30, the user chose « C » on a comparison page
 (--table-cote: 5 × --carte-h, 412 px), square during the auction, the same size from the start to the finished deal
 (the « sans-cartons » shrinking is gone), and each row of bidding cards is centred in front of its player
 (tapis_encheres centrer=True), on both apps. The dealer's seat label says just « Donneur ».
+Height decides the cards' size (2026-12-28, the user, desktop only): the top player's name sits astride the
+table's edge (table.nom_bord, CSS `.nom-bord` in commun.CSS_BARRE_JOUER) and yours goes under your hand, in the same place for the
+auction and the play (tried on the edge first; the user prefers the hand higher up); the table is 74 px taller than square during
+the play (100 before and on the website; room for a seven-card suit in dummy); the
+table runs down to 32 px from the bottom of the window (twice the right bar's margin): cards 79 px wide instead of 66 on a
+1834 × 1003 window. The dummy's suits are laid one at a time, as on the website (table.mort_pose, 1.7 s; the next card waits, reste_pose). Dummy's suits
+(dessin.ordre_mort, both apps): trumps on the left, clubs at no trump, then black and red alternating, majors first: ♠♥♣♦, ♥♠♦♣, ♦♠♥♣, ♣♥♠♦. A hand in a row stays centred
+as its cards go (.eventail, on trial; to the left since 2026-11-13). The dealer there keeps
+their name, « EST (D) » (nom_html `lettre`); the website keeps « Donneur » and its names outside (table_html). The right
+bar is `--panneau`: 300 px on a small window, up to 352 (256 + 96). Revoir's bar, from the top: buttons with the stop flag at
+their end (discreet: for preparing, not in the way in class), the question on a stop, the bidding table, « Les quatre mains ».
 Then (same day, the user: what reads best on screen rather than the real table) the bidding cards of the top and bottom
 rows are upright for the viewer and run left to right (tapis_encheres droites=True, frames .cadre.droit: the index on
 the left, PASS/X/XX written across); the side players' cards stay turned a quarter turn, as the user asked. Tried and
@@ -752,6 +763,8 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         Double mort switch come at the end of the auction); during the play the same grid stays open (it gives the contract; no separate contract line), « Pli n · carte n », Double mort,
                         the current step's explanation) in the right sidebar; ← → and PageUp/PageDown on the keyboard
                         (demo_touche); in the play ▶ (filled) plays the next card and, when it is your side's (bottom player or partner, jeu["demo_bas"]) and the trick goes on, the opponent's card after it (an opponent's lead alone: W | N E | S; the user, 2026-11-13: fewer clicks but not the whole trick; Revoir's ▶ still plays the whole trick), and a light › one card
+                        demo_arrivee (2026-12-28): in Revoir the card just shown slides from its player's edge, as pli_en_cours does in Jouer, only
+                        after one step forward; without it the opponents' cards (hidden hands: no known place for JS_GLISSE) just appeared.
                         (demo_pli; in Revoir too, revoir_pli; no added pause in Démo or Revoir, pauses are for Jouer only; a finished trick in Démo stays on the table while the teacher talks about it; the next ▶ or › first ends it as in Jouer (the winning card glows 0.35 s, the four cards fly to the winner: demo_ramasser), then plays on; → the trick, Maj + → one card; the user, 2026-11-13: less clicking); during the
                         auction ▶ is one call; double-mort counts as badges on the cards' top corner (marques_dm, .carte .dm). tests/test_demo.py
       quiz.py           the quiz in Démo (2026-11-16, the user: inside Démo, not a new menu; a full-width « Faire un quiz » /
@@ -788,7 +801,7 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         seat, kept and updated); your cards are recorded too; texte_pensee turns one into French (why this card,
                         the alternatives, what it believes); avis_programme: what the program would have played in your place.
                         The app does not show robot thoughts while you play (as at the table: the user, 2026-11-11), saves them with the deal (en_cours "pensees"), and
-                        Revoir (the third mode, Jouer | Revoir | Démo at the top of the sidebar, tete_donne/mode_de; greyed out until the deal has been played to the end, donne_jouee) replays your own deal card by card (vue_revoir) with the same ⏮ ◀◀ ▶ buttons, the robots' thoughts as commentary; « Rejouer la carte » dropped (2026-11-11). Signals (carte.SIGNAUX; the user's system, 2026-11-11, written in entames.md and coded once in src/signaux.py, used to give and to read): among cards equally good in its
+                        Revoir (the third mode, in the mode badge at the top of the sidebar, tete_donne/mode_de; greyed out until the deal has been played to the end, donne_jouee) replays your own deal card by card (vue_revoir) with the same ⏮ ◀◀ ▶ buttons, the robots' thoughts as commentary; « Rejouer la carte » dropped (2026-11-11). Signals (carte.SIGNAUX; the user's system, 2026-11-11, written in entames.md and coded once in src/signaux.py, used to give and to read): among cards equally good in its
                         worlds, a defender signals (Partie.signal): pair-impair as its first card on partner's lead (odd: continue; even: switch, high even = the higher of the two other suits, low = the lower; 7+ high, 6- low), suit preference on discards (discard a suit you don't want, high/low for the other two), count when declarer leads, never in trumps. What it wants comes from its imagined worlds, not an honour rule (Partie.voeu: partner on lead at the start of the trick, best lead per suit double dummy). « Continue » (an odd card) only when replaying the suit is really best (MARGE_CONTINUER 0.05; 0.25 said « continue » on near ties, deal 5 of 13/11; essai_defense 600 deals: identical results, signals being only among equal cards); general rules first (regle_signal, REGLES_SIGNAL): dummy keeps the suit's master card or will ruff the next round → switch (even card); partner's A/K with our next honour, or a doubleton we will ruff → the reason for « continue »; the Indice and Revoir explain a signal as a teacher would: the kind of signal the situation calls for, what it asks and why (explication_signal; the table « Quel sens a cette carte ? » in entames.md; 2026-11-14). On lead, among equally good cards, it follows partner's last request (Partie.demande; pensee « suit »). The model reads the same meanings (modele.signaux_vus with the suit led, signal_plausible: the spirit on the imagined hand, EPS_SIGNAL) and its beliefs list them (« Est a fourni le ♥7, impair : il demande de continuer à ♥ ») ; carte.sens_signal words them in thoughts and the end-of-deal summary. essai_modele.banc_signaux, 240 deals against a double-dummy declarer: old
                         defence 9.59 tricks / 54 sets, model + signals 9.52 / 53: kept for the commentary and for you (signals cost
                         nothing: only among equal cards), and carte.MODELE was left off then; it is on since 2026-11-11, measured against our own declarer (essai_defense.py). analyse_jeu reviews the play double-dummy (cost of each
@@ -824,6 +837,11 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         defence's imagined worlds to it: ON since 2026-11-11 (against our own simulated declarer, src/outils/essai_defense.py, 598 fresh deals: +0.135 trick a deal ± 0.037 and 216 sets instead of 201; signals alone, without it, 0.00; against a double-dummy declarer it had shown only +0.03, since nothing can mislead or help there), about 0.2 s more a defender's card; carte.MODELE_DECLARANT feeds the simulated declarer's worlds from it (True: once after the lead; "suivi": refreshed
                         every card); off too: 240 deals against a double-dummy defence, +0.05 trick a deal, the same contracts made
                         (essai_modele.banc_declarant)
+                        Since 2026-12-28 (Donne 5 of a slam session: 1♠ – 2SA – 3♣, a control with a void, read « clubs » by jeu.lire_encheres):
+                        when 3000 draws give fewer than 5 deals, the simple reading loosens (points only, then nothing) and the auction
+                        rebid by the engine does the sorting; before, the defender imagined no deal and played their lowest card without thinking.
+                        _tirer puts a suit shown void at once in the other hidden hand. Switch: modele.DESSERRER. Same accuracy on random deals
+                        (24 deals); on slams, 2 defenders in 32 were blind, now none. essai_defense variants « serre » / « actuel ».
       essai_modele.py   bench of modele.py: random deals (engine auctions, random play) and the real 23/10 auctions (banc_reel),
                         Brier score of honour places, error on lengths and H, against no information and the old filter;
                         banc_defense: the same deals defended with and without the model against a double-dummy declarer
@@ -995,6 +1013,12 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         rules-file edit between two runs), each changed auction scored double dummy in IMP for the side that changed:
                         .venv/bin/python -I -X utf8 src/outils/banc_encheres.py avant.json 20000 11 ; … apres.json 20000 11 FLAG=True ;
                         … --comparer avant.json apres.json (about 15 s per 20 000 deals)
+      reference_encheres.py (2026-12-28) reference deals: random deals bid by Claude in SEF, blind (« mains » shows one hand
+                        per deal, shuffled, under a new code each round), written as systems/<système>/reference/*.yaml in
+                        comparer_ffb's format. Each call where the coach differs has an « avis »: sef (the text is against the
+                        coach), deux (both are fine: comparer_ffb counts it as the same), suite (follows an earlier one).
+                        a_part: true (one deal in four) = never used to choose a rule. First results and what to correct:
+                        planning/2026-12-28-donnes-de-reference.md
       comparer_ffb.py   (2026-12-13) the coach against the FFB's recommended auctions and leads (the Université du Bridge
                         booklets): systems/<système>/ffb/donnes-ffb/*.yaml (ignored by git: hands, the FFB auction from the
                         dealer, its lead; auctions only, never the booklet's text). Three scores: same final contract, the
@@ -1507,6 +1531,110 @@ would in the bridgemate ». So:
 2. classement.feuille(d, ma, reco): the Bridgemate traveller, tables grouped by contract, declarer's side, result and score,
    with « ×n ». onglet_jouer.feuille_html draws it in Jouer's right bar when the deal ends, under « N levées »: « Votre
    score, Est-Ouest », the score and % (22 px), « face aux N tables du club », then the traveller from your side.
+   Since 2026-12-28 your % (or IMP) is that of a club table with the same score (classement.votre_pct, votre_imp); only a score
+   nobody made is compared with all the tables. The club's own figures never change. The site: tournois.comme_une_table, for the coach's row too.
+   Same day: when the hand on lead holds only certain winners (carte.Partie.maitresses: judged from the cards not yet played, all
+   supposed in one hand, partner and dummy included, no ruff possible; 0 wrong in 23 054 random endings, double dummy), a window says
+   so and « D'accord » claims for that side (jouer_carte.maitresses_annoncer, maitresses_fenetre), whoever holds it.
+   Same day: the calls to choose from in Jouer are plain buttons on white, with the 2 px green border of the playback buttons, the full width of the right bar, as on the site's phone page, no longer
+   a red bidding box (the user: more abstract, neutral; real boxes come in several colours). CSS only (CSS_BARRE_JOUER); a level with nothing
+   possible and X / XX when not allowed are hidden; « Plus… » opens the higher levels; Passe, X, Stop, Alerte on one line. The bidding table stays hidden in Jouer until the deal ends;
+   Revoir keeps it under the playback buttons, with the same green border (.grille-barre), like the contract in Jouer.
+   Revoir ends like Jouer: one step after the last card (demo_quiz.dernier_pas) gathers the trick and opens the four original hands (▶ and ⏩ go there
+   too; a passed-out deal as well), so the last trick can still be talked about before.
+   ⏮ in Jouer and Revoir: first the start of the card play, then the start of the bidding; the button rests one second in between
+   (PAUSE_BOUTON, F.jeu["debut_a"], ["fin_a"]). Jouer counts only your own cards (a_joue): robots playing after the lead no longer block the second ⏮.
+   ⏩ the same way: the end of the bidding, then the end of the deal (Revoir) or where you were (Jouer); it stays in place of › after the first press
+   (F.jeu["rapide"]), → and a click on the table still go one step. A stop point that comes first wins.
+   The site does the same (views.reculer / avancer, _preparer_magneto.html, data-repos in _clic_table.html).
+   Badges (dessin.marques_html, the same day; the grid's « A » had been removed on 2026-11-18): a white A on blue at the corner of an alerted
+   bid, a white S on red for a jump (dessin.sauts), in the bidding table and on the card. In Jouer your partner's conventional bid gets its A only
+   once you have alerted it or bid (table.tapis_encheres; the site: moteur._alertes_vues); the bubble no longer says « Alerte » before either.
 3. jaibridge-web has the same for a member replaying a club tournament (entrainement/tournois.ligne_rejouee and feuille,
    _feuille.html, and the row in analyse_donne's results), written there until the site's MOTEUR_VERSION carries these helpers.
    Essai.declarant on the site is « Nord »…, not « N »: the first letter is used.
+
+**Jouer's right sidebar, like the site's (2026-12-27).** The user: « update the sidebar of the Jouer as we have done for the web
+application ». tete_donne: « Donne N », the mode badge at its right (a menu: Jouer, Revoir, Démo, each with what it does; while
+playing, « Demander à l'expert » too, instead of the lone ✦), the dealer and the vulnerability under it; nothing above the table any
+more but the player's round and Démo's double dummy (outils_table; a 26 px space keeps dummy's name whole in Revoir). A new deal has
+one button, « Commencer » (a click on the table and → still work). boutons_pas is one joined strip (.magneto), the same in Jouer,
+Revoir and Démo. In Jouer the bidding grid shows only once the deal is over: during the bidding the calls are on the table, with what
+they mean on hover (dessin.JS_CARTONS); during the play, the contract and the tricks (.contrat-jeu). The keyboard hint is only in the
+help. CSS: commun.CSS_BARRE_JOUER. « Ajouter au Brouillon » left this sidebar: « Brouillon », in the top bar, opens a menu
+(vues_donnes.menu_brouillon: add or remove the deal shown, open the Brouillon; the user's idea); Donnes and Analyse keep their button.
+
+**One tab, Donnes, for the séance, the play and the analysis (2026-12-27).** The user: « Donnes, Jouer and Analyse could all be
+grouped together if (1) we make analyse automatic with the option to redo it and (2) you can modify a donne as one of the options on
+the Jouer page ». The top bar: Fichier, Donnes, Rapports, Système, Réglages, then on the right two icons alone, the basket
+(Brouillon, a menu, with the number of deals) and the blue « ? » (the help on this page); a menu « Aide et réglages » hiding Système and
+Réglages went too far (the user, the same day). The left bar is the same in every mode: Séance, Joueurs, Classement, Options, the deals.
+- The mode badge has four modes (onglet_jouer.MODES): Jouer, Revoir, Analyse, Modifier; a closed one says why. mode_de(c, d) is
+  the mode shown: Modifier while F.vue["edition"] == n or the deal is incomplete; the others come from F.jeu["mode"] (etat
+  mode_jouer). editeur.vue_montree says which of the three refreshables draws (vue_seance, vue_jouer, vue_analyse: the other two
+  return at once); sur_donnes / sur_jouer / sur_analyse come from it. After any change of séance, entry or mode: F.redessiner().
+- Analyse without an analysis yet shows the hands and the tables (page_donne) and says the coach is on it; rafraichir redraws it when
+  that deal is ready (F.vue["attend_analyse"]). The entry « expert » (the steps with Claude) opens from the Séance page, and is not in the left bar.
+- The coach's analysis starts by itself (onglet_fichier.analyser_seul, from the 0.4 s timer) as soon as the open séance has a complete
+  deal without one (commun.a_analyser): imported, created, added, changed. rapport.py --analyse-seule --donnes=… does only those and
+  merges them every 4 deals (fondre_standard), leaving out a deal changed meanwhile. It runs at low priority and gives way: a job
+  the user asks for calls commun.libre(), which stops it (T.auto); it takes up again afterwards. Not during Modifier, nor after « Annuler »
+  (F.vue["sans_auto"]); the same deals are not retried after a failure (F.vue["auto_essai"]).
+- Changing a deal in Modifier forgets its game in progress (editeur_donne.change); F.jeu["cle"] = None whenever the numbers move.
+- Revoir is the coach's bidding and play, step by step, with stop points and the double dummy: what « Démo » was
+  (the user, the same day: « Revoir on the website is really just the hand bid and played by the robots (coach). So can that be the
+  same here and then we dont need Demo »). It is open before the deal is played, as on the site. The code keeps demo.py, vue_demo and
+  the demo_* names; an etat mode_jouer « demo » opens Revoir. The replay of your own game, with the robots' thoughts and the card that cost
+  a trick (vue_partie, Revoir until then), is no longer a mode: « Voir pourquoi » / « Rejouer votre partie » at the end of the deal
+  opens it (rejouer_partie, F.jeu["partie_de"], mode_de « partie »), « Retour au résultat » leaves it.
+  Since 2026-12-28 the end of the deal shows the four original hands round the table, dummy laid out, the tricks kept
+  (vue_carte `finie`; an empty table since 2026-11-16).
+- Revoir has the site's four buttons ⏮ ‹ ▶ › (the user, the same day; three, with nothing playing by itself, since 2026-11-18): ▶
+  (demo_quiz.demo_lire) plays the bidding then the cards, a step every 1.2 s, to the end; meanwhile it is ⏸ and › is ⏩ (demo_fin, the
+  end at once). F.jeu["demo_lit"] = {"m": the Demo} while it plays. It stops at a stop point (⏩ goes to the next one, not past
+  it), on any other button, arrow or card tried, on another deal, mode or tab; a click on the table pauses it, as on the site. The
+  replay of your own game keeps three buttons. The pictures are the site's (commun.PICTOS, copied from _icone.html), in Jouer, Revoir and the help.
+- The left list hides itself while a deal is under way (2026-12-27, the user: « keeping the cards big enough… on the large TV screen »),
+  in Jouer, Revoir and the replay, from the first step to the end, as on the site: navigation.noter_en_cours (called as each view draws),
+  donne_en_cours, liste_cachee. The button then speaks for that deal only (F.vue["liste_voulue"]); otherwise it is kept (etat liste_cachee).
+- Revoir starts each deal as at the table (2026-12-28, the user: « just start with Votre main et le mort… more realistic »): your hand alone
+  during the bidding, dummy from the lead, the others face down; no double dummy, no expert's note and no thoughts of the hidden
+  players, which would tell their hands. The switch « Les quatre mains » opens them for that deal only (F.jeu["demo_quatre"], reset by demo_de);
+  then, the bidding over, « Double mort » (the tricks each card gives, all hands seen) appears under it.
+- What each mode is for (the user, 2026-12-28; merging Jouer and Revoir was considered and dropped): Jouer = members and students
+  play or replay the hand, from any seat: keep it simple, add nothing for the prof there; Revoir = the prof talks the class through
+  the coach's bidding and play, « a bit like Analyse but dynamic » (the stops are prepared and used there); Analyse = the same content
+  to read; Modifier = change the deal.
+- Stop points in Revoir (the same day, instead of « Faire un quiz »: « we are able to step through at any point define a stop point »):
+  the flag at the end of the buttons (yellow on a stop; its tooltip counts them) sets one at the step shown; ▶ stops there, ⏩ goes to the next one, › passes through; on a stop, whose turn it is (a_qui)
+  and « Que feriez-vous à sa place ? ». demo_quiz.arrets, arret_basculer, drapeau, question_arret; kept in <nom>-jeu.json, "arrets": {n: {seq, pas}}
+  (jouer.garder_arrets: a locked tournament can have them), ignored when the coach's auction has changed since, forgotten when the deal
+  changes in Modifier, renumbered with the deals, copied to the Brouillon. quiz.py (questions as data) and its test stay, unused on screen:
+  the poll on the students' phones exists only on the site, in « La leçon en direct ».
+- « Donneur » and « Vulnérabilité » are no longer written under « Donne N » (2026-12-28, the user: « if we follow the same conventions of
+  the web app on the bidding table »): dessin.grille_html(donneur=…) puts « (D) » after the dealer's name and the vulnerable names in bold red,
+  as on the site's phone pages. The table's place names say both too; Analyse shows them round the hands, Modifier in its fields.
+- The page is the site's cream (--bc-tapis-50, the user, the same day); white: what is read or filled in (cards, frames, fields,
+  outlined buttons, BANDE_HTML) and the help (.page-blanche). The top bar stays white.
+- **Fichier › Créer un entraînement** (2026-12-28, the user: a page only for this, one level at a time, the themes in some order):
+  onglet_fichier.page_entrainement, page « entrainement » of the Fichier tab. One level (`F.niveau_t`, etat « niveau »; the older
+  list « niveaux » is only read once); the themes under donnes.GROUPES (Ouvrir et répondre, Autour de Sans-Atout, Manches et chelems,
+  Enchères à deux camps, Jeu du déclarant, Jeu de la défense), a heading without a theme at that level is not shown. GROUPES is for the
+  screen only: META's two families still decide which themes combiner puts in the same deal. A new theme must be added to both
+  (tests/test_edition.py checks it). « Votre séance », on the right, keeps the themes chosen in every level, with the same − / +, and the
+  « Créer N donnes » button. « Nouveau » has four cards: « Créer un entraînement » opens the page, « Taper vos donnes » creates the empty
+  session (once hidden behind the create button with no theme chosen). The Fichier pages keep their width (max-w-3xl) one by one; only this one is wider.
+
+- **Better theme deals** (2026-12-28, the user: score how well a deal matches, 1 in 6 « nearly », variety): src/cas_themes.py holds
+  CAS (the situations of each theme, one per deal in turn, order drawn at random), PRESQUE (the situation looks like the theme but it
+  does not apply, with the reason) and note() (0 to 100: 40 the auction stays the same with one point more or less in each hand,
+  35 the contract is close to par, 25 a simple auction). donnes.chercher_cas uses them, for donnes.creer only: the best-scored deal
+  among those found within 3 s or six deals (85 and more is taken at once); a rare situation is asked for 20 s, then any situation
+  will do. donnes.chercher is unchanged: the website calls it. distribuer_cas: one « nearly » deal from 4 deals of a theme, two from 10.
+  The deal keeps « cas », « presque », « accord »; commentaires.cas says it in Analyse and the PDFs, never during play (the theme's
+  name alone does not say that the deal is a « nearly » one). Changing the deal forgets them, and « chances » too (edition.finir).
+  The score uses the four hands: it chooses deals, it never advises a player. No « nearly » deals for Squeeze, Hold-up, Entame décisive,
+  Sacrifice, Partielle and Enchères disputées, Évaluer sa main. « Contre Spoutnik » keeps only doubles the rules call spoutnik (nearly
+  one in three was another double); « Contre d'appel » and « Intervention » only over a suit opening at the one level.
+  donnes.melanger puts the themes in random order, never more than two deals of the same one in a row when possible (the user: « random
+  them up »). The mouse over a theme's name shows cas_themes.DESCRIPTIONS (one or two plain sentences; every theme must have one).

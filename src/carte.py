@@ -548,6 +548,30 @@ class Partie:
         if ok: self.pos.gagnes += reste; self.reclame = True
         return ok
 
+    def maitresses(self):
+        """Au début d'un pli : le nombre de levées qui restent si la main au trait les fait toutes à coup sûr, sinon 0. Sûr sans
+        voir les autres mains : on ne compte que les cartes pas encore jouées, toutes supposées dans une seule main (partenaire et
+        mort compris : la main ne doit pas non plus passer chez eux) ; aucune coupe possible (l'utilisateur, 2026-12-28)."""
+        if self.fini() or self.pos.pli: return 0
+        s = self.au_trait(); main = self.pos.reste[s]
+        n = sum(map(len, main.values()))
+        if n < 2: return 0                                 # la dernière carte : rien à annoncer
+        dehors = {c: "".join(self.pos.reste[x][c] for x in ROT if x != s) for c in COULEURS}
+        for c in COULEURS:
+            hautes = [r for r in RANGS if r in main[c]]
+            for i, r in enumerate(hautes):                 # maîtresse, ou affranchie quand les autres ont tous fourni i fois
+                if i < len(dehors[c]) and any(RANGS.index(x) < RANGS.index(r) for x in dehors[c]): return 0
+        a = self.den if self.den in COULEURS else None
+        if a and len(main[a]) < len(dehors[a]): return 0   # un atout dehors pourrait couper
+        return n
+
+    def finir_maitresses(self):
+        """La main au trait réclame pour ses cartes maîtresses (maitresses) : les levées vont à son camp, la donne est finie."""
+        n = self.maitresses()
+        if n and self.camp(self.au_trait()): self.pos.gagnes += n
+        if n: self.reclame = True
+        return n
+
     def resultat(self):
         """(levées du déclarant, écart au contrat, levées au double mort au départ)."""
         g = self.pos.gagnes

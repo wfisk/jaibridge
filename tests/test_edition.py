@@ -82,8 +82,19 @@ assert not E.modifiable(t)[0] and "deverrouillee" not in E.lire(t)["fichier"]
 # les thèmes : chacun a sa famille et son niveau ; ceux d'enchères et de jeu de la carte sont réunis dans les mêmes donnes
 import donnes as Dn
 assert set(Dn.META) == set(Dn.THEMES) - {Dn.ALEATOIRE}
+assert sorted(x for _, ts in Dn.GROUPES for x in ts) == sorted(Dn.META)        # chaque thème dans un groupe, une fois
+assert [g for g, _ in Dn.groupes_de(3)][-1] == "Jeu du déclarant" and all(ts for n in Dn.NIVEAUX for _, ts in Dn.groupes_de(n))
 assert Dn.combiner([("Stayman", 2), ("L'impasse", 1), ("Squeeze", 2), (Dn.ALEATOIRE, 1)]) == \
     [("Stayman + L'impasse", 1), ("Stayman + Squeeze", 1), ("Squeeze", 1), (Dn.ALEATOIRE, 1)]
 assert Dn.lire_quotas(["Stayman + L'impasse=2", "Inconnu=1"]) == [("Stayman + L'impasse", 2)]
 assert "Évaluer sa main" in Dn.themes_de("encheres", 1) and "Squeeze" in Dn.themes_de("carte", 3)
+# l'analyse de quelques donnes se fond dans celle du coach : une donne changée ou retirée entre-temps est laissée
+f_ = E.nouvelle_seance(datetime.datetime(2026, 12, 27, 9, 0))
+for k in (1, 2, 3): E.ajouter_donne(f_); E.completer_au_hasard(f_, k, random.Random(k))
+lues = {str(d["n"]): d for d in E.lire(f_)["donnes"]}; vide = {"systeme": "sef-2024", "automatique": True, "donnes": {}}
+rapport.fondre_standard(f_, {"1": (lues["1"], {"enc": "a"})}, vide, fini=False)
+E.regler(f_, 2, vul="Tous")
+rapport.fondre_standard(f_, {n: (lues[n], {"enc": "b"}) for n in ("2", "3")}, vide)
+an_ = rapport.analyse_de(f_, "standard")
+assert set(an_["donnes"]) == {"1", "3"} and an_["systeme"] == "sef-2024" and an_["fait_le"]
 print("ok")

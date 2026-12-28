@@ -93,4 +93,27 @@ _vus = carte.signaux_vus(_p.pensees, _pose)
 assert set(_vus) <= {"E"} and all(e.startswith(("Compte", "Appel", "Refus", "Préférence")) for e, _ in _vus.values()), _vus
 _humain = [dict(z, humain=True) for z in _p.pensees]       # la carte d'un joueur : jamais d'étiquette
 assert carte.signaux_vus(_humain, _pose) == {}
+
+# une main qui n'a que des maîtresses fait toutes les levées, sans voir les autres (carte.Partie.maitresses)
+def _fin(den, trait, **mains):
+    p_ = carte.Partie(_d5, "1" + den, "S", ["passe", "passe", "1SA", "passe", "passe", "passe"])
+    p_.pos.reste = {x: dict(zip("♠♥♦♣", ("" if y == "-" else y for y in mains[x].split()))) for x in "NESO"}
+    p_.pos.pli = []; p_.pos.tete = trait; p_.den = p_.pos.den = den
+    return p_
+assert _fin("SA", "S", S="A - K -", N="2 2 - -", E="- - Q 2", O="3 4 - -").maitresses() == 2
+assert _fin("SA", "S", S="A - J -", N="2 2 - -", E="- - Q 2", O="3 4 - -").maitresses() == 0       # la ♦D est dehors
+assert _fin("SA", "S", S="AK2 - - -", N="- 2 3 4", E="43 5 - -", O="- 6 7 8").maitresses() == 3    # deux ♠ dehors : le 2 est affranchi
+assert _fin("SA", "S", S="AK2 - - -", N="- 2 3 4", E="543 - - -", O="- 6 7 8").maitresses() == 0   # trois ♠ dehors
+assert _fin("♥", "S", S="A - K -", N="2 2 - -", E="- - Q 2", O="3 - 4 -").maitresses() == 0         # un atout dehors, même au mort
+assert _fin("♥", "S", S="A K - -", N="2 2 - -", E="- - Q 2", O="3 - 4 -").maitresses() == 2         # l'atout maître l'enlève
+_p2 = _fin("SA", "E", E="A - K -", N="2 2 - -", S="- - Q 2", O="3 4 - -"); _g = _p2.pos.gagnes
+assert _p2.finir_maitresses() == 2 and _p2.pos.gagnes == _g and _p2.fini()                            # la défense : rien au déclarant
+
+# un contrôle lu « des trèfles » (1♠ – 2SA – 3♣, chicane) : le défenseur imagine encore des mains, et prend de l'as la
+# deuxième fois (il jouait sa plus petite carte sans réfléchir, 2026-12-28)
+_d6 = dict(n=5, donneur="N", vul="N-S", mains={"N": "ARDV98 X64 AR54 -", "E": "64 V2 DX632 D753", "S": "X75 RD93 V7 AX96", "O": "32 A875 98 RV842"})
+_p6 = carte.Partie(_d6, "6♠", "N", "1♠ passe 2SA passe 3♣ passe 3♥ passe 4SA passe 5♦ passe 6♠ passe passe passe".split(), graine=1, humain="N")
+_j6 = "♦2 ♦7 ♦9 ♦K ♠8 ♠4 ♠5 ♠2 ♠9 ♠6 ♠7 ♠3 ♦A ♦3 ♦J ♦8 ♦4 ♦6 ♠T ♥5 ♣A ♣2 ♦5 ♣3 ♣6 ♣4 ♠J ♣5 ♥4 ♥2 ♥Q ♥7 ♣9 ♣8 ♠Q ♣7 ♥6 ♥J ♥K".split()
+for x in _j6[len(_p6.pos.jouees):]: _p6.poser((x[0], x[1]))
+assert _p6.au_trait() == "O" and _p6.carte_defense() == ("♥", "A") and _p6.dernier["mondes"] > 0, _p6.dernier
 print("ok")

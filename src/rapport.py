@@ -403,6 +403,18 @@ def ecrire_analyse(chemin, quoi, an, dater=True):
     ecrire_bc(data, chemin)
 
 
+def fondre_standard(chemin, neuves, vide, fini=True):
+    """Ajoute à l'analyse du coach celles de quelques donnes : {"4": (la donne lue, son analyse)}. Une donne changée depuis
+    (mains, donneur, vulnérabilité, numéro) est laissée : son analyse n'est plus la bonne. vide : l'en-tête d'une première
+    analyse ; fini : la dernière fois (la date et le journal)."""
+    data = lire_bc(chemin); la = {str(d["n"]): d for d in data["donnes"]}
+    memes = lambda a, b: b is not None and all(a.get(k) == b.get(k) for k in ("mains", "donneur", "vul"))
+    bonnes = {n: a for n, (d, a) in neuves.items() if memes(d, la.get(n))}
+    an = (data.get("analyses") or {}).get("standard") or dict(vide, donnes={})
+    donnes = {k: v for k, v in dict(an.get("donnes") or {}, **bonnes).items() if k in la}
+    ecrire_analyse(chemin, "standard", dict(an, donnes=donnes), dater=fini)
+
+
 def fondre_analyses():
     """Une fois : les anciens <nom>-standard.json et <nom>-expert.json entrent dans leur .jb.json ; eux et les copies
     -expert-avant-<date>.json vont dans versions/, sous leur nom (rien n'est effacé)."""
@@ -598,6 +610,7 @@ class Chrono:
 
 
 def main():
+    if os.environ.get("BRIDGE_COACH_DOUCEMENT") and hasattr(os, "nice"): os.nice(10)   # l'analyse lancée toute seule : après vous
     lignes.PARALLELE = True                                # le déclarant simulé, sur tous les cœurs
     preparer_donnees()
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -724,7 +737,8 @@ def main():
         FICHIER_NOMS.append(tmp.name)
     # l'original n'est pas copié : une fois importé, la séance n'en a plus besoin (l'utilisateur, 2026-11-12)
     print(f"Séance : {donnes}")
-    ecrire_bc(data, donnes)
+    partielle = analyse_seule and bool(choix_n) and pret   # --analyse-seule --donnes=… : ces donnes-là, fondues dans l'analyse
+    if not partielle: ecrire_bc(data, donnes)              # (la séance peut être modifiée pendant ce temps : pas réécrite ici)
     if importer:                                           # --importer : le fichier J'ai bridge seulement
         print(f"Fichier prêt : {donnes}", flush=True)
         return
@@ -742,7 +756,7 @@ def main():
     # analyse automatique (enchères SEF + commentaire), toujours régénérée et enregistrée
     # vues : tout ce qui demande de voir les cartes, en dernière section (jamais dans le plan)
     chrono = Chrono()
-    tables = {str(d["n"]): coups_tables(d) for d in data["donnes"]}
+    tables = {str(d["n"]): coups_tables(d) for d in data["donnes"] if not partielle or d["n"] in choix_n}
     chrono.etape("coups des tables (cartes vues)")
     if rapports_seuls:                                     # --rapports : les PDF depuis les analyses enregistrées
         auto = analyse_de(seance, "standard")
@@ -757,6 +771,18 @@ def main():
     else:
         auto = {"systeme": os.environ.get("BRIDGE_COACH_SYSTEME") or "sef-2024", "automatique": True, "donnes": {}}   # celui des robots
         import moi                                         # la marque de la séance, pour les décisions compétitives
+        if partielle:
+            choisies = [d for d in data["donnes"] if d["n"] in choix_n]
+            neuves = {}
+            for k, d in enumerate(choisies, 1):
+                print(f"Donne {k} sur {len(choisies)}", flush=True)
+                x = encheres_auto(d, moi.marque(data)); n = str(d["n"])
+                x["vues"] = joindre(x.get("vues"), tables[n])
+                neuves[n] = (d, dict(x, comm=commentaire(d))); chrono.etape(f"donne {n}")
+                if k % 4 == 0 or k == len(choisies):       # rangées au fur et à mesure : une analyse arrêtée n'est pas perdue
+                    fondre_standard(seance, neuves, auto, fini=k == len(choisies)); neuves = {}
+            chrono.ecrire(len(choisies)); print("Analyse prête", flush=True)
+            return
         for k, d in enumerate(data["donnes"], 1):
             print(f"Donne {k} sur {len(data['donnes'])}", flush=True)   # l'application en fait sa barre de progression
             x = encheres_auto(d, moi.marque(data)); n = str(d["n"])

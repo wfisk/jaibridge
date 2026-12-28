@@ -9,17 +9,17 @@ donne : le contrat et les enchères du moteur, le double mort, ou les coups trou
 qui n'aboutit pas dans le délai laisse une donne au hasard, et le programme le dit. À côté du .json, un
 fichier .pbn, le format commun des donnes, pour les autres logiciels.
 """
-import datetime, json, multiprocessing, os, random, re, sys, time, unicodedata
+import datetime, itertools, json, multiprocessing, os, random, re, sys, time, unicodedata
 _T0 = time.time()                                          # pour « Temps : » : ce que coûte le chargement du programme
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
 from bws_extract import SEAT, SN, VUL16, imp, par, score, vul_of
-from encheres import encherir
+from encheres import encherir, systeme
 from encheres.main import Main
 from jeu import (COULEURS, LHO, ORDRE, PTS, RHO, compter_plan, couleurs_nommees, donnes_du_declarant, entame_et_defense,
                  impasses, levees_par_entame, lire_encheres, suites, _pbn)
-import coups, lignes
+import cas_themes, coups, lignes
 
 ALEATOIRE = "Aléatoire"
 SAISIE = "Donne saisie"
@@ -256,7 +256,7 @@ def blackwood(e):
 
 def intervention(e):
     a = e.actives()
-    return len(a) >= 2 and a[0][2] != "contre" and a[1][1] in (voisins(a[0][1])) and a[1][2][0] in "1234" and a[1][2] != "contre"
+    return len(a) >= 2 and a[0][2][0] == "1" and a[1][1] in (voisins(a[0][1])) and a[1][2][0] in "1234" and a[1][2] != "contre"
 
 
 def voisins(s):
@@ -265,11 +265,14 @@ def voisins(s):
 
 def contre_appel(e):
     a = e.actives()
-    return len(a) >= 2 and a[1][2] == "contre" and a[0][2][0] == "1" and a[1][1] in voisins(a[0][1])
+    return len(a) >= 2 and a[1][2] == "contre" and a[0][2][0] == "1" and a[0][2] != "1SA" and a[1][1] in voisins(a[0][1])
 
 
 def spoutnik(e):
+    """Le contre du répondant après l'intervention, Spoutnik pour le système : les règles contrent aussi pour punir ou pour
+    dire autre chose (Rubensohl…), près d'un contre sur trois avant le 2026-12-28."""
     a = e.actives()
+    if len(a) < 3 or not any(i == a[2][0] and n == "spoutnik" for i, _s, _b, n, _nom in conventions(e)): return False
     return len(a) >= 3 and a[0][2][0] == "1" and a[1][1] in voisins(a[0][1]) and a[1][2] not in ("contre", "surcontre") and a[2][1] == PART[a[0][1]] and a[2][2] == "contre"
 
 
@@ -754,6 +757,20 @@ META = {
     "Hold-up": ("carte", 2),
     "Jeu de la carte avancé": ("carte", 3), "Mise en main": ("carte", 3), "Squeeze": ("carte", 3),
 }
+# les intertitres de la page « Créer un entraînement », dans l'ordre d'un cours (l'utilisateur, 2026-12-28 : un peu d'ordre)
+GROUPES = (
+    ("Ouvrir et répondre", ("Évaluer sa main", "Soutien de la majeure", "Barrage", "Drury", "Troisième couleur forcing",
+                            "Quatrième couleur forcing", "Roudi")),
+    ("Autour de Sans-Atout", ("Enchères à SA", "Stayman", "Texas", "Texas mineur", "Misère dorée", "Après 2SA", "Convention 2012")),
+    ("Manches et chelems", ("Manche à SA", "Manche en majeure", "Manche en mineure", "Blackwood", "Petit chelem", "Chelem",
+                            "Grand chelem")),
+    ("Enchères à deux camps", ("Intervention", "Contre d'appel", "Contre Spoutnik", "Réveil", "Michaels et bicolores",
+                               "Enchères disputées", "Partielle disputée", "Défense contre 1SA", "Défense contre les barrages",
+                               "Sacrifice")),
+    ("Jeu du déclarant", ("Compter ses levées", "L'impasse", "Jeu de la carte", "Hold-up", "Mise en main", "Squeeze",
+                          "Jeu de la carte avancé")),
+    ("Jeu de la défense", ("Entame décisive",)),
+)
 COMBINE = " + "                                           # « Stayman + L'impasse » : une donne pour les deux thèmes
 
 
@@ -780,6 +797,12 @@ def theme_possible(theme):
 def themes_de(famille, niveau):
     return sorted((t for t, (f, n) in META.items() if f == famille and n == niveau and theme_possible(t)),
                   key=lambda x: unicodedata.normalize("NFD", x).lower())
+
+
+def groupes_de(niveau):
+    """[(intertitre, [thèmes])] d'un niveau, sans les groupes vides."""
+    out = [(g, [t for t in ts if META[t][1] == niveau and theme_possible(t)]) for g, ts in GROUPES]
+    return [(g, ts) for g, ts in out if ts]
 
 
 def combiner(quotas):
@@ -817,7 +840,7 @@ def tirer(rnd):
 def chercher_chrono(arg):
     """chercher, avec l'heure où le processus a commencé cette donne et sa durée (temps-de-calcul.txt : un PC lent
     perd-il son temps à démarrer les processus ou à calculer ?)."""
-    t = time.time(); x = chercher(arg)
+    t = time.time(); x = chercher_cas(arg)
     return t, time.time() - t, x
 
 
@@ -837,6 +860,89 @@ def chercher(arg):
         if seul and time.time() > debut + delai / 2 and THEMES[seul](e): return n, seul, d["mains"], True, e.chances
         if theme in SOUPLE and time.time() > debut + delai / 2 and SOUPLE[theme](e): return n, theme, d["mains"], True, None
         if time.time() > fin: return n, theme, tirer(rnd), False, None
+
+
+BON = 85                                                  # une donne notée au moins BON est prise tout de suite
+MIEUX = 3                                                 # sinon, on en cherche une meilleure jusqu'à 3 s
+CANDIDATES = 6                                            # ou jusqu'à six donnes trouvées
+ATTENTE_CAS = 20                                          # secondes pour trouver le cas demandé ; après, n'importe quel cas
+CHELEMS = ("Blackwood", "Petit chelem", "Chelem", "Grand chelem")   # un camp de 25 H : le filtre d'avant les enchères
+PRESQUE_CARTE = {"L'impasse": ("une impasse est possible, mais le contrat n'en dépend pas",
+                               lambda v: a_une_impasse(v.e) and plan_compte(v.e))}
+
+
+def cas_de(theme):
+    """((ce que montre la donne, test(essai)), …) : les cas du thème."""
+    if theme == "Drury": return tuple((nom, lambda e, t=t: t(e, reponse_au_drury(e))) for nom, t in CAS_DRURY)
+    return tuple((nom, lambda e, t=t: bool(t(cas_themes.Vue(e)))) for nom, t in cas_themes.CAS.get(theme, ()))
+
+
+def presque_de(theme): return cas_themes.PRESQUE.get(theme) or PRESQUE_CARTE.get(theme)
+
+
+def chercher_cas(arg):
+    """Comme chercher, pour une série : (n, thème, graine, délai, (thème du cas, n° du cas ou "presque" ou None)) ->
+    (n, thème, mains, trouvé, chances, plus) ; plus : {"cas": ce que montre la donne, "presque": True, "accord": note}.
+    Parmi les donnes trouvées en peu de temps, la mieux notée (cas_themes.note). Un cas rare n'attend pas : après
+    ATTENTE_CAS, tout cas du thème convient, et à mi-temps les secours de chercher."""
+    n, theme, graine, delai, (cible, quoi) = arg
+    rnd = random.Random(graine); vul = VUL16[(n - 1) % 16]
+    if impossible(theme, vul): return n, theme, tirer(rnd), False, None, {}
+    parts = theme.split(COMBINE); cas = cas_de(cible)
+    base = {x: drury_tout if x == "Drury" else THEMES[x] for x in parts}
+    choix = []; systeme(); debut = time.time()              # (le système d'abord : le lire prend une seconde ou plus)
+    while True:
+        passe = time.time() - debut
+        if choix and (passe > MIEUX or len(choix) >= CANDIDATES) or passe > delai: break
+        e = Essai(dict(n=n, donneur=SIEGES[(n - 1) % 4], vul=vul, mains=tirer(rnd)))
+        if any(x in CHELEMS for x in parts) and max(e.camp_h(s) for s in "NE") < 25: continue
+        strict = passe < min(ATTENTE_CAS, delai / 3); garde = theme; plus = {}
+        if quoi == "presque" and strict:
+            raison, test = presque_de(cible)
+            if not test(cas_themes.Vue(e)) or base[cible](e) or not all(base[x](e) for x in parts if x != cible): continue
+            plus = {"cas": raison, "presque": True}; e.chances = e.chances if len(parts) > 1 else None
+        else:
+            if strict and isinstance(quoi, int) and not cas[quoi][1](e): continue
+            if not all(base[x](e) for x in parts):
+                if passe < delai / 2: continue
+                if len(parts) > 1 and base[parts[0]](e): garde = parts[0]
+                elif theme in SOUPLE and SOUPLE[theme](e): e.chances = None
+                else: continue
+            nom = next((nom for nom, t in ([cas[quoi]] if strict and isinstance(quoi, int) else cas) if t(e)), None)
+            if nom: plus = {"cas": nom}
+        plus["accord"] = cas_themes.note(e, theme)
+        choix.append((plus["accord"], -len(choix), e, garde, plus))
+        if plus["accord"] >= BON: break
+    if not choix: return n, theme, tirer(rnd), False, None, {}
+    _a, _i, e, garde, plus = max(choix, key=lambda x: x[:2])
+    return n, garde, e.mains, True, e.chances, plus
+
+
+def melanger(tirage, rnd):
+    """Les thèmes dans le désordre (l'utilisateur, 2026-12-28), jamais plus de deux donnes de suite du même quand c'est
+    possible : un simple tirage au sort laisse parfois quatre donnes d'un thème à la file."""
+    def suite(t): return max((len(list(g)) for _x, g in itertools.groupby(t)), default=0)
+    meilleur = None
+    for _ in range(200):
+        t = list(tirage); rnd.shuffle(t); t = placer(t)
+        if meilleur is None or suite(t) < suite(meilleur): meilleur = t
+        if suite(meilleur) <= 2: break
+    return meilleur
+
+
+def distribuer_cas(tirage, rnd):
+    """[(thème du cas, n° du cas, "presque" ou None)] pour chaque donne : les cas d'un thème à tour de rôle, dans un ordre
+    tiré au hasard, et environ une donne sur six « presque » (1 dès 4 donnes d'un thème, 2 dès 10…)."""
+    cible = [next((x for x in t.split(COMBINE) if cas_de(x) or presque_de(x)), t.split(COMBINE)[0]) for t in tirage]
+    out = [None] * len(tirage)
+    for t in dict.fromkeys(cible):
+        rangs = [i for i, x in enumerate(cible) if x == t]
+        k = (len(rangs) + 2) // 6 if presque_de(t) else 0
+        faux = set(rnd.sample(rangs, k)); ordre = list(range(len(cas_de(t)))); rnd.shuffle(ordre); j = 0
+        for i in rangs:
+            if i in faux: out[i] = (t, "presque")
+            else: out[i] = (t, ordre[j % len(ordre)] if ordre else None); j += 1
+    return out
 
 
 def lire_texte(ligne):
@@ -886,11 +992,12 @@ def creer_saisies(lignes, dossier=None):
     return ecrire(donnes, [SAISIE], dossier)
 
 
-def donne_complete(n, theme, mains, trouve, donneur=None, vul=None, chances=None):
+def donne_complete(n, theme, mains, trouve, donneur=None, vul=None, chances=None, plus=None):
     dm = double_mort(mains)
     d = dict(n=n, donneur=donneur or SIEGES[(n - 1) % 4], vul=vul or VUL16[(n - 1) % 16], mains=mains, tables=[], dm=dm,
              theme=theme if trouve else ALEATOIRE)
     if chances and trouve: d["chances"] = chances           # le contrat du thème jugé à la table (commentaires.chances)
+    if trouve: d.update(plus or {})                         # le cas du thème, « presque », la note (chercher_cas)
     d["hcp"] = {s: Main(mains[s]).hcp for s in SIEGES}
     d["par"] = par(he_de(dm, d["hcp"]), d["vul"], EN[d["donneur"]])
     return d
@@ -902,21 +1009,20 @@ def creer(quotas, graine=None, delai=DELAI, dossier=None):
     themes = list(dict.fromkeys(x for t, k in quotas if k > 0 for x in t.split(COMBINE)))
     tirage = [t for t, k in quotas for _ in range(k)]
     nombre = len(tirage)
-    rnd.shuffle(tirage)
-    tirage = placer(tirage)
-    args = [(i, t, rnd.randrange(2 ** 31), delai) for i, t in enumerate(tirage, 1)]
+    tirage = melanger(tirage, rnd)
+    args = [(i, t, rnd.randrange(2 ** 31), delai, c) for (i, t), c in zip(enumerate(tirage, 1), distribuer_cas(tirage, rnd))]
     res = []; departs = []; durees = []; npro = lignes.nb_processus(); t_pool = time.time()
     with multiprocessing.Pool(npro) as p:
         for k, (dep, duree, x) in enumerate(p.imap_unordered(chercher_chrono, args), 1):
             res.append(x); departs.append(dep); durees.append(duree); print(f"Donne {k} sur {nombre}", flush=True)
     print(f"Temps : chargement {t_pool - _T0:.1f} s, démarrage des {npro} processus {min(departs) - t_pool:.1f} s, "
           f"une donne {sum(durees) / len(durees):.1f} s de calcul en moyenne, en tout {time.time() - t_pool:.1f} s", flush=True)
-    res.sort()
+    res.sort(key=lambda x: x[0])
     manquees = [x[1] for x in res if not x[3]]
-    voulus = {i: t for i, t, _, _ in args}
-    for n, t, m, ok, _ in res:                             # deux thèmes voulus, un seul trouvé : on le dit
+    voulus = {i: t for i, t, *_ in args}
+    for n, t, m, ok, *_ in res:                             # deux thèmes voulus, un seul trouvé : on le dit
         if ok and voulus.get(n) != t: print(f"Thème non trouvé : {voulus[n]}, la donne {n} ne garde que {t}", flush=True)
-    donnes = [donne_complete(n, t, m, ok, chances=c) for n, t, m, ok, c in res]
+    donnes = [donne_complete(n, t, m, ok, chances=c, plus=p) for n, t, m, ok, c, p in res]
     chemin = ecrire(donnes, themes, dossier)
     for t in dict.fromkeys(manquees):
         print(f"Thème non trouvé : {t}, {manquees.count(t)} donne(s) tirée(s) au hasard à la place", flush=True)

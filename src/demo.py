@@ -89,11 +89,12 @@ class Demo:
         self.d = d
         self.seq, self.source, self.notes = sequence_recommandee(d, analyses)
         try:
-            ex = encherir(d, imposees=self.seq)["explications"][:len(self.seq)]
+            r_ = encherir(d, imposees=self.seq); ex = r_["explications"][:len(self.seq)]
+            self.alertes = {k for k in r_.get("alertes") or [] if k < len(self.seq)}   # le « A » au coin (dessin.marques_html)
             # (siège, enchère, sens) : on garde le sens
             self.explications = [(x[2] if isinstance(x, (list, tuple)) and len(x) > 2 else str(x or "")) for x in ex]
         except Exception:
-            self.explications = [""] * len(self.seq)
+            self.explications, self.alertes = [""] * len(self.seq), set()
         self.contrat, self.decl = jouer.contrat(self.seq, d["donneur"])
         self.n_encheres = len(self.seq)
         self.cartes, self.pensees = [], []                # le jeu calculé jusqu'ici, et ce que pensait chaque joueur

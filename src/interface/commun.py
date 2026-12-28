@@ -7,7 +7,7 @@ import html as html_
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # src/
 sys.path.insert(0, ICI)
 import dds_verrou                                         # noqa: F401 — un seul appel au solveur double mort à la fois
-import brouillon, carte, classement, quiz, donnes, edition, exporter, fichiers, fiche_conventions, jouer, maj, identite, moi, palette, question_expert, rapport, systeme_vue
+import brouillon, carte, classement, donnes, edition, exporter, fichiers, fiche_conventions, jouer, maj, identite, moi, palette, question_expert, rapport, systeme_vue
 # le dessin de la table (CSS, étui, cartons, grille, noms) : dans dessin.py depuis le 2026-11-29, le site s'en sert aussi
 import dessin
 from dessin import CSS_CARTES, JS_ECHELLE, JS_GLISSE, JS_SENS, SIEGE, grille_html, nom_html, rouge
@@ -89,7 +89,8 @@ class Travail:
         self.part = part; self.mot = mot                   # la part de la barre pour les donnes, le mot affiché
         self.proc = None; self.fraction = 0.0; self.texte = ""; self.erreur = ""; self.fini = False; self.annule = False
         self.prets = []; self.seance = None; self.fichier = None; self.notes = []
-        self.genre = ""                                    # T : "analyse" (onglet Analyse) ou "rapports" (onglet Rapports)
+        self.genre = ""                                    # T : "analyse", "rapports" (onglet Rapports) ou "imprimer"
+        self.auto = False                                  # une analyse partie toute seule : elle laisse la place (libre)
 
     @property
     def actif(self): return self.proc is not None and not self.fini
@@ -170,7 +171,8 @@ def date_lisible(chemin):
 
 
 GRIS_BARRE = "var(--bc-tapis-100)"
-LARGEUR_PANNEAU = 300                                     # la barre de droite de l'onglet Jouer
+LARGEUR_PANNEAU = "var(--panneau)"                        # la barre de droite d'une donne : 300 px sur un petit écran, 352 sur un
+                                                          # grand (l'utilisateur, 2026-12-28 ; CSS_BARRE_JOUER)
 # le côté de la table de l'onglet Jouer, dans les unités du dessin : la table, les mains autour et les cartons forment un
 # seul bloc de taille fixe, que le CSS (.cadre-table) agrandit ou rétrécit pour remplir la place (de 0,45 à 2,4 fois) ; sur un grand écran ou une
 # télévision, les cartes grandissent avec, la table garde la même proportion (l'utilisateur, 2026-11-11 : lire les cartes
@@ -180,8 +182,71 @@ COTE_TABLE = "440px"
 # large de la colonne de la main du mort (vide : ses cartes sont sur la table). Les cartes gardent leur taille.
 LARGEUR_TABLE_LARGE = f"calc({COTE_TABLE} + 84px)"
 from dessin import CARTE_L, LARGEUR_LIGNE, LIGNE_CARTES, PAS_CARTE   # noqa: E402 — les mesures des cartes (dessin.py)
-HAUT_MORT = 100                   # le mort étalé en haut ou en bas : la table plus haute de 100 px (140 avant le 13/11)
+HAUT_MORT = 74                    # le mort étalé en haut ou en bas : la table plus haute de 74 px (100 avant le 28/12 ; --haut-mort)
 COTE_TABLE_PX, LARGEUR_TABLE_LARGE_PX = 440, 440 + 84   # les mêmes, en nombres (le pli en croix se décale de la différence / 2)
+# la barre de droite de Jouer, comme sur le site (l'utilisateur, 2026-12-27) : le badge et le menu des modes, le donneur et
+# la vulnérabilité, le magnétoscope en une bande, le contrat et les levées
+CSS_BARRE_JOUER = """
+:root { --panneau: clamp(300px, calc(22vw / var(--zoom, 1)), 352px); --haut-mort: 74px; }
+/* la hauteur décide de la taille des cartes : le nom du haut est à cheval sur le bord de la table, comme un
+   chevalet, au lieu d'une ligne au-dessus ; la table va jusqu'au bas de la fenêtre (l'utilisateur,
+   2026-12-28 ; le site garde les siens : table_html). 91 px : la barre du haut et la marge (59), 32 en bas, deux
+   fois la marge de la barre de droite (l'utilisateur, 2026-12-28) ; les marges de
+   la page sous la table sont enlevées, sinon elle défile */
+div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 91px); }
+:is(.nicegui-content, .q-tab-panel, .nicegui-column):has(.zone-table) { padding-bottom: 0 !important; }
+.cadre-table { --H: calc(var(--table-cote) + var(--haut-mort) + var(--carte-h) + 2 * var(--sp-3) + 33px); }
+/* les quatre mains visibles : celle du haut, hors de la table, est plus haute que la place du mort (74 px) ; sans ces quelques
+   pixels, la barre des menus la coupait (2026-12-28) */
+.ouverte > .cadre-table { --H: calc(var(--table-cote) + 2 * var(--carte-h) + 2 * var(--sp-3) + 33px); }
+.nom-bord { position: absolute; left: 50%; z-index: 4; pointer-events: none; }
+.nom-bord.haut { top: 0; transform: translate(-50%, -62%); } .nom-bord.bas { bottom: 0; }
+/* le nom du bas sous votre main, qui remonte d'autant ; la même place pendant les enchères et le jeu : rien ne bouge en bas
+   quand le mort s'étale. La table du jeu est un peu moins haute (--haut-mort 74 au lieu de 100 : le mort y tient avec une
+   couleur de sept cartes), les cartes gardent leur taille (l'utilisateur, 2026-12-28) */
+.nom-bord.bas { transform: translate(-50%, calc(100% + var(--sp-3) + var(--carte-h) + 4px)); }
+.nom-bord.bas.mort { transform: translate(-50%, calc(100% + 4px)); }   /* le mort en bas, étalé sur la table : pas de main dessous */
+.grille-table > .rang-bas, .grille-table > .rang-bas.en-retrait { margin-top: 0; padding-bottom: 33px; }
+/* pendant les enchères, celui du haut mord un peu sur la table, loin des cartons */
+.grille-table.encheres > .rang-haut { margin-bottom: 4px; } .ouverte .grille-table.encheres > .rang-haut { margin-bottom: 0; }
+.encheres .nom-bord.haut { transform: translate(-50%, -70%); }
+/* la main reste centrée sous la table quand ses cartes s'en vont ; elles glissent (JS_GLISSE) (l'utilisateur, à l'essai le
+   2026-12-28 ; avant, depuis le 2026-11-13, elles se resserraient à gauche) */
+.eventail { justify-content: center; }
+.nom-bord .nom-joueur { margin: 0; padding: 2px; } .nom-bord .nom-joueur:not(.a-jouer) { background: var(--bc-tapis-50); }
+.nom-bord .nom-joueur:has(.siege-lbl + *), .nom-bord .nom-joueur.nomme { padding-right: 8px; }
+.badge-mode { min-height: 40px; padding: 0 10px 0 14px; } .badge-mode .block { font-weight: 700; }
+.q-btn--outline.badge-mode::before { border-width: 2px; }
+.menu-modes { width: 270px; padding: 8px 0; border-radius: 10px; } .menu-modes .mode { padding: 8px 14px; border-left: 4px solid transparent; }
+.menu-modes .mode.actif { background: var(--bc-trefle-50); border-left-color: var(--bc-feutre-800); }
+.menu-modes .nom { font-size: var(--fs-titre); font-weight: 700; } .menu-modes .aide { font-size: var(--fs-texte); line-height: 1.3; color: var(--bc-tapis-800); }
+.magneto { border: 2px solid var(--bc-feutre-800); border-radius: 8px; background: var(--bc-blanc); }
+.magneto .q-btn { flex: 1; min-height: 40px; padding: 0; border-radius: 0; color: var(--bc-feutre-800) !important; }
+.magneto .q-btn::before { border: 0; } .magneto .q-btn + .q-btn { border-left: 1px solid var(--bc-tapis-300); }
+.magneto .q-btn.disabled { opacity: 1 !important; color: var(--bc-tapis-300) !important; }
+.magneto .q-btn.drapeau { flex: 0 0 44px; } .magneto .q-btn.drapeau.pose { box-shadow: inset 0 0 0 40px var(--bc-jaune-200); border-radius: 0 5px 5px 0; }
+/* les enchères à dire : des boutons sur un fond neutre, comme sur le téléphone, plus l'image d'une boîte rouge (l'utilisateur,
+   2026-12-28) ; pas de palier où rien n'est possible, ni X ni XX quand on ne peut pas ; Passe, X, Stop, Alerte sur une ligne */
+.boite-encheres { width: 100%; box-sizing: border-box; background: var(--bc-blanc); border: 2px solid var(--bc-feutre-800); border-radius: 8px; padding: 8px; }
+.ratelier { background: none; padding: 0; gap: 4px; }
+.ratelier > .nicegui-row:not(:has(.tirette:not(.depassee, .vide))) { display: none; }
+.ratelier > .nicegui-row { width: 100%; } .ratelier > .nicegui-row > * { flex: 1 1 0; min-width: 0; }
+.tirette { width: 100%; height: 38px; border-radius: 8px; font-size: var(--fs-titre); border-color: rgba(0,0,0,.12); }
+.tirette.sa { background: var(--bc-tapis-50); } .tirette.depassee { background: none; }
+.tirette.autres { height: 36px; font-size: var(--fs-texte); border-color: var(--bc-tapis-300); }
+.compartiment { background: none; padding: 0; margin-top: 8px; display: flex; flex-direction: row; flex-wrap: nowrap; gap: 4px; }
+.compartiment > .nicegui-row { display: contents; } .compartiment > .nicegui-row > * { flex: 1 1 0; min-width: 0; }
+.compartiment > .nicegui-row > :has(.eteint) { display: none; }
+.onglet, .compartiment > :last-child .onglet { min-width: 0; height: 42px; margin: 0; padding: 0; border-radius: 8px; }
+.onglet[data-tab]::before { display: none; }
+.onglet.stop { background: var(--bc-coeur-700); border: 0; }   /* plus foncé que X, à côté */
+.onglet.pose { outline: 3px solid var(--bc-jaune-500) !important; box-shadow: inset 0 0 0 3px var(--bc-blanc); }
+/* la grille des enchères (Revoir ; Jouer, la donne finie) et le contrat : le même bord vert que les boutons de lecture (l'utilisateur, 2026-12-28) */
+.grille-barre { background: var(--bc-blanc); border: 2px solid var(--bc-feutre-800); border-radius: 8px; padding: 7px; }
+.contrat-jeu { background: var(--bc-blanc); border: 2px solid var(--bc-feutre-800); border-radius: 8px; padding: 10px 14px; font-size: var(--fs-titre); }
+.zone-table.ouverte { overflow: visible; }   /* votre partie rejouée : le nom du mort, au-dessus du tapis, n'est plus coupé (outils_table laisse la place) */
+.contrat-jeu p { margin: 0; } .contrat-jeu p + p { margin-top: 4px; }
+"""
 HAUTEUR_BARRE = 37                                        # la barre de menus du haut                                    # le gris clair des barres latérales, comme celle de Claude
 
 JS_SUR_PAGE = """<script>
@@ -303,13 +368,13 @@ def sections_aide():
 # d'abord), les « ? » à côté des titres aussi. tests/test_app.py vérifie que chaque section existe dans l'aide.
 AIDE_POUR = {
     ("Fichier",): "importer", ("Fichier", "nouveau", "bws"): "importer", ("Fichier", "nouveau", "pbn"): "importer-ailleurs",
-    ("Fichier", "nouveau", "themes"): "themes", ("Fichier", "ouvrir"): "retrouver", ("Fichier", "infos"): "infos",
+    ("Fichier", "entrainement"): "themes", ("Fichier", "ouvrir"): "retrouver", ("Fichier", "infos"): "infos",
     ("Fichier", "exporter"): "exporter", ("Fichier", "dossier"): "fichiers",
     ("Donnes",): "donne", ("Donnes", "seance"): "parcours", ("Donnes", "joueurs"): "votre-table", ("Donnes", "saisie"): "taper",
     ("Jouer",): "encherir", ("Jouer", "options"): "encherir", ("Jouer", "classement"): "classement",
     ("Jouer", "encheres"): "encherir", ("Jouer", "carte"): "jouer-carte", ("Jouer", "defense"): "defendre",
-    ("Jouer", "revoir"): "revoir", ("Jouer", "demo"): "cours",
-    ("Analyse",): "lire-analyse", ("Analyse", "standard"): "lancer-analyse", ("Analyse", "expert"): "expert",
+    ("Jouer", "partie"): "revoir", ("Jouer", "revoir"): "cours",
+    ("Analyse",): "lire-analyse", ("Analyse", "expert"): "expert",
     ("Rapports",): "rapport", ("Rapports", "creer"): "rapport", ("Rapports", "seance"): "perdu",
     ("Réglages",): "reglages", ("Réglages", "affichage"): "taille", ("Réglages", "nom"): "votre-table",
     ("Réglages", "dossiers"): "reglages", ("Réglages", "sauvegarde"): "sauvegarde", ("Réglages", "maj"): "mise-a-jour",
@@ -421,16 +486,47 @@ def noter_temps(quoi, secondes, detail=False):
 def demarrer_travail(t, args):
     env = dict(os.environ)                                 # -X utf8 : Windows n'écrit pas en UTF-8 par défaut
     opts = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if sys.platform == "win32" else {"start_new_session": True}
+    if t.auto:                                             # une analyse partie toute seule ne ralentit pas ce que vous faites
+        env["BRIDGE_COACH_DOUCEMENT"] = "1"
+        if sys.platform == "win32": opts["creationflags"] |= subprocess.BELOW_NORMAL_PRIORITY_CLASS
     t.debut = time.monotonic(); t.n_donnes = 0
     t.proc = subprocess.Popen([sys.executable, "-I", "-X", "utf8", "-u"] + args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8",
                               errors="replace", env=env, cwd=rapport.RACINE, **opts)
     threading.Thread(target=suivre, args=(t.proc, t), daemon=True).start()
 
 
-def lancer(chemin):
-    """L'analyse standard seulement (rapport.py --analyse-seule) : les PDF se font dans l'onglet Rapports."""
-    T.__init__(1.0); T.genre = "analyse"; T.seance = chemin; T.texte = "Lecture du fichier"
-    demarrer_travail(T, [os.path.join(ICI, "rapport.py"), chemin, "--analyse-seule"])
+def lancer(chemin, nums=(), auto=False):
+    """L'analyse du coach seulement (rapport.py --analyse-seule) : les PDF se font dans l'onglet Rapports. nums : ces donnes
+    seulement ; auto : partie toute seule (a_analyser)."""
+    T.__init__(1.0); T.genre = "analyse"; T.seance = chemin; T.texte = "Lecture du fichier"; T.auto = auto
+    demarrer_travail(T, [os.path.join(ICI, "rapport.py"), chemin, "--analyse-seule"]
+                     + (["--donnes=" + ",".join(str(n) for n in nums)] if nums else []))
+
+
+def a_analyser(c):
+    """Les numéros des donnes complètes de la séance que le coach n'a pas encore analysées (une donne modifiée a perdu son
+    analyse : elle en est). Seulement pour une séance rangée à sa place : rapport.py la relit et l'écrit là."""
+    if not c or not c.endswith(rapport.BC) or os.path.dirname(os.path.dirname(os.path.abspath(c))) != os.path.abspath(rapport.SEANCES): return []
+    data = lire_seance(c)
+    faites = ((lire_analyses(c)[0] or {}).get("donnes") or {}) if data else {}
+    return [d["n"] for d in (data or {}).get("donnes", []) if not d.get("a_completer") and str(d["n"]) not in faites]
+
+
+def occupe():
+    """Un travail demandé est en cours (l'analyse partie toute seule ne compte pas : elle laisse la place)."""
+    return D.actif or I.actif or (T.actif and not T.auto)
+
+
+def libre():
+    """La place pour un travail demandé : l'analyse partie toute seule s'arrête (elle reprendra où elle en était). Faux si
+    un autre travail est en cours."""
+    if occupe(): return False
+    if T.actif:
+        annuler(T)
+        try: T.proc.wait(5)
+        except subprocess.TimeoutExpired: return False
+        T.fini = True
+    return True
 
 
 def niveau_rapport():
@@ -704,7 +800,6 @@ def taille_texte():
     return z if z in [t for t, _ in TAILLES] else 1.0
 
 
-VUL_TXT = {"Personne": "personne", "N-S": "Nord-Sud", "E-O": "Est-Ouest", "Tous": "tous"}
 
 
 def seance_active():
@@ -716,6 +811,19 @@ def seance_active():
 def retenir(c):
     """La séance ouverte devient celle qu'on retrouve au prochain lancement."""
     ecrire_etat(seance=c)
+
+
+# les pictogrammes du magnétoscope, ceux du site (jaibridge-web, _icone.html ; l'utilisateur, 2026-12-27) ; l'aide les montre aussi
+PICTOS = {"debut": '<rect x="2" y="4" width="3" height="16" rx="1"/><path d="M14 4 6 12l8 8z"/><path d="M22 4 14 12l8 8z"/>',
+          "arriere": '<rect x="4" y="4" width="3" height="16" rx="1"/><path d="M20 4 8 12l12 8z"/>',
+          "lecture": '<path d="M6 4l14 8-14 8z"/>',
+          "pause": '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+          "avant": '<path d="M4 4l12 8-12 8z"/><rect x="17" y="4" width="3" height="16" rx="1"/>',
+          "fin": '<path d="M2 4l8 8-8 8z"/><path d="M10 4l8 8-8 8z"/><rect x="19" y="4" width="3" height="16" rx="1"/>'}
+
+
+def picto(nom, cote=20):
+    return f'<svg viewBox="0 0 24 24" width="{cote}" height="{cote}" aria-hidden="true" fill="currentColor">{PICTOS[nom]}</svg>'
 
 
 def icone_panneau(cachee):
@@ -736,7 +844,7 @@ def joueur_jouer(data=None):
 
 
 def voir_signaux():
-    """L'option de l'onglet Jouer (Jouer et Démo) : sous chaque carte d'un robot qui signale, le genre de signal
+    """L'option de l'onglet Jouer (Jouer et Revoir) : sous chaque carte d'un robot qui signale, le genre de signal
     (compte, appel ou refus, préférence ; carte.etiquette_signal), et au survol ce qu'il dit (l'utilisateur, 2026-11-22).
     Éteinte par défaut : on joue d'abord sans aide."""
     return lire_etat().get("voir_signaux") is True
@@ -1047,29 +1155,24 @@ def page_dm_par(d, par=True):
         ui.html(sanitize=False, content=f"<div style='font-size:var(--fs-texte)'>{par_html(d)}</div>")
 
 
-def titre_donne(d, centre=True, plus=""):
-    """La ligne de titre d'une donne, la même dans Donnes, Jouer et Analyse (l'utilisateur, 2026-11-17) : « Donne 1 »
-    en gras, puis « Donneur : Nord · Vulnérabilité : personne » ; plus : un complément (le thème). Centrée au-dessus de
-    la table de Jouer et, à la même place, au-dessus de la donne dans Donnes et Analyse (l'utilisateur, 2026-11-17 :
-    « au même endroit sur chaque page ») ; centre=False la met à gauche."""
-    with ui.row().classes("w-full gap-x-4 gap-y-1 items-baseline " + ("justify-center" if centre else "")):   # se replie, texte grand
-        ui.label(f"Donne {d['n']}").classes("font-bold titre-page whitespace-nowrap")
-        ui.html(f"<div style='font-size:var(--fs-titre);text-align:center'><span style='white-space:nowrap'>Donneur : <b>{SIEGE[d['donneur']]}</b></span> · "
-                f"<span style='white-space:nowrap'>Vulnérabilité : <b>{VUL_TXT.get(d.get('vul'), d.get('vul', ''))}</b></span>{plus}</div>", sanitize=False)
-
-
-def page_donne(d, mes=frozenset(), tour="", reco=None, vous=None):
-    """Une donne dans l'onglet Donnes : les mains et les tables ; le nom, le donneur, la vulnérabilité et le par sont
-    dans la barre de droite. Le double mort est dans l'onglet Analyse. mes : vos paires (moi.paires), dont la ligne est
-    surlignée. tour : « Tour 1 · table 4 · … » (moi.tour_de) quand la séance décrit son mouvement. reco : le contrat
-    recommandé (comparer.table_recommandee), rangé parmi les tables sur fond vert pâle. vous : votre donne rejouée
-    dans Jouer (ma_table), rangée aussi, sur fond bleu pâle."""
-    titre_donne(d, plus=f" · Thème : <b>{html_.escape(str(d['theme']))}</b>" if d.get("theme") else "")
-    mains_grille(d)
+def provenance(d):
+    """Au-dessus des mains, dans Analyse : le thème de la donne, et la séance d'où elle vient (le Brouillon). Son numéro est
+    en haut de la barre de droite (tete_donne), son donneur et sa vulnérabilité autour des mains (diagramme_html)."""
+    if d.get("theme"): ui.html(f"<div style='font-size:var(--fs-texte)'>Thème : <b>{html_.escape(str(d['theme']))}</b></div>", sanitize=False)
     if d.get("origine"):                                   # une donne du Brouillon (ou d'une séance faite avec lui) : d'où elle vient
         o = d["origine"]
         ui.html(f"<div style='font-size:var(--fs-texte);color:var(--bc-tapis-700)'>Venue de la donne {o.get('n')} de <b>{html_.escape(str(o.get('titre', '')))}</b>"
-                + (f" ({o['date']})" if o.get("date") else "") + "</div>", sanitize=False).classes("mt-2")
+                + (f" ({o['date']})" if o.get("date") else "") + "</div>", sanitize=False)
+
+
+def page_donne(d, mes=frozenset(), tour="", reco=None, vous=None):
+    """Une donne que le coach n'a pas encore analysée (mode Analyse) : les mains et les tables ; le nom, le donneur, la
+    vulnérabilité et le par sont dans la barre de droite. mes : vos paires (moi.paires), dont la ligne est
+    surlignée. tour : « Tour 1 · table 4 · … » (moi.tour_de) quand la séance décrit son mouvement. reco : le contrat
+    recommandé (comparer.table_recommandee), rangé parmi les tables sur fond vert pâle. vous : votre donne rejouée
+    dans Jouer (ma_table), rangée aussi, sur fond bleu pâle."""
+    provenance(d)
+    mains_grille(d)
     if tour: ui.label(tour).classes("text-base text-gray-700 mt-2")
     if d.get("tables"):
         ui.label("Aux tables").classes("text-base font-bold mt-2")
@@ -1259,7 +1362,7 @@ def page_analyse_resume(data, an, expert):
         lignes = [("État", f"{k} donnes sur {n} ; elle l'emporte sur l'analyse du coach, donne par donne" if an
                    else "aucune analyse de l'expert pour cette séance")]
     else:
-        lignes = [("État", f"{k} donnes sur {n}" if an else "pas encore faite : « Lancer l'analyse »")]
+        lignes = [("État", f"{k} donnes sur {n}" if an else "pas encore faite")]
     if an:
         sy_ = an.get("systeme", "sef-2024")
         sy_ = next((t_ for n_, t_, _b, _p in __import__("regles").systemes() if n_ == sy_), sy_)   # « SEF simplifié »
@@ -1270,9 +1373,6 @@ def page_analyse_resume(data, an, expert):
     if expert:
         ui.label("L'analyse de l'expert est rédigée par Claude, d'après les règles du projet ; le programme ne la modifie "
                  "jamais.").classes("text-base text-gray-700")
-    else:
-        ui.label("« Lancer l'analyse » refait l'analyse du coach ; vous la lisez ici, donne par donne. Les rapports PDF "
-                 "se font ensuite dans l'onglet Rapports.").classes("text-base text-gray-700")
 
 
 # ---------------------------------------------------------------- l'analyse de l'expert, demandée à Claude sur le web
@@ -1650,7 +1750,7 @@ def avec_avis_html(texte):
     return h + "".join(f"<div style='margin-top:6px'>{colonne_avis_html(q, x)}</div>" for q, x in (("coach", coach), ("expert", expert)) if x)
 
 
-BANDE_HTML = "background:var(--bc-tapis-50);border-radius:6px;padding:4px 16px 12px"   # la bande gris pâle du PDF (build_pdf.BANDE)
+BANDE_HTML = "background:var(--bc-blanc);border-radius:6px;padding:4px 16px 12px"   # blanche sur la page crème ; gris pâle dans le PDF (build_pdf.BANDE)
 
 
 def page_analyse(d, a, repli, version, data=None, c=None, replis=None, retenir=lambda: None):
@@ -1662,7 +1762,7 @@ def page_analyse(d, a, repli, version, data=None, c=None, replis=None, retenir=l
     from build_pdf import txt
     data = data or {}
     html = lambda h, style="": ui.html(f"<div style='font-size:var(--fs-texte);line-height:1.5;{style}'>{h}</div>", sanitize=False).classes("w-full")
-    titre_donne(d, plus=f" · Thème : <b>{html_.escape(str(d['theme']))}</b>" if d.get("theme") else "")
+    provenance(d)
     if a and a.get("a_revoir"):                             # donneur ou vulnérabilité changés depuis (edition.appliquer_numero)
         ui.html("<div style='font-size:var(--fs-texte);background:var(--bc-warning-bg-subtle);border-left:4px solid var(--bc-carreau-500);"
                 "padding:6px 10px'>Le donneur ou la vulnérabilité de cette donne ont changé depuis l'analyse de l'expert : "

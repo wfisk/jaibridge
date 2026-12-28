@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Le quiz de la démonstration (Jouer › Démo, l'interrupteur « Quiz ») : la démonstration s'arrête à un moment clé, la
+"""Le quiz de la démonstration (dans Revoir jusqu'au 2026-12-28 ; remplacé à l'écran par les points d'arrêt que le
+professeur choisit, demo_quiz.drapeau ; gardé ici, essayé, pour des questions sur les téléphones) : la démonstration s'arrête à un moment clé, la
 classe répond, puis l'enseignant montre la réponse. Pour commencer, l'entame (l'utilisateur, 2026-11-16).
 
 Une question est une donnée (un dict de textes et de cartes), sans écran : la même pourra être servie plus tard aux

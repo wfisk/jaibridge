@@ -24,7 +24,7 @@ def jeu_depart(c, d, siege=None, reprendre=True):
     if (F.jeu.get("futur") or {}).get("cle") != [c, d["n"]]: F.jeu["futur"] = None   # la suite gardée d'une autre donne
     seq, ex, ind, al = jouer.avancer_alertes(d, [], siege)
     F.jeu.update(cle=(c, d["n"]), siege=siege, seq=seq, ex=ex, indice=ind, alertes=al, voir_indice=False, garde=False, d=d,
-               affiche=0, vus=0, revele=False, pense=None, partie=None, pli_vu=None, revoir=None, msg="", garde_jeu=False, sans_jouer=False,
+               affiche=0, vus=0, revele=False, pense=None, partie=None, pli_vu=None, revoir=None, partie_de=None, msg="", garde_jeu=False, sans_jouer=False,
                attend=True, depart_auto=None)          # les enchères partent quand vous appuyez sur « Commencer » (magneto) ;
     # depart_auto oublié : des enchères refaites de la même longueur ne lançaient plus le jeu de la carte (2026-12-07)
     F.jeu_garder()
@@ -37,17 +37,28 @@ def jeu_commencer():
     background_tasks.create(F.reveler())
 
 
+PAUSE_BOUTON = 1.0                   # secondes : après un premier ⏮ ou ⏩ (deux temps), le bouton se repose
+
+
+def a_joue(d, p):
+    """Avez-vous déjà posé une carte (la vôtre, ou celle du mort que vous tenez) ? Celles des robots ne comptent pas."""
+    q = carte.Partie(d, p.contrat, p.decl, F.jeu["seq"], humain=F.jeu["siege"])
+    cartes = [(cc, r) for pli, _ in p.plis for _x, cc, r in pli] + [(cc, r) for _x, cc, r in p.pos.pli]
+    for x in cartes[len(q.pos.jouees):]:
+        if q.au_joueur(): return True
+        q.poser(x)
+    return False
+
+
 def jeu_au_debut(c, d):
     """⏮ : pendant le jeu de la carte, d'abord le début du jeu de la carte (les enchères restent) ; une seconde fois,
     ou pendant les enchères, la donne au début, avant les enchères (elles repartent avec ▶). Remplace « Reprendre le
-    jeu de la carte » (l'utilisateur, 2026-11-11)."""
-    F.futur_noter()
+    jeu de la carte » (l'utilisateur, 2026-11-11). Le début du jeu : vous n'avez encore rien joué, même si les robots ont
+    joué après l'entame (il fallait reculer d'un pas entre les deux ⏮ : l'utilisateur, 2026-12-28)."""
+    F.futur_noter(); F.jeu["rapide"] = None
     p = F.jeu.get("partie")
-    if p:
-        joue = sum(len(pli) for pli, _ in p.plis) + len(p.pos.pli)
-        depart = len(carte.Partie(d, p.contrat, p.decl, F.jeu["seq"], humain=F.jeu["siege"]).pos.jouees)   # l'entame du programme
-        if joue > depart:
-            F.carte_demarrer(d); return
+    if p and F.a_joue(d, p):
+        F.jeu["debut_a"] = time.monotonic(); F.carte_demarrer(d); return
     F.jeu_depart(c, d, F.jeu["siege"], reprendre=False); F.vue_jouer.refresh()
 
 
@@ -81,22 +92,38 @@ def jeu_reculer(c, d):
 
 def boutons_pas(debut, recul, avance=None, ok_debut=True, ok_recul=True, ok_avance=True, aide_recul="Un pas en arrière (←)",
                 aide_avance="Un pas en avant (→)", lire=None, fin=None, ok_lire=True, en_lecture=False, aide_lire="",
-                aide_fin=""):
-    """Les mêmes boutons dans Jouer, Revoir et Démo : ⏮ au début, ‹ un pas en arrière, › un pas en avant (une carte,
-    une enchère). avance None : pas de ›. Revoir et Démo n'en ont que trois (rien n'y joue tout seul : l'utilisateur,
-    2026-11-18). Jouer en a quatre, comme un magnétoscope (l'utilisateur, 2026-12-08 : « only four buttons… rewind,
+                aide_fin="", arret=None, aide_debut="Au début", rapide=False):
+    """Les mêmes boutons dans Jouer et Revoir : ⏮ au début, ‹ un pas en arrière, › un pas en avant (une carte,
+    une enchère). avance None : pas de ›. Quatre, comme un magnétoscope, dans Jouer et, depuis le 2026-12-27, dans Revoir
+    (demo_lire ; votre partie rejouée en garde trois) (l'utilisateur, 2026-12-08 : « only four buttons… rewind,
     step back, play and step forward ») : ⏮ ‹ ▶ › ; ▶ lit tout seul et devient ⏸, et pendant la lecture › devient ⏩,
-    qui va directement où vous en étiez (« to fast forward click play and then fast forward »)."""
-    with ui.row().classes("gap-2 items-center no-wrap"):
-        ui.button(icon="skip_previous", on_click=debut).props("outline").tooltip("Au début").set_enabled(ok_debut)
-        ui.button(icon="chevron_left", on_click=recul).props("outline").tooltip(aide_recul).set_enabled(ok_recul)
-        if lire is not None:                           # Jouer : ▶ lit tout seul jusqu'où vous en étiez, ⏸ l'arrête
-            ui.button(icon="pause" if en_lecture else "play_arrow", on_click=lire).props("outline") \
-                .tooltip("Arrêter" if en_lecture else aide_lire).set_enabled(ok_lire or en_lecture)
-        if lire is not None and en_lecture and fin is not None:   # pendant la lecture : ⏩ d'un coup où vous en étiez
-            ui.button(icon="fast_forward", on_click=fin).props("unelevated").tooltip(aide_fin)
+    qui va directement où vous en étiez, ou à la fin de la donne dans Revoir (« to fast forward click play and then fast forward »).
+    arret (Revoir) : (un arrêt est ici, le geste, ce que dit la bulle, possible) : le petit drapeau au bout de la bande."""
+    with ui.row().classes("w-full gap-0 no-wrap magneto"):   # une bande de la largeur de la barre, comme sur le site (2026-12-27)
+        def bouton(nom, geste, dit, ok=True):
+            with ui.button(on_click=geste).props(f'outline aria-label="{dit}"') as b_:
+                ui.html(picto(nom), sanitize=False).classes("flex")
+            b_.tooltip(dit).set_enabled(ok); return b_
+        def bouton_repos(nom, geste, dit, ok, quand):    # ⏮ et ⏩ vont en deux temps : entre les deux, une seconde de repos,
+            repos = PAUSE_BOUTON - (time.monotonic() - F.jeu.get(quand, -99))   # qu'un double clic n'aille pas d'un coup au bout
+            b_ = bouton(nom, geste, dit, ok and repos <= 0)                     # (l'utilisateur, 2026-12-28)
+            async def rendre():                          # pas de ui.timer : la barre peut être redessinée avant la fin
+                await asyncio.sleep(repos)
+                if not b_.is_deleted: b_.set_enabled(True)
+            if ok and repos > 0: background_tasks.create(rendre())
+        bouton_repos("debut", debut, aide_debut, ok_debut, "debut_a")
+        bouton("arriere", recul, aide_recul, ok_recul)
+        if lire is not None:                           # ▶ lit tout seul, ⏸ l'arrête
+            bouton("pause" if en_lecture else "lecture", lire, "Arrêter" if en_lecture else aide_lire, ok_lire or en_lecture)
+        if lire is not None and (en_lecture or rapide) and fin is not None:   # pendant la lecture, et après un premier ⏩
+            bouton_repos("fin", fin, aide_fin, True, "fin_a")
         elif avance is not None:
-            ui.button(icon="chevron_right", on_click=avance).props("unelevated").tooltip(aide_avance).set_enabled(ok_avance)
+            bouton("avant", avance, aide_avance, ok_avance)
+        if arret is not None:                          # un drapeau discret : utile en préparant, il ne gêne pas en classe
+            ici, geste, dit, ok = arret                # (l'utilisateur, 2026-12-28)
+            with ui.button(icon="flag" if ici else "outlined_flag", on_click=geste).props(f'outline aria-label="{dit}"') as b_:
+                b_.tooltip(dit)
+            b_.classes("drapeau" + (" pose" if ici else "")).set_enabled(ok)
 
 
 def magneto(c, d):
@@ -108,17 +135,21 @@ def magneto(c, d):
     rien = F.jeu.get("attend") and not p
     lecture = bool(F.jeu.get("lecture"))
     suite = F.futur_reste() and not occupe and not lecture   # où vous en étiez, plus loin : › ▶ ⏩ y mènent (2026-12-07)
+    if rien:                                       # une donne neuve : un seul bouton, comme sur le site ; un clic sur la table fait
+        ui.button("Commencer", icon="play_arrow", on_click=F.jeu_commencer).props("unelevated no-caps") \
+            .classes("w-full text-base")   # de même, et la touche → (l'utilisateur, 2026-12-27) ; actif même quand un robot parle le premier
+        return
     # au tout début, › commence les enchères (l'utilisateur, 2026-12-08 : « step forward should be active to start the bidding »)
     F.boutons_pas(lambda: F.jeu_au_debut(c, d), lambda: F.jeu_reculer(c, d), avance=lambda: F.jeu_un_pas(c, d),
-                ok_debut=not rien and not occupe and not lecture, ok_recul=not rien and not occupe and not lecture,
+                ok_debut=not rien and not occupe and not lecture,
+                aide_debut="Au début du jeu de la carte" if p and F.a_joue(d, p) else "Au début des enchères", ok_recul=not rien and not occupe and not lecture,
                 aide_recul="Reprendre votre dernière enchère ou votre dernière carte",
                 ok_avance=suite or (rien and not occupe),
                 aide_avance="Commencer les enchères (→)" if rien else "Un pas en avant : votre enchère ou votre carte suivante (→)",
                 lire=lambda: F.jeu_lire(c, d), fin=lambda: F.jeu_a_la_fin(c, d), ok_lire=suite, en_lecture=lecture,
                 aide_lire="Rejouer tout seul jusqu'où vous en étiez",
-                aide_fin="Avance rapide : directement où vous en étiez")
-    if rien:                                       # la donne attend : un clic sur la table la commence (l'utilisateur, 2026-11-30)
-        ui.label("Cliquez sur la table ou sur › pour commencer les enchères.").classes("text-base")
+                aide_fin="À la fin des enchères" if F.encheres_a_finir() else "Directement où vous en étiez",
+                rapide=suite and not p and F.jeu.get("rapide") == ("jouer", c, d["n"], len(F.jeu["seq"])))
 
 
 def jeu_reprendre(c, d, x):
@@ -132,7 +163,7 @@ def jeu_reprendre(c, d, x):
         if x.get("reclame"): p.reclame = True; p.pos.gagnes = x.get("gagnes", p.pos.gagnes)
         p.pensees = list(x.get("pensees") or [])       # ce que pensaient les joueurs, gardé avec la donne
     F.jeu.update(cle=(c, d["n"]), siege=x["siege"], seq=seq, ex=ex, indice=ind, alertes=al, voir_indice=False, garde=ind is None, d=d,
-               affiche=len(seq), vus=len(seq), revele=False, pense=None, partie=p, pli_vu=None, revoir=None, msg="", garde_jeu=bool(p and p.fini()),
+               affiche=len(seq), vus=len(seq), revele=False, pense=None, partie=p, pli_vu=None, revoir=None, partie_de=None, msg="", garde_jeu=bool(p and p.fini()),
                sans_jouer=bool(x.get("sans_jouer")), attend=bool(x.get("attend")) and not x.get("cartes"))
     if "futur" in x: F.jeu["futur"] = x["futur"]       # où vous en étiez avant de revenir en arrière
     if F.jeu["attend"]: F.jeu["affiche"] = 0            # pas encore commencé : rien sur la table
@@ -203,6 +234,7 @@ async def jeu_un_pas(c, d):
     if F.jeu.get("attend"):                            # la donne attend : les enchères commencent (› au tout début aussi)
         F.jeu_commencer(); await F.attendre_calme(); return
     if not F.futur_reste(): return
+    F.jeu["rapide"] = None
     fu = F.jeu["futur"]; p = F.jeu.get("partie"); seq = list(F.jeu["seq"])
     if len(seq) < len(fu["seq"]):                       # votre enchère suivante
         b = fu["seq"][len(seq)]
@@ -252,11 +284,26 @@ async def jeu_lire(c, d):
         F.jeu["lecture"] = False; F.vue_jouer.refresh()
 
 
+def encheres_a_finir():
+    """Sur la bande, y a-t-il des enchères à revoir avant des cartes ? (à dire encore, ou pas encore sur la table) : ⏩ s'arrête
+    alors d'abord à la fin des enchères."""
+    fu = F.jeu.get("futur") or {}
+    return bool(fu.get("cartes") and not F.jeu.get("partie")
+                and (len(F.jeu["seq"]) < len(fu["seq"]) or F.jeu["affiche"] < len(F.jeu["seq"])))
+
+
 def jeu_a_la_fin(c, d):
-    """⏩ (› pendant la lecture) : directement où vous en étiez."""
+    """⏩ (› pendant la lecture) : d'abord la fin des enchères, si vous aviez joué des cartes ; puis, une seconde après au
+    plus tôt, où vous en étiez (l'utilisateur, 2026-12-28)."""
     fu = F.jeu.get("futur")
     if not F.futur_reste(): return
     F.jeu["lecture"] = False
+    if F.encheres_a_finir():
+        F.jeu_reprendre(c, d, dict(siege=fu["siege"], seq=list(fu["seq"]), cartes=[], pensees=[]))
+        F.jeu.update(futur=fu, depart_auto=(c, d["n"], len(fu["seq"])),   # pas de départ seul : ⏩, ▶ ou › continuent
+                     fin_a=time.monotonic(), rapide=("jouer", c, d["n"], len(fu["seq"])))
+        F.jeu_garder(); F.vue_jouer.refresh(); return
+    F.jeu["rapide"] = None
     F.jeu_reprendre(c, d, dict(siege=fu["siege"], seq=list(fu["seq"]), cartes=list(fu["cartes"]), pensees=fu.get("pensees") or [],
                                reclame=fu.get("reclame"), gagnes=fu.get("gagnes")))
     if not fu["cartes"]: F.jeu["depart_auto"] = (c, d["n"], len(fu["seq"]))   # gardé à la fin des enchères : pas de départ seul
@@ -387,10 +434,10 @@ def boite_encheres(d, actif=True):
     enchérissent, la boîte reste là, grisée (l'utilisateur, 2026-11-11 : la barre ne saute pas à chaque tour)."""
     seq_v = F.jeu["seq"][:F.jeu["affiche"]]               # les enchères déjà montrées, pas celles que les robots vont dire
     ok = jouer.legales(seq_v, d["donneur"])          # grisée, la boîte ne se clique pas (.en-attente : pointer-events)
-    # comme une vraie boîte (l'utilisateur, 2026-11-11) : dessin.contenu_boite, partagé avec le site
+    # dessin.contenu_boite, partagé avec le site ; des boutons sur fond neutre, plus une boîte rouge (CSS_BARRE_JOUER, 2026-12-28)
     rangees, tout = dessin.contenu_boite(seq_v, d["donneur"], F.jeu["siege"], ok, F.jeu.get("tout_voir"))
     if not rangees: return
-    with ui.element("div").classes("boite-encheres" + ("" if actif else " en-attente")):   # une boîte : les cartons debout, derrière
+    with ui.element("div").classes("boite-encheres" + ("" if actif else " en-attente")):
         with ui.element("div").classes("ratelier"):
             for rangee in rangees:
                 with ui.row().classes("gap-1 no-wrap"):
@@ -403,14 +450,14 @@ def boite_encheres(d, actif=True):
                         else:
                             ui.html("<div class='tirette vide'></div>", sanitize=False)
             if not tout:
-                ui.html("<div class='tirette autres'>… les autres enchères</div>", sanitize=False) \
+                ui.html("<div class='tirette autres'>Plus…</div>", sanitize=False) \
                     .on("click", lambda: (F.jeu.update(tout_voir=True), F.vue_jouer.refresh()))
-        with ui.column().classes("gap-1 compartiment"):             # devant : Passe, X, XX, chacun avec son onglet
+        with ui.column().classes("gap-1 compartiment"):             # dessous : Passe, X ou XX, Stop, Alerte, sur une ligne
           with ui.row().classes("gap-1 no-wrap justify-center w-full"):
             for b, nom, tab in (("passe", "PASS", "PASS"), ("contre", "X", "X"), ("surcontre", "XX", "XX")):
                 el = ui.html(f"<div class='onglet {b}{'' if b in ok else ' eteint'}' data-tab='{tab}'>{nom}</div>", sanitize=False)
                 if b in ok: el.on("click", lambda b=b: F.jeu_annonce(d, b))
-          # Stop et Alerte : dans la boîte aussi, sur un second rang (l'utilisateur, 2026-11-11) : ce ne sont pas des enchères
+          # Stop et Alerte : à leur suite (l'utilisateur, 2026-11-11) : ce ne sont pas des enchères
           with ui.row().classes("gap-1 no-wrap justify-center w-full"):
             ui.html(f"<div class='onglet stop{' pose' if F.jeu.get('stop') else ''}' data-tab='S' title='Avant un saut'>STOP</div>", sanitize=False) \
                 .on("click", lambda: (F.jeu.update(stop=not F.jeu.get("stop")), F.vue_jouer.refresh()))
@@ -421,4 +468,4 @@ def boite_encheres(d, actif=True):
                 .on("click", lambda: (F.jeu.update(alerte=not F.jeu.get("alerte")), F.vue_jouer.refresh()))
 
 
-NOMS = ("siege_de", "jeu_depart", "jeu_commencer", "jeu_au_debut", "jeu_reculer", "boutons_pas", "magneto", "jeu_reprendre", "jeu_garder", "reflexion", "reveler", "dans_futur", "futur_noter", "futur_reste", "attendre_calme", "jeu_un_pas", "jeu_lire", "jeu_a_la_fin", "sens_jouer", "sieges_vus", "saut", "avis_enchere", "jeu_annonce", "ordre_jouer", "jeu_suivante", "boite_encheres",)   # rangés dans F par fenetre.construire
+NOMS = ("siege_de", "jeu_depart", "jeu_commencer", "a_joue", "encheres_a_finir", "jeu_au_debut", "jeu_reculer", "boutons_pas", "magneto", "jeu_reprendre", "jeu_garder", "reflexion", "reveler", "dans_futur", "futur_noter", "futur_reste", "attendre_calme", "jeu_un_pas", "jeu_lire", "jeu_a_la_fin", "sens_jouer", "sieges_vus", "saut", "avis_enchere", "jeu_annonce", "ordre_jouer", "jeu_suivante", "boite_encheres",)   # rangés dans F par fenetre.construire

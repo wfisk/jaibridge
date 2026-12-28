@@ -52,6 +52,19 @@ def pct_face(tables, s_ns):
     return round(100 * (sum(s_ns > x for x in ts) + sum(s_ns == x for x in ts) / 2) / len(ts), 2)
 
 
+def votre_pct(tables, s_ns):
+    """Le % N-S de votre score : celui d'une table du club au même score ; sinon, face à toutes les tables. Les tables gardent leur
+    % officiel, compté sans vous (l'utilisateur, 2026-12-28 : le même +420 donnait 98 % à vous, 100 % à la table)."""
+    p = next((t["pct_ns"] for t in tables if t.get("score_ns") == s_ns and t.get("pct_ns") is not None and not t.get("recommande")), None)
+    return pct_face(tables, s_ns) if p is None else p
+
+
+def votre_imp(tables, s_ns):
+    """Vos IMP N-S : ceux d'une table du club au même score ; sinon, contre la moyenne des tables."""
+    i = next((t["imp_ns"] for t in tables if t.get("score_ns") == s_ns and t.get("imp_ns") is not None and not t.get("recommande")), None)
+    return imp(s_ns - datum(tables)) if i is None else i
+
+
 def table_rejouee(d, e):
     """Votre donne rejouée (un essai fini : siege, contrat, declarant, levees, cartes) comme une ligne des résultats du
     club, à ranger parmi les tables (l'utilisateur, 2026-12-18 : « my score using the application needs to be included
@@ -69,8 +82,8 @@ def table_rejouee(d, e):
     return dict(table="", paire_ns="", paire_eo="", nom_ns=vous, nom_eo=robots, rejouee=True, siege=s,
                 contrat=c, declarant="" if passe else decl, resultat="" if passe else resultat(c, e["levees"]),
                 levees=None if passe else e["levees"], entame=cartes[0] if cartes and not passe else "",
-                score_ns=ns, pct_ns=pct_face(tables, ns) if tables else None,
-                imp_ns=imp(ns - datum(tables)) if tables else None)
+                score_ns=ns, pct_ns=votre_pct(tables, ns) if tables else None,
+                imp_ns=votre_imp(tables, ns) if tables else None)
 
 
 def feuille(d, ma_ligne=None, recommandee=None):
@@ -114,9 +127,9 @@ def ligne_donne(d, e, marque):
     if not tables: return out
     out["etat"] = "rejouee"
     if marque == "IMP":
-        out["imp"] = signe * imp(ns - datum(tables)); out["pct"] = None
+        out["imp"] = signe * votre_imp(tables, ns); out["pct"] = None
     else:
-        p = pct_face(tables, ns); out["pct"] = p if signe == 1 else round(100 - p, 2); out["imp"] = None
+        p = votre_pct(tables, ns); out["pct"] = p if signe == 1 else round(100 - p, 2); out["imp"] = None
     m = max(tables, key=lambda t: signe * (t.get("score_ns") or 0))
     out["meilleur"] = dict(contrat=m.get("contrat", ""), declarant=m.get("declarant", ""), resultat=m.get("resultat", ""),
                            score=signe * (m.get("score_ns") or 0))

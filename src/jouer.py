@@ -214,6 +214,22 @@ def en_cours(base, n=None):
     return ec if n is None else ec.get(str(n))
 
 
+def garder_arrets(base, n, seq, pas):
+    """Les points d'arrêt du professeur dans Revoir pour la donne n (2026-12-28) : les pas (enchères, puis cartes) où la
+    lecture s'arrête. Rangés dans <nom>-jeu.json avec les enchères montrées (seq) ; pas vide les efface."""
+    x = lire_essais(base); a = x.setdefault("arrets", {})
+    if not pas and str(n) not in a: return
+    if pas: a[str(n)] = dict(seq=list(seq), pas=sorted(pas))
+    else: a.pop(str(n), None)
+    json.dump(x, open(fichier_jeu(base), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def arrets(base, n, seq):
+    """Les points d'arrêt de la donne n ; [] si le coach enchérit autrement depuis : les pas ne seraient plus les mêmes."""
+    a = (lire_essais(base).get("arrets") or {}).get(str(n)) or {}
+    return list(a.get("pas") or []) if a.get("seq") == list(seq) else []
+
+
 def completer_jeu(base, n, cartes, levees):
     """Ajoute le jeu de la carte au dernier essai de la donne n : les cartes dans l'ordre et les levées du déclarant."""
     x = lire_essais(base)

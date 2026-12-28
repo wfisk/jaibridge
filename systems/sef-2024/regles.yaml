@@ -125,6 +125,7 @@ ouverture:
   - 1SA: { si: "reg, H 15-17, M 4-", montre: "15–17 H, régulier", phrase: ["Avec {H} points d'honneurs et une main régulière sans majeure cinquième : 1SA, qui montre 15 à 17 points", "Avec une main régulière de {H} points d'honneurs : l'ouverture de 1SA décrit la force et la forme d'un seul coup (15 à 17 points)"] }
   - 1SA: { si: "H 15-16, forme 5-3-3-2, M 5", montre: "15–16 H, 5-3-3-2 avec la majeure 5e", phrase: "Avec {H} points d'honneurs et une majeure cinquième dans une main 5-3-3-2 : 1SA plutôt que la majeure, pour dire d'un coup la force et la forme (15 ou 16 points)" }
   - 1SA: { si: "H 15-16, forme 6-3-2-2, N 6", montre: "15–16 H, mineure 6e", phrase: "Avec {H} points d'honneurs et une mineure sixième dans une main 6-3-2-2 : 1SA, qui dit la force mieux que la mineure (15 ou 16 points)" }
+  - 1SA: { si: "H 15-16, forme 5-4-2-2, N 5, (C 4 || K 4)", montre: "15–16 H, 5-4-2-2 avec la mineure 5e", source: SEF 2024, phrase: "Avec {H} points d'honneurs et une mineure cinquième dans une main 5-4-2-2 : 1SA, qui évite une redemande difficile (15 ou 16 points)" }
   - 1P:  { si: "ouvrable, P 5+, P >= C", montre: "12–21 H, 5+ piques", phrase: ["Avec {H} points d'honneurs et {nP} cartes à Pique : 1♠, une majeure cinquième s'annonce d'abord (12 à 21 points)", "Avec {H} points d'honneurs et {nP} Piques : l'ouverture de 1♠, qui promet cinq cartes au moins (12 à 21 points)"] }
   - 1C:  { si: "ouvrable, C 5+", montre: "12–21 H, 5+ cœurs", phrase: ["Avec {H} points d'honneurs et {nC} cartes à Cœur : 1♥, une majeure cinquième s'annonce d'abord (12 à 21 points)", "Avec {H} points d'honneurs et {nC} Cœurs : l'ouverture de 1♥, qui promet cinq cartes au moins (12 à 21 points)"] }
   - 1K:  { si: "ouvrable, K > T", montre: "12–21 H, 4+ carreaux", phrase: "Avec {H} points d'honneurs, sans majeure cinquième, et {nK} cartes à Carreau pour {nT} à Trèfle : 1♦, la mineure la plus longue (12 à 21 points, quatre Carreaux au moins)" }
@@ -403,7 +404,7 @@ ouverture:
   - "*K+2": { si: "S 3-4, U 4+, K 1-, non U est K, HLD(U) 13-15", montre: "Splinter : 4+ atouts, 13–15 HLD, singleton ou chicane ici", nature: cue, atout: U, alerte: oui, source: SEF }
   - "*T+2": { si: "S 3-4, U 4+, T 1-, non U est T, HLD(U) 13-15", montre: "Splinter : 4+ atouts, 13–15 HLD, singleton ou chicane ici", nature: cue, atout: U, alerte: oui, source: SEF }
   - "*C+2": { si: "S 3-4, U 4+, C 1-, non U est C, HLD(U) 13-15", montre: "Splinter : 4+ atouts, 13–15 HLD, singleton ou chicane ici", nature: cue, atout: U, alerte: oui, source: SEF }
-  - 3SA: { si: "S 3-4, U 4+, HLD(U) 13-15, TKCP !1-", montre: "3SA fitté : 4+ atouts, 13–15 HLD, régulier", nature: forcing, atout: U, alerte: oui, source: SEF }
+  - 3SA: { si: "S 3-4, U 4+, HLD(U) 13-15, TKCP !1-, (U est P || P 4-)", montre: "3SA fitté : 4+ atouts, 13–15 HLD, régulier", nature: forcing, atout: U, alerte: oui, source: SEF }
   # le saut en mineure : enchère de rencontre, quatre atouts, cinq belles cartes, 11+ HLD (SEF 2024 p. 21)
   - "*K+1": { si: "S 3-4, U 4+, K 5+, bonne K, HLD(U) 11-15", montre: "rencontre : 4+ atouts, 5 beaux carreaux, 11+ HLD", nature: forcing, atout: U, alerte: oui, source: SEF, nom: Rencontre après contre }
   - "*T+1": { si: "S 3-4, U 4+, T 5+, bonne T, HLD(U) 11-15", montre: "rencontre : 4+ atouts, 5 beaux trèfles, 11+ HLD", nature: forcing, atout: U, alerte: oui, source: SEF, nom: Rencontre après contre }
@@ -493,7 +494,7 @@ ouverture:
   - "*K+2": { si: "S 3-4, U 4+, K 1-, non U est K, HLD(U) 13-15", montre: "Splinter : 4+ atouts, 13–15 HLD, singleton ou chicane ici", nature: cue, atout: U, alerte: oui, source: SEF }
   - "*T+2": { si: "S 3-4, U 4+, T 1-, non U est T, HLD(U) 13-15", montre: "Splinter : 4+ atouts, 13–15 HLD, singleton ou chicane ici", nature: cue, atout: U, alerte: oui, source: SEF }
   - "*C+2": { si: "S 3-4, U 4+, C 1-, non U est C, HLD(U) 13-15", montre: "Splinter : 4+ atouts, 13–15 HLD, singleton ou chicane ici", nature: cue, atout: U, alerte: oui, source: SEF }
-  - 3SA: { si: "S 3-4, U 4+, HLD(U) 13-15, TKCP !1-", montre: "3SA fitté : 4+ atouts, 13–15 HLD, régulier", nature: forcing, atout: U, alerte: oui, source: SEF }
+  - 3SA: { si: "S 3-4, U 4+, HLD(U) 13-15, TKCP !1-, (U est P || P 4-)", montre: "3SA fitté : 4+ atouts, 13–15 HLD, régulier", nature: forcing, atout: U, alerte: oui, source: SEF }
   - 2SA: { si: "S 3-4, U 3, HLD(U) 11-12", montre: "2SA fitté : trois atouts, 11–12 HLD, forcing", nature: forcing, atout: U, alerte: oui, source: SEF }
   # Drury fitté (SEF 2024 p. 20) : main passée (siège 1 ou 2), l'ouverture en 3e ou 4e ; 2♣ artificiel : trois atouts
   # et 11+ HLD, ou quatre atouts et 11+ HLD sans singleton ni chicane (conventions/drury.md). Une main passée n'a pas
@@ -1277,26 +1278,28 @@ ouverture:
 #   bonne P : 5 piques avec deux honneurs parmi A R D V X, ou 6 piques
 
 # ------------------------------------------------------------------ sur une ouverture de 1 à la couleur (directement)
+# L'ordre compte : les barrages à huit cartes, puis à sept, avant le saut faible (« 6+ ») et le vert contre rouge à six ;
+# sinon huit piques disaient 2♠ (la donne 14 du 22/12/2026).
 "(1T)":
   - 1SA: { si: "reg, HL 16-18, arret U, C 4-, P 4-", montre: "16–18 HL, régulier, sans majeure 5e, arrêt trèfle", source: SEF 2024 }
   - 2K:  { si: "C 5+, P 5+, H 5+, (levees 7+ || levees 6+, (NN || NV))", montre: "bicolore : 5-5 (au moins) à cœur et à pique, sept perdantes au plus (six vulnérable)", nature: bicolore, source: FFB, alerte: oui, nom: Bicolores }
   - 2SA: { si: "K 5+, C 5, (levees 8+ || levees 7, non VN)", montre: "bicolore : 5-5 (au moins) à carreau et à cœur, les deux plus basses, six perdantes au plus", nature: bicolore, source: FFB, alerte: oui, nom: Bicolores }
+  - 4P:  { si: "P 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
+  - 4C:  { si: "C 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
+  - 4K:  { si: "K 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
+  - 3P:  { si: "P 7+, (NV, H 3-10 || H 5-10, honneurs(P) 3+)", montre: "barrage, 7 piques", source: FFB }
+  - 3C:  { si: "C 7+, (NV, H 3-10 || H 5-10, honneurs(C) 3+)", montre: "barrage, 7 cœurs", source: FFB }
+  - 3K:  { si: "K 7+, (NV, H 3-10 || H 5-10, honneurs(K) 3+)", montre: "barrage, 7 carreaux", source: FFB }
   - 3P:  { si: "P 6, NV, H 4-10, (K 4+ || C 4+)", montre: "barrage vert contre rouge : six cartes et une 4e, comme sept", source: FFB }
   - 3C:  { si: "C 6, NV, H 4-10, (K 4+ || P 4+)", montre: "barrage vert contre rouge : six cartes et une 4e, comme sept", source: FFB }
   - 3K:  { si: "K 6, NV, H 4-10, (C 4+ || P 4+)", montre: "barrage vert contre rouge : six cartes et une 4e, comme sept", source: FFB }
   - 2P:  { si: "K 4-, C 4-, (P 6+, H 6-10, non VN || P 6+, H 8-10)", montre: "saut faible, 6 piques" }
   - 2C:  { si: "K 4-, P 4-, (C 6+, H 6-10, non VN || C 6+, H 8-10)", montre: "saut faible, 6 cœurs" }
-  - 3P:  { si: "P 7+, (NV, H 3-10 || H 5-10, honneurs(P) 3+)", montre: "barrage, 7 piques", source: FFB }
-  - 4P:  { si: "P 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
-  - 3C:  { si: "C 7+, (NV, H 3-10 || H 5-10, honneurs(C) 3+)", montre: "barrage, 7 cœurs", source: FFB }
-  - 4C:  { si: "C 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
-  - 3K:  { si: "K 7+, (NV, H 3-10 || H 5-10, honneurs(K) 3+)", montre: "barrage, 7 carreaux", source: FFB }
-  - 4K:  { si: "K 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
   - 1P:  { si: "P 5+, P >= C, P >= K, (HL 13-18 || HL 8-12, HLU 8+, (H(P) 5+ || irreg))", montre: "5+ piques, 8–18 HL" }
   - 1C:  { si: "C 5+, C >= K, (HL 13-18 || HL 8-12, HLU 8+, (H(C) 5+ || irreg))", montre: "5+ cœurs, 8–18 HL" }
   - 1K:  { si: "K 5+, (HL 13-18 || HL 8-12, HLU 8+, (H(K) 5+ || irreg))", montre: "5+ carreaux, 8–18 HL" }
   - 2T:  { si: "T 6+, HL 11-18", montre: "6+ trèfles, 11–18 HL : naturel", source: SEF 2024 }
-  - contre: { si: "HL 19+ || H 12+, T 2-, (C 4+, P 3+ || P 4+, C 3+) || H 15+, T 3-, (C 4+, P 3+ || P 4+, C 3+) || H 11+, T 1-, K 4+, C 4+, P 4+", montre: "contre d'appel : 19+ HL, ou l'ouverture courte dans leur couleur avec les majeures (FFB, L'intervention, 1.3.1)", nature: appel, source: FFB }
+  - contre: { si: "HL 19+ || H 12+, T 2-, (C 4+, P 3+ || P 4+, C 3+) || H 13+, T 3-, C 4+, P 4+ || H 15+, T 3-, (C 4+, P 3+ || P 4+, C 3+) || H 11+, T 1-, K 4+, C 4+, P 4+", montre: "contre d'appel : 19+ HL, ou l'ouverture courte dans leur couleur avec les majeures (FFB, L'intervention, 1.3.1)", nature: appel, source: FFB }
   - passe: { montre: "pas d'intervention" }
   - exemples:
       - { main: "AD975 R82 V4 863", attendu: 1P }
@@ -1307,29 +1310,32 @@ ouverture:
       - { main: "AD95 R852 RV43 6", attendu: contre }
       - { main: "RV975 AD863 4 63", attendu: 2K }      # bicolore : les deux majeures
       - { main: "4 AD863 RV975 63", attendu: 2SA }     # bicolore : carreau et cœur, six perdantes
+      - { main: "VX865432 3 R8 R2", attendu: 4P }      # huit cartes : le palier de 4 (22/12/2026, donne 14)
+      - { main: "RDX8642 73 V84 5", attendu: 3P }      # sept cartes, trois honneurs : le palier de 3
+      - { main: "RDX864 73 V84 52", attendu: 2P }      # six cartes : le saut faible
 
 "(1K)":
   - 1SA: { si: "reg, HL 16-18, arret U, C 4-, P 4-", montre: "16–18 HL, régulier, sans majeure 5e, arrêt carreau", source: SEF 2024 }
   - 2K:  { si: "C 5+, P 5+, H 5+, (levees 7+ || levees 6+, (NN || NV))", montre: "cue-bid bicolore : 5-5 (au moins) à cœur et à pique, sept perdantes au plus (six vulnérable)", nature: bicolore, source: FFB, alerte: oui, nom: Bicolores }
   - 2SA: { si: "T 5+, C 5, (levees 8+ || levees 7, non VN)", montre: "bicolore : 5-5 (au moins) à trèfle et à cœur, les deux plus basses, six perdantes au plus", nature: bicolore, source: FFB, alerte: oui, nom: Bicolores }
+  - 4P:  { si: "P 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
+  - 4C:  { si: "C 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
+  - 4T:  { si: "T 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
+  - 3P:  { si: "P 7+, (NV, H 3-10 || H 5-10, honneurs(P) 3+)", montre: "barrage, 7 piques", source: FFB }
+  - 3C:  { si: "C 7+, (NV, H 3-10 || H 5-10, honneurs(C) 3+)", montre: "barrage, 7 cœurs", source: FFB }
+  - 3T:  { si: "T 7+, (NV, H 3-10 || H 5-10, honneurs(T) 3+)", montre: "barrage, 7 trèfles", source: FFB }
   - 3P:  { si: "P 6, NV, H 4-10, (T 4+ || C 4+)", montre: "barrage vert contre rouge : six cartes et une 4e, comme sept", source: FFB }
   - 3C:  { si: "C 6, NV, H 4-10, (T 4+ || P 4+)", montre: "barrage vert contre rouge : six cartes et une 4e, comme sept", source: FFB }
   - 3T:  { si: "T 6, NV, H 4-10, (C 4+ || P 4+)", montre: "barrage vert contre rouge : six cartes et une 4e, comme sept", source: FFB }
   - 2P:  { si: "T 4-, C 4-, (P 6+, H 6-10, non VN || P 6+, H 8-10)", montre: "saut faible, 6 piques" }
   - 2C:  { si: "T 4-, P 4-, (C 6+, H 6-10, non VN || C 6+, H 8-10)", montre: "saut faible, 6 cœurs" }
   - 3T:  { si: "C 4-, P 4-, (T 6+, H 6-10, non VN || T 6+, H 8-10)", montre: "saut faible, 6 trèfles" }
-  - 3P:  { si: "P 7+, (NV, H 3-10 || H 5-10, honneurs(P) 3+)", montre: "barrage, 7 piques", source: FFB }
-  - 4P:  { si: "P 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
-  - 3C:  { si: "C 7+, (NV, H 3-10 || H 5-10, honneurs(C) 3+)", montre: "barrage, 7 cœurs", source: FFB }
-  - 4C:  { si: "C 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
-  - 3T:  { si: "T 7+, (NV, H 3-10 || H 5-10, honneurs(T) 3+)", montre: "barrage, 7 trèfles", source: FFB }
-  - 4T:  { si: "T 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
   - 1P:  { si: "P 5+, P >= C, (HL 13-18 || HL 8-12, HLU 8+, (H(P) 5+ || irreg))", montre: "5+ piques, 8–18 HL" }
   - 1C:  { si: "C 5+, (HL 13-18 || HL 8-12, HLU 8+, (H(C) 5+ || irreg))", montre: "5+ cœurs, 8–18 HL" }
   - 2T:  { si: "T 6+, HL 11-18", montre: "6+ trèfles, 11–18 HL", source: SEF 2024 }
-  - contre: { si: "HL 19+ || H 12+, K 2-, (C 4+, P 3+ || P 4+, C 3+) || H 15+, K 3-, (C 4+, P 3+ || P 4+, C 3+) || H 11+, K 1-, T 4+, C 4+, P 4+", montre: "contre d'appel plutôt que cinq cartes en mineure au palier de 2", nature: appel, source: FFB }
+  - contre: { si: "HL 19+ || H 12+, K 2-, (C 4+, P 3+ || P 4+, C 3+) || H 13+, K 3-, C 4+, P 4+ || H 15+, K 3-, (C 4+, P 3+ || P 4+, C 3+) || H 11+, K 1-, T 4+, C 4+, P 4+", montre: "contre d'appel plutôt que cinq cartes en mineure au palier de 2", nature: appel, source: FFB }
   - 2T:  { si: "T 5, honneurs(T) 3+, HL 13-18", montre: "5 trèfles de très belle qualité, 13–18 HL", source: FFB }
-  - contre: { si: "HL 19+ || H 12+, K 2-, (C 4+, P 3+ || P 4+, C 3+) || H 15+, K 3-, (C 4+, P 3+ || P 4+, C 3+) || H 11+, K 1-, T 4+, C 4+, P 4+", montre: "contre d'appel : 19+ HL, ou l'ouverture courte dans leur couleur avec les majeures (FFB, L'intervention, 1.3.1)", nature: appel, source: FFB }
+  - contre: { si: "HL 19+ || H 12+, K 2-, (C 4+, P 3+ || P 4+, C 3+) || H 13+, K 3-, C 4+, P 4+ || H 15+, K 3-, (C 4+, P 3+ || P 4+, C 3+) || H 11+, K 1-, T 4+, C 4+, P 4+", montre: "contre d'appel : 19+ HL, ou l'ouverture courte dans leur couleur avec les majeures (FFB, L'intervention, 1.3.1)", nature: appel, source: FFB }
   - passe: { montre: "pas d'intervention" }
 
 "(1C)":
@@ -1339,13 +1345,13 @@ ouverture:
   - 2SA: { si: "K 5+, T 5+, P 2-, (levees 8+ || levees 7, non VN)", montre: "bicolore mineur, 5-5 (au moins) à carreau et trèfle, six perdantes au plus", nature: bicolore, source: FFB, alerte: oui, nom: Bicolores }
   - 2C:  { si: "T 5+, P 5, (levees 8+ || levees 7, non VN)", montre: "cue-bid bicolore : 5-5 (au moins) à trèfle et à pique, six perdantes au plus", nature: bicolore, source: FFB, alerte: oui, nom: Bicolores }
   - 3T:  { si: "K 5+, P 5, (levees 8+ || levees 7, non VN)", montre: "bicolore : 5-5 (au moins) à carreau et à pique, six perdantes au plus", nature: bicolore, source: FFB, alerte: oui, nom: Bicolores }
+  - 4P:  { si: "P 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
+  - 4K:  { si: "K 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
+  - 3P:  { si: "P 7+, (NV, H 3-10 || H 5-10, honneurs(P) 3+)", montre: "barrage, 7 piques", source: FFB }
+  - 3K:  { si: "K 7+, (NV, H 3-10 || H 5-10, honneurs(K) 3+)", montre: "barrage, 7 carreaux", source: FFB }
   - 3P:  { si: "P 6, NV, H 4-10, (T 4+ || K 4+)", montre: "barrage vert contre rouge : six cartes et une 4e, comme sept", source: FFB }
   - 3K:  { si: "K 6, NV, H 4-10, (T 4+ || P 4+)", montre: "barrage vert contre rouge : six cartes et une 4e, comme sept", source: FFB }
   - 2P:  { si: "T 4-, K 4-, (P 6+, H 6-10, non VN || P 6+, H 8-10)", montre: "saut faible, 6 piques" }
-  - 3P:  { si: "P 7+, (NV, H 3-10 || H 5-10, honneurs(P) 3+)", montre: "barrage, 7 piques", source: FFB }
-  - 4P:  { si: "P 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
-  - 3K:  { si: "K 7+, (NV, H 3-10 || H 5-10, honneurs(K) 3+)", montre: "barrage, 7 carreaux", source: FFB }
-  - 4K:  { si: "K 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
   - 1P:  { si: "P 5+, (HL 13-18 || HL 8-12, HLU 8+, (H(P) 5+ || irreg))", montre: "5+ piques, 8–18 HL" }
   - 2K:  { si: "K 6+, K >= T, HL 11-18", montre: "6+ carreaux, 11–18 HL", source: SEF 2024 }
   - 2T:  { si: "T 6+, HL 11-18", montre: "6+ trèfles, 11–18 HL", source: SEF 2024 }
@@ -1362,12 +1368,12 @@ ouverture:
   - 2SA: { si: "K 5+, T 5+, C 2-, (levees 8+ || levees 7, non VN)", montre: "bicolore mineur, 5-5 (au moins) à carreau et trèfle, six perdantes au plus", nature: bicolore, source: FFB, alerte: oui, nom: Bicolores }
   - 2P:  { si: "T 5+, C 5, (levees 8+ || levees 7, non VN)", montre: "cue-bid bicolore : 5-5 (au moins) à trèfle et à cœur, six perdantes au plus", nature: bicolore, source: FFB, alerte: oui, nom: Bicolores }
   - 3T:  { si: "K 5+, C 5, (levees 8+ || levees 7, non VN)", montre: "bicolore : 5-5 (au moins) à carreau et à cœur, six perdantes au plus", nature: bicolore, source: FFB, alerte: oui, nom: Bicolores }
+  - 4C:  { si: "C 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
+  - 4K:  { si: "K 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
+  - 3C:  { si: "C 7+, (NV, H 3-10 || H 5-10, honneurs(C) 3+)", montre: "barrage, 7 cœurs", source: FFB }
+  - 3K:  { si: "K 7+, (NV, H 3-10 || H 5-10, honneurs(K) 3+)", montre: "barrage, 7 carreaux", source: FFB }
   - 3C:  { si: "C 6, NV, H 4-10, (T 4+ || K 4+)", montre: "barrage vert contre rouge : six cartes et une 4e, comme sept", source: FFB }
   - 3K:  { si: "K 6, NV, H 4-10, (T 4+ || C 4+)", montre: "barrage vert contre rouge : six cartes et une 4e, comme sept", source: FFB }
-  - 3C:  { si: "C 7+, (NV, H 3-10 || H 5-10, honneurs(C) 3+)", montre: "barrage, 7 cœurs", source: FFB }
-  - 4C:  { si: "C 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
-  - 3K:  { si: "K 7+, (NV, H 3-10 || H 5-10, honneurs(K) 3+)", montre: "barrage, 7 carreaux", source: FFB }
-  - 4K:  { si: "K 8+, H 4-10", montre: "barrage, huit cartes", source: FFB }
   - 2C:  { si: "C 6+, C >= K, C >= T, HL 11-18 || C 5+, HL 14-18, (H(C) 4+ || P 2+)", montre: "6+ cœurs, 11–18 HL (ou cinq beaux cœurs, ou trois piques, 14–18)", source: SEF 2024 }
   - 2K:  { si: "K 6+, K >= T, HL 11-18", montre: "6+ carreaux, 11–18 HL", source: SEF 2024 }
   - 2T:  { si: "T 6+, HL 11-18", montre: "6+ trèfles, 11–18 HL", source: SEF 2024 }
@@ -1382,6 +1388,7 @@ ouverture:
       - { main: "8 AR975 4 RV8632", attendu: 2P }      # cue-bid bicolore : trèfle et cœur
       - { main: "8 AR975 RV8632 4", attendu: 3T }      # bicolore : carreau et cœur
       - { main: "82 R9753 R4 V863", attendu: passe }
+      - { main: "3 RDX86432 V84 5", attendu: 4C }      # huit cartes : 4♥, pas 3♥
 
 # ------------------------------------------------------------------ sur 1SA (directement)
 # SEF 2024 p. 77 : on intervient avec un jeu irrégulier et/ou une belle couleur et au moins 9 H.
@@ -1710,9 +1717,12 @@ ouverture:
   - "*K+2": { si: "K 7+, H 4-8, U 3-, non U est K, non Y est K, palier(K) 1", montre: "double saut : barrage, sept carreaux", nature: barrage, source: FFB }
   - "*T+1": { si: "S 3-4, T 6+, H 4-8, U 3-, non U est T, non Y est T, (palier(T) 1 || palier(T) 2, T 7+)", montre: "saut dans une couleur nouvelle : barrage, trèfles longs, 4–8 H", nature: barrage, source: FFB }
   - "*T+2": { si: "T 7+, H 4-8, U 3-, non U est T, non Y est T, palier(T) 1", montre: "double saut : barrage, sept trèfles", nature: barrage, source: FFB }
+  # SEF 2024 p. 14 : sur 1♦ ou 1♥, une majeure 4e se nomme au palier de 1 et le contre la dénie (2026-12-28)
+  - "*C": { si: "C 4, C >= P, HL 7+, palier(C) 1, non Y est C", montre: "4+ cœurs, 7+ HL", nature: forcing, source: SEF 2024 }
+  - "*P": { si: "P 4, HL 7+, palier(P) 1, non Y est P", montre: "4+ piques, 7+ HL", nature: forcing, source: SEF 2024 }
   # le livre (chap. 1, II, 2.1) veut une couleur 4e au palier de 1 (plus de « collante ») : essayé le 2026-12-18,
-  # −315 / −658 IMP au banc (le Spoutnik avec quatre cartes reste) ; voir a-faire.md
-  - contre: { si: "HL 8+, U 4-, palier(T) 3-, majeure libre, non (T 5+, H 11+, non U est T, palier(T) 2), non (K 5+, H 11+, non U est K, palier(K) 2)", montre: "Spoutnik : 8+ HL, 4 cartes dans la majeure libre", nature: spoutnik, alerte: oui, nom: Spoutnik }
+  # −315 / −658 IMP au banc sans les suites de l'ouvreur ; écrit avec elles le 2026-12-28 (les deux règles ci-dessus)
+  - contre: { si: "HL 8+, U 4-, palier(T) 3-, majeure libre, (Y est P || non palier(P) 1), non (T 5+, H 11+, non U est T, palier(T) 2), non (K 5+, H 11+, non U est K, palier(K) 2)", montre: "Spoutnik : 8+ HL, 4 cartes dans la majeure libre", nature: spoutnik, alerte: oui, nom: Spoutnik }
   # SEF 2024 p. 13 : le Spoutnik simple (1m (1♠) X) se fait aussi avec cinq cœurs et 8–10 H, trop faible pour 2♥ (la FFB,
   # séance 2 du 12/12, donne 8 : 1♦ 1♠ X avec RX974 et 7 H, 8 HL)
   - contre: { si: "C 5, H 10-, HL 8+, U 4-, Y est P", montre: "Spoutnik : 8+ HL, 4 cartes dans la majeure libre", nature: spoutnik, alerte: oui, nom: Spoutnik, source: SEF 2024 }
@@ -1745,7 +1755,7 @@ ouverture:
       - { main: "R8 AV75 RV73 X52", apres: 1T (1P), attendu: contre }   # Spoutnik : 4 cœurs
       - { main: "85 AD2 RD2 D8632", apres: 1T (1P), attendu: 2P }       # 13 H, pas d'arrêt : cue-bid
       - { main: "X832 D754 5 AX74", apres: 1T (1K), attendu: 2T }       # donne 16 du 19/11 : 6 H, le Spoutnik demande 8 HL (SEF 2024 p. 14)
-      - { main: "X832 D754 5 AR74", apres: 1T (1K), attendu: contre }   # 9 H : Spoutnik
+      - { main: "X832 D754 5 AR74", apres: 1T (1K), attendu: contre }   # 9 H : le contre du Cachalot (option ; les exemples lisent toutes les options) ; sans lui : 1♥
       - { main: "V42 743 AD5 R743", apres: 1T (1C), attendu: contre }   # d'après le livre, chap. 1, IV, p. 33 : pas de majeure 4e, 8–12
       # le livre (p. 33) contre aussi avec une main comme R95 A72 VX63 V43 (Axx, pour que l'ouvreur joue SA) : le 1SA 8–10 reste
       - { main: "D62 2 RX876 AV42", apres: 1K (1C), attendu: 3K }   # p. 34 : soutien à saut, jolie distribution
@@ -3292,6 +3302,16 @@ ouverture:
   - 2SA: { si: "reg, H 18-19", montre: "18–19 H, régulier", nature: invite, nom: Cachalot }
   - 2T:  { si: "T 6+", montre: "six trèfles", nature: limite, nom: Cachalot }
   - 1SA: { montre: "sans trois piques", nature: limite, nom: Cachalot }
+  # le Cachalot coupé : 1♥ naturel, 4+ cartes (SEF 2024 p. 14)
+  - 4W:  { si: "W 4+, HLD(W) 20+", montre: "quatre atouts, 20+ HLD : la manche", nature: conclusion }
+  - 3W:  { si: "W 4+, HLD(W) 17-19", montre: "quatre atouts, 17–19 HLD", nature: invite }
+  - 2W:  { si: "W 4+", montre: "quatre atouts, 12–16 HLD", nature: limite }
+  - 2SA: { si: "reg, H 18-19, arret Y", montre: "18–19 H, régulier, arrêt", nature: invite }
+  - 1SA: { si: "reg, H 11-14, arret Y", montre: "12–14 H, régulier, arrêt", nature: limite }
+  - 3U:  { si: "U 6+, HL 16-20", montre: "six cartes, 16+ HL", nature: invite }
+  - 2W:  { si: "W 3, HL 17-", montre: "trois atouts, sans arrêt ou irrégulier, minimum", nature: limite }
+  - 2T:  { si: "T 4+, U est K, HL 18-", montre: "quatre trèfles", nature: limite }
+  - 2U:  { si: "U 5+, HL 17-", montre: "cinq cartes, minimum", nature: limite }
 "1T (1K) 1P | 1T (1C) 1P | 1K (1C) 1P":
   - 1SA: { si: "reg, H 11-14", montre: "12–14 H, régulier", nature: limite, nom: Cachalot }
   - 2SA: { si: "reg, H 18-19", montre: "18–19 H, régulier", nature: invite, nom: Cachalot }
@@ -3299,6 +3319,16 @@ ouverture:
   - 2K:  { si: "K 4+, non Y est K", montre: "quatre carreaux", nature: limite, nom: Cachalot, apres: 1T (1C) 1P }
   - 2T:  { si: "T 4+", montre: "quatre trèfles", nature: limite, nom: Cachalot, apres: 1K (1C) 1P }
   - 2U:  { montre: "répète sa couleur", nature: limite, nom: Cachalot }
+  # le Cachalot coupé : 1♠ naturel, 4+ cartes
+  - 4W:  { si: "W 4+, HLD(W) 20+", montre: "quatre atouts, 20+ HLD : la manche", nature: conclusion }
+  - 3W:  { si: "W 4+, HLD(W) 17-19", montre: "quatre atouts, 17–19 HLD", nature: invite }
+  - 2W:  { si: "W 4+", montre: "quatre atouts, 12–16 HLD", nature: limite }
+  - 2SA: { si: "reg, H 18-19, arret Y", montre: "18–19 H, régulier, arrêt", nature: invite }
+  - 1SA: { si: "reg, H 11-14, arret Y", montre: "12–14 H, régulier, arrêt", nature: limite }
+  - 3U:  { si: "U 6+, HL 16-20", montre: "six cartes, 16+ HL", nature: invite }
+  - 2W:  { si: "W 3, HL 17-", montre: "trois atouts, sans arrêt ou irrégulier, minimum", nature: limite }
+  - 2T:  { si: "T 4+, U est K, HL 18-", montre: "quatre trèfles", nature: limite }
+  - 2U:  { si: "U 5+, HL 17-", montre: "cinq cartes, minimum", nature: limite }
 "1T (1K) 2K":
   - 4C:  { si: "C 4+ || C 3, HL 17+", montre: "le fit : la manche", nature: conclusion, nom: Cachalot }
   - 3C:  { si: "C 3, HL 15-16", montre: "trois cœurs, une belle main : invitation", nature: invite, nom: Cachalot }
@@ -3772,20 +3802,20 @@ ouverture:
 "1SA - 2T - 2SA":
   - 4T:  { si: "C 4+, C >= P, HLD(C) 11+", montre: "transfert : fit cœur, manche", nature: relais, alerte: oui, nom: Stayman }
   - 4K:  { si: "P 4+, HLD(P) 11+", montre: "transfert : fit pique, manche", nature: relais, alerte: oui, nom: Stayman }
-  - 3C:  { si: "C 4+, C >= P", montre: "fit cœur : invitation (9–10 HLD)", nature: invite }
-  - 3P:  { si: "P 4+", montre: "fit pique : invitation (9–10 HLD)", nature: invite }
+  - 3T:  { si: "C 4+, C >= P, HLD(C) 5-10", montre: "transfert : fit cœur, proposition de manche (9–10 HLD)", nature: relais, alerte: oui, nom: Stayman, source: SEF 2024 }
+  - 3K:  { si: "P 4+, HLD(P) 5-10", montre: "transfert : fit pique, proposition de manche (9–10 HLD)", nature: relais, alerte: oui, nom: Stayman, source: SEF 2024 }
   - 3SA: { montre: "manche à SA" }
-"1SA - 2T - 2SA - 3C":
+"1SA - 2T - 2SA - 3T":
   - 4C:  { si: "H 16-17", montre: "accepte la manche à cœur" }
-  - passe: { montre: "minimum : refuse" }
-"1SA - 2T - 2SA - 3P":
+  - 3C:  { montre: "minimum : complète le transfert", nature: limite }
+"1SA - 2T - 2SA - 3K":
   - 4P:  { si: "H 16-17", montre: "accepte la manche à pique" }
-  - passe: { montre: "minimum : refuse" }
+  - 3P:  { montre: "minimum : complète le transfert", nature: limite }
 "1SA - 2T - 2SA - 4T":
   - 4C:  { montre: "complète le transfert" }
 "1SA - 2T - 2SA - 4K":
   - 4P:  { montre: "complète le transfert" }
-"1SA - 2T - 2SA - 3C - 4C | 1SA - 2T - 2SA - 3P - 4P | 1SA - 2T - 2SA - 4T - 4C | 1SA - 2T - 2SA - 4K - 4P":
+"1SA - 2T - 2SA - 3T - 4C | 1SA - 2T - 2SA - 3K - 4P | 1SA - 2T - 2SA - 3T - 3C | 1SA - 2T - 2SA - 3K - 3P | 1SA - 2T - 2SA - 4T - 4C | 1SA - 2T - 2SA - 4K - 4P":
   - passe: { montre: "contrat atteint" }
 "1SA - 2T - 2K":
   # la misère dorée et le 5-4 faible : la majeure cinquième au palier de 2, naturelle, non forcing (le livre, 1.1.3)
@@ -3910,7 +3940,7 @@ ouverture:
 "1M - 1SA - 2T | 1M - 1SA - 2K":
   - "3UN": { si: "UN 5+, H 9-10", montre: "soutien de la mineure : invitation", nature: invite }
   - 2SA: { si: "H 10, U 2-", montre: "maximum, pas de préférence : invitation", nature: invite }
-  - 2U:  { si: "U >= UN", montre: "préférence (autant de cartes dans la majeure)", nature: conclusion }
+  - 2U:  { si: "U >= UN || U 2, UN 3- || U 2, HL 8+", montre: "préférence (autant de cartes dans la majeure)", nature: conclusion }
   - passe: { montre: "préfère la deuxième couleur" }
 "1P - 1SA - 2C":
   - 3C:  { si: "C 4+, H 9-10", montre: "soutien cœur : invitation", nature: invite }
@@ -4160,6 +4190,15 @@ ouverture:
   # 5-5 de qualité, pour une manche ou un sacrifice ; après 1m – 1♥, avec une mineure faible, 1♠ plutôt
   - 2SA: { si: "(U est T || W est T || T 5+), (U est K || W est K || K 5+), (U est C || W est C || C 5+), (U est P || W est P || P 5+), (T 6+, non U est T, non W est T || K 6+, non U est K, non W est K || C 6+, non U est C, non W est C || P 6+, non U est P, non W est P), H 11-, (NV || levees 7+)", montre: "bicolore des deux couleurs restantes, 11+ cartes, défensif", nature: bicolore, source: FFB, alerte: oui, nom: Bicolores }
   - "*U": { si: "(U est T || W est T || T 5+), (U est K || W est K || K 5+), (U est C || W est C || C 5+), (U est P || W est P || P 5+), H 8+, (levees 7+ || levees 6+, (NN || NV)), (non W est C || U est C || U est P || U est T, bonne K || U est K, bonne T), palier(U) 2", montre: "cue-bid de l'ouverture : bicolore 5-5 (au moins) des deux couleurs restantes", nature: bicolore, source: FFB, alerte: oui, nom: Bicolores }
+  # les barrages du n° 2 avec sept cartes (SEF 2024 p. 68 : les interventions du n° 4 sont celles du n° 2) : le premier
+  # palier à saut qui le permet (2026-12-28 : sept cœurs et 10 H contraient 1♣ – 1♠)
+  - "*P+2": { si: "P 7+, non U est P, non W est P, palier(P) 1, (NV, H 3-10 || H 5-10, honneurs(P) 3+)", montre: "barrage, 7 piques", nature: barrage, source: FFB }
+  - "*P+1": { si: "P 7+, non U est P, non W est P, palier(P) 2, (NV, H 3-10 || H 5-10, honneurs(P) 3+)", montre: "barrage, 7 piques", nature: barrage, source: FFB }
+  - "*C+2": { si: "C 7+, non U est C, non W est C, palier(C) 1, (NV, H 3-10 || H 5-10, honneurs(C) 3+)", montre: "barrage, 7 cœurs", nature: barrage, source: FFB }
+  - "*C+1": { si: "C 7+, non U est C, non W est C, palier(C) 2, (NV, H 3-10 || H 5-10, honneurs(C) 3+)", montre: "barrage, 7 cœurs", nature: barrage, source: FFB }
+  - "*K+2": { si: "K 7+, non U est K, non W est K, palier(K) 1, (NV, H 3-10 || H 5-10, honneurs(K) 3+)", montre: "barrage, 7 carreaux", nature: barrage, source: FFB }
+  - "*K+1": { si: "K 7+, non U est K, non W est K, palier(K) 2, (NV, H 3-10 || H 5-10, honneurs(K) 3+)", montre: "barrage, 7 carreaux", nature: barrage, source: FFB }
+  - "*T+1": { si: "T 7+, non U est T, non W est T, palier(T) 2, (NV, H 3-10 || H 5-10, honneurs(T) 3+)", montre: "barrage, 7 trèfles", nature: barrage, source: FFB }
   # contre plutôt que 1SA avec les deux autres couleurs (le livre ; le double mort préfère un peu 1SA : −27 IMP)
   - contre: { si: "HL 15-18, reg, (U est C || W est C || C 4+ || C 3, P 4+, non U est P, non W est P), (U est P || W est P || P 4+ || P 3, C 4+, non U est C, non W est C), (U est T || W est T || T 3+), (U est K || W est K || K 3+)", montre: "contre : 15–18, les deux couleurs restantes", nature: appel, source: FFB }
   - 1SA: { si: "reg, H 15-18, arret U, arret W", montre: "15–18 H, régulier, arrêts dans leurs deux couleurs", source: FFB }
@@ -4171,7 +4210,7 @@ ouverture:
   # SEF 2024 p. 68 : le contre du n° 4 montre 12–18 HL et les deux couleurs non nommées ; le livre : quatre cartes dans
   # la majeure restante, la mineure restante peut être 3e ; les deux majeures (1♣ – 1♦) : 4-3 ; après une réponse au
   # palier de 2 (ils ont 23+ H), pas avec une main régulière tout juste ouverte
-  - contre: { si: "HL 12-18, (U est C || W est C || C 4+ || C 3, P 4+, non U est P, non W est P), (U est P || W est P || P 4+ || P 3, C 4+, non U est C, non W est C), (U est T || W est T || T 3+), (U est K || W est K || K 3+), (palier(SA) 1 || irreg || HL 15+)", montre: "contre : 12–18 HL, les deux couleurs restantes", nature: appel, source: SEF 2024 }
+  - contre: { si: "HL 12-18, C 6-, P 6-, K 6-, T 6-, (U est C || W est C || C 4+ || C 3, P 4+, non U est P, non W est P), (U est P || W est P || P 4+ || P 3, C 4+, non U est C, non W est C), (U est T || W est T || T 3+), (U est K || W est K || K 3+), (palier(SA) 1 || irreg || HL 15+)", montre: "contre : 12–18 HL, les deux couleurs restantes", nature: appel, source: SEF 2024 }
   # mineure au palier de 2 : six cartes (le livre, 1.1)
   - "*K": { si: "K 6+, non U est K, non W est K, palier(K) 2, H 11-16, bonne K", montre: "6+ carreaux", source: FFB }
   - "*T": { si: "T 6+, non U est T, non W est T, palier(T) 2, H 11-16, bonne T", montre: "6+ trèfles", source: FFB }
@@ -4302,7 +4341,7 @@ ouverture:
   - 2SA: { si: "H 11-12", montre: "11–12 H : invitation", nature: invite }
   - 3T:  { si: "T 4+, H 10-12", montre: "soutien trèfle : invitation", nature: invite }
   - 2W:  { si: "W 6+, H 6-10", montre: "6+ cartes : pour jouer", nature: conclusion }
-  - 2K:  { si: "K >= T", montre: "préférence carreau", nature: conclusion }
+  - 2K:  { si: "K >= T || K 2+, T 3- || K 2+, HL 8+", montre: "préférence carreau", nature: conclusion }
   - passe: { montre: "préfère les trèfles" }
 "1N - 1M - 2U - 2SA":
   - 3SA: { si: "HL 14+", montre: "maximum : accepte", nature: conclusion }

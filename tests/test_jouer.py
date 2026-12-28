@@ -146,4 +146,8 @@ _d2t = {"n": 1, "donneur": "N", "vul": "Personne", "mains": {"N": "ARDV8642 A5 R
                                                            "E": "X75 DV9 DV5 RV98", "O": "- X8632 VX73 DX643"}}
 _r = _encherir(_d2t)
 assert _r["encheres"][:5] == ["2♣", "passe", "2♦", "passe", "3♠"] and _r["contrat"] == "6♠", _r["encheres"]
+
+# le mort s'étale : l'atout à gauche (le trèfle à sans-atout), noir et rouge en alternant, les majeures d'abord
+import dessin
+assert ["".join(dessin.ordre_mort(a)) for a in ("♠", "♥", "♦", "♣", "SA")] == ["♠♥♣♦", "♥♠♦♣", "♦♠♥♣", "♣♥♠♦", "♣♥♠♦"]
 print("ok")

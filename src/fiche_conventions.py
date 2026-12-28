@@ -348,7 +348,7 @@ RENOMME = {"systeme": {"SEF 2024, naturel, 1SA 15–17 H": "SEF 2024"}, "sig_def
 COLONNES = [("art", "Artificielle"), ("mini", "Nombre minimum de cartes"), ("desc", "Description"),
             ("cn", "Contres négatifs jusqu'à"), ("rep", "Réponses (et ce qui change après une intervention)"),
             ("suite", "Suite des enchères"), ("chg", "Changements après intervention et passe")]
-_CHG_MINEURE = ("Contre Spoutnik ; couleur 5e au palier de 1 dès 6 H, au palier de 2 dès 11 H (forcing) ; SA avec arrêt : "
+_CHG_MINEURE = ("Contre Spoutnik ; majeure 4e au palier de 1 (sur 1♦, 1♥) ; couleur 5e au palier de 1 dès 6 H, au palier de 2 dès 11 H (forcing) ; SA avec arrêt : "
                 "1SA 8–10, 2SA 11–12, 3SA 13 ; cue-bid = soutien et force", True)
 OUVERTURES = [
     ("1t", "1♣", False, {

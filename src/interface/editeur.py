@@ -21,7 +21,8 @@ def page_versions(c):
 
 
 def restaurer(c, v):
-    edition.restaurer(c, v); ui.notify("Version restaurée ; la version d'avant est gardée elle aussi.")
+    if not libre(): ui.notify("Un calcul est en cours : attendez qu'il se termine."); return
+    edition.restaurer(c, v); F.jeu["cle"] = None; ui.notify("Version restaurée ; la version d'avant est gardée elle aussi.")
     F.vue_seance.refresh(); F.barre_seance.refresh(); F.vue_analyse.refresh()
 
 
@@ -29,14 +30,13 @@ def editeur_donne(c, d):
     """La donne d'une séance modifiable : les quatre mains en champs (une couleur par champ), enregistrées à chaque
     changement ; donneur, vulnérabilité, compléter au hasard, supprimer."""
     n = d["n"]
-    with ui.row().classes("w-full items-center justify-between no-wrap"):
-        ui.label(f"Donne {n}").classes("text-lg font-bold")
-        ui.button("Terminer", icon="check", on_click=lambda: F.terminer()).props("outline")
+    def change():                                      # la donne n'est plus la même : sa partie en cours dans Jouer est oubliée
+        jouer.garder_en_cours(base_seance(c), n, None); jouer.garder_arrets(base_seance(c), n, [], []); F.jeu["cle"] = None; F.jeu["futur"] = None
     with ui.row().classes("items-center gap-4"):
         ui.select({s: SIEGE[s] for s in "NESO"}, value=d["donneur"], label="Donneur",
-                  on_change=lambda e: (edition.regler(c, n, donneur=e.value), maj(), resultat.refresh())).classes("w-32")
+                  on_change=lambda e: (edition.regler(c, n, donneur=e.value), change(), maj(), resultat.refresh())).classes("w-32")
         ui.select(["Personne", "N-S", "E-O", "Tous"], value=d["vul"], label="Vulnérabilité",
-                  on_change=lambda e: (edition.regler(c, n, vul=e.value), maj(), resultat.refresh())).classes("w-36")
+                  on_change=lambda e: (edition.regler(c, n, vul=e.value), change(), maj(), resultat.refresh())).classes("w-36")
     ui.label("Tapez les cartes de chaque couleur (A R D V X 9 … 2, ou 10) ; une couleur vide est une chicane. "
              "Tout est enregistré dès que vous quittez un champ.").classes("text-base text-gray-700")
     tetes = {}
@@ -55,15 +55,18 @@ def editeur_donne(c, d):
         main_ed("O"); centre = ui.label("").classes("text-base text-gray-700 whitespace-pre-line self-center"); main_ed("E")
         ui.label(""); main_ed("S"); ui.label("")
     msg = ui.label("").classes("text-base text-red-800")
-    with ui.row().classes("gap-3 mt-1"):
-        ui.button("Compléter au hasard", icon="casino", on_click=lambda: completer()).props("outline")
-        ui.button("Supprimer la donne", icon="delete", on_click=lambda: F.demander_suppression(c, n)).props("outline color=red")
 
     @ui.refreshable
-    def resultat():                                   # le par seulement : le double mort est dans l'onglet Analyse
+    def resultat():                                   # la barre de droite : la donne et ses modes, « Terminer », le par
         dd = edition.donne_de(edition.lire(c), n)
+        F.tete_donne(dd)
+        if not dd.get("a_completer"):
+            ui.button("Terminer", icon="check", on_click=lambda: F.terminer()).props("unelevated no-caps").classes("w-full text-base")
+        else:
+            ui.button("Compléter au hasard", icon="casino", on_click=lambda: completer()).props("unelevated no-caps").classes("w-full text-base")
+        ui.button("Supprimer la donne", icon="delete", on_click=lambda: F.demander_suppression(c, n)).props("outline no-caps color=red").classes("w-full")
         if dd.get("par"): ui.html(f"<div style='font-size:var(--fs-texte)'>{par_html(dd)}</div>", sanitize=False)
-    resultat()
+    with F.panneau_droit(): resultat()
 
     def maj():
         dd = edition.donne_de(edition.lire(c), n)
@@ -76,13 +79,14 @@ def editeur_donne(c, d):
         msg.text = ("En double : " + ", ".join(f"{c_}{r}" for c_, r in doubles)) if doubles else msg.text
 
     def poser(s, k, champ):
-        avant = edition.donne_de(edition.lire(c), n).get("a_completer", False)
+        dd = edition.donne_de(edition.lire(c), n); avant = dd.get("a_completer", False); mains = dict(dd["mains"])
         try:
             v = edition.poser_couleur(c, n, s, k, champ.value)
             champ.value = "" if v == "-" else v; msg.text = ""
         except ValueError as ex:
             msg.text = f"{SIEGE[s]}, {'♠♥♦♣'[k]} : {ex}"
         maj()
+        if edition.donne_de(edition.lire(c), n)["mains"] != mains: F.vue["edition"] = n; change()   # reste ouverte une fois complète
         if avant != edition.donne_de(edition.lire(c), n).get("a_completer", False):   # complète, ou plus complète
             resultat.refresh(); F.barre_seance.refresh()
 
@@ -91,6 +95,7 @@ def editeur_donne(c, d):
             edition.completer_au_hasard(c, n)
         except ValueError as ex:
             msg.text = str(ex); return
+        F.vue["edition"] = n; change()
         F.vue_seance.refresh(); F.barre_seance.refresh()
     maj()
 
@@ -100,15 +105,20 @@ def modifier(c, n):
     if edition.a_analyse_expert(c, n):
         F.confirmation_m.n = n; F.confirmation_m.open()
     else:
-        F.vue["edition"] = n; F.vue_seance.refresh()
+        F.ouvrir_editeur(n)
+
+
+def ouvrir_editeur(n):
+    if not libre(): ui.notify("Un calcul est en cours : attendez qu'il se termine."); return
+    F.vue["edition"] = n; F.redessiner()
 
 
 def modifier_quand_meme():
-    F.confirmation_m.close(); F.vue["edition"] = F.confirmation_m.n; F.vue_seance.refresh()
+    F.confirmation_m.close(); F.ouvrir_editeur(F.confirmation_m.n)
 
 
 def terminer():
-    F.vue["edition"] = None; F.vue_seance.refresh(); F.barre_seance.refresh(); F.vue_analyse.refresh()
+    F.vue["edition"] = None; F.redessiner()            # le mode d'avant ; le coach refait l'analyse de la donne (analyser_seul)
 
 
 def demander_suppression(c, n):
@@ -121,16 +131,18 @@ def demander_suppression(c, n):
 def supprimer():
     c, n = F.choix["chemin"], F.confirmation.n
     F.confirmation.close()
-    edition.supprimer_donne(c, n)
+    if not libre(): ui.notify("Un calcul est en cours : attendez qu'il se termine."); return
+    edition.supprimer_donne(c, n); F.vue["edition"] = None; F.jeu["cle"] = None   # les numéros ont changé
     data = lire_seance(c)
     reste = [d["n"] for d in data["donnes"]] if data else []
     F.vue["entree"] = f"d{min([k for k in reste if k >= n] or [max(reste)])}" if reste else "seance"
-    F.vue_seance.refresh(); F.barre_seance.refresh(); F.vue_analyse.refresh()
+    F.redessiner()
 
 
 def ajouter():
+    if not libre(): ui.notify("Un calcul est en cours : attendez qu'il se termine."); return
     n = edition.ajouter_donne(F.choix["chemin"])
-    F.aller(f"d{n}"); F.vue["edition"] = n
+    F.aller(f"d{n}")
 
 
 def creer_vide():
@@ -139,20 +151,34 @@ def creer_vide():
     F.choisir(c); F.onglets.set_value(F.o_donnes); F.aller(f"d{n}")
 
 
+def vue_montree():
+    """L'onglet Donnes réunit la séance, le jeu et l'analyse (l'utilisateur, 2026-12-27) : « jouer » (Jouer, Revoir,
+    Options, Classement), « analyse » (Analyse, l'expert) ou « donnes » (la séance, les joueurs, une donne à modifier) ;
+    None sur un autre onglet."""
+    if F.onglets.value not in (F.o_donnes, "Donnes"): return None
+    c = F.choix["chemin"]; data = lire_seance(c)
+    if not data: return "donnes"
+    e = F.entree_effective(data)
+    if e in ("options", "classement"): return "jouer"
+    if e == "expert": return "analyse"
+    if not e.startswith("d"): return "donnes"
+    return {"modifier": "donnes", "analyse": "analyse"}.get(F.mode_de(c, next(d for d in data["donnes"] if f"d{d['n']}" == e)), "jouer")
+
+
 def sur_analyse():
-    return F.onglets.value in (F.o_analyse, "Analyse")
+    return F.vue_montree() == "analyse"
 
 
 def sur_jouer():
-    return F.onglets.value in (F.o_jouer, "Jouer")
+    return F.vue_montree() == "jouer"
 
 
 def sur_donnes():
-    return F.onglets.value in (F.o_donnes, "Donnes")
+    return F.vue_montree() == "donnes"
 
 
 def sur_aide():
     return F.onglets.value in (F.o_aide, "Aide")
 
 
-NOMS = ("page_versions", "restaurer", "editeur_donne", "modifier", "modifier_quand_meme", "terminer", "demander_suppression", "supprimer", "ajouter", "creer_vide", "sur_analyse", "sur_jouer", "sur_donnes", "sur_aide",)   # rangés dans F par fenetre.construire
+NOMS = ("page_versions", "restaurer", "editeur_donne", "modifier", "ouvrir_editeur", "modifier_quand_meme", "vue_montree", "terminer", "demander_suppression", "supprimer", "ajouter", "creer_vide", "sur_analyse", "sur_jouer", "sur_donnes", "sur_aide",)   # rangés dans F par fenetre.construire

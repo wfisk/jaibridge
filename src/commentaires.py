@@ -88,9 +88,17 @@ def chances(d):
                 f"mais c'était le bon pari.")
 
 
+def cas(d):
+    """Ce que montre une donne d'entraînement (cas_themes) : son cas dans le thème, ou « presque » et pourquoi."""
+    if not d.get("cas") or not d.get("theme"): return ""
+    t = d["theme"].split(" + ")[0]
+    if d.get("presque"): return f"<b>Presque « {t} »</b>, mais le thème ne s'applique pas ici : {d['cas']}."
+    return f"<b>Le thème « {t} »</b> : {d['cas']}."
+
+
 def commentaire(d):
     if not d.get("dm"): return ""
-    out = []
+    out = [cas(d)] if cas(d) else []
     # 1. Ce que permettent les cartes
     phr = []
     for c in ("NS", "EO"):

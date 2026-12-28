@@ -20,8 +20,8 @@ passe, ou dit la manche avec trois atouts et le maximum. Sur 2♠ avec cinq piqu
   la **Convention 2012** (`convention-2012.md`). Sans fit, 2SA invite, 3SA conclut, 4SA est quantitatif (16–17 H).
 - Une mineure au palier de 3 (sur 2♦, 2♥ ou 2♠) : cinq cartes au moins et une majeure 4e, forcing de manche, avec une
   courte (on ne veut pas jouer 3SA) ou l'espoir du chelem ; l'ouvreur soutient avec quatre cartes, sinon 3SA.
-- Sur 2SA (les deux majeures) : 3♥ et 3♠ sont naturels et proposent la manche (non forcing) ; 4♣ et 4♦ sont des
-  transferts vers 4♥ et 4♠, pour que l'ouvreur joue la manche.
+- Sur 2SA (les deux majeures) : 3♣ et 3♦ sont des transferts vers 3♥ et 3♠ et proposent la manche (l'ouvreur dit 3 avec
+  un minimum, 4 avec 16–17 H) ; 4♣ et 4♦ sont des transferts vers 4♥ et 4♠, pour que l'ouvreur joue la manche.
 - Sur 2♦ : le **chassé-croisé**. Avec cinq cartes dans une majeure, quatre dans l'autre et la manche, 3♥ montre
   quatre cœurs et cinq piques, 3♠ quatre piques et cinq cœurs ; l'ouvreur dit 4 dans la majeure 5e avec trois
   cartes, sinon 3SA.

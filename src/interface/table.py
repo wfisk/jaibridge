@@ -22,16 +22,20 @@ def plis_gardes(p, x, ou, compte=True):
     la précédente, comme en duplicate : vers son partenaire si son camp a gagné le pli, en travers sinon."""
     plis = p.plis
     if plis and F.jeu.get("pli_vu") is plis[-1]: plis = plis[:-1]   # le pli encore sur la table n'est pas encore gardé ni compté
+    joues = len(plis)
+    if getattr(p, "reclame", False) and joues < 13:        # les levées réclamées, posées au camp qui les a prises (2026-12-28)
+        a_eux = p.pos.gagnes > sum(p.camp(g) for _, g in plis)
+        plis = plis + [(None, p.decl if a_eux else carte.LHO[p.decl])] * (13 - joues)
     gagne = lambda g: p.camp(g) == p.camp(x)
     if not any(gagne(g) for _, g in plis): return ""   # pas de « 0 » : la rangée d'un camp vient avec sa première levée (2026-11-13)
     cote = ou in ("gauche", "droite")
     forme = lambda g: ("couche" if gagne(g) else "") if cote else ("" if gagne(g) else "couche")
-    ici = {"bas": "bottom:12px;left:50%;transform:translateX(-50%)", "haut": "top:12px;left:50%;transform:translateX(-50%)",
+    ici = {"bas": "bottom:12px;left:50%;transform:translateX(-50%)", "haut": "top:20px;left:50%;transform:translateX(-50%)",
            "gauche": "left:12px;top:50%;transform:translateY(-50%)", "droite": "right:12px;top:50%;transform:translateY(-50%)"}[ou]
     return (f"<div class='plis-gardes{' colonne' if cote else ''}{'' if ou == 'bas' else ' adverse'}' style='position:absolute;{ici}' "
             f"title='Vert, vers le partenaire : pli gagné ; gris, en travers : pli perdu'>"
             + "".join(f"<div class='dos {forme(g)}{' gagne' if gagne(g) else ''}"
-                      + ("' title='Voir le dernier pli' onclick=\"emitEvent('dernier_pli')\"" if k == len(plis) - 1 else "'")
+                      + ("' title='Voir le dernier pli' onclick=\"emitEvent('dernier_pli')\"" if k == joues - 1 else "'")
                       + "></div>" for k, (_, g) in enumerate(plis))   # gagné : vert ; la dernière : voir le dernier pli
             + (F.compte_html(sum(gagne(g) for _, g in plis), ou, F.roule_depuis(p.camp(x))) if compte else "")
             + "</div>")      # au bout de chaque rangée : les levées de ce camp (l'utilisateur, 2026-11-11 : aussi pour la défense)
@@ -57,7 +61,7 @@ def compte_html(n, ou, roule=None):
 
 def carte_posee(c, r, ou=None, ecoule=None, premiere=False, bulle="", cote="", etiquette=""):
     """Une carte jouée, comme dans les mains ; ou : le côté d'où elle glisse quand elle vient d'être posée. premiere :
-    la carte qui a commencé le pli, bordée de noir ; bulle : ce qu'en pensait le joueur, au survol (la Démo)."""
+    la carte qui a commencé le pli, bordée de noir ; bulle : ce qu'en pensait le joueur, au survol (Revoir)."""
     anim = f" arrive-{ou}" if ou else ""
     if F.jeu.get("ramasse"): anim = f" vers-{F.jeu['ramasse']}"          # le pli ramassé, vers les plis gardés du gagnant
     elif F.jeu.get("gagnante") == (c, r): anim += " gagnante"           # la carte qui gagne le pli
@@ -129,9 +133,9 @@ def etui(d, places, petit=False, pale=False):
     return dessin.etui(d, places, petit, pale, pense=F.jeu.get("pense"))
 
 
-def tapis_encheres(d, places, vues=None):
+def tapis_encheres(d, places, vues=None, alertees=()):
     """Les enchères posées devant chaque joueur (dessin.tapis_encheres), avec l'état de la page : le carton qui vient
-    d'être posé glisse, le Stop et l'Alerte posés devant leur joueur. vues : les enchères à montrer (la démonstration) ;
+    d'être posé glisse, le Stop et l'Alerte posés devant leur joueur. vues, alertees : les enchères à montrer, les rangs des alertées (Revoir) ;
     sinon celles de la donne jouée."""
     demo_ = vues is not None
     if vues is None: vues = F.jeu["seq"][:F.jeu["affiche"]]
@@ -149,11 +153,18 @@ def tapis_encheres(d, places, vues=None):
         if vu >= 0 and vu in set(F.jeu.get("alertes") or []) and vu < len(ex) and PART_[ex[vu][0]] != F.jeu["siege"]:
             alertes.add(PART_[ex[vu][0]])                # le robot partenaire de l'enchère conventionnelle l'alerte
     # Jouer : l'étui sur la table jusqu'à votre première enchère, puis les places, écrites comme sur l'étui, disent le
-    # donneur et la vulnérabilité (l'utilisateur, 2026-11-29, comme sur le site) ; Démo et Revoir le gardent
+    # donneur et la vulnérabilité (l'utilisateur, 2026-11-29, comme sur le site) ; Revoir le garde
     i0 = "NESO".index(d["donneur"])
     etui_ = demo_ or not any("NESO"[(i0 + k) % 4] == F.jeu.get("siege") for k in range(len(vues)))
+    # ce que montre chaque enchère, au survol de son carton : la grille n'est plus là pendant les enchères (2026-12-27)
+    # l'enchère conventionnelle de votre partenaire, c'est à vous de l'alerter : rien ne le dit avant que vous l'ayez fait
+    al_ = set(F.jeu.get("alertes") or []) if not demo_ else set(alertees)
+    if not demo_ and not F.jeu.get("alerte"):
+        al_ -= {k for k in al_ if k + 2 >= len(vues) and "NESO"[(i0 + k) % 4] == PART_[F.jeu["siege"]]}
+    sens = {} if demo_ else {k: ("Alerte — " if k in al_ else "") + f"{SIEGE[x]} {vues[k]} : {t_}"
+                             for k, (x, t_, _al) in F.sens_jouer(len(vues)).items() if t_}
     return dessin.tapis_encheres(d, places, vues, (nouveau, ecoule), stop, alertes, pense=F.jeu.get("pense"), avec_etui=etui_,
-                                 centrer=True, droites=True)   # chaque rangée centrée devant son joueur ; le haut et le bas à
+                                 centrer=True, droites=True, sens=sens, alertees=al_)   # chaque rangée centrée devant son joueur ; le haut et le bas à
                                                                # l'endroit, de gauche à droite (l'utilisateur, 2026-11-30)
 
 
@@ -168,23 +179,46 @@ def carte_el(coul, r, jouables, sur_clic):
     if ok: el.on("click", lambda x=(coul, r): sur_clic(x))
 
 
+DUREE_POSE = 1.7                     # secondes : les quatre couleurs du mort posées l'une après l'autre (mort_pose)
+
+
+def mort_pose(cartes):
+    """Le mort vient-il de s'étaler ? Le retard de ses couleurs en secondes (négatif : la table redessinée reprend où elle
+    en était), ou None. Comme sur le site, l'atout d'abord (l'utilisateur, 2026-12-28) ; seulement au passage de « pas encore de mort » à
+    « ses treize cartes » (table le note), jamais en arrivant au milieu d'une donne."""
+    n, _ = F.jeu.get("mort_vu") or (None, False)
+    total = sum(map(len, cartes.values()))
+    if F.jeu.get("mort_avant") == (n, False) and total == 13:   # après le demi-tour de la table, s'il n'est pas fini
+        F.jeu["mort_pose"] = max(time.monotonic(), F.jeu.get("tourne", -99) + F.TOURNE)
+    F.jeu["mort_vu"] = (n, True); F.jeu["mort_avant"] = None
+    e = time.monotonic() - F.jeu.get("mort_pose", -99)
+    return -e if e < DUREE_POSE and total >= 12 else None
+
+
+def reste_pose():
+    """Combien de secondes le mort met encore à s'étaler : la carte suivante l'attend."""
+    return max(0, F.jeu.get("mort_pose", -99) + DUREE_POSE - time.monotonic())
+
+
 def mort_etale(cartes, jouables, sur_clic, atout, cote="haut", posee="", a_vous=False):
     """Le mort étalé comme à la table : une colonne par couleur, la plus forte carte en haut, l'atout à gauche
-    (à la droite du mort), puis les couleurs en alternant noir et rouge. Sur un côté (cote « gauche » ou « droite »),
+    (à la droite du mort), puis les couleurs en alternant noir et rouge (dessin.ordre_mort). Sur un côté (cote « gauche » ou « droite »),
     une ligne par couleur, la plus forte carte vers le mort, l'atout toujours à sa droite. posee : la carte que le
     mort vient de jouer, juste à côté de ses cartes, du côté du centre ; a_vous : c'est à vous de jouer du mort (souligné)."""
     posee = ""                                     # sa carte jouée est dans le pli en croix (pli_cartes, 2026-11-13)
-    autres = [c for c in F.ORDRE_MAIN if c != atout]
-    ordre = ([atout] if atout in F.ORDRE_MAIN else []) + autres
+    depart = F.mort_pose(cartes)
+    pose = f" pose pose-{cote}" if depart is not None else ""
+    retard = lambda coul: f"animation-delay:{depart + .2 + .35 * dessin.ordre_mort(atout).index(coul):.2f}s" if pose else ""
+    ordre = dessin.ordre_mort(atout)
     if cote in ("gauche", "droite"):
         if cote == "gauche": ordre = ordre[::-1]          # le mort à gauche regarde vers la droite : sa droite est en bas
         with ui.row().classes("no-wrap items-center gap-3"):
             if cote == "droite" and posee: ui.html(posee, sanitize=False)
             with ui.column().classes("gap-1 mort-table mort-cote " + ("items-start" if cote == "gauche" else "items-end")
-                                     + " a-vous" * a_vous):
+                                     + " a-vous" * a_vous + pose):
                 for coul in ordre:
                     style, serre = F.serrer(len(cartes.get(coul, "")))   # une longue couleur se serre, comme dans une main
-                    with ui.row().classes("no-wrap gap-0 ligne-mort" + serre).style(style):
+                    with ui.row().classes("no-wrap gap-0 ligne-mort" + serre).style(style + ";" + retard(coul)):
                         rangs = list(cartes.get(coul, "")) or [None]
                         if cote == "droite": rangs = rangs[::-1]    # à droite, la plus forte contre le bord
                         for r in rangs:
@@ -194,9 +228,9 @@ def mort_etale(cartes, jouables, sur_clic, atout, cote="haut", posee="", a_vous=
         return
     with ui.column().classes("items-center gap-3"):
         if cote == "bas" and posee: ui.html(posee, sanitize=False)   # le mort en bas (la démonstration) : sa carte vers le centre
-        with ui.row().classes("no-wrap items-start gap-3 mort-table" + " a-vous" * a_vous):
+        with ui.row().classes("no-wrap items-start gap-3 mort-table" + " a-vous" * a_vous + pose):
             for coul in ordre:
-                with ui.column().classes("gap-0 colonne-mort"):
+                with ui.column().classes("gap-0 colonne-mort").style(retard(coul)):
                     if not cartes.get(coul):
                         ui.html(f"<div class='carte vide'><span class='rang-vide'>A</span><br/><span class='enseigne'>{coul}</span></div>", sanitize=False)
                     for r in cartes.get(coul, ""):
@@ -214,8 +248,8 @@ def eventail(cartes, jouables=None, sur_clic=None, colonnes=False, grande=False,
     grande : votre main, plus grande, qui luit quand c'est à vous.
     Place fixe (l'utilisateur, 2026-11-13 : rien ne doit bouger pendant qu'on joue) : sur un côté, chaque ligne a la
     largeur de six cartes, alignée à gauche ; en haut ou en bas, la main garde la
-    largeur de sa main au début de la donne (depart), centrée, et les cartes jouées se resserrent depuis la gauche
-    (l'utilisateur, 2026-11-13 : au début, la main centrée)."""
+    largeur de sa main au début de la donne (depart), et ses cartes restent centrées
+    quand on les joue (l'utilisateur, 2026-12-28 ; avant, elles se resserraient depuis la gauche)."""
     cls = " main-grande" * grande + " a-vous" * (grande and a_vous)
     contre = ""                     # alignées à gauche aussi pour le joueur de gauche : plus lisible (l'utilisateur, 2026-11-13)
     with (ui.column().classes("gap-1") if colonnes else
@@ -242,12 +276,13 @@ def dos(ou, n):
 def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True, clic=None, clic_partout=False):
     """La table, une grande surface vert clair : l'étui, les cartons, le pli et le mort posé dessus ; les mains des
     joueurs autour. contenu(siège, position) dessine une place ; sur_table : les positions posées sur la table (le mort) ;
-    tour : le siège qui doit enchérir ou jouer. ouvert : des mains visibles sur les côtés (Démo, Revoir, les mains
+    tour : le siège qui doit enchérir ou jouer. ouvert : des mains visibles sur les côtés (Revoir, les mains
     montrées) : les côtés ont la place de quatre cartes, sinon de deux (les mains cachées de Jouer). clic : un clic sur le
-    tapis lui-même, hors des cartes qu'on joue (Revoir, Démo : un pas en avant ; Jouer : ramasser le pli fini).
+    tapis lui-même, hors des cartes qu'on joue (Revoir : un pas en avant ; Jouer : ramasser le pli fini).
     Le dessin est une boîte de taille fixe (CSS : .cadre-table, en largeurs de carte et en --sp-*) que le CSS met à
     l'échelle de la place disponible : sa taille ne dépend jamais des cartes qui restent (la table tremblait en fin de
     donne quand un script la mesurait ; l'utilisateur, 2026-11-16 : la mise en page au CSS seul)."""
+    F.jeu["mort_avant"] = F.jeu.get("mort_vu"); F.jeu["mort_vu"] = (d["n"], False)   # le mort s'étale-t-il ? (mort_pose)
     haut, gauche, droite, bas = places
     large = "gauche" in sur_table or "droite" in sur_table          # le mort sur un côté : la table en 16:9
     haute = "haut" in sur_table or "bas" in sur_table               # le mort en haut ou en bas : la table plus haute que large
@@ -270,32 +305,27 @@ def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True,
             # à qui le tour : son nom et ses cartes luisent en jaune, vous comme les robots (l'utilisateur, 2026-11-11 :
             # ni triangle, ni soulignement, ni gras)
             etat = " a-jouer" if tour == x else ""; qui = ""   # à qui le tour : sa place (NORD…) sur fond jaune (2026-11-14)
-            if ou in ("haut", "bas") and ou in sur_table:   # le mort étalé en haut (en bas) : ses cartes centrées sur la table,
-                with ui.column().classes("items-center gap-1 w-full" + qui):   # son nom sur une ligne hors du tapis (nom_mort ;
-                    contenu(x, ou)                                            # sous ses cartes, essayé et refusé le 2026-11-13)
-            elif ou in ("haut", "bas"):               # « SUD Prénom NOM » sur une ligne, du côté extérieur : au-dessus des
-                with ui.column().classes("items-center gap-2" + qui):   # cartes en haut (un peu d'espace sous le titre de la
-                    if ou == "haut":                                    # page : il appartient à la table), dessous en bas
-                        ui.html(nom_html(nom_x, etat=etat, siege=x, une_ligne=True, bande=bande(x)), sanitize=False).style("margin-top:var(--sp-3)")
-                    emplacement(x, ou)
-                    if ou == "bas": ui.html(nom_html(nom_x, etat=etat, siege=x, une_ligne=True, bande=bande(x)), sanitize=False)
+            if ou in ("haut", "bas"):                 # sa main, ou le mort étalé, seule : son nom est sur le bord (nom_bord)
+                with ui.column().classes("items-center" + (" w-full" if ou in sur_table else "") + qui):
+                    if ou in sur_table: contenu(x, ou)
+                    else: emplacement(x, ou)
             elif ou in sur_table:                    # le mort étalé sur un côté de la table : son nom hors du tapis, dans
                 with ui.column().classes("items-start gap-1" + qui):   # la marge de ce côté (nom_mort, 2026-11-13)
                     contenu(x, ou)
             else:                                    # au-dessus de la main, aligné à gauche sur ses cartes ; la main seule
                 with ui.element("div").classes("main-cote" + qui):   # centrée sur le milieu de la table, le nom posé
-                    ui.html(nom_html(nom_x, deux_lignes=True, etat=etat, siege=x, bande=bande(x)), sanitize=False).classes("nom-cote")   # juste
+                    ui.html(nom_html(nom_x, deux_lignes=True, etat=etat, siege=x, bande=bande(x), lettre=True), sanitize=False).classes("nom-cote")   # juste
                     emplacement(x, ou)                                  # au-dessus (l'utilisateur, 2026-11-17)
-        with ui.element("div").classes("grille-table").style(tourne):   # trois colonnes : la table au milieu, les côtés égaux
-            def nom_mort(x):                         # le mort étalé en haut ou en bas : son nom hors du tapis, au-dessus
-                ui.html(nom_html(noms.get(x, ""), siege=x, une_ligne=True, etat=" a-jouer" if tour == x else "", bande=bande(x)),
-                        sanitize=False).style("margin-top:var(--sp-3)" if x == haut else "")   # (au-dessous) (2026-11-13)
+        with ui.element("div").classes("grille-table" + ("" if sur_table else " encheres")).style(tourne):   # trois colonnes : la table au milieu, les côtés égaux
+            def nom_bord(x, ou):                     # en haut : à cheval sur le bord de la table, comme un chevalet ; en bas : sous la main,
+                h = nom_html(noms.get(x, ""), siege=x, une_ligne=True, etat=(" a-jouer" if tour == x else "") + (" nomme" if noms.get(x) else ""),
+                             bande=bande(x), lettre=True)   # sans prendre de hauteur aux cartes (l'utilisateur, 2026-12-28)
+                ui.html(h, sanitize=False).classes("nom-bord " + ou + (" mort" if ou in sur_table else ""))
             with ui.column().classes("items-center rang-haut"):
                 if "haut" not in sur_table: place(haut, "haut")
-                else: nom_mort(haut)
             with ui.column().classes("items-end"):
                 if "gauche" not in sur_table: place(gauche, "gauche")
-                else: ui.html(nom_html(noms.get(gauche, ""), deux_lignes=True, droite=True, siege=gauche, bande=bande(gauche),
+                else: ui.html(nom_html(noms.get(gauche, ""), deux_lignes=True, droite=True, siege=gauche, bande=bande(gauche), lettre=True,
                                        etat=" a-jouer" if tour == gauche else ""), sanitize=False)
             with ui.column().classes("items-center gap-4 tapis").style(       # la table, carrée comme une vraie, à la taille de la fenêtre
                     f"{forme}background:var(--bc-table);border:1px solid var(--bc-feutre-800);border-radius:var(--table-r);padding:var(--sp-3);"   # le feutre vert billard (2026-11-30)
@@ -303,6 +333,7 @@ def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True,
                     + (";cursor:pointer" if clic else "")) as tapis_:
                 if clic: tapis_.on("click" if clic_partout else "click.self", lambda: clic())   # le tapis seul : jamais une carte
                 # qu'on joue ; clic_partout : n'importe où sur la table, l'étui compris (« commencer les enchères »)
+                nom_bord(haut, "haut"); nom_bord(bas, "bas")
                 if "haut" in sur_table: place(haut, "haut")
                 for ou, x in (("gauche", gauche), ("droite", droite)):   # le mort d'un côté : sur la table, contre son bord
                     if ou in sur_table:
@@ -314,11 +345,10 @@ def table(d, places, contenu, centre=None, sur_table=(), tour=None, ouvert=True,
                 if "bas" in sur_table: place(bas, "bas")
             with ui.column().classes("items-start"):
                 if "droite" not in sur_table: place(droite, "droite")
-                else: ui.html(nom_html(noms.get(droite, ""), deux_lignes=True, siege=droite, bande=bande(droite),
+                else: ui.html(nom_html(noms.get(droite, ""), deux_lignes=True, siege=droite, bande=bande(droite), lettre=True,
                                        etat=" a-jouer" if tour == droite else ""), sanitize=False)
             with ui.column().classes("items-center rang-bas" + ("" if "bas" in sur_table else " en-retrait")):
                 if "bas" not in sur_table: place(bas, "bas")             # votre main, un peu en retrait de la table
-                else: nom_mort(bas)
 
 
-NOMS = ("rangees_plis", "plis_gardes", "roule_depuis", "compte_html", "carte_posee", "pli_cartes", "pli_en_cours", "pli_html", "etui", "tapis_encheres", "carte_el", "mort_etale", "serrer", "largeur_main", "eventail", "dos", "table",)   # rangés dans F par fenetre.construire
+NOMS = ("rangees_plis", "plis_gardes", "roule_depuis", "compte_html", "carte_posee", "pli_cartes", "pli_en_cours", "pli_html", "etui", "tapis_encheres", "carte_el", "mort_pose", "reste_pose", "mort_etale", "serrer", "largeur_main", "eventail", "dos", "table",)   # rangés dans F par fenetre.construire

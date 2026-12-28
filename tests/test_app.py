@@ -232,7 +232,7 @@ print("ok")
 # l'aide selon la page : chaque section de AIDE_POUR existe dans l'aide, et la clé la plus précise gagne
 ancres = {a for _, _, secs in app.sections_aide() for a, _ in secs}
 assert set(app.AIDE_POUR.values()) <= ancres, set(app.AIDE_POUR.values()) - ancres
-assert app.section_aide("Fichier", "nouveau", "themes") == "themes" and app.section_aide("Fichier", "nouveau") == "importer"
+assert app.section_aide("Fichier", "entrainement") == "themes" and app.section_aide("Fichier", "nouveau") == "importer"
 assert app.section_aide("Jouer", "carte") == "jouer-carte" and app.section_aide("Inconnu") == "premiere-fois"
 assert len(app.sections_aide()) == 11 and all(secs for _, _, secs in app.sections_aide())
 cats = app.categories_aide()                               # cinq catégories, chaque page dans la sienne

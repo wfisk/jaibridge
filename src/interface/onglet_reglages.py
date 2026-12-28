@@ -358,7 +358,7 @@ def panneau():
       F.a_maj = maj.annulable()
       if F.a_maj:                                         # juste après une mise à jour : on peut revenir en arrière, une fois
           with ui.column().classes("w-full gap-2 p-3 mt-1").style(
-                  "border:1px solid var(--bc-tapis-300);border-radius:10px;background:var(--bc-tapis-50)"):
+                  "border:1px solid var(--bc-tapis-300);border-radius:10px;background:var(--bc-blanc)"):
               ui.label(f"J'ai bridge est passé de la version {F.a_maj['avant']} à la {F.a_maj['apres']}. Si quelque chose ne va "
                        f"pas, vous pouvez revenir à la {F.a_maj['avant']}, telle que vous l'aviez.").classes("text-base")
               def confirmer_annulation(a_maj=F.a_maj):

@@ -169,7 +169,7 @@ async def c_rapports(c, demo):
 
 
 async def c_themes(c, demo):
-    await ouvrir(c, demo, {"onglet": "Fichier", "fichier": "nouveau", "nouveau": "themes"})
+    await ouvrir(c, demo, {"onglet": "Fichier", "fichier": "entrainement"})
     await capture(c, "themes", clip=(0, 0, LARGEUR, 850))
 
 

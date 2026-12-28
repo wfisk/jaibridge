@@ -14,7 +14,10 @@ def construire():
     for m in MODULES:
         for nom in m.NOMS: setattr(F, nom, getattr(m, nom))
     ui.colors(primary="#1f6b45")
-    ui.add_css("body, .q-layout, .q-page, .q-page-container, .q-tab-panels, .q-tab-panel { background: var(--bc-blanc); } "   # une page toute blanche
+    ui.add_css("body, .q-layout, .q-page, .q-page-container, .q-tab-panels, .q-tab-panel { background: var(--bc-tapis-50); } "   # la page : le
+               # crème du site (l'utilisateur, 2026-12-27) ; blanc, ce qu'on lit ou remplit (cartes, cadres, champs, boutons) et l'aide
+               "body:has(.page-blanche), body:has(.page-blanche) :is(.q-layout, .q-page, .q-page-container, .q-tab-panels, .q-tab-panel) { background: var(--bc-blanc); } "
+               ".q-page .q-field--outlined .q-field__control, .q-page .q-btn--outline { background: var(--bc-blanc); } "
                # l'échelle du texte (palette.TEXTE, l'utilisateur, 2026-11-17) : 16 le texte et les boutons, 14 les listes, la
                # navigation et les bulles, 13 les en-têtes de colonnes et les petites étiquettes ; jamais moins de 13
                "body { font-size: var(--fs-texte); } .q-btn { text-transform: none; } .q-btn .block { font-size: var(--fs-texte); } "
@@ -28,8 +31,8 @@ def construire():
                ".q-table td { font-size: var(--fs-texte) !important; padding: 4px 6px !important; } "
                ".q-table th { font-size: var(--fs-petit) !important; padding: 4px 6px !important; font-weight: 700; }"
                ".classement th, .classement td { font-size: var(--fs-titre) !important; padding: 6px 10px !important; }" + CSS_AIDE + CSS_CARTES
-               + systeme_vue.CSS)
-    ui.add_head_html(palette.css() + JS_ECHELLE + JS_GLISSE + JS_SENS + JS_SUR_PAGE + JS_SYSTEME)   # les couleurs : --bc-… (palette.py)
+               + systeme_vue.CSS + CSS_BARRE_JOUER)
+    ui.add_head_html(palette.css() + JS_ECHELLE + JS_GLISSE + JS_SENS + dessin.JS_CARTONS + JS_SUR_PAGE + JS_SYSTEME)   # les couleurs : --bc-… (palette.py)
     F.z = taille_texte()
     ui.add_head_html(f"<style>:root {{ zoom: {F.z}; --zoom: {F.z}; }}</style>")   # la taille du texte choisie dans Réglages
     F.seances, F.dossier = reglages()
@@ -47,14 +50,15 @@ def construire():
 
     F.qui_ = {"noms": [], "choix": None}
 
-    F.jeu = {"cle": None, "mode": lire_etat().get("mode_jouer") or "jouer"}   # la donne en cours dans l'onglet Jouer ; Jouer | Démonstration (gardé)
+    F.jeu = {"cle": None, "mode": "analyse" if F.PAGE.get("onglet") == "Analyse" else {"demo": "revoir"}.get(lire_etat().get("mode_jouer"), lire_etat().get("mode_jouer")) or "jouer"}   # la donne en
+                                                             # cours dans Jouer ; le mode, gardé (Analyse : un onglet jusqu'à la 2.7)
 
     F.COUL_BOITE = dessin.COUL_BOITE                         # les couleurs des cartons
 
     F.CARTE_H, F.PAS_COLONNE = CARTE_L * 3 / 2, 26   # une carte (2:3, --carte-h), et ce qu'en montre la suivante dans une colonne du mort
     F.HAUT_NOM_MORT = 12              # le bord de la table (le nom du mort est hors du tapis) : là commencent ses colonnes
     F.BORD_PLIS = 12 + 28             # vos plis gardés : à 12 px du bord, hauts de 28 px
-    F.HAUTEUR_TABLE_HAUTE = COTE_TABLE_PX + HAUT_MORT   # la table quand le mort est étalé en haut ou en bas
+    F.HAUTEUR_TABLE_HAUTE = 412 + HAUT_MORT   # --table-cote + --haut-mort : la table quand le mort est étalé en haut ou en bas
     F.CROIX_DX, F.CROIX_DY = 60, 50   # le pli en croix : les cartes des côtés à ±60 px du centre, celles du haut et du bas à ±50
     F.BORD_PLI = 54          # une carte jouée : sur la table, devant son joueur, au-delà de ses plis gardés (12 + 30 px)
     F.ICI_PLI = {"haut": f"top:{F.BORD_PLI}px;left:50%;transform:translateX(-50%)",
@@ -120,7 +124,7 @@ def construire():
 
     F.vue_aide = {"k": int(F.PAGE.get("aide") or 0)}          # la section de l'aide montrée
 
-    F.PAGES = {"Fichier": [("nouveau", "Nouveau"), ("ouvrir", "Ouvrir une séance"),   # (Importer : une des trois façons de Nouveau)
+    F.PAGES = {"Fichier": [("nouveau", "Nouveau"), ("entrainement", "Créer un entraînement"), ("ouvrir", "Ouvrir une séance"),   # (Importer : une des trois façons de Nouveau)
                          ("infos", "Infos"), ("exporter", "Exporter…"), ("dossier", "Ouvrir le dossier de travail")],
              "Rapports": [("creer", "Créer les rapports"), ("seance", "Rapports de la séance")],   # (le bilan : bilan.py, à la main)
              "Système": SYSTEME_PAGES,                                      # le système des robots, puis votre fiche
@@ -132,7 +136,7 @@ def construire():
     # les outils de développement, dans un dépôt Git seulement (DEV : pas chez les membres)
     F.GROUPES_PAGES = {"Système": SYSTEME_GROUPES, "Réglages": {"nom": "Vous", "dossiers": "Vos séances", "maj": "Le programme", "design": "Outils de développement"}}
     F.vue_page = {"Fichier": "nouveau" if F.PAGE.get("fichier") == "importer" else
-                           F.PAGE.get("fichier") if F.PAGE.get("fichier") in ("nouveau", "ouvrir", "infos", "exporter", "dossier") else "ouvrir",
+                           F.PAGE.get("fichier") if F.PAGE.get("fichier") in ("nouveau", "entrainement", "ouvrir", "infos", "exporter", "dossier") else "ouvrir",
                 "Rapports": F.PAGE.get("rapports") if F.PAGE.get("rapports") in ("creer", "seance") else "creer",
                 "Réglages": F.PAGE.get("reglages") if F.PAGE.get("reglages") in ("affichage", "nom", "dossiers", "expert", "sauvegarde", "maj", "contact") + ("design",) * DEV else
                     "maj" if F.PAGE.get("reglages") == "nouveautes" else "affichage",
@@ -140,8 +144,8 @@ def construire():
                     "systeme" if F.PAGE.get("reglages") == "systeme" else "sy-vue"}
     F.sy_cherche = {"t": ""}                                # Système : la recherche
 
-    F.facon = {"k": F.PAGE.get("nouveau") if F.PAGE.get("nouveau") in ("bws", "pbn", "themes") else   # Fichier, Nouveau : la façon choisie
-             ("bws" if F.PAGE.get("fichier") == "importer" else "themes")}
+    F.facon = {"k": F.PAGE.get("nouveau") if F.PAGE.get("nouveau") in ("bws", "pbn") else   # Fichier, Nouveau : la façon choisie
+             "bws"}
 
     F.sauve = {"fait": "", "faute": ""}                     # Réglages, Sauvegarder mes séances
     F.a_importer = {"chemin": None, "prop": None, "titre": "", "nom": "", "nom_touche": False, "lecture": False, "faute": "", "date": ""}
@@ -157,35 +161,30 @@ def construire():
             with ui.button(on_click=lambda: F.basculer_liste()).props("flat dense round color=grey-7").classes("mr-1") \
                     as F.bouton_barre:                     # montrer / cacher la barre de gauche, à sa place fixe : l'icône d'un
                 F.icone_barre = ui.html(icone_panneau(False), sanitize=False)   # panneau latéral, pas un menu (l'utilisateur)
-            with ui.tabs().props("no-caps dense inline-label align=left active-color=primary indicator-color=primary").classes("text-gray-700 grow") as F.onglets:   # les onglets, dans la barre
+            with ui.tabs().props("no-caps dense inline-label align=left breakpoint=0 active-color=primary indicator-color=primary").classes("text-gray-700 grow") as F.onglets:   # les onglets, dans la barre
                 F.o_fichier = ui.tab("Fichier")                     # une page, comme Rapports et Réglages : sa barre à gauche
-                F.o_donnes = ui.tab("Donnes")
-                F.o_jouer = ui.tab("Jouer")
-                F.o_analyse = ui.tab("Analyse")
+                F.o_donnes = ui.tab("Donnes")                       # la séance, le jeu et l'analyse (editeur.vue_montree)
                 F.o_rapports = ui.tab("Rapports")
-                F.o_systeme = ui.tab("Système")                     # le système des robots et votre fiche : comme Réglages, il ne
-                                                                  # dépend pas de la séance ouverte, à côté de lui (2026-11-16)
+                F.o_systeme = ui.tab("Système")                     # ces deux-là ne dépendent pas de la séance ouverte
                 F.o_reglages = ui.tab("Réglages")
-                F.o_aide = ui.tab("Aide").classes("hidden")          # la page d'aide : montrée par le bouton de droite
+                F.o_aide = ui.tab("Aide").classes("hidden")          # la page d'aide : montrée par l'icône de droite
+            # à droite, deux icônes seules, leur nom au survol (l'utilisateur, 2026-12-27)
             @ui.refreshable
-            def badge_brouillon():                               # le Brouillon, toujours à portée : ouvert d'un clic
-                n_ = brouillon.nombre()
-                with ui.button(on_click=lambda: F.ouvrir_brouillon()).props("flat no-caps dense").classes("px-3") \
-                        .tooltip("Le Brouillon : les donnes que vous y avez mises, pour préparer un cours"):
-                    with ui.row().classes("items-center gap-1 no-wrap"):
-                        ui.icon("shopping_basket", size="20px").classes("text-gray-700")
-                        ui.label("Brouillon").classes("text-gray-800")
-                        if n_: ui.label(str(n_)).style("background:var(--bc-success-bg-subtle);color:var(--bc-success-text-emphasis);"
-                                                       "border-radius:10px;padding:0 7px;font-size:13px;font-weight:700")
+            def badge_brouillon():                               # le Brouillon, toujours à portée : un menu
+                n_ = brouillon.nombre(); dit = f"Brouillon : {n_} donne{'s' if n_ > 1 else ''}" if n_ else "Brouillon"
+                with ui.button().props(f'flat round aria-label="{dit}"') as b_:
+                    ui.icon("shopping_basket", size="24px").classes("text-gray-700")
+                    if n_: ui.label(str(n_)).classes("absolute").style(
+                        "top:0;right:0;background:var(--bc-success-bg-subtle);color:var(--bc-success-text-emphasis);"
+                        "border-radius:10px;padding:0 6px;font-size:13px;line-height:18px;font-weight:700")
+                    F.menu_brouillon()
+                b_.tooltip(dit)
             F.badge_brouillon = badge_brouillon
             F.badge_brouillon()
-            with ui.button(on_click=lambda: F.ouvrir_aide()).props("flat no-caps dense").classes("px-3") as F.aide:   # l'aide de la page ouverte
-                with ui.row().classes("items-center gap-1 no-wrap"):   # une icône de couleur : l'aide se voit (l'utilisateur, 2026-11-12)
-                    ui.icon("help", size="22px").style("color:var(--bc-pique-600)")
-                    ui.label("Aide")
-            F.onglets.on_value_change(lambda e: (F.aide.classes(add="bg-green-50 font-bold") if e.value in (F.o_aide, "Aide")
-                                               else F.aide.classes(remove="bg-green-50 font-bold"), F.montrer_barre(), F.barre_seance.refresh(),
-                                               F.vue_analyse.refresh(), F.vue_jouer.refresh(), F.montrer_controles(), F.retenir_page(),
+            with ui.button(on_click=lambda: F.ouvrir_aide()).props('flat round aria-label="Aide"').tooltip("Aide sur cette page") as F.aide:
+                ui.icon("help", size="26px").style("color:var(--bc-pique-600)")   # en couleur : l'aide se voit (2026-11-12)
+            F.onglets.on_value_change(lambda e: (F.aide.classes(add="bg-green-50") if e.value in (F.o_aide, "Aide")
+                                               else F.aide.classes(remove="bg-green-50"), F.redessiner(),
                                                e.value in (F.o_fichier, "Fichier") and F.rafraichir_fichier()))
 
     with ui.left_drawer(value=False, fixed=True, bordered=True).props(f"width={LARGEUR_BARRE} behavior=desktop") \
@@ -211,21 +210,14 @@ def construire():
                 F.faute_i = ui.label("").classes("text-base text-red-800")
                 for F.x_ in (F.barre_i, F.texte_i, F.faute_i): F.x_.set_visibility(False)   # vides : pas de place prise au-dessus de la donne
                 F.faute_i.bind_visibility_from(F.faute_i, "text", backward=bool)
-                F.vue_seance()
-
-            with ui.tab_panel(F.o_jouer).classes("px-0 pt-0"):   # en haut, la marge de gauche seulement (l'utilisateur, 2026-11-11)
-                F.vue_jouer()
-
-            with ui.tab_panel(F.o_analyse).classes("px-0 pt-0 gap-3"):
-                with ui.column().classes("w-full gap-3 pb-3 border-b border-gray-200") as F.controles:   # fixe : la barre y avance
-                    with ui.row().classes("w-full items-center gap-4 no-wrap"):
-                        F.creer = ui.button("Lancer l'analyse", icon="play_arrow", on_click=lambda: F.demarrer()).classes("text-base px-6")
-                    F.barre = ui.linear_progress(value=0, show_value=False).props("size=16px rounded").classes("max-w-xl")
-                    F.texte = ui.label("").classes("text-base")
-                    F.stop = ui.button("Annuler", on_click=annuler).props("outline")
+                with ui.column().classes("w-full max-w-xl gap-1 bg-green-50 rounded px-3 py-2") as F.controles:   # page Séance :
+                    with ui.row().classes("w-full items-center justify-between no-wrap"):   # le coach analyse, tout seul
+                        F.texte = ui.label("").classes("text-base")
+                        F.stop = ui.button("Annuler", on_click=lambda: F.arreter_analyse()).props("flat no-caps dense")
+                    F.barre = ui.linear_progress(value=0, show_value=False).props("size=12px rounded")
                     F.faute = ui.label("").classes("text-base text-red-800")
-                    F.fait_a = ui.label("").classes("text-base text-primary")
-                F.vue_analyse()
+                # la vue du mode se dessine, les deux autres se taisent (editeur.vue_montree)
+                F.vue_seance(); F.vue_jouer(); F.vue_analyse()
 
             F.pages_ui = {}
             with ui.tab_panel(F.o_rapports).classes("px-0 pt-0 gap-4 max-w-xl"):
@@ -239,11 +231,11 @@ def construire():
 
             F.montrer_pages()                                # chaque onglet à pages s'ouvre sur sa première page
 
-            with ui.tab_panel(F.o_aide).classes("px-0 pt-0").style("max-width:1100px"):   # une page comme les autres : un onglet la quitte
+            with ui.tab_panel(F.o_aide).classes("px-0 pt-0 page-blanche").style("max-width:1100px"):   # une page comme les autres : un onglet la quitte
                 F.page_aide()                                    # une section à la fois, choisie dans la barre de gauche
 
-            with ui.tab_panel(F.o_fichier).classes("px-0 pt-0 max-w-3xl") as F.panneau_fichier, \
-                    ui.column().classes("w-full gap-0") as F.pages_ui["nouveau"]:   # Fichier : ses pages, la première Nouveau
+            with ui.tab_panel(F.o_fichier).classes("px-0 pt-0").style("max-width:1160px") as F.panneau_fichier, \
+                    ui.column().classes("w-full gap-0 max-w-3xl") as F.pages_ui["nouveau"]:   # Fichier : ses pages, la première Nouveau
                 onglet_fichier.panneau()
 
     onglet_fichier.pages_ouvrir_nouveau()
@@ -378,7 +370,7 @@ def construire():
     ui.timer(.4, F.rafraichir)
     ui.timer(.5, lambda: F.montrer_titre(), once=True)
     F.pages_ui["systeme"].move(F.systeme_col)                # votre fiche de conventions : dans l'onglet Système (2026-11-16)
-    F.depart = {"Fichier": F.o_fichier, "Jouer": F.o_jouer, "Analyse": F.o_analyse, "Système": F.o_systeme, "Rapports": F.o_rapports, "Réglages": F.o_reglages,
+    F.depart = {"Fichier": F.o_fichier, "Système": F.o_systeme, "Rapports": F.o_rapports, "Réglages": F.o_reglages,
               "Aide": F.o_aide}.get(F.PAGE.get("onglet"))
     if F.depart: ui.timer(.05, lambda: F.onglets.set_value(F.depart), once=True)   # l'onglet de la dernière fois
     F.montrer_barre(); F.montrer_controles()       # la fenêtre naît avec le titre du programme seul

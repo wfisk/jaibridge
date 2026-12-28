@@ -7,7 +7,8 @@ dans `ffb/` avant de s'y fier.
 ## Ouvertures
 - 1♣ / 1♦ : 12–21 H, la mineure la plus longue ; 1♣ avec 3-3, 1♦ avec 4-4 ou plus (SEF 2024)
 - 1♥ / 1♠ : 12–21 H, 5+ cartes
-- 1SA : 15–17 H, régulier ; aussi avec 15–16 H et une majeure 5e en 5-3-3-2, ou une mineure 6e en 6-3-2-2 (SEF 2024)
+- 1SA : 15–17 H, régulier ; aussi avec 15–16 H et une majeure 5e en 5-3-3-2, une mineure 6e en 6-3-2-2,
+  ou une mineure 5e et quatre cœurs ou carreaux en 5-4-2-2 (SEF 2024)
   Sur un texas, rectification fittée avec quatre atouts et 16–17 H : 1SA – 2♦ – 3♥, 1SA – 2♥ – 3♠ ; le répondant
   dit la manche dès 5 H.
 - 2♣ : fort indéterminé (SEF 2024 : 22–23 HL régulier, ou une main forte de 8 levées et plus)
@@ -154,7 +155,7 @@ Là où le moteur garde autre chose que le SEF, c'est que le SEF perdait au banc
 - Couleur au palier de 2 : six cartes, 11–18 HL ; 2♥ sur 1♠ aussi avec cinq beaux cœurs et 14–18 HL ; 2♣ sur 1♣ est
   naturel (SEF 2024)
 - Saut faible : 6 cartes, 6–10 H (sauf 2♦ sur 1♣ et 3♣ sur une majeure : bicolores, ci-dessous) ; le SEF veut sept
-  cartes au palier de 3
+  cartes au palier de 3 ; huit cartes : le palier de 4
 - Bicolores 5-5 (au moins), alertés, sans maximum : six perdantes au plus (une de moins vulnérable contre non
   vulnérable) ; le bicolore majeur (2♦ sur une mineure) dès sept perdantes, non vulnérable. Pas de bicolore avec une majeure 6e (on la nomme), ni 2SA mineur avec
   trois cartes dans l'autre majeure (le livre FFB « L'intervention », 1.4) :
@@ -224,7 +225,8 @@ Là où le moteur garde autre chose que le SEF, c'est que le SEF perdait au banc
 - Soutien : 6–10 DH au palier le plus bas, saut = invitation (11–12), manche en majeure avec 13+ et 3 cartes
   (avec 4 cartes et 13+ : cue-bid, voir Cue-bids)
 - Soutien mineur avec 13+ H et un arrêt : 3SA **(à confirmer)**
-- Contre Spoutnik : 8+ HL, 4 cartes dans la ou les majeures non nommées (SEF 2024)
+- Sur 1♣ / 1♦ – (1♦ / 1♥) : une majeure 4e se nomme au palier de 1, dès 7 HL ; le contre la dénie (SEF 2024 p. 14)
+- Contre Spoutnik sur les autres interventions : 8+ HL, 4 cartes dans la ou les majeures non nommées (SEF 2024)
 - Après leur contre d'appel : surcontre avec 10+ H (SEF 2024) ; leur partenaire se sauve dans sa meilleure couleur
 - Couleur 5e : au palier de 1 avec 6+ H, au palier de 2 avec 11+ H (forcing)
 - SA avec arrêt : 1SA 8–10, 2SA 11–12, 3SA 13+

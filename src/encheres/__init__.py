@@ -1019,7 +1019,7 @@ def cote_defense(m, s, hist, infos, etat, seq):
     moi = mes[-1]
     if moi.nature == "cue": return apres_mon_cue(m, s, moi, etat, True)
     if dp.nature == "cue": return reponse_cue_intervenant(m, dp, dernier)
-    if moi.nature == "appel" and du_part and len(mes) == 1 and m.hcp >= 17:   # contre fort : montrer sa couleur
+    if moi.nature == "appel" and du_part and len(mes) == 1 and m.hcp >= 17 and len(set(eux)) < 4:   # contre fort : montrer sa couleur
         pc = dp.enchere[1:] if dp.enchere not in DOUBLES else None
         c = m.longue([x for x in COULEURS if x not in eux])
         if m.L[c] >= 5 and c != pc and (not pc or pc == "SA" or m.L[pc] < 4):
@@ -1029,7 +1029,7 @@ def cote_defense(m, s, hist, infos, etat, seq):
     if a: return a
     if not du_part:                                       # j'ai parlé seul : le partenaire a passé
         moi = mes[-1]
-        if moi.nature == "appel" and m.hcp >= 17:          # contre fort : nommer sa couleur
+        if moi.nature == "appel" and m.hcp >= 17 and any(x not in eux for x in COULEURS):   # contre fort : nommer sa couleur
             c = m.longue([x for x in COULEURS if x not in eux])
             n = S.plus_bas(c, dernier)
             if n <= 3: return Appel(e(n, c), f"contre fort puis {m.L[c]} cartes à {c}", (17, 21), {c: 5})
@@ -1266,6 +1266,7 @@ def apres_blackwood(m, atout, reponse, part):
     manque = 5 - mes - lui
     if manque >= 2:
         if rang(e(5, atout)) > rang(reponse): return Appel(e(5, atout), "il manque deux clés", nature="conclusion")
+        if e(5, atout) == reponse: return Appel("passe", "il manque deux clés : on s'arrête à 5" + atout, nature="conclusion")
         return Appel(e(6, atout), "il manque deux clés, mais 5" + atout + " n'est plus possible", nature="conclusion")
     if DAME_ATOUT and manque == 1 and "D" not in m.cartes[atout] and m.L[atout] + part.L[atout] < 10:
         cinq = e(5, atout)
@@ -1294,6 +1295,44 @@ def apres_dame(m, atout, reponse):
 def moi_pts(m, moi):
     """La force qu'on montre en invitant : le partenaire doit pouvoir compter dessus."""
     return max(m.hcp, moi.pts[0])
+
+
+ACCEPTE_MINEURE = True          # sur cette invitation en mineure : 3SA avec l'arrêt et les points, 5 en mineure avec les siens seulement
+INVITE_SA_TENUE = True          # pas d'invitation à 2SA avec une courte ou une couleur découverte quand une couleur s'offre (2026-12-28)
+
+
+def invite_couleur(m, s, nos, part, moi, dernier):
+    """Au lieu d'inviter à 2SA avec une main irrégulière qui ne tient pas toutes les couleurs : ma couleur sixième, ou
+    celle du partenaire avec un fit de huit cartes, au palier de 3 ; None s'il n'y a rien de mieux que 2SA."""
+    if m.reguliere: return None
+    eux = {b.enchere[1:] for x, b in _HIST if camp(x) != camp(s) and b.enchere[0].isdigit() and b.enchere[1:] in COULEURS
+           and b.nature not in ARTIFICIELLES}
+    trou = [c for c in COULEURS if part.L[c] < 4 and (not S.arret(m, c) if c in eux else m.L[c] <= 1 or (m.L[c] <= 2 and not S.arret(m, c)))]
+    if not trou: return None
+    pts = (moi_pts(m, moi), moi_pts(m, moi) + 2)
+    choix = [c for c in COULEURS if c not in eux and (m.L[c] + part.L[c] >= 8 or m.L[c] >= 6)]
+    for c in sorted(choix, key=lambda c: (-(m.L[c] + part.L[c]), -m.L[c])):
+        if S.plus_bas(c, dernier) <= 3:
+            n = max(S.plus_bas(c, dernier), 3)
+            a = Appel(e(n, c), f"{m.L[c]} cartes à {c}, {'/'.join(trou)} mal tenu : la couleur plutôt que 2SA, invitation",
+                      pts, {c: m.L[c]}, nature="invite")
+            a.pour_sa = True                                # en mineure : le partenaire dit 3SA s'il tient leur couleur
+            return a
+    return None
+
+
+DEJA_REFUSE = True              # pas d'invitation quand le partenaire a passé sur ma dernière enchère (2026-12-28)
+MANCHE_SA_TENUE = True          # pas de 3SA avec une courte non tenue quand six cartes en majeure s'offrent
+
+
+def manche_couleur(m, s, part):
+    """4 dans ma majeure sixième plutôt que 3SA, avec une main irrégulière et une courte découverte."""
+    if m.reguliere: return None
+    trou = [c for c in COULEURS if part.L[c] < 4 and m.L[c] <= 2 and not S.arret(m, c)]
+    M = m.longue(MAJEURES)
+    eux = {b.enchere[1:] for x, b in _HIST if camp(x) != camp(s)}
+    if not trou or m.L[M] < 6 or M in eux: return None
+    return Appel(e(4, M), f"{m.L[M]} cartes à {M}, {'/'.join(trou)} mal tenu : la manche à la couleur plutôt que 3SA", nature="conclusion")
 
 
 OUVREUR_12 = True              # placer : le partenaire qui a ouvert d'un compte pour 12 H au moins
@@ -1339,6 +1378,7 @@ def placer(m, s, nos, infos, dernier, adverse=False):
             maxi = val + part.pts[0] >= SEUIL_MANCHE[d] - (INVITE_VUL if vul else 0)
         if dp.nature == "choix":
             M = dp.atout
+            if M is None: return Appel("passe", "3SA, choisi par le partenaire")   # après 1SA – 2♣ – 2♥ – 3♦ : pas de majeure à choisir
             return Appel(e(4, M), f"{m.L[M]} cartes à {M} : le fit, la manche à la couleur", nature="conclusion") if m.L[M] >= 3 \
                 else Appel("passe", f"{m.L[M]} cartes à {M} seulement : on joue 3SA")
         if dp.enchere == "4SA": return Appel("6SA", "maximum, accepte le chelem", nature="conclusion") if maxi else Appel("passe", "minimum")
@@ -1352,6 +1392,12 @@ def placer(m, s, nos, infos, dernier, adverse=False):
                    and b.nature not in ARTIFICIELLES}                       # que 5m, avec l'arrêt dans leur couleur (la FFB,
             if eux and all(S.arret(m, c) for c in eux) and m.hcp + bonus_sa(m) + part.pts[0] >= SEUIL_MANCHE["SA"]:   # donne 1 du 12/12)
                 return Appel("3SA", f"{m.hcp} H, arrêt à {'/'.join(sorted(eux))} : 3SA plutôt que 5{d}", nature="conclusion")
+        if ACCEPTE_MINEURE and d in "♦♣" and getattr(dp, "pour_sa", False):
+            eux = {b.enchere[1:] for x, b in _HIST if camp(x) != camp(s) and b.enchere[0].isdigit() and b.enchere[1:] != "SA"
+                   and b.nature not in ARTIFICIELLES}
+            if rang("3SA") > rang(dernier) and all(S.arret(m, c) for c in eux) and m.hl + bonus_sa(m) + part.pts[0] >= SEUIL_MANCHE["SA"]:
+                return Appel("3SA", f"{m.hcp} H" + (f", arrêt à {'/'.join(sorted(eux))}" if eux else "") + " : 3SA plutôt que 5" + d, nature="conclusion")
+            maxi = max(val, valeur_fit(m, d, part.L[d])) + part.pts[0] >= SEUIL_MANCHE[d]
         if maxi:
             cible = e(MANCHE[d], d)
             if rang(cible) > rang(dernier): return Appel(cible, "accepte l'invitation", nature="conclusion")
@@ -1395,10 +1441,18 @@ def placer(m, s, nos, infos, dernier, adverse=False):
             return Appel("4SA", f"Blackwood 3041, atout {d}", nature="blackwood", atout=d)
     cible_manche = e(MANCHE[d], d)
     if tmin >= seuil:
+        if MANCHE_SA_TENUE and d == "SA" and rang("3SA") > rang(dernier):
+            b = manche_couleur(m, s, part)
+            if b: return b
         if rang(cible_manche) > rang(dernier): return Appel(cible_manche, "manche", nature="conclusion")
         return Appel("passe", "manche atteinte")
-    if tmax >= seuil and (tmin >= seuil - 3 or (tmin + tmax) / 2 >= seuil - 2):
+    # le partenaire a passé sur ma dernière enchère : il a refusé la manche, leur réveil n'y change rien (1♥ – 1SA – 2♣ – – 2♠ : 2SA « invitation » avec un singleton)
+    refusee = DEJA_REFUSE and len(_SEQ) >= 6 and _SEQ[-2] == "passe" and _SEQ[-3] == "passe" and _SEQ[-4] not in DOUBLES + ("passe",)
+    if not refusee and tmax >= seuil and (tmin >= seuil - 3 or (tmin + tmax) / 2 >= seuil - 2):
         inv = e(MANCHE[d] - 1, d)
+        if INVITE_SA_TENUE and d == "SA":
+            b = invite_couleur(m, s, nos, part, moi, dernier)
+            if b: return b
         if rang(inv) > rang(dernier): return Appel(inv, "invitation à la manche", (moi_pts(m, moi), moi_pts(m, moi) + 2), nature="invite")
         return Appel("passe", "trop haut pour inviter")
     # partielle : rester dans le fit s'il y en a un

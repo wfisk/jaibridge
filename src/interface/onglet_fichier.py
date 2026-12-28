@@ -3,6 +3,7 @@
 Les noms de la page (état, fonctions de tous les modules de l'interface) sont dans F (interface.commun) :
 fenetre.construire les y range à chaque ouverture de la page."""
 from interface.commun import *  # noqa: F401,F403 — les outils communs et F
+import cas_themes
 
 
 def montrer_titre():
@@ -34,7 +35,7 @@ async def chercher_maj():
 def lancer_maj():
     v = F.maj_vue["version"]
     if not v: return
-    if any(x.actif for x in (T, D, I)):
+    if not libre():
         F.etat_maj.text = "Un calcul est en cours : attendez qu'il se termine, puis recommencez."; return
     opts = {"creationflags": 0x00000008 | 0x00000200} if sys.platform == "win32" else {"start_new_session": True}
     subprocess.Popen([sys.executable, "-I", "-X", "utf8", os.path.join(ICI, "maj.py"), "--appliquer", v,
@@ -48,7 +49,7 @@ def annuler_maj():
     """« Annuler la mise à jour » : la version d'avant revient telle qu'elle était (maj.annuler), sans rien télécharger."""
     a = maj.annulable()
     if not a: return
-    if any(x.actif for x in (T, D, I)):
+    if not libre():
         F.etat_maj.text = "Un calcul est en cours : attendez qu'il se termine, puis recommencez."; return
     ecrire_etat(maj_annulee=a["apres"])
     if maj.cle(a["avant"]) < (2,):                      # une version 1.x ne connaît que .bc.json : les séances le redeviennent
@@ -63,16 +64,16 @@ def annuler_maj():
 
 def choisir(c):
     F.choix["chemin"] = c; F.faute.text = ""
-    retenir(c); F.montrer_titre(); F.vue["entree"] = "seance"; F.vue.pop("version", None); F.expert_msg.update(texte="", faute=False); F.vue_seance.refresh(); F.barre_seance.refresh(); F.montrer_barre(); F.montrer_controles()
-    F.resultats.refresh(); F.vue_analyse.refresh(); F.choix_r.update(quelles="toutes", nums=[]); F.options_rapports.refresh()
+    retenir(c); F.montrer_titre(); F.vue["entree"] = "seance"; F.vue.pop("version", None); F.vue["edition"] = None; F.expert_msg.update(texte="", faute=False); F.redessiner()
+    F.resultats.refresh(); F.choix_r.update(quelles="toutes", nums=[]); F.options_rapports.refresh()
     try: F.choix_moi.set_options(F.options_joueurs(moi.nom()), value=moi.nom() or "")   # « Vous êtes » : les joueurs de cette séance
     except (NameError, AttributeError): pass
-    if F.onglets.value not in (F.o_donnes, F.o_analyse, F.o_rapports, "Donnes", "Analyse", "Rapports"): F.onglets.set_value(F.o_donnes)
+    if F.onglets.value not in (F.o_donnes, F.o_rapports, "Donnes", "Rapports"): F.onglets.set_value(F.o_donnes)
 
 
 async def preparer_import(b):
     """Un fichier à importer : Fichier, Nouveau montre le titre et le nom proposés ; rien n'est écrit avant « Importer »."""
-    if T.actif or D.actif or I.actif: return
+    if not libre(): return
     F.a_importer.update(chemin=b, prop=None, titre="", nom="", nom_touche=False, lecture=True, faute="", date="")
     F.onglets.set_value(F.o_fichier); F.voir_page("Fichier", "nouveau")
     F.choisir_facon("pbn" if b.lower().endswith(".pbn") else "bws")
@@ -95,7 +96,7 @@ def fermer_import():
 
 
 def importer(b, nom=None, titre=None, date=None):
-    if T.actif or D.actif or I.actif: return
+    if not libre(): return
     F.vu_i["fini"] = None; F.faute_i.text = ""
     F.fermer_import()
     F.onglets.set_value(F.o_donnes)
@@ -125,7 +126,7 @@ def apres_changement(c, message=""):
     if c: F.choisir(c)
     else:
         F.choix["chemin"] = None; retenir(None); F.montrer_titre(); F.vue["entree"] = "seance"
-        F.vue_seance.refresh(); F.barre_seance.refresh(); F.montrer_barre(); F.montrer_controles(); F.resultats.refresh(); F.vue_analyse.refresh()
+        F.redessiner(); F.resultats.refresh()
     F.onglets.set_value(F.o_fichier); F.voir_page("Fichier", "infos" if c else "ouvrir")
 
 
@@ -217,7 +218,7 @@ def mettre_a_la_corbeille():
     def faute(texte):
         if F.vue_page["Fichier"] == "infos": F.infos_ui["faute"] = texte; F.page_infos.refresh()
         else: F.faute_o["texte"] = texte; F.liste.refresh()
-    if T.actif or D.actif or I.actif: faute("Un calcul est en cours : attendez qu'il se termine."); return
+    if not libre(): faute("Un calcul est en cours : attendez qu'il se termine."); return
     titre_ = fichiers.titre_de(c)                     # avant : ensuite, le fichier n'est plus là
     try:
         fichiers.corbeille(c)
@@ -276,21 +277,39 @@ async def recu(e):
 
 
 def demarrer_donnes():
-    if T.actif or D.actif or I.actif or not 1 <= F.total() <= 36: return
+    if not 1 <= F.total() <= 36 or not libre(): return
     F.vu_d["fini"] = None; F.faute_d.text = ""
     lancer_donnes([(t, k) for t, k in F.quotas.items() if k])
     F.fichier_cree.refresh()
 
 
-def analyser_donnes():
-    F.choisir(D.fichier); F.onglets.set_value(F.o_analyse)
-
-
-def demarrer():
-    if T.actif or D.actif or I.actif or not F.choix["chemin"]: return
-    F.vu["fini"] = None; F.faute.text = ""; F.faute_r.text = ""; F.fait_a.text = ""
-    lancer(F.choix["chemin"])
+def demarrer(nums=()):
+    """« Refaire l'analyse » (page Séance : toute la séance ; Analyse : cette donne, nums)."""
+    if not F.choix["chemin"]: return
+    if not libre(): ui.notify("Un calcul est en cours : attendez qu'il se termine."); return
+    F.vu["fini"] = None; F.faute.text = ""; F.faute_r.text = ""
+    F.vue.update(sans_auto=None, auto_essai=(None,))
+    lancer(F.choix["chemin"], nums)
+    ui.notify("Le coach refait l'analyse de cette donne." if nums else "Le coach analyse la séance : vous pouvez jouer pendant ce temps.")
     F.resultats.refresh(); F.montrer_controles()
+
+
+def arreter_analyse():
+    """« Annuler », en haut de la page Séance : elle ne repart plus toute seule pour cette séance, cette fois-ci."""
+    F.vue["sans_auto"] = T.seance; annuler(T)
+
+
+def analyser_seul():
+    """L'analyse du coach part toute seule (l'utilisateur, 2026-12-27) dès que la séance ouverte a une donne sans analyse :
+    importée, créée, modifiée, ajoutée. Jamais pendant qu'une donne se modifie ou qu'un autre travail tourne, ni après
+    « Annuler » ; les mêmes donnes ne sont pas retentées si elles n'ont rien donné."""
+    c = F.choix["chemin"]
+    if T.actif or D.actif or I.actif or not c or F.vue.get("edition") is not None or F.vue.get("sans_auto") == c: return
+    nums = a_analyser(c)
+    if not nums: F.vue["auto_essai"] = (None,); return
+    if F.vue.get("auto_essai") == (c, tuple(nums)): return
+    F.vue["auto_essai"] = (c, tuple(nums)); F.vu["fini"] = None; F.faute.text = ""
+    lancer(c, nums, auto=True); F.vue_analyse.refresh(); F.montrer_controles()
 
 
 def rafraichir():
@@ -312,15 +331,20 @@ def rafraichir():
             e_ = lire_etat()
             if not e_.get("mon_nom") and not e_.get("qui_demande"): F.demander_qui(I.fichier)   # une fois : qui êtes-vous ?
         F.nouveau.refresh()
-    actif = T.actif; occupe = actif or actif_i         # un travail à la fois
+    F.analyser_seul()
+    actif = T.actif; pris = occupe()                   # un travail à la fois
     analyse_ = actif and T.genre == "analyse"; rapports_ = actif and T.genre == "rapports"
-    F.creer.set_enabled(not occupe and not D.actif and bool(F.choix["chemin"])); F.stop.set_visibility(analyse_)
-    standard_ = bool(F.choix["chemin"]) and bool(lire_analyses(F.choix["chemin"])[0])
-    F.creer_r.set_enabled(not occupe and not D.actif and standard_); F.stop_r.set_visibility(rapports_)
+    F.stop.set_visibility(analyse_)
+    standard_ = bool(F.choix["chemin"]) and bool(lire_analyses(F.choix["chemin"])[0]) and not a_analyser(F.choix["chemin"])
+    F.creer_r.set_enabled(not pris and standard_); F.stop_r.set_visibility(rapports_)
+    attendue = F.vue.get("attend_analyse")               # la donne montrée dans Analyse vient d'être analysée
+    if attendue and attendue[0] == F.choix["chemin"] and attendue[1] not in a_analyser(attendue[0]):
+        F.vue["attend_analyse"] = None; F.vue_analyse.refresh()
     F.besoin_r.text = ("Aucune séance ouverte : Fichier, Ouvrir une séance" if not F.choix["chemin"] else
-                     "" if standard_ else "Lancez d'abord l'analyse, dans l'onglet Analyse.")
+                     "" if standard_ else "Le coach analyse encore la séance : les rapports attendent la fin." if analyse_ else
+                     "L'analyse du coach n'est pas complète : « Lancer l'analyse » ou « Refaire l'analyse », dans Donnes, Séance.")
     actif_d = D.actif
-    F.creer_d.set_enabled(not occupe and not actif_d); F.stop_d.set_visibility(actif_d)
+    F.creer_d.set_enabled(not pris and F.total() > 0); F.stop_d.set_visibility(actif_d)
     F.barre_d.set_visibility(actif_d); F.texte_d.set_visibility(actif_d)
     if actif_d: F.barre_d.set_value(round(D.fraction, 3)); F.texte_d.text = D.texte
     if D.fini and F.vu_d["fini"] is not D.proc:
@@ -343,8 +367,9 @@ def rafraichir():
             elif T.prets and not T.annule: ouvrir(T.prets[-1])
             F.resultats.refresh(); F.vue_analyse.refresh(); F.montrer_controles(); return
         if T.genre == "analyse":
-            F.faute.text = erreur
-            F.fait_a.text = "" if erreur or T.annule else "Analyse faite : lisez-la donne par donne. Les rapports PDF se font dans l'onglet Rapports."
+            F.faute.text = f"L'analyse du coach s'est arrêtée : {erreur}" if erreur else ""
+            if not T.annule: F.vue_seance.refresh() if F.vue.get("edition") is None else None   # « 24 donnes sur 24 »
+            if T.annule and not F.vue.get("sans_auto"): F.vue["auto_essai"] = (None,)   # elle a laissé la place : elle reprendra
         else:
             F.faute_r.text = erreur
             if not erreur and not T.annule: F.voir_page("Rapports", "seance")   # les rapports prêts : leur liste
@@ -354,15 +379,18 @@ def rafraichir():
 def panneau():
     """Le haut de l'onglet Fichier (la page Nouveau)."""
     titre_page("Nouvelle séance", "importer")
-    ui.html("Une séance réunit les donnes, les joueurs, les résultats et les analyses. Trois façons d'en créer "
+    ui.html("Une séance réunit les donnes, les joueurs, les résultats et les analyses. Quatre façons d'en créer "
             "une :", sanitize=False).classes("text-base text-gray-700")
     F.FACONS = [("bws", "Importer un tournoi", "Bridgemate (.bws), feuille de route (.pdf) ou pages du site de la FFB",
                  "table_restaurant"),
               ("pbn", "Importer un fichier PBN", "des donnes de BBO, Funbridge, d'un autre logiciel…", "description"),
-              ("themes", "Créer des donnes d'entraînement", "sur des thèmes choisis, ou une séance vide", "school")]
+              ("themes", "Créer un entraînement", "des donnes sur les thèmes que vous choisissez", "school"),
+              ("vide", "Taper vos donnes", "une séance vide, à remplir carte par carte", "edit_note")]
     F.sections_n = {}
 
     def choisir_facon(k):
+        if k == "themes": F.voir_page("Fichier", "entrainement"); return   # une page à elle
+        if k == "vide": F.creer_vide(); return
         F.facon["k"] = k; F.cartes_facon.refresh()
         for x, col in F.sections_n.items(): col.set_visibility(x == k)
         F.retenir_page()
@@ -370,11 +398,11 @@ def panneau():
 
     @ui.refreshable
     def cartes_facon():
-        with ui.row().classes("w-full no-wrap gap-3 mt-2 mb-4 items-stretch"):   # trois cartes de même taille
+        with ui.row().classes("w-full gap-3 mt-2 mb-4 items-stretch"):   # quatre cartes de même taille, deux par ligne
             for k, titre, sous, icone in F.FACONS:
                 choisi = F.facon["k"] == k
                 with ui.column().classes("gap-1 p-3 cursor-pointer").style(
-                        "flex:1 1 0;min-width:0;border-radius:10px;" + ("background:var(--bc-pique-50);border:2px solid var(--bc-pique-600)" if choisi else
+                        "flex:1 1 40%;min-width:0;border-radius:10px;" + ("background:var(--bc-pique-50);border:2px solid var(--bc-pique-600)" if choisi else
                                                  "background:var(--bc-blanc);border:2px solid var(--bc-pique-100)")) \
                         .on("click", lambda k=k: F.choisir_facon(k)):
                     with ui.row().classes("items-start no-wrap gap-2"):
@@ -475,107 +503,124 @@ def panneau():
     F.formulaire_import = formulaire_import
     F.formulaire_import()
 
-    with ui.column().classes("w-full gap-0") as F.sections_n["themes"]:
-      ui.label("Choisissez des thèmes et combien de donnes de chacun ; sans thème, la séance est vide et vous tapez "
-               "les mains dans l'onglet Donnes. Les thèmes d'enchères et de jeu de la carte choisis ensemble sont "
-               "réunis dans les mêmes donnes. Elles sont créées dans une nouvelle séance .jb.json, avec un .pbn à côté "
-               "pour Bridgemate.").classes("text-base text-gray-700")
-      F.quotas = {x: 0 for x in donnes.themes_tries()}
-      F.niveaux = set(lire_etat().get("niveaux") or [1])   # les niveaux montrés, gardés d'une fois sur l'autre
-      F.total = lambda: sum(k for _, k in donnes.combiner([(t, k) for t, k in F.quotas.items() if k]))
 
-      def changer(x, k):
-          avant = F.quotas[x]; F.quotas[x] = max(0, F.quotas[x] + k)
-          if F.total() > 36: F.quotas[x] = avant          # 36 donnes au plus
-          F.liste_themes.refresh(); F.bouton_creer()
-      F.changer = changer
+def page_entrainement():
+    """Fichier, Créer un entraînement (l'utilisateur, 2026-12-28 : une page à elle, un seul niveau à la fois, les thèmes
+    rangés) : le niveau, les thèmes par groupes, et à droite « Votre séance », tout ce qui est choisi, niveaux mêlés."""
+    F.quotas = {x: 0 for x in donnes.themes_tries()}
+    avant = lire_etat()
+    F.niveau_t = avant.get("niveau") or (avant.get("niveaux") or [1])[0]   # (niveaux : la liste d'avant le 2026-12-28)
+    if F.niveau_t not in donnes.NIVEAUX: F.niveau_t = 1
+    F.total = lambda: sum(k for _, k in donnes.combiner([(t, k) for t, k in F.quotas.items() if k]))
 
-      def basculer(n):
-          F.niveaux.symmetric_difference_update({n})
-          if not F.niveaux: F.niveaux.add(n)
-          ecrire_etat(niveaux=sorted(F.niveaux)); F.liste_themes.refresh()
-      F.basculer = basculer
+    def changer(x, k):
+        avant = F.quotas[x]; F.quotas[x] = max(0, F.quotas[x] + k)
+        if F.total() > 36:                                  # 36 donnes au plus
+            F.quotas[x] = avant; ui.notify("36 donnes au plus dans une séance.")
+        F.liste_themes.refresh(); F.votre_seance.refresh(); F.bouton_creer()
+    F.changer = changer
 
-      def theme_ligne(x):
-          k = F.quotas[x]
-          with ui.row().classes("w-full items-center justify-between no-wrap"):
-              ui.label(x).classes("text-base" + (" font-bold text-primary" if k else ""))
-              with ui.row().classes("items-center no-wrap gap-0"):
-                  ui.button(icon="remove", on_click=lambda x=x: F.changer(x, -1)).props("flat round dense").set_enabled(k > 0)
-                  ui.label(str(k)).classes("w-7 text-center text-base" + (" font-bold" if k else " text-gray-400"))
-                  ui.button(icon="add", on_click=lambda x=x: F.changer(x, 1)).props("flat round dense")
-      F.theme_ligne = theme_ligne
+    def choisir_niveau(n):
+        F.niveau_t = n; ecrire_etat(niveau=n); F.liste_themes.refresh()
+    F.choisir_niveau = choisir_niveau
 
-      @ui.refreshable
-      def liste_themes():
-          with ui.row().classes("gap-2 mt-2"):            # les niveaux montrés
-              for n, nom in donnes.NIVEAUX.items():
-                  ui.button(nom, on_click=lambda n=n: F.basculer(n)) \
-                      .props(("unelevated" if n in F.niveaux else "outline") + " dense no-caps rounded").classes("px-3")
-          with ui.row().classes("w-full no-wrap items-start gap-4 mt-2"):
-              for f, titre in donnes.FAMILLES.items():
-                  with ui.column().classes("gap-0 grow basis-0 p-3").style(
-                          "background:var(--bc-blanc);border:1px solid var(--bc-pique-100);border-radius:10px"):
-                      ui.label(titre).classes("text-base font-bold mb-1")
-                      caches = []
-                      for n, nom in donnes.NIVEAUX.items():
-                          ts = donnes.themes_de(f, n)
-                          vus = ts if n in F.niveaux else [t for t in ts if F.quotas[t]]   # un thème choisi reste visible
-                          if n not in F.niveaux and len(vus) < len(ts):
-                              m = len(ts) - len(vus)
-                              caches.append(f"{m} " + {1: "de 1re année", 2: "intermédiaire" + "s" * (m > 1),
-                                                       3: "avancé" + "s" * (m > 1)}[n])
-                          if not vus: continue
-                          ui.label(nom).classes("text-base text-gray-700 mt-2")
-                          for t in vus: F.theme_ligne(t)
-                      if caches: ui.label("Autres thèmes : " + ", ".join(caches)).classes("text-base text-gray-600 mt-2")
-          with ui.row().classes("w-full items-center justify-between no-wrap mt-2").style("max-width:50%"):
-              ui.label("Donnes au hasard").classes("text-base")
-              with ui.row().classes("items-center no-wrap gap-0"):
-                  k = F.quotas[donnes.ALEATOIRE]
-                  ui.button(icon="remove", on_click=lambda: F.changer(donnes.ALEATOIRE, -1)).props("flat round dense").set_enabled(k > 0)
-                  ui.label(str(k)).classes("w-7 text-center text-base" + (" font-bold" if k else " text-gray-400"))
-                  ui.button(icon="add", on_click=lambda: F.changer(donnes.ALEATOIRE, 1)).props("flat round dense")
-          choisis = donnes.combiner([(t, k) for t, k in F.quotas.items() if k])
-          n = F.total()
-          resume = " ; ".join(f"{t} {k}" for t, k in choisis)
-          ui.label(f"{n} donne{'s' if n > 1 else ''} : {resume}" if n else "Aucun thème choisi : la séance sera vide.") \
-              .classes("text-base mt-3 pt-2 w-full").style("border-top:1px solid var(--bc-pique-100)")
-      F.liste_themes = liste_themes
-      F.liste_themes()
+    def compteur(x):
+        k = F.quotas[x]
+        with ui.row().classes("items-center no-wrap gap-0 shrink-0"):
+            ui.button(icon="remove", on_click=lambda: F.changer(x, -1)).props(f'flat round dense aria-label="Une donne de moins : {x}"') \
+                .set_enabled(k > 0)
+            ui.label(str(k)).classes("w-7 text-center text-base" + (" font-bold" if k else " text-gray-600"))
+            ui.button(icon="add", on_click=lambda: F.changer(x, 1)).props(f'flat round dense aria-label="Une donne de plus : {x}"')
 
-      def bouton_creer():
-          n = F.total()
-          F.creer_d.text = f"Créer {n} donne{'s' if n > 1 else ''}" if n else "Créer une séance vide"
-          F.creer_d.set_enabled(not (T.actif or D.actif or I.actif))
-      F.bouton_creer = bouton_creer
+    def nom_theme(x, classes=""):
+        """Le nom du thème ; la souris dessus : ce que c'est, en une ou deux phrases (cas_themes.DESCRIPTIONS)."""
+        with ui.label("Donnes au hasard" if x == donnes.ALEATOIRE else x).classes("text-base grow " + classes).style("cursor:help"):
+            with ui.tooltip().props('anchor="bottom left" self="top left" :offset="[0, 4]" :delay="250" max-width="380px"') \
+                    .style("font-size:var(--fs-texte);line-height:1.45;padding:10px 14px;background:var(--bc-blanc);color:var(--bc-tapis-900);border:1px solid var(--bc-trefle-700);box-shadow:0 4px 14px rgba(0,0,0,.18)"):
+                ui.label(cas_themes.DESCRIPTIONS[x])
 
-      with ui.column().classes("w-full gap-4"):
-          F.creer_d = ui.button("Créer une séance vide", icon="add", on_click=lambda: F.demarrer_donnes() if F.total() else F.creer_vide()) \
-              .props("unelevated").classes("text-base self-start")
-          F.barre_d = ui.linear_progress(value=0, show_value=False).props("size=16px rounded")
-          F.texte_d = ui.label("").classes("text-base")
-          F.stop_d = ui.button("Annuler", on_click=lambda: annuler(D)).props("outline")
-          F.faute_d = ui.label("").classes("text-base text-red-800")
+    def theme_ligne(x):
+        with ui.row().classes("w-full items-center justify-between no-wrap gap-2"):
+            nom_theme(x, "font-bold text-primary" if F.quotas[x] else "")
+            compteur(x)
+    F.theme_ligne = theme_ligne
+    CARTE = "background:var(--bc-blanc);border:1px solid var(--bc-pique-100);border-radius:10px"
 
-          @ui.refreshable
-          def fichier_cree():
-              if not D.fichier or D.actif: return
-              ui.label("Donnes créées").classes("text-base font-bold")
-              ui.label(os.path.basename(D.fichier)).classes("text-base text-gray-700 break-all")
-              if D.notes:
-                  ui.label("Tirées au hasard faute de temps : " + " ; ".join(D.notes) + ".").classes("text-base text-red-800")
-              with ui.row().classes("gap-3"):
-                  ui.button("Analyser ces donnes", on_click=lambda: F.analyser_donnes())
-                  ui.button("Ouvrir le dossier", on_click=lambda: ouvrir(os.path.dirname(D.fichier))).props("outline")
-              ui.label("Le fichier .pbn du dossier s'importe dans Bridgemate : Fichier, Importer.").classes("text-base text-gray-700")
-          F.fichier_cree = fichier_cree
-          F.fichier_cree()
+    titre_page("Créer un entraînement", "themes")
+    ui.label("Choisissez un niveau, puis combien de donnes de chaque thème.").classes("text-base text-gray-700")
+    with ui.row().classes("w-full no-wrap items-start gap-6 mt-2"):
+        with ui.column().classes("gap-3 grow").style("min-width:0"):
+            ui.toggle(donnes.NIVEAUX, value=F.niveau_t, on_change=lambda e: F.choisir_niveau(e.value)) \
+                .props("no-caps unelevated toggle-color=primary color=white text-color=primary padding='6px 18px'") \
+                .classes("text-base").style("border:1px solid var(--bc-trefle-700);border-radius:8px;overflow:hidden")
+
+            @ui.refreshable
+            def liste_themes():
+                with ui.element("div").classes("w-full").style("columns:2 280px;column-gap:16px"):
+                    for titre, ts in donnes.groupes_de(F.niveau_t):
+                        with ui.column().classes("w-full gap-0 p-3 mb-4").style(CARTE + ";break-inside:avoid"):
+                            ui.label(titre).classes("text-lg font-bold mb-1")
+                            for t in ts: F.theme_ligne(t)
+                    with ui.column().classes("w-full gap-0 p-3 mb-4").style(CARTE + ";break-inside:avoid"):
+                        ui.label("Sans thème").classes("text-lg font-bold mb-1")
+                        with ui.row().classes("w-full items-center justify-between no-wrap gap-2"):
+                            nom_theme(donnes.ALEATOIRE, "font-bold text-primary" if F.quotas[donnes.ALEATOIRE] else "")
+                            compteur(donnes.ALEATOIRE)
+            F.liste_themes = liste_themes
+            F.liste_themes()
+
+        with ui.column().classes("gap-2 p-4 shrink-0").style(CARTE + ";width:300px;position:sticky;top:12px"):
+            ui.label("Votre séance").classes("text-lg font-bold")
+
+            @ui.refreshable
+            def votre_seance():
+                choisis = [t for t, k in F.quotas.items() if k]
+                if not choisis:
+                    ui.label("Rien de choisi : appuyez sur + à côté d'un thème.").classes("text-base text-gray-700"); return
+                for t in choisis:
+                    with ui.row().classes("w-full items-center justify-between no-wrap gap-2"):
+                        nom_theme(t)
+                        compteur(t)
+                if len({donnes.META[t][0] for t in choisis if t in donnes.META}) == 2:   # enchères et jeu de la carte : combiner
+                    ui.label("Une même donne sert aux enchères et au jeu de la carte.").classes("text-base text-gray-700")
+                if any(k >= 4 and donnes.presque_de(t) for t, k in F.quotas.items()):
+                    ui.label("Environ une donne sur six ressemble au thème sans en être : à vous de le voir.").classes("text-base text-gray-700")
+            F.votre_seance = votre_seance
+            F.votre_seance()
+
+            F.creer_d = ui.button("Créer", icon="add", on_click=lambda: F.demarrer_donnes()).props("unelevated no-caps").classes("text-base w-full mt-2")
+
+            def bouton_creer():
+                n = F.total()
+                F.creer_d.text = f"Créer {n} donne{'s' if n > 1 else ''}" if n else "Créer les donnes"
+                F.creer_d.set_enabled(n > 0 and not occupe())
+            F.bouton_creer = bouton_creer
+
+            F.barre_d = ui.linear_progress(value=0, show_value=False).props("size=16px rounded")
+            F.texte_d = ui.label("").classes("text-base")
+            F.stop_d = ui.button("Annuler", on_click=lambda: annuler(D)).props("outline")
+            F.faute_d = ui.label("").classes("text-base text-red-800")
+
+            @ui.refreshable
+            def fichier_cree():
+                if not D.fichier or D.actif: return
+                ui.label("Donnes créées").classes("text-base font-bold")
+                ui.label(os.path.basename(D.fichier)).classes("text-base text-gray-700 break-all")
+                if D.notes:
+                    ui.label("Tirées au hasard faute de temps : " + " ; ".join(D.notes) + ".").classes("text-base text-red-800")
+                ui.button("Ouvrir le dossier", on_click=lambda: ouvrir(os.path.dirname(D.fichier))).props("outline no-caps")
+                ui.label("Le fichier .pbn du dossier s'importe dans Bridgemate : Fichier, Importer.").classes("text-base text-gray-700")
+            F.fichier_cree = fichier_cree
+            F.fichier_cree()
+            F.bouton_creer()
 
 
 def pages_ouvrir_nouveau():
     """Fichier : Ouvrir une séance, et les façons d'importer."""
-    with F.panneau_fichier, ui.column().classes("w-full gap-2") as F.pages_ui["ouvrir"]:   # Fichier, Ouvrir une séance
+    with F.panneau_fichier, ui.column().classes("w-full gap-2") as F.pages_ui["entrainement"]:   # Fichier, Créer un entraînement
+        page_entrainement()
+
+    with F.panneau_fichier, ui.column().classes("w-full gap-2 max-w-3xl") as F.pages_ui["ouvrir"]:   # Fichier, Ouvrir une séance
         titre_page("Ouvrir une séance", "retrouver")
         F.faute_o = {"texte": ""}
         F.recherche_o = {"texte": ""}
@@ -768,7 +813,7 @@ def pages_ouvrir_nouveau():
 
 def pages_exporter_infos():
     """Fichier : Exporter et Infos."""
-    with F.panneau_fichier, ui.column().classes("w-full gap-3") as F.pages_ui["exporter"]:   # Fichier, Exporter…
+    with F.panneau_fichier, ui.column().classes("w-full gap-3 max-w-3xl") as F.pages_ui["exporter"]:   # Fichier, Exporter…
         titre_page("Exporter la séance", "exporter")
         ui.label("Le fichier exporté est écrit à côté de la séance, dans le dossier de travail. La séance elle-même ne "
                  "change pas.").classes("text-base text-gray-700")
@@ -808,7 +853,7 @@ def pages_exporter_infos():
         F.a_exporter = a_exporter
         F.a_exporter()
 
-    with F.panneau_fichier, ui.column().classes("w-full gap-3") as F.pages_ui["infos"]:   # Fichier, Infos
+    with F.panneau_fichier, ui.column().classes("w-full gap-3 max-w-3xl") as F.pages_ui["infos"]:   # Fichier, Infos
         titre_page("Infos sur la séance", "infos")
         F.infos_ui = {"copie": False, "faute": "", "fait": ""}
         def bloc_ordre(c, data):
@@ -980,7 +1025,7 @@ def pages_exporter_infos():
         F.page_infos = page_infos
         F.page_infos()
 
-    with F.panneau_fichier, ui.column().classes("w-full gap-2") as F.pages_ui["dossier"]:   # Fichier, Ouvrir le dossier de travail
+    with F.panneau_fichier, ui.column().classes("w-full gap-2 max-w-3xl") as F.pages_ui["dossier"]:   # Fichier, Ouvrir le dossier de travail
         titre_page("Le dossier de travail", "fichiers")
         ui.label("Vos séances (seances), vos rapports (rapports) et les fichiers préparés pour Claude (pour-claude). "
                  "Il se change dans Réglages, Dossiers.").classes("text-base text-gray-700")
@@ -988,4 +1033,4 @@ def pages_exporter_infos():
         ui.button("Ouvrir le dossier de travail", icon="folder_open", on_click=lambda: ouvrir(rapport.DONNEES)).props("outline")
 
 
-NOMS = ("montrer_titre", "chercher_maj", "lancer_maj", "annuler_maj", "choisir", "preparer_import", "fermer_import", "importer", "exporter_seance", "apres_changement", "changer_titre_", "renommer_", "adopter_", "dupliquer_", "sauvegarder_", "remettre_", "demander_corbeille", "mettre_a_la_corbeille", "demander_vider", "vider_corbeille_", "parcourir_i", "recu_i", "parcourir", "recu", "demarrer_donnes", "analyser_donnes", "demarrer", "rafraichir",)   # rangés dans F par fenetre.construire
+NOMS = ("montrer_titre", "chercher_maj", "lancer_maj", "annuler_maj", "choisir", "preparer_import", "fermer_import", "importer", "exporter_seance", "apres_changement", "changer_titre_", "renommer_", "adopter_", "dupliquer_", "sauvegarder_", "remettre_", "demander_corbeille", "mettre_a_la_corbeille", "demander_vider", "vider_corbeille_", "parcourir_i", "recu_i", "parcourir", "recu", "demarrer_donnes", "demarrer", "arreter_analyse", "analyser_seul", "rafraichir",)   # rangés dans F par fenetre.construire

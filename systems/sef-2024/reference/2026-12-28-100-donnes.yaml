@@ -1,0 +1,1264 @@
+# Donnes de référence tirées au hasard (graine 20261228), enchéries à l'aveugle par Claude selon le SEF 2024.
+# Outil : src/outils/reference_encheres.py ; comparaison : src/outils/comparer_ffb.py
+# avis : le jugement de Claude sur chaque enchère du coach (28/12/2026) qui diffère, d'après le texte du SEF :
+#   sef = le texte donne tort au coach ; deux = les deux enchères se défendent ; suite = conséquence d'un écart précédent.
+# a_part : une donne sur quatre, jamais utilisée pour régler les règles.
+systeme: sef-2024
+donnes:
+- n: 1
+  donneur: N
+  vul: Personne
+  a_part: false
+  mains:
+    N: "X976 R8 54 RDX74"
+    E: "52 VX7542 AD 653"
+    S: "RD43 D93 X32 V82"
+    O: "AV8 A6 RV9876 A9"
+  encheres: passe passe passe 1♦ passe 1♥ passe 3♦ passe 3♥ passe 4♥ passe passe passe
+  avis:
+  - {tour: 2, avis: deux, coach: "2♥"}
+  - {tour: 10, avis: deux, coach: "passe"}
+  - {tour: 12, avis: sef, coach: "3SA", motif: "Autres (p. 12, 16, 23, 32, 75)"}
+- n: 2
+  donneur: E
+  vul: N-S
+  a_part: false
+  mains:
+    N: "X7 3 98 RX765432"
+    E: "A63 DX98654 72 A"
+    S: "RV9854 V RDV54 9"
+    O: "D2 AR72 AX63 DV8"
+  encheres: 1♥ 1♠ 2♠ passe 4♥ passe passe passe
+  avis:
+  - {tour: 1, avis: deux, coach: "3♥"}
+  - {tour: 5, avis: deux, coach: "3♥"}
+- n: 3
+  donneur: S
+  vul: E-O
+  a_part: false
+  mains:
+    N: "V3 AD76 AVX654 9"
+    E: "A875 RX2 R R8652"
+    S: "RD4 V54 D8 ADVX4"
+    O: "X962 983 9732 73"
+  encheres: 1SA passe 2♣ passe 2♦ passe 3♦ passe 3♠ passe 3SA passe passe passe
+  avis:
+  - {tour: 9, avis: deux, coach: "3SA"}
+- n: 4
+  donneur: O
+  vul: Tous
+  a_part: true
+  mains:
+    N: "VX872 AX4 V742 7"
+    E: "D953 D9 983 D852"
+    S: "A64 R873 ARD AX3"
+    O: "R V652 X65 RV964"
+  encheres: passe passe passe 2SA passe 3♥ passe 3♠ passe 4♠ passe passe passe
+- n: 5
+  donneur: N
+  vul: N-S
+  a_part: false
+  mains:
+    N: "V742 X92 D87 642"
+    E: "X85 RD6 9632 X73"
+    S: "D A83 RX5 ARDV95"
+    O: "AR963 V754 AV4 8"
+  encheres: passe passe 1♣ 1♠ passe passe contre passe 2♣ passe 3♣ passe passe passe
+  avis:
+  - {tour: 3, avis: sef, coach: "2♣", motif: "2♣ avec 19-20 H (p. 11, 32, 35)"}
+  - {tour: 9, avis: sef, coach: "2♥", motif: "Autres (p. 12, 16, 23, 32, 75)"}
+  - {tour: 11, avis: sef, coach: "2SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+- n: 6
+  donneur: E
+  vul: E-O
+  a_part: false
+  mains:
+    N: "82 RX3 ARX3 8632"
+    E: "R96 87 7542 DVX4"
+    S: "DX ADV962 96 AR7"
+    O: "AV7543 54 DV8 95"
+  encheres: passe 1♥ 1♠ 2SA passe 3♣ passe 3♦ passe 4♥ passe passe passe
+  avis:
+  - {tour: 3, avis: deux, coach: "2♠"}
+  - {tour: 5, avis: sef, coach: "3♠", motif: "Trop timide ou trop haut en compétition (p. 14, 22, 45, 66, 71-72, 76)"}
+  - {tour: 9, avis: sef, coach: "3♠", motif: "Trop timide ou trop haut en compétition (p. 14, 22, 45, 66, 71-72, 76)"}
+- n: 7
+  donneur: S
+  vul: Tous
+  a_part: false
+  mains:
+    N: "DX762 953 R95 A6"
+    E: "8 RD87642 DVX D5"
+    S: "A953 AX 843 RVX8"
+    O: "RV4 V A762 97432"
+  encheres: 1♣ passe 1♠ 3♥ 3♠ passe 4♠ passe passe passe
+  avis:
+  - {tour: 4, avis: sef, coach: "contre", motif: "Contre ou réveil sans la main (p. 67-68, 82)"}
+  - {tour: 7, avis: deux, coach: "passe"}
+- n: 8
+  donneur: O
+  vul: Personne
+  a_part: true
+  mains:
+    N: "RDX3 R53 DX542 3"
+    E: "A85 974 8 ADV862"
+    S: "62 ADV V63 R9754"
+    O: "V974 X862 AR97 X"
+  encheres: passe passe 1♣ passe 1♥ passe 2♣ passe passe contre passe passe passe
+  avis:
+  - {tour: 10, avis: deux, coach: "2♦"}
+  - {tour: 11, avis: sef, coach: "2SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+  - {tour: 12, avis: deux, coach: "2♦"}
+  - {tour: 13, avis: sef, coach: "2SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+- n: 9
+  donneur: N
+  vul: E-O
+  a_part: false
+  mains:
+    N: "AV85 V642 AR AR6"
+    E: "9 AX873 V9543 VX"
+    S: "R632 D5 DX862 83"
+    O: "DX74 R9 7 D97542"
+  encheres: 2SA passe 3♣ passe 3SA passe 4♦ passe 4♠ passe passe passe
+- n: 10
+  donneur: E
+  vul: Tous
+  a_part: false
+  mains:
+    N: "X543 943 52 AV42"
+    E: "V96 X87 RVX43 D5"
+    S: "AD2 RV62 A97 976"
+    O: "R87 AD5 D86 RX83"
+  encheres: passe 1♣ passe passe passe
+  avis:
+  - {tour: 5, avis: deux, coach: "1♦"}
+- n: 11
+  donneur: S
+  vul: Personne
+  a_part: false
+  mains:
+    N: "V76 3 87652 DX63"
+    E: "A92 A92 A AR8742"
+    S: "D83 DVX85 R94 V9"
+    O: "RX54 R764 DVX3 5"
+  encheres: passe passe passe 1♣ 1♥ 1♠ passe 2♥ passe 3♠ passe 4SA passe 5♦ passe 6♠ passe passe passe
+  avis:
+  - {tour: 4, avis: sef, coach: "2♣", motif: "2♣ avec 19-20 H (p. 11, 32, 35)"}
+  - {tour: 5, avis: deux, coach: "passe"}
+  - {tour: 6, avis: sef, coach: "contre", motif: "Spoutnik avec quatre piques (p. 14)"}
+  - {tour: 8, avis: sef, coach: "4♠", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+  - {tour: 10, avis: sef, coach: "3♥", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+  - {tour: 12, avis: suite, coach: "4♠"}
+  - {tour: 14, avis: suite, coach: "passe"}
+  - {tour: 16, avis: suite, coach: "passe"}
+- n: 12
+  donneur: O
+  vul: N-S
+  a_part: true
+  mains:
+    N: "AR82 V642 53 R73"
+    E: "X7653 D9 RV92 98"
+    S: "DV9 R85 X87 A542"
+    O: "4 AX73 AD64 DVX6"
+  encheres: 1♦ passe 1♠ passe 2♣ passe 2♦ passe passe passe
+  avis:
+  - {tour: 10, avis: sef, coach: "contre", motif: "Contre ou réveil sans la main (p. 67-68, 82)"}
+- n: 13
+  donneur: N
+  vul: Tous
+  a_part: false
+  mains:
+    N: "A 5 ADX9832 RD65"
+    E: "RX3 DX963 V64 X4"
+    S: "DV8764 A842 - A73"
+    O: "952 RV7 R75 V982"
+  encheres: 1♦ passe 1♠ passe 2♣ passe 2♥ passe 3♦ passe 3SA passe passe passe
+  avis:
+  - {tour: 5, avis: deux, coach: "3♦"}
+  - {tour: 7, avis: sef, coach: "2SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+- n: 14
+  donneur: E
+  vul: Personne
+  a_part: false
+  mains:
+    N: "962 X93 A743 765"
+    E: "AR73 AV54 D92 R9"
+    S: "VX84 RD R6 VX432"
+    O: "D5 8762 VX85 AD8"
+  encheres: 1SA passe 2♣ passe 2SA passe 3♣ passe 4♥ passe passe passe
+  avis:
+  - {tour: 7, avis: sef, coach: "3♥", motif: "Transferts après 1SA-2♣-2SA (p. 25)"}
+  - {tour: 9, avis: sef, coach: "3SA", motif: "Transferts après 1SA-2♣-2SA (p. 25)"}
+- n: 15
+  donneur: S
+  vul: N-S
+  a_part: false
+  mains:
+    N: "AX RDX9742 AR8 2"
+    E: "RDV86 6 X7543 AX"
+    S: "54 83 V92 DV9763"
+    O: "9732 AV5 D6 R854"
+  encheres: passe passe 2♣ 2♠ passe 3♠ 4♥ passe passe passe
+  avis:
+  - {tour: 4, avis: deux, coach: "passe"}
+  - {tour: 5, avis: sef, coach: "3♣", motif: "Autres (p. 12, 16, 23, 32, 75)"}
+  - {tour: 7, avis: sef, coach: "contre", motif: "Autres (p. 12, 16, 23, 32, 75)"}
+- n: 16
+  donneur: O
+  vul: E-O
+  a_part: true
+  mains:
+    N: "RX96 RDX98 D VX3"
+    E: "D3 5 AR9854 R985"
+    S: "V7 AV4 V76 AD742"
+    O: "A8542 7632 X32 6"
+  encheres: passe 1♥ 2♦ 2SA passe 3♥ passe 4♥ passe passe passe
+- n: 17
+  donneur: N
+  vul: Personne
+  a_part: false
+  mains:
+    N: "DX942 A6 D96 R42"
+    E: "V5 8543 X43 D875"
+    S: "R3 RV9 A875 VX63"
+    O: "A876 DX72 RV2 A9"
+  encheres: passe passe 1♦ contre 1♠ passe 1SA passe 2♣ passe 2♦ passe 2SA passe passe passe
+  avis:
+  - {tour: 4, avis: sef, coach: "passe", motif: "Contre d'appel 4-4 en majeures (p. 67)"}
+  - {tour: 9, avis: deux, coach: "2SA"}
+  - {tour: 11, avis: deux, coach: "2SA"}
+- n: 18
+  donneur: E
+  vul: N-S
+  a_part: false
+  mains:
+    N: "AX RD3 875 DV976"
+    E: "D75 X9752 AD6 52"
+    S: "V983 V6 V43 RX84"
+    O: "R642 A84 RX92 A3"
+  encheres: passe passe 1♦ passe 1♥ passe 1♠ passe 1SA passe passe passe
+  avis:
+  - {tour: 12, avis: sef, coach: "2♣", motif: "Contre ou réveil sans la main (p. 67-68, 82)"}
+- n: 19
+  donneur: S
+  vul: E-O
+  a_part: false
+  mains:
+    N: "A876 AX X6 X8654"
+    E: "RV942 V8 R942 73"
+    S: "D53 RD7542 A73 D"
+    O: "X 963 DV85 ARV92"
+  encheres: 1♥ passe 1♠ passe 2♥ passe passe passe
+  avis:
+  - {tour: 8, avis: sef, coach: "2♠", motif: "Contre ou réveil sans la main (p. 67-68, 82)"}
+- n: 20
+  donneur: O
+  vul: Tous
+  a_part: true
+  mains:
+    N: "ARDVX9 A DX4 D74"
+    E: "75 V R8752 ARX83"
+    S: "63 X7653 V963 V2"
+    O: "842 RD9842 A 965"
+  encheres: 2♥ contre passe 3♦ passe 3♠ passe passe passe
+- n: 21
+  donneur: N
+  vul: N-S
+  a_part: false
+  mains:
+    N: "RV D DVX643 DV98"
+    E: "X65 RV93 AR2 R75"
+    S: "D97432 A854 98 2"
+    O: "A8 X762 75 AX643"
+  encheres: 1♦ passe 1♠ passe 2♣ passe 2♠ passe passe passe
+  avis:
+  - {tour: 5, avis: deux, coach: "2♦"}
+  - {tour: 10, avis: sef, coach: "contre", motif: "Contre ou réveil sans la main (p. 67-68, 82)"}
+- n: 22
+  donneur: E
+  vul: E-O
+  a_part: false
+  mains:
+    N: "AD X976 X9863 93"
+    E: "RX8762 R84 A2 RX"
+    S: "V93 AD2 RD7 DV62"
+    O: "54 V53 V54 A8754"
+  encheres: 1♠ passe 1SA passe 2♠ passe passe passe
+- n: 23
+  donneur: S
+  vul: Tous
+  a_part: false
+  mains:
+    N: "AX72 ADV74 65 73"
+    E: "43 85 X742 DX982"
+    S: "R986 RX6 V83 V65"
+    O: "DV5 932 ARD9 AR4"
+  encheres: passe 1♦ 1♥ passe 2♥ contre passe 3♦ passe passe passe
+  avis:
+  - {tour: 6, avis: sef, coach: "passe", motif: "Trop timide ou trop haut en compétition (p. 14, 22, 45, 66, 71-72, 76)"}
+  - {tour: 8, avis: deux, coach: "3♣"}
+  - {tour: 9, avis: sef, coach: "3♥", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+- n: 24
+  donneur: O
+  vul: Personne
+  a_part: true
+  mains:
+    N: "R7 RV R876543 D6"
+    E: "AV43 AD53 AV RV4"
+    S: "DX986 X97642 - 98"
+    O: "52 8 DX92 AX7532"
+  encheres: passe 1♦ contre passe 2♣ 2♦ contre 2♥ 3♣ passe 3SA passe passe passe
+  avis:
+  - {tour: 4, avis: deux, coach: "2♥"}
+  - {tour: 7, avis: deux, coach: "2SA"}
+  - {tour: 8, avis: deux, coach: "passe"}
+  - {tour: 9, avis: sef, coach: "2SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+  - {tour: 11, avis: deux, coach: "passe"}
+- n: 25
+  donneur: N
+  vul: E-O
+  a_part: false
+  mains:
+    N: "R62 DX5 AR743 R7"
+    E: "DX97 R987 D82 X9"
+    S: "A3 AV43 VX6 DV42"
+    O: "V854 62 95 A8653"
+  encheres: 1SA passe 2♣ passe 2♦ passe 3SA passe passe passe
+- n: 26
+  donneur: E
+  vul: Tous
+  a_part: false
+  mains:
+    N: "RV8 RD95 X64 RV3"
+    E: "3 V74 ARV972 A86"
+    S: "X976542 6 D DX95"
+    O: "AD AX832 853 742"
+  encheres: 1♦ passe 1♥ passe 2♦ passe 3♦ passe 3♥ passe 4♥ passe passe passe
+  avis:
+  - {tour: 7, avis: sef, coach: "passe", motif: "Invitation à 11 HL (p. 50, 59)"}
+  - {tour: 9, avis: deux, coach: "passe"}
+  - {tour: 11, avis: sef, coach: "passe", motif: "Invitation à 11 HL (p. 50, 59)"}
+- n: 27
+  donneur: S
+  vul: Personne
+  a_part: false
+  mains:
+    N: "RV8 763 V95 RV74"
+    E: "DX5432 V2 D6 D63"
+    S: "A6 RX8 RX872 X52"
+    O: "97 AD954 A43 A98"
+  encheres: passe 1♥ passe 1♠ passe 1SA passe 2♠ passe passe passe
+- n: 28
+  donneur: O
+  vul: N-S
+  a_part: true
+  mains:
+    N: "V76432 R3 D72 V2"
+    E: "9 8 AR963 RD7643"
+    S: "DX5 D764 V4 AX98"
+    O: "AR8 AVX952 X85 5"
+  encheres: 1♥ passe 2♣ passe 2♥ passe 3♦ passe 3SA passe passe passe
+  avis:
+  - {tour: 2, avis: deux, coach: "1♠"}
+  - {tour: 7, avis: sef, coach: "2SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+- n: 29
+  donneur: N
+  vul: Tous
+  a_part: false
+  mains:
+    N: "A96 RD953 D4 RV2"
+    E: "RD7 76 VX932 X96"
+    S: "VX854 VX8 A A753"
+    O: "32 A42 R8765 D84"
+  encheres: 1SA passe 2♥ passe 2♠ passe 3♣ passe 3♠ passe 4♠ passe passe passe
+  avis:
+  - {tour: 9, avis: deux, coach: "4♠"}
+- n: 30
+  donneur: E
+  vul: Personne
+  a_part: false
+  mains:
+    N: "D5 95 A76 AVX763"
+    E: "RV742 RX83 43 D2"
+    S: "AX86 64 X852 954"
+    O: "93 ADV72 RDV9 R8"
+  encheres: passe passe 1♥ 2♣ 3♠ passe 4♥ passe passe passe
+  avis:
+  - {tour: 7, avis: deux, coach: "4♣"}
+- n: 31
+  donneur: S
+  vul: N-S
+  a_part: false
+  mains:
+    N: "R742 R9 42 RV753"
+    E: "AX863 AV8 RVX3 A"
+    S: "V9 DX3 D976 DX96"
+    O: "D5 76542 A85 842"
+  encheres: passe passe passe 1♠ passe 1SA passe 2♦ passe 2♠ passe 2SA passe passe passe
+  avis:
+  - {tour: 10, avis: sef, coach: "passe", motif: "Préférence pour la première couleur (p. 54)"}
+  - {tour: 12, avis: deux, coach: "passe"}
+- n: 32
+  donneur: O
+  vul: E-O
+  a_part: true
+  mains:
+    N: "D7 74 V53 ARD965"
+    E: "ARV RV R9864 X32"
+    S: "9642 D52 ADX7 V8"
+    O: "X853 AX9863 2 74"
+  encheres: passe 1♣ 1♦ 1♠ passe 2♣ passe passe passe
+  avis:
+  - {tour: 4, avis: sef, coach: "contre", motif: "Spoutnik avec quatre piques (p. 14)"}
+  - {tour: 5, avis: sef, coach: "2♥", motif: "Trop timide ou trop haut en compétition (p. 14, 22, 45, 66, 71-72, 76)"}
+  - {tour: 6, avis: sef, coach: "2SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+  - {tour: 8, avis: sef, coach: "2SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+- n: 33
+  donneur: N
+  vul: Personne
+  a_part: false
+  mains:
+    N: "ADV763 D6 AX8 R4"
+    E: "5 V843 V543 A932"
+    S: "RX ARX 976 DV876"
+    O: "9842 9752 RD2 X5"
+  encheres: 1♠ passe 2♣ passe 3♠ passe 4♥ passe 4SA passe 5♥ passe 6♠ passe passe passe
+  avis:
+  - {tour: 7, avis: deux, coach: "4♠"}
+  - {tour: 9, avis: sef, coach: "passe", motif: "Chelem (p. 61, 64)"}
+  - {tour: 11, avis: suite, coach: "6SA"}
+  - {tour: 13, avis: suite, coach: "passe"}
+- n: 34
+  donneur: E
+  vul: N-S
+  a_part: false
+  mains:
+    N: "D754 AX75 V86 A8"
+    E: "A9 8643 R97 RV75"
+    S: "632 D2 X54 X6432"
+    O: "RVX8 RV9 AD32 D9"
+  encheres: passe passe 1SA passe 2♣ passe 2♠ passe 3SA passe passe passe
+- n: 35
+  donneur: S
+  vul: E-O
+  a_part: false
+  mains:
+    N: "A43 AR7 AX652 A9"
+    E: "DVX86 D V8743 54"
+    S: "7 X98532 R RX832"
+    O: "R952 V64 D9 DV76"
+  encheres: passe passe 1♦ passe 1♥ passe 2SA passe 4♥ passe passe passe
+  avis:
+  - {tour: 1, avis: deux, coach: "2♥"}
+  - {tour: 9, avis: sef, coach: "3SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+- n: 36
+  donneur: O
+  vul: Tous
+  a_part: true
+  mains:
+    N: "VX9632 DX5 RV7 X"
+    E: "- 76432 AX96 RV63"
+    S: "ARD ARV8 2 98742"
+    O: "8754 9 D8543 AD5"
+  encheres: passe passe passe 1♣ passe 1♠ passe 2♥ passe 2♠ passe 4♠ passe passe passe
+  avis:
+  - {tour: 2, avis: deux, coach: "2♠"}
+  - {tour: 5, avis: deux, coach: "1♦"}
+  - {tour: 10, avis: sef, coach: "3SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+- n: 37
+  donneur: N
+  vul: N-S
+  a_part: false
+  mains:
+    N: "D983 RDX9742 3 7"
+    E: "VX54 AV6 DV82 V5"
+    S: "AR2 853 AX764 RX"
+    O: "76 - R95 AD986432"
+  encheres: passe passe 1♦ 4♣ 4♥ passe passe passe
+  avis:
+  - {tour: 5, avis: sef, coach: "passe", motif: "Trop timide ou trop haut en compétition (p. 14, 22, 45, 66, 71-72, 76)"}
+- n: 38
+  donneur: E
+  vul: E-O
+  a_part: false
+  mains:
+    N: "985 V975 ARX7 D9"
+    E: "DX73 RD8 4 RX642"
+    S: "R62 62 V9532 A87"
+    O: "AV4 AX43 D86 V53"
+  encheres: passe passe 1♣ passe 1♠ passe 1SA passe 2SA passe passe passe
+  avis:
+  - {tour: 9, avis: sef, coach: "passe", motif: "Invitation à 11 HL (p. 50, 59)"}
+  - {tour: 11, avis: sef, coach: "3SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+- n: 39
+  donneur: S
+  vul: Tous
+  a_part: false
+  mains:
+    N: "632 ARDV8 7 AX52"
+    E: "AV75 X642 AX3 R3"
+    S: "R4 973 RDV64 V94"
+    O: "DX98 5 9852 D876"
+  encheres: passe passe 1♥ passe 2♣ passe 4♥ passe passe passe
+  avis:
+  - {tour: 7, avis: deux, coach: "3♣"}
+- n: 40
+  donneur: O
+  vul: Personne
+  a_part: true
+  mains:
+    N: "V54 V654 AD752 3"
+    E: "X72 ADX2 RVX A74"
+    S: "R963 9 4 RDX9652"
+    O: "AD8 R873 9863 V8"
+  encheres: passe passe 1♣ 2♣ contre passe 2♥ passe 3♥ passe passe passe
+  avis:
+  - {tour: 5, avis: sef, coach: "passe", motif: "Trop timide ou trop haut en compétition (p. 14, 22, 45, 66, 71-72, 76)"}
+  - {tour: 11, avis: deux, coach: "4♥"}
+- n: 41
+  donneur: N
+  vul: E-O
+  a_part: false
+  mains:
+    N: "V65432 A742 8 75"
+    E: "987 R8 RD64 AX93"
+    S: "RX DV65 AVX95 R8"
+    O: "AD X93 732 DV642"
+  encheres: passe 1♦ passe 1SA passe passe passe
+- n: 42
+  donneur: E
+  vul: Tous
+  a_part: false
+  mains:
+    N: "AD V643 976 V975"
+    E: "RV986543 R 42 RX"
+    S: "X DX9752 RDV8 82"
+    O: "72 A8 AX53 AD643"
+  encheres: 4♠ passe passe passe
+- n: 43
+  donneur: S
+  vul: Personne
+  a_part: false
+  mains:
+    N: "2 DV73 DX872 D52"
+    E: "AR6 AR6542 - AVX6"
+    S: "X853 9 V9654 R43"
+    O: "DV974 X8 AR3 987"
+  encheres: passe passe passe 1♥ passe 1♠ passe 3♣ passe 3SA passe passe passe
+  avis:
+  - {tour: 4, avis: deux, coach: "2♣"}
+- n: 44
+  donneur: O
+  vul: N-S
+  a_part: true
+  mains:
+    N: "DV73 A72 RX5 532"
+    E: "R5 R8653 V964 87"
+    S: "AX4 DX94 32 AD94"
+    O: "9862 V AD87 RVX6"
+  encheres: passe passe passe 1♣ passe 1♠ passe 1SA passe passe passe
+- n: 45
+  donneur: N
+  vul: Tous
+  a_part: false
+  mains:
+    N: "D752 V97 AV72 AR"
+    E: "X64 864 RD64 972"
+    S: "ARV83 R532 - DX63"
+    O: "9 ADX X9853 V854"
+  encheres: 1SA passe 2♣ passe 2♠ passe 3♥ passe 4♠ passe passe passe
+  avis:
+  - {tour: 9, avis: deux, coach: "4♣"}
+  - {tour: 11, avis: deux, coach: "4SA"}
+- n: 46
+  donneur: E
+  vul: Personne
+  a_part: false
+  mains:
+    N: "DVX 842 X864 ARD"
+    E: "R96 AR3 AR97 X85"
+    S: "A853 95 DV53 V93"
+    O: "742 DVX76 2 7642"
+  encheres: 1SA passe 2♦ passe 2♥ passe passe passe
+  avis:
+  - {tour: 8, avis: sef, coach: "contre", motif: "Contre ou réveil sans la main (p. 67-68, 82)"}
+- n: 47
+  donneur: S
+  vul: N-S
+  a_part: false
+  mains:
+    N: "RVX4 4 VX983 D52"
+    E: "92 X863 D64 R963"
+    S: "AD865 RV975 A V4"
+    O: "73 AD2 R752 AX87"
+  encheres: 1♠ passe 3♠ passe 4♦ passe 4♠ passe passe passe
+  avis:
+  - {tour: 3, avis: sef, coach: "2♠", motif: "HLD : longueur et neuvième atout (p. 9)"}
+- n: 48
+  donneur: O
+  vul: E-O
+  a_part: true
+  mains:
+    N: "2 R VX762 D98763"
+    E: "RV9 DVX765 A95 2"
+    S: "DX65 9832 D84 VX"
+    O: "A8743 A4 R3 AR54"
+  encheres: 1♠ 2SA 3♣ passe 4SA passe 5♥ passe 6♠ passe passe passe
+  avis:
+  - {tour: 2, avis: deux, coach: "passe"}
+  - {tour: 3, avis: sef, coach: "3♦", motif: "Autres (p. 12, 16, 23, 32, 75)"}
+  - {tour: 5, avis: suite, coach: "3SA"}
+  - {tour: 7, avis: suite, coach: "passe"}
+  - {tour: 9, avis: suite, coach: "passe"}
+- n: 49
+  donneur: N
+  vul: Personne
+  a_part: false
+  mains:
+    N: "X6 RV42 RV3 X864"
+    E: "RDV7 AX73 D7 AV5"
+    S: "95 D985 AX965 32"
+    O: "A8432 6 842 RD97"
+  encheres: passe 1SA passe 2♥ passe 3♠ passe 4♠ passe passe passe
+- n: 50
+  donneur: E
+  vul: N-S
+  a_part: false
+  mains:
+    N: "AX9 AVX52 A 8532"
+    E: "53 D987 DX964 V6"
+    S: "R8762 63 753 DX7"
+    O: "DV4 R4 RV82 AR94"
+  encheres: passe passe 1SA passe passe passe
+- n: 51
+  donneur: S
+  vul: E-O
+  a_part: false
+  mains:
+    N: "ADV3 D4 VX742 73"
+    E: "X984 AX62 D D952"
+    S: "R65 R953 AR65 84"
+    O: "72 V87 983 ARVX6"
+  encheres: 1♦ passe 1♠ passe 1SA passe 2SA passe passe passe
+  avis:
+  - {tour: 7, avis: sef, coach: "passe", motif: "Invitation à 11 HL (p. 50, 59)"}
+  - {tour: 9, avis: deux, coach: "3SA"}
+- n: 52
+  donneur: O
+  vul: Tous
+  a_part: true
+  mains:
+    N: "A84 654 V97 8632"
+    E: "X9 AD82 A4 ARD75"
+    S: "RV632 R D6532 V4"
+    O: "D75 VX973 RX8 X9"
+  encheres: passe passe 1♣ 1♠ passe passe contre passe 2♥ passe 3♥ passe 4♥ passe passe passe
+  avis:
+  - {tour: 11, avis: deux, coach: "4♥"}
+  - {tour: 13, avis: sef, coach: "passe", motif: "Autres (p. 12, 16, 23, 32, 75)"}
+- n: 53
+  donneur: N
+  vul: N-S
+  a_part: false
+  mains:
+    N: "AV93 32 X874 D65"
+    E: "D8 V54 AD3 A8432"
+    S: "X542 DX97 V6 RV9"
+    O: "R76 AR86 R952 X7"
+  encheres: passe 1♣ passe 1♦ passe 1SA passe 3SA passe passe passe
+  avis:
+  - {tour: 4, avis: sef, coach: "1♥", motif: "Autres (p. 12, 16, 23, 32, 75)"}
+- n: 54
+  donneur: E
+  vul: E-O
+  a_part: false
+  mains:
+    N: "972 A98 ADV83 DV"
+    E: "6 DX7 RX976542 4"
+    S: "D84 V6432 - R9876"
+    O: "ARVX53 R5 - AX532"
+  encheres: 4♦ passe 4♠ passe passe passe
+  avis:
+  - {tour: 1, avis: sef, coach: "passe", motif: "Ouvertures 1SA 5-4-2-2, 4♦ huit cartes, 1♣ 5-5 noir (p. 11, 24, 30)"}
+  - {tour: 5, avis: sef, coach: "5♦", motif: "Ouvertures 1SA 5-4-2-2, 4♦ huit cartes, 1♣ 5-5 noir (p. 11, 24, 30)"}
+- n: 55
+  donneur: S
+  vul: Tous
+  a_part: false
+  mains:
+    N: "A64 D94 A64 ARD5"
+    E: "DX73 A7 R95 X964"
+    S: "V92 X6 VX872 832"
+    O: "R85 RV8532 D3 V7"
+  encheres: passe 2♥ contre passe 3♦ passe passe passe
+  avis:
+  - {tour: 7, avis: deux, coach: "3SA"}
+- n: 56
+  donneur: O
+  vul: Personne
+  a_part: true
+  mains:
+    N: "D RD75 RD4 AD976"
+    E: "V872 9832 8652 R"
+    S: "AR943 V64 VX3 52"
+    O: "X65 AX A97 VX843"
+  encheres: passe 1♣ passe 1♠ passe 2♥ passe 2♠ passe 2SA passe 3SA passe passe passe
+  avis:
+  - {tour: 8, avis: sef, coach: "3SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+  - {tour: 10, avis: deux, coach: "3SA"}
+- n: 57
+  donneur: N
+  vul: E-O
+  a_part: false
+  mains:
+    N: "AV98 AV3 D6 A752"
+    E: "R DX92 A9 RD9643"
+    S: "7654 876 R8532 X"
+    O: "DX32 R54 VX74 V8"
+  encheres: 1SA contre passe 2♦ passe 2♥ passe passe passe
+- n: 58
+  donneur: E
+  vul: Tous
+  a_part: false
+  mains:
+    N: "95 AD83 ARVX D54"
+    E: "RD6 VX 753 ARX98"
+    S: "X7432 9652 86 32"
+    O: "AV8 R74 D942 V76"
+  encheres: 1♣ passe 2SA passe 3SA passe passe passe
+- n: 59
+  donneur: S
+  vul: Personne
+  a_part: false
+  mains:
+    N: "AX752 V D3 RV932"
+    E: "R4 763 R9876 874"
+    S: "DV93 AR542 AX52 -"
+    O: "86 DX98 V4 ADX65"
+  encheres: 1♥ passe 1♠ passe 3♠ passe 4♣ passe 4♦ passe 4SA passe 5♠ passe passe passe
+  avis:
+  - {tour: 9, avis: deux, coach: "4SA"}
+  - {tour: 11, avis: deux, coach: "4♠"}
+  - {tour: 15, avis: sef, coach: "6♠", motif: "Chelem (p. 61, 64)"}
+- n: 60
+  donneur: O
+  vul: N-S
+  a_part: true
+  mains:
+    N: "V4 RDVX6 RD75 83"
+    E: "AX82 432 42 R542"
+    S: "76 98 A98 ADVX96"
+    O: "RD953 A75 VX63 7"
+  encheres: passe 1♥ passe 2♣ passe 2♦ passe 3♣ passe passe passe
+  avis:
+  - {tour: 8, avis: sef, coach: "3SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+- n: 61
+  donneur: N
+  vul: Tous
+  a_part: false
+  mains:
+    N: "AX V982 VX984 A5"
+    E: "RDV2 X76 RD2 R84"
+    S: "964 A543 A73 VX3"
+    O: "8753 RD 65 D9762"
+  encheres: passe 1♣ passe 1♠ passe 2♠ passe passe passe
+- n: 62
+  donneur: E
+  vul: Personne
+  a_part: false
+  mains:
+    N: "RD965 VX9 D64 DX"
+    E: "AX3 AR52 V92 985"
+    S: "87 D873 R87 V643"
+    O: "V42 64 AX53 AR72"
+  encheres: 1♣ passe 2SA passe passe passe
+- n: 63
+  donneur: S
+  vul: N-S
+  a_part: false
+  mains:
+    N: "X5 RV53 D763 V86"
+    E: "A63 DX82 R5 AD94"
+    S: "DV872 - VX82 X753"
+    O: "R94 A9764 A94 R2"
+  encheres: passe 1♥ passe 2♣ passe 2♥ passe 3♥ passe 3♠ passe 4♣ passe 4♦ passe 4SA passe 5♥ passe 6♥ passe passe passe
+  avis:
+  - {tour: 8, avis: sef, coach: "4♥", motif: "Chelem (p. 61, 64)"}
+  - {tour: 12, avis: deux, coach: "4SA"}
+  - {tour: 14, avis: deux, coach: "4♥"}
+  - {tour: 16, avis: deux, coach: "4♥"}
+- n: 64
+  donneur: O
+  vul: E-O
+  a_part: true
+  mains:
+    N: "96 RDX RX832 A94"
+    E: "DV72 9742 D95 R8"
+    S: "3 A653 A64 VX765"
+    O: "ARX854 V8 V7 D32"
+  encheres: 1♠ passe 3♠ passe 4♠ passe passe passe
+  avis:
+  - {tour: 3, avis: sef, coach: "2♠", motif: "HLD : longueur et neuvième atout (p. 9)"}
+- n: 65
+  donneur: N
+  vul: Personne
+  a_part: false
+  mains:
+    N: "R 6542 RDV2 V765"
+    E: "V92 X AX97654 32"
+    S: "A875 RDV93 3 AR8"
+    O: "DX643 A87 8 DX94"
+  encheres: passe 3♦ contre passe 4♥ passe passe passe
+  avis:
+  - {tour: 3, avis: deux, coach: "3♥"}
+  - {tour: 5, avis: sef, coach: "3♥", motif: "Trop timide ou trop haut en compétition (p. 14, 22, 45, 66, 71-72, 76)"}
+- n: 66
+  donneur: E
+  vul: N-S
+  a_part: false
+  mains:
+    N: "V5 RDX7 RDV5 765"
+    E: "983 A3 X9864 AV4"
+    S: "764 V9654 A72 R3"
+    O: "ARDX2 82 3 DX982"
+  encheres: passe passe 1♠ contre 2♠ 3♥ 3♠ passe passe passe
+  avis:
+  - {tour: 6, avis: sef, coach: "passe", motif: "Trop timide ou trop haut en compétition (p. 14, 22, 45, 66, 71-72, 76)"}
+  - {tour: 7, avis: deux, coach: "passe"}
+- n: 67
+  donneur: S
+  vul: E-O
+  a_part: false
+  mains:
+    N: "RD432 RV A76 RVX"
+    E: "975 9543 X32 D54"
+    S: "AVX86 DX72 RD 87"
+    O: "- A86 V9854 A9632"
+  encheres: 1♠ passe 2♣ passe 2♥ passe 3♠ passe 4♦ passe 4SA passe 5♦ passe 5♠ passe passe passe
+- n: 68
+  donneur: O
+  vul: Tous
+  a_part: true
+  mains:
+    N: "R9 RDX752 94 X54"
+    E: "X2 A943 R AD8763"
+    S: "ADV654 V V765 R2"
+    O: "873 86 ADX832 V9"
+  encheres: passe 2♥ 3♣ passe passe passe
+- n: 69
+  donneur: N
+  vul: N-S
+  a_part: false
+  mains:
+    N: "763 965 6 RX9842"
+    E: "AR8 AVX8742 RX 7"
+    S: "DX92 R 9743 ADV3"
+    O: "V54 D3 ADV852 65"
+  encheres: passe 1♥ contre 2♦ passe 4♥ passe passe passe
+  avis:
+  - {tour: 2, avis: deux, coach: "2♣"}
+  - {tour: 4, avis: deux, coach: "surcontre"}
+  - {tour: 6, avis: deux, coach: "passe"}
+- n: 70
+  donneur: E
+  vul: E-O
+  a_part: false
+  mains:
+    N: "RD4 ARX98 R4 R54"
+    E: "A953 V73 8 87632"
+    S: "72 6542 V9652 VX"
+    O: "VX86 D ADX73 AD9"
+  encheres: passe passe 1♦ contre passe 1♥ 1♠ 3♥ passe passe passe
+  avis:
+  - {tour: 9, avis: deux, coach: "3♠"}
+- n: 71
+  donneur: S
+  vul: Tous
+  a_part: false
+  mains:
+    N: "X8754 R7 A5 DV62"
+    E: "AV X986543 D8 74"
+    S: "R3 V VX432 AR985"
+    O: "D962 AD2 R976 X3"
+  encheres: 1♦ passe 1♠ passe 2♣ passe 2SA passe 3♣ passe passe passe
+  avis:
+  - {tour: 7, avis: deux, coach: "3♣"}
+  - {tour: 9, avis: sef, coach: "3SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+- n: 72
+  donneur: O
+  vul: Personne
+  a_part: true
+  mains:
+    N: "- ARV74 RD4 D9754"
+    E: "ADV983 9653 - A62"
+    S: "RX4 8 VX763 RX83"
+    O: "7652 DX2 A9852 V"
+  encheres: passe 1♥ 1♠ contre 3♠ 4♣ 4♠ passe passe passe
+  avis:
+  - {tour: 4, avis: sef, coach: "passe", motif: "Trop timide ou trop haut en compétition (p. 14, 22, 45, 66, 71-72, 76)"}
+  - {tour: 6, avis: deux, coach: "passe"}
+  - {tour: 7, avis: deux, coach: "passe"}
+  - {tour: 10, avis: deux, coach: "contre"}
+- n: 73
+  donneur: N
+  vul: E-O
+  a_part: false
+  mains:
+    N: "AD3 754 A54 V765"
+    E: "R987 RVX6 D DX82"
+    S: "X42 A93 R973 R43"
+    O: "V65 D82 VX862 A9"
+  encheres: passe passe passe passe
+- n: 74
+  donneur: E
+  vul: Tous
+  a_part: false
+  mains:
+    N: "X85 76 ADX52 D84"
+    E: "AV9 AV3 R976 R96"
+    S: "RD RD92 V84 AV75"
+    O: "76432 X854 3 X32"
+  encheres: 1SA passe 2♥ passe 2♠ passe passe passe
+- n: 75
+  donneur: S
+  vul: Personne
+  a_part: false
+  mains:
+    N: "R75 863 9743 D93"
+    E: "DX8642 R72 85 65"
+    S: "V3 VX954 A6 RVX4"
+    O: "A9 AD RDVX2 A872"
+  encheres: passe 2SA passe 3♥ passe 3SA passe 4♠ passe passe passe
+  avis:
+  - {tour: 2, avis: sef, coach: "2♣", motif: "2♣ avec 19-20 H (p. 11, 32, 35)"}
+  - {tour: 4, avis: deux, coach: "4♠"}
+- n: 76
+  donneur: O
+  vul: N-S
+  a_part: true
+  mains:
+    N: "DV9 R3 D87 RV874"
+    E: "74 AV85 RV932 65"
+    S: "AR6532 D97 5 AD3"
+    O: "X8 X642 AX64 X92"
+  encheres: passe 1♣ passe 1♠ passe 1SA passe 3♠ passe 4♣ passe 4♦ passe 4♥ passe 4SA passe 5♣ passe 5♠ passe passe passe
+  avis:
+  - {tour: 3, avis: deux, coach: "1♦"}
+  - {tour: 8, avis: deux, coach: "4♠"}
+  - {tour: 10, avis: deux, coach: "4♠"}
+  - {tour: 12, avis: suite, coach: "passe"}
+  - {tour: 14, avis: suite, coach: "4♠"}
+  - {tour: 16, avis: suite, coach: "passe"}
+  - {tour: 18, avis: suite, coach: "passe"}
+  - {tour: 20, avis: suite, coach: "passe"}
+- n: 77
+  donneur: N
+  vul: Tous
+  a_part: false
+  mains:
+    N: "9854 5 AR943 X84"
+    E: "7 R9862 V8762 R3"
+    S: "AD62 DVX X5 A962"
+    O: "RVX3 A743 D DV75"
+  encheres: passe passe 1♣ passe 1♠ passe 2♠ passe passe passe
+- n: 78
+  donneur: E
+  vul: Personne
+  a_part: false
+  mains:
+    N: "AR754 A876 63 98"
+    E: "X X RX8542 RX652"
+    S: "8632 RD954 AV A4"
+    O: "DV9 V32 D97 DV73"
+  encheres: passe 1♥ passe 1♠ passe 3♠ passe 4♥ passe 4SA passe 5♣ passe 5♦ passe 5♠ passe passe passe
+  avis:
+  - {tour: 4, avis: sef, coach: "3SA", motif: "Autres (p. 12, 16, 23, 32, 75)"}
+  - {tour: 5, avis: deux, coach: "2SA"}
+  - {tour: 6, avis: deux, coach: "2♠"}
+  - {tour: 10, avis: deux, coach: "4♠"}
+  - {tour: 14, avis: suite, coach: "6♠"}
+  - {tour: 16, avis: suite, coach: "passe"}
+- n: 79
+  donneur: S
+  vul: N-S
+  a_part: false
+  mains:
+    N: "2 AR8 ADX97 DX72"
+    E: "983 DX75 RV82 A9"
+    S: "ARV64 V63 65 V86"
+    O: "DX75 942 43 R543"
+  encheres: passe passe 1♦ passe 1♠ passe 2♣ passe 2♦ passe passe passe
+  avis:
+  - {tour: 9, avis: sef, coach: "passe", motif: "Préférence pour la première couleur (p. 54)"}
+- n: 80
+  donneur: O
+  vul: E-O
+  a_part: true
+  mains:
+    N: "ARD8 RDV73 AV5 3"
+    E: "V2 X652 DX762 52"
+    S: "X64 A94 98 V9864"
+    O: "9753 8 R43 ARDX7"
+  encheres: 1♣ contre passe 1♥ passe 4♥ passe passe passe
+  avis:
+  - {tour: 4, avis: deux, coach: "1♦"}
+- n: 81
+  donneur: N
+  vul: Personne
+  a_part: false
+  mains:
+    N: "D53 V94 A76 X753"
+    E: "X9764 753 R94 R8"
+    S: "A8 AR62 D8 DV964"
+    O: "RV2 DX8 VX532 A2"
+  encheres: passe passe 1SA passe passe passe
+  avis:
+  - {tour: 3, avis: sef, coach: "1♣", motif: "Ouvertures 1SA 5-4-2-2, 4♦ huit cartes, 1♣ 5-5 noir (p. 11, 24, 30)"}
+- n: 82
+  donneur: E
+  vul: N-S
+  a_part: false
+  mains:
+    N: "D4 A852 RV4 RX54"
+    E: "7 DVX74 872 9873"
+    S: "ARX85 R6 X965 V6"
+    O: "V9632 93 AD3 AD2"
+  encheres: passe passe 1♠ contre passe passe passe
+  avis:
+  - {tour: 2, avis: deux, coach: "1♠"}
+- n: 83
+  donneur: S
+  vul: E-O
+  a_part: false
+  mains:
+    N: "8762 763 764 875"
+    E: "AR9 X9 ARV95 R93"
+    S: "X3 ARDV8 D83 D42"
+    O: "DV54 542 X2 AVX6"
+  encheres: 1♥ passe passe contre passe 1♠ passe 2♦ passe 2♥ passe 2♠ passe 4♠ passe passe passe
+  avis:
+  - {tour: 10, avis: sef, coach: "2SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+  - {tour: 12, avis: sef, coach: "2SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+  - {tour: 14, avis: deux, coach: "3♠"}
+- n: 84
+  donneur: O
+  vul: Tous
+  a_part: true
+  mains:
+    N: "42 RDX983 4 D432"
+    E: "R9876 A5 X875 R6"
+    S: "V5 62 A62 AVX985"
+    O: "ADX3 V74 RDV93 7"
+  encheres: 1♦ 2♥ 2♠ passe 4♠ passe passe passe
+  avis:
+  - {tour: 3, avis: deux, coach: "contre"}
+  - {tour: 5, avis: sef, coach: "3♠", motif: "Autres (p. 12, 16, 23, 32, 75)"}
+- n: 85
+  donneur: N
+  vul: N-S
+  a_part: false
+  mains:
+    N: "AR9542 V4 AV6 D3"
+    E: "X87 972 D9732 X8"
+    S: "DV6 R53 RX R9654"
+    O: "3 ADX86 854 AV72"
+  encheres: 1♠ passe 2♣ passe 2♠ passe 4♠ passe passe passe
+  avis:
+  - {tour: 4, avis: sef, coach: "2♥", motif: "Trop timide ou trop haut en compétition (p. 14, 22, 45, 66, 71-72, 76)"}
+  - {tour: 5, avis: deux, coach: "3♠"}
+- n: 86
+  donneur: E
+  vul: E-O
+  a_part: false
+  mains:
+    N: "RV95 RX953 - RDV8"
+    E: "X ADV62 ADX82 62"
+    S: "AD63 74 R543 AX9"
+    O: "8742 8 V976 7543"
+  encheres: 1♥ contre passe 2♥ passe 2♠ passe 4♠ passe passe passe
+- n: 87
+  donneur: S
+  vul: Tous
+  a_part: false
+  mains:
+    N: "62 V8 ARD92 DV62"
+    E: "AD9853 X762 V85 -"
+    S: "R AD943 X74 9543"
+    O: "VX74 R5 63 ARX87"
+  encheres: passe 1♣ 1♦ 1♠ contre 2♠ passe 4♠ passe passe passe
+  avis:
+  - {tour: 4, avis: deux, coach: "2♠"}
+  - {tour: 5, avis: deux, coach: "2♣"}
+  - {tour: 6, avis: sef, coach: "3♠", motif: "Trop timide ou trop haut en compétition (p. 14, 22, 45, 66, 71-72, 76)"}
+  - {tour: 7, avis: sef, coach: "2SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+  - {tour: 8, avis: deux, coach: "3♠"}
+- n: 88
+  donneur: O
+  vul: Personne
+  a_part: true
+  mains:
+    N: "DV R9653 542 R72"
+    E: "AX6 VX742 A3 A43"
+    S: "987543 A RX9 DX5"
+    O: "R2 D8 DV876 V986"
+  encheres: passe passe 1♥ 1♠ 1SA passe passe passe
+  avis:
+  - {tour: 4, avis: deux, coach: "2♠"}
+  - {tour: 5, avis: sef, coach: "passe", motif: "Trop timide ou trop haut en compétition (p. 14, 22, 45, 66, 71-72, 76)"}
+- n: 89
+  donneur: N
+  vul: E-O
+  a_part: false
+  mains:
+    N: "R5 X82 AV96 D765"
+    E: "AX642 A54 DX AVX"
+    S: "DV9 D97 R742 R83"
+    O: "873 RV63 853 942"
+  encheres: passe 1SA passe passe passe
+- n: 90
+  donneur: E
+  vul: Tous
+  a_part: false
+  mains:
+    N: "D42 A987 DV9 872"
+    E: "R R5 R643 ARDX96"
+    S: "AV93 VX64 X52 V3"
+    O: "X8765 D32 A87 54"
+  encheres: 1♣ passe 1♠ passe 2♦ passe 2♠ passe 3♣ passe passe passe
+  avis:
+  - {tour: 5, avis: deux, coach: "3♦"}
+  - {tour: 7, avis: sef, coach: "3SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+  - {tour: 9, avis: sef, coach: "3SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+  - {tour: 11, avis: deux, coach: "3SA"}
+- n: 91
+  donneur: S
+  vul: Personne
+  a_part: false
+  mains:
+    N: "DVX963 A X75 AD4"
+    E: "R8742 RDV92 64 2"
+    S: "A X864 A93 RX986"
+    O: "5 753 RDV82 V753"
+  encheres: 1♣ 1♦ 1♠ passe 2♣ passe 4♠ passe passe passe
+  avis:
+  - {tour: 5, avis: sef, coach: "2SA", motif: "SA ou manche sans arrêt ou sans les points (p. 54-56, 71)"}
+  - {tour: 7, avis: deux, coach: "2♦"}
+  - {tour: 8, avis: deux, coach: "contre"}
+- n: 92
+  donneur: O
+  vul: N-S
+  a_part: true
+  mains:
+    N: "A752 53 DV82 V83"
+    E: "DX86 D AR93 DX76"
+    S: "RV94 RVX9 X7 R42"
+    O: "3 A87642 654 A95"
+  encheres: passe passe 1♦ passe 1♥ passe 1♠ passe 2♥ passe passe passe
+  avis:
+  - {tour: 1, avis: deux, coach: "2♥"}
+  - {tour: 12, avis: sef, coach: "contre", motif: "Contre ou réveil sans la main (p. 67-68, 82)"}
+- n: 93
+  donneur: N
+  vul: Tous
+  a_part: false
+  mains:
+    N: "AV6543 42 D8 V72"
+    E: "RD9 AD9 RX742 R4"
+    S: "72 RX653 V96 AD6"
+    O: "X8 V87 A53 X9853"
+  encheres: 2♠ 2SA passe passe passe
+- n: 94
+  donneur: E
+  vul: Personne
+  a_part: false
+  mains:
+    N: "A3 RX97 A976 X83"
+    E: "RX2 853 RVX5 RV7"
+    S: "D65 ADV642 83 A5"
+    O: "V9874 - D42 D9642"
+  encheres: passe 1♥ passe 3SA passe 4♣ passe 4♦ passe 4♥ passe 4SA passe 5♠ passe 6♥ passe passe passe
+  avis:
+  - {tour: 4, avis: sef, coach: "3♥", motif: "HLD : longueur et neuvième atout (p. 9)"}
+  - {tour: 8, avis: deux, coach: "4♥"}
+  - {tour: 12, avis: suite, coach: "passe"}
+  - {tour: 14, avis: suite, coach: "passe"}
+  - {tour: 16, avis: suite, coach: "passe"}
+- n: 95
+  donneur: S
+  vul: N-S
+  a_part: false
+  mains:
+    N: "9752 983 DV8 A93"
+    E: "83 X752 9654 X85"
+    S: "DV6 ADV4 AX RD76"
+    O: "ARX4 R6 R732 V42"
+  encheres: 1♣ passe 1♠ passe 2SA passe 3SA passe passe passe
+- n: 96
+  donneur: O
+  vul: E-O
+  a_part: true
+  mains:
+    N: "A732 A7 D64 AD64"
+    E: "VX X96 RV RX7532"
+    S: "R964 RDV82 A95 9"
+    O: "D85 543 X8732 V8"
+  encheres: passe 1SA passe 2♣ passe 2♠ passe 4♣ passe 4♥ passe 4SA passe 5♣ passe 5♦ passe 5♠ passe passe passe
+  avis:
+  - {tour: 8, avis: deux, coach: "3♥"}
+  - {tour: 10, avis: suite, coach: "4♠"}
+  - {tour: 12, avis: suite, coach: "passe"}
+  - {tour: 14, avis: suite, coach: "passe"}
+  - {tour: 16, avis: suite, coach: "passe"}
+  - {tour: 18, avis: suite, coach: "passe"}
+- n: 97
+  donneur: N
+  vul: Personne
+  a_part: false
+  mains:
+    N: "RVX5 R92 V73 R54"
+    E: "D3 DX85 ARX86 V7"
+    S: "A874 AV 54 AD986"
+    O: "962 7643 D92 X32"
+  encheres: passe 1♦ passe passe 1SA passe 2♣ passe 2♠ passe 4♠ passe passe passe
+  avis:
+  - {tour: 7, avis: sef, coach: "3SA", motif: "Autres (p. 12, 16, 23, 32, 75)"}
+  - {tour: 9, avis: sef, coach: "2SA", motif: "Autres (p. 12, 16, 23, 32, 75)"}
+- n: 98
+  donneur: E
+  vul: N-S
+  a_part: false
+  mains:
+    N: "V82 52 983 AVX94"
+    E: "654 V64 ARD654 7"
+    S: "ARX97 RD 2 D8652"
+    O: "D3 AX9873 VX7 R3"
+  encheres: passe 1♣ 2♥ passe 3♥ passe passe passe
+  avis:
+  - {tour: 2, avis: sef, coach: "1♠", motif: "Ouvertures 1SA 5-4-2-2, 4♦ huit cartes, 1♣ 5-5 noir (p. 11, 24, 30)"}
+  - {tour: 5, avis: deux, coach: "3♣"}
+- n: 99
+  donneur: S
+  vul: E-O
+  a_part: false
+  mains:
+    N: "A8 RD86 AD652 R3"
+    E: "RD9653 AV 83 AV6"
+    S: "X2 5 RVX974 9742"
+    O: "V74 X97432 - DX85"
+  encheres: passe passe 1♦ 1♠ 2♦ 2♠ 3SA passe passe passe
+  avis:
+  - {tour: 6, avis: deux, coach: "passe"}
+- n: 100
+  donneur: O
+  vul: Tous
+  a_part: true
+  mains:
+    N: "73 R6432 R764 D3"
+    E: "A AV987 ADV95 R5"
+    S: "DV9652 D X AX987"
+    O: "RX84 X5 832 V642"
+  encheres: passe passe 1♥ 1♠ passe 1SA 3♦ passe passe passe
+  avis:
+  - {tour: 3, avis: deux, coach: "2♣"}
+  - {tour: 6, avis: sef, coach: "passe", motif: "Trop timide ou trop haut en compétition (p. 14, 22, 45, 66, 71-72, 76)"}
+  - {tour: 7, avis: deux, coach: "2♦"}

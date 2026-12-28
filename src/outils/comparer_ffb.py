@@ -8,6 +8,9 @@ par donne. Un outil de développeur, lancé à la main : la mesure de « 2026-12
     .venv/bin/python -I -X utf8 src/outils/comparer_ffb.py -v 4 18         # ces donnes seulement
     .venv/bin/python -I -X utf8 src/outils/comparer_ffb.py fichier.yaml INVITE_VUL=0   # un drapeau du moteur, comme banc_encheres
 
+Une séance peut porter des « avis » (systems/sef-2024/reference/, les donnes enchéries par Claude) : une enchère du coach
+jugée « deux » (elle se défend aussi) compte comme identique.
+
 Trois mesures (et, avec -v, le tableau du camp du joueur à chaque écart : encheres.tableau_du_camp) :
 1. le contrat : celui du coach, enchérissant seul, est-il celui de la FFB (même déclarant, ou au moins même camp) ;
 2. les enchères : à chaque tour de la séquence FFB, le coach ferait-il la même enchère (les précédentes imposées) ;
@@ -68,6 +71,7 @@ def comparer(d):
             eux = list(dict.fromkeys(x[1:] for j, x in enumerate(ffb[:k]) if x[0].isdigit() and x[1:] != "SA"
                                      and camp(ROT[(i0 + j) % 4]) != camp(s)))
             t = encheres.tableau_du_camp(encheres.Main(d["mains"][s]), rk["montre"][p], eux)
+            if any(a["tour"] == k + 1 and a["avis"] == "deux" and a["coach"] == sien for a in d.get("avis") or ()): continue
             ecarts.append((k, s, b, sien, rk.get("conseil", {}).get("texte", ""), encheres.tableau_texte(t)))
     entame = None
     if d.get("entame") and decl_ffb:

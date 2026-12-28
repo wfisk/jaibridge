@@ -51,18 +51,18 @@ assert cl["lignes"][1]["etat"] == "a_rejouer" and cl["rejouees"] == 1 and not cl
 assert cl["total"] == 100.0 and cl["rang"] == 1 and cl["nb_paires"] == 6
 assert C.ligne_seance(cl) == "Vous : 100,0 %"                                # 1 donne sur 3 : pas de rang encore
 
-# en entier : donne 2 en Est, 3SA par Ouest = : −600 pour N-S bat −630 et −660, égale −600 : 83,3 % N-S, 16,7 % E-O ;
+# en entier : donne 2 en Est, 3SA par Ouest = : −600, le score de la table 2 : le même % qu'elle, 0 % pour E-O ;
 # donne 3 en Nord, 2♥ +1 (140 bat 110 : 100 %)
 essais["donnes"]["2"].append({"siege": "E", "contrat": "3SA", "declarant": "O", "levees": 9})
 essais["donnes"]["3"] = [{"siege": "N", "contrat": "2♥", "declarant": "N", "levees": 9}]
 cl = C.classement(DATA, essais)
 l2 = cl["lignes"][1]
-assert l2["camp"] == "EO" and l2["score"] == 600 and abs(l2["pct"] - 16.67) < 0.01
+assert l2["camp"] == "EO" and l2["score"] == 600 and l2["pct"] == 0.0
 assert l2["meilleur"]["score"] == 660 and l2["meilleur"]["contrat"] == "3SA"
 assert cl["lignes"][2]["pct"] == 100.0
 assert cl["complet"] and cl["rejouees"] == 3 and cl["a_compter"] == 3
-assert abs(cl["total"] - 72.22) < 0.01 and cl["rang"] == 1 and cl["ex_aequo"] is False
-assert C.ligne_seance(cl) == "Vous : 72,2 % — 1er sur 6 paires"
+assert abs(cl["total"] - 66.67) < 0.01 and cl["rang"] == 3 and cl["ex_aequo"] is False
+assert C.ligne_seance(cl) == "Vous : 66,7 % — 3e sur 6 paires"
 noms = [p["nom"] for p in cl["paires"]]
 assert "Vous" in noms and len(noms) == 7
 
@@ -87,7 +87,11 @@ assert cl["total"] == -4 and C.ligne_seance(cl).startswith("Vous : −4 IMP (−
 d1 = DATA["donnes"][0]
 r = C.table_rejouee(d1, {"siege": "E", "contrat": "4♠", "declarant": "S", "levees": 9, "cartes": ["♥2", "♥5"]})
 assert (r["nom_ns"], r["nom_eo"], r["resultat"], r["entame"], r["score_ns"], r["rejouee"]) == ("Robots", "Vous", "-1", "♥2", -50, True)
-assert r["pct_ns"] == C.pct_face([t for t in d1["tables"]], -50)
+assert r["pct_ns"] == 0.0                              # le même score qu'une table du club : son %, et ses IMP
+m = C.table_rejouee(d1, {"siege": "S", "contrat": "4♠", "declarant": "S", "levees": 10})
+assert (m["score_ns"], m["pct_ns"], m["imp_ns"]) == (420, 75.0, 4)
+n_ = C.table_rejouee(d1, {"siege": "S", "contrat": "3♠", "declarant": "S", "levees": 9})     # 140, un score nouveau
+assert n_["pct_ns"] == C.pct_face(d1["tables"], 140) and abs(n_["pct_ns"] - 33.33) < 0.01    # face à toutes les tables
 assert C.table_rejouee(d1, {"siege": "S", "contrat": "4♠", "declarant": "S"}) is None        # pas fini
 f = C.feuille(d1, r)
 assert sum(g["nombre"] for g in f) == len(d1["tables"]) + 1 and [g["vous"] for g in f].count(True) == 1

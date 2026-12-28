@@ -1267,3 +1267,43 @@ contrôle, 4SA si chaque couleur est contrôlée chez moi ou montrée par lui et
 marge ARRET_PUIS_CLES). Marge 2 sans la condition des contrôles : +27 / −18 ; 0 : −12 / −57 ; 4 : +0 / +2. Avec tous les
 contrôles : marge 0 **+14 / +25** (15 séquences), marge 2 +39 / 0 (3). Gardé : 0 avec tous les contrôles.
 
+## 2026-12-23 — les barrages à sept et huit cartes avant le saut faible
+
+La donne 14 du 22/12 : VX865432 3 R8 R2 disait 2♠ sur 1♣. La règle 4♠ (huit cartes) existait, mais le saut faible
+(« 6+ ») passait avant depuis qu'il avait été remonté devant les interventions simples (2026-12-13) ; sur 1♠, 3♥ (« 7+ »)
+cachait 4♥. L'ordre seul change, sur les quatre ouvertures : huit cartes, sept, puis six. Banc contre 2.7.0 (graines 11 et
+12) : huit et sept cartes **−7 / +87** (92 et 81 séquences), gardé ; huit seulement +66 / −19 (33 et 24). Le livre
+(palier de 4 avec huit cartes, de 3 avec sept) va dans le même sens.
+À voir : 2♠ avec ♠X76542, tous vulnérables, 6 H (donne 13) : la règle du saut faible ne demande pas une belle couleur.
+
+## 2026-12-28 — les fautes montrées par les cent donnes de référence
+
+Les donnes : systems/sef-2024/reference/ ; le jugement : planning/2026-12-28-donnes-de-reference.md. Une donne sur quatre
+(a_part) n'a servi à régler aucune règle. Bancs 2 × 20 000 (graines 11 et 12), chaque essai contre le précédent gardé.
+Gardés :
+- Blackwood, deux clés manquent et la réponse est 5 dans l'atout : passe (6 auparavant) : **+127 / +143**.
+- Le n° 4 après une réponse au palier de 1 (1♣ – 1♠) : les barrages du n° 2 avec sept cartes ; le contre de 12–18 HL
+  jamais avec une couleur 7e : **+74 / +96**.
+- Contre d'appel sur 1♣ / 1♦ dès 13 HL avec 4-4 en majeures et trois cartes chez eux (SEF p. 67) : +25 / −3.
+- placer, l'invitation à 2SA d'une main irrégulière qui ne tient pas une couleur : une couleur à 3 (six cartes ou un fit
+  de huit) à la place ; en mineure le partenaire dit 3SA avec l'arrêt et les points (INVITE_SA_TENUE,
+  ACCEPTE_MINEURE) : **+675 / +813**.
+- placer, 3SA avec une courte découverte et une majeure 6e : 4 en majeure (MANCHE_SA_TENUE) : **+217 / +190**.
+- placer, pas d'invitation quand le partenaire a passé sur ma dernière enchère (DEJA_REFUSE) : **+280 / +293**.
+- Sur 1♣ / 1♦ – (1♦ / 1♥), la majeure 4e au palier de 1, le contre la dénie (SEF p. 14), avec les suites de l'ouvreur :
+  −51 / −183 (−315 / −658 en 2026-12-18 sans elles), puis +9 / −6 et +50 / +8. Gardé : c'est le texte du SEF.
+- 1SA avec 15–16 H en 5-4-2-2 (p. 24) : −5 / +75 ; la préférence pour la première couleur (p. 54) : +20 / +24 ; après
+  1SA – 2♣ – 2SA, 3♣ / 3♦ transferts (p. 25) : +10 / +10 ; 3SA fitté sur 1♥ pas avec cinq piques (1♠ d'abord). Les
+  quatre ensemble : +25 / +109.
+Tout contre la version d'avant, sur deux graines neuves (13 et 14), avant le dernier réglage : **+1163 / +1550**.
+Essayés et retirés :
+- Le réveil après un échange : pas de contre avec 12–14 H après 1SA – 2♦ – 2♥ : −190 / −166 ; le contre « 17+ » avec de vrais
+  points et rien dans leurs couleurs : −126 / −161 ; leurs couleurs seulement : −64 / −103.
+- Le compte officiel des points de soutien (p. 9 : 2 points au 9e atout, 1 par atout ensuite) : −98 / −518 ; sans notre
+  point de coupe : −97 / −582 ; avec les points de longueur : −467 / −854.
+- 1♣ avec 5♠-5♣ et cinq perdantes au plus (p. 11) : −4 / −116 ; 2♣ avec 21–22 HL seulement avec neuf levées de jeu :
+  −128 / −61 ; 2SA dès 11 HL après 1SA de l'ouvreur (p. 50, 59) : −142 / −203.
+- Deux erreurs du moteur (103 donnes sur 40 000, anciennes) : après 1SA – 2♣ / 2♦ / 2♥ … 3♣ / 3♦ – 3SA, le répondant cherchait une
+  majeure à choisir qui n'existe pas ; un contre fort quand les adversaires ont nommé les quatre couleurs. Il passait par défaut ; il
+  passe maintenant par choix, et la séquence est « complète ».
+

@@ -26,6 +26,10 @@ assert B.est_brouillon(b) and B.nombre() == 0 and edition.modifiable(b)[0] and B
 assert b in rapport.glob_seances("*" + rapport.BC)                       # il est dans la liste des séances
 
 # ajouter : la donne, ses analyses, son origine ; pas les tables ; une seconde fois ne la double pas
+import jouer
+sans = lambda f: f[:-len(rapport.BC)]
+jouer.garder_arrets(sans(src), 3, ["1♠", "passe"], [9, 2])               # les arrêts du professeur suivent la donne
+assert jouer.arrets(sans(src), 3, ["1♠", "passe"]) == [2, 9] and jouer.arrets(sans(src), 3, ["1SA"]) == []
 assert B.ajouter(src, 3) == 1 and B.ajouter(src, 2) == 2 and B.ajouter(src, 3) == 1 and B.nombre() == 2
 br = rapport.lire_bc(b)
 assert br["donnes"][0]["origine"] == {"fichier": "tournoi", "n": 3, "titre": "Tournoi du jeudi", "date": "12/11/2026"}
@@ -36,12 +40,12 @@ assert B.numero_de(src, 3) == 1 and B.numero_de(src, 1) is None
 
 # réorganiser : les analyses et les parties de Jouer suivent
 jeu = b[:-len(rapport.BC)] + "-jeu.json"
-json.dump({"donnes": {"1": ["partie de la donne 3"]}, "en_cours": {"2": {"siege": "N"}}}, open(jeu, "w"))
+json.dump({"donnes": {"1": ["partie de la donne 3"]}, "en_cours": {"2": {"siege": "N"}}, "arrets": {"1": {"seq": ["1♠"], "pas": [1]}}}, open(jeu, "w"))
 assert edition.deplacer(b, 1, 2) == []                                    # sans l'option : rien ne change d'autre
 br = rapport.lire_bc(b)
 assert [d["origine"]["n"] for d in br["donnes"]] == [2, 3]
 assert rapport.analyse_de(b, "expert")["donnes"] == {"2": {"enc": "expert 3"}}
-assert json.load(open(jeu)) == {"donnes": {"2": ["partie de la donne 3"]}, "en_cours": {"1": {"siege": "N"}}}
+assert json.load(open(jeu)) == {"donnes": {"2": ["partie de la donne 3"]}, "en_cours": {"1": {"siege": "N"}}, "arrets": {"2": {"seq": ["1♠"], "pas": [1]}}}
 
 # donneur et vulnérabilité selon le numéro : la donne 2 (venue de la 3, Sud, E-O) devient Est, N-S
 assert edition.changeraient(b) == [1, 2]
@@ -53,9 +57,13 @@ assert rapport.analyse_de(b, "standard")["donnes"] == {}                  # le c
 
 # retirer, enregistrer sous, vider
 B.retirer(src, 2); assert B.nombre() == 1 and B.numero_de(src, 3) == 1
+assert jouer.arrets(sans(b), 1, ["1♠", "passe"]) == []                    # remplacés plus haut par ceux de l'essai
+jouer.garder_arrets(sans(b), 1, ["1♠"], [1])
 nom, titre = B.proposer(); assert nom.endswith("-cours") and titre.startswith("Cours du ")
 c = B.enregistrer_sous(nom, titre)
 assert rapport.lire_bc(c)["source"]["type"] == "saisie" and edition.modifiable(c)[0] and B.nombre() == 1
+assert jouer.arrets(sans(c), 1, ["1♠"]) == [1]
+jouer.garder_arrets(sans(c), 1, [], []); assert jouer.arrets(sans(c), 1, ["1♠"]) == []
 B.vider(); assert B.nombre() == 0 and not os.path.exists(jeu)
 try: B.enregistrer_sous("autre", "x"); assert False
 except ValueError: pass

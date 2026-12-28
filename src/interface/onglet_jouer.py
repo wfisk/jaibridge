@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""L'onglet Jouer : la vue d'une donne, le verdict, la table seule, Revoir, la comparaison.
+"""Jouer (onglet Donnes) : la vue d'une donne, le verdict, la table seule, votre partie rejouée, la comparaison.
 Les noms de la page (état, fonctions de tous les modules de l'interface) sont dans F (interface.commun) :
 fenetre.construire les y range à chaque ouverture de la page."""
 from interface.commun import *  # noqa: F401,F403 — les outils communs et F
@@ -16,8 +16,12 @@ def vue_carte(c, d, data, places):
     cliquable = not p.fini() and not F.jeu["pense"] and not F.jeu["pli_vu"] and p.au_joueur(tour)
     voit = lambda x: p.fini() or x == s or (x == p.mort() and p.pos.jouees) or (p.camp(x) and not p.en_defense())
 
-    def contenu(x, ou):
-        if voit(x):
+    finie = p.fini() and not F.jeu["pli_vu"]             # le dernier pli ramassé : les quatre mains du départ, comme à la
+    def contenu(x, ou):                                  # table quand on reprend la donne (l'utilisateur, 2026-12-28)
+        if finie:
+            if x == p.mort(): F.mort_etale(F.mains_fr(d, x), None, None, p.den, ou)
+            else: F.eventail(F.mains_fr(d, x), colonnes=ou in ("gauche", "droite"), cote=ou, grande=x == s)
+        elif voit(x):
             with ui.column().classes("gap-1 " + ("items-center" if ou in ("haut", "bas") else "")):
                 if not p.fini():
                     cartes = {k: "".join(r.translate(carte.FR) for r in v) for k, v in p.pos.reste[x].items()}
@@ -36,11 +40,10 @@ def vue_carte(c, d, data, places):
                                    a_vous=cliquable and tour == x)   # les cartes jouables ont déjà leur bord
         elif not p.fini():                               # un adversaire : sa main cachée, en éventail fermé
             F.dos(ou, sum(len(v) for v in p.pos.reste[x].values()))
-    # la donne finie, la table garde sa forme (le mort à sa place, même vide) : rien ne bouge à la dernière carte
-    # (l'utilisateur, 2026-11-16)
+    # la donne finie, la table garde sa forme et ses plis : le mort revient à sa place, les autres mains autour
     F.table(d, places, contenu, lambda: ui.html(F.pli_html(p, places, p.mort()), sanitize=False),
           sur_table=[ou for x, ou in zip(places, ("haut", "gauche", "droite", "bas")) if x == p.mort()],
-          tour=None if p.fini() or F.jeu["pli_vu"] else tour, ouvert=False,
+          tour=None if p.fini() or F.jeu["pli_vu"] else tour, ouvert=finie,
           clic=F.ramasser_vite if F.jeu.get("pli_vu") else None)   # un pli fini : un clic le ramasse tout de suite
 
 
@@ -166,37 +169,69 @@ def faute_de(p):
     return None
 
 
-def changer_mode(m):
-    F.jeu.update(mode=m, revoir=0 if m == "revoir" else None); ecrire_etat(mode_jouer=m); F.vue_jouer.refresh()
+def changer_mode(m, d=None):
+    if m == "modifier": F.modifier(F.choix["chemin"], d["n"]); return
+    F.vue["edition"] = None
+    F.jeu.update(mode=m, revoir=None, partie_de=None); ecrire_etat(mode_jouer=m); F.redessiner()
 
 
-def tete_donne(d):
-    """En haut de la barre de droite de Jouer : Jouer | Revoir | Démo (l'utilisateur, 2026-11-11). Revoir, la partie
-    que vous avez jouée rejouée avec les commentaires des robots, s'ouvre une fois la donne jouée jusqu'au bout."""
-    c = F.choix["chemin"]; m = F.mode_de(c, d)
-    with ui.element("div").classes("inline-flex rounded overflow-hidden").style("box-shadow:0 1px 3px rgba(0,0,0,.18)"):
-        for cle, nom in (("jouer", "Jouer"), ("revoir", "Revoir"), ("demo", "Démo")):
-            b = ui.button(nom, on_click=lambda cle=cle: F.changer_mode(cle)) \
-                .props(("unelevated color=primary" if m == cle else "flat color=white text-color=grey-9") + " no-caps square") \
-                .classes("text-base")
-            if cle == "revoir" and not F.donne_jouee(c, d):
-                b.set_enabled(False); b.tooltip("Jouez d'abord la donne jusqu'au bout")
-            elif cle == "revoir":
-                b.tooltip("Votre partie, carte par carte, avec ce que pensaient les robots")
-    F.bouton_brouillon(d)
+def rejouer_partie(c, d, k=0):
+    """Votre partie, carte par carte (vue_partie), ouverte à la carte k par un bouton de la donne finie : dans Jouer, pas
+    dans le menu des modes (l'utilisateur, 2026-12-27 : Revoir y est le jeu du coach, comme sur le site)."""
+    F.jeu.update(mode="jouer", partie_de=(c, d["n"]), revoir=k); F.redessiner()
+
+
+MODES = (("jouer", "Jouer", "contre les robots"), ("revoir", "Revoir", "les enchères et le jeu du coach, pas à pas"),
+         ("analyse", "Analyse", "les conseils du coach et les résultats des tables"),
+         ("modifier", "Modifier", "les mains, le donneur, la vulnérabilité"))
+
+
+def tete_donne(d, expert=False):
+    """En haut de la barre de droite de Jouer, comme sur le site (l'utilisateur, 2026-12-27) : « Donne N », à sa droite le
+    badge des modes (celui en cours ; un clic ouvre le menu, chaque mode avec ce qu'il fait). Ni donneur ni vulnérabilité :
+    la grille des enchères les dit (« (D) », les noms en rouge), la table aussi, comme sur le site au téléphone
+    (l'utilisateur, 2026-12-28) ; Analyse les a autour des mains, Modifier dans ses champs. Le Brouillon est dans la barre du haut (vues_donnes.menu_brouillon). expert : « Demander à
+    l'expert » au bas du menu (pendant la donne ; à la fin, un bouton de la barre)."""
+    c = F.choix["chemin"]; m = F.mode_de(c, d); data = lire_seance(c) or {}
+    def pourquoi_pas(cle):                                 # un mode fermé dit pourquoi, à la place de ce qu'il fait
+        if cle == "modifier": return "tournoi verrouillé : « Déverrouiller », sous la liste des donnes" \
+            if edition.importee(data) and not edition.deverrouillee(data) else ""
+        return "une fois la donne complète" if d.get("a_completer") else ""
+    with ui.column().classes("w-full gap-1"):
+        with ui.row().classes("w-full items-center justify-between no-wrap"):
+            ui.label(f"Donne {d['n']}").classes("font-bold titre-page whitespace-nowrap")
+            with ui.button(next(nom for cle, nom, _ in MODES if cle == ("jouer" if m == "partie" else m))) \
+                    .props("outline rounded no-caps icon-right=expand_more aria-label='Changer de mode'").classes("text-base badge-mode"):
+                with ui.menu().props("anchor='bottom right' self='top right'").classes("menu-modes"):
+                    for cle, nom, aide in MODES:
+                        ferme = pourquoi_pas(cle)
+                        with ui.menu_item(on_click=(lambda cle=cle: F.changer_mode(cle, d)) if not ferme else None) \
+                                .classes("mode" + (" actif" if cle == ("jouer" if m == "partie" else m) else "")) as x:
+                            with ui.column().classes("gap-0"):
+                                ui.label(nom).classes("nom")
+                                ui.label(ferme or aide).classes("aide")
+                        if ferme: x.props("disable")
+                    if expert:
+                        ui.separator()
+                        with ui.menu_item(on_click=lambda: F.demander_expert(c, d, False)).classes("mode"):
+                            with ui.column().classes("gap-0"):
+                                ui.label("Demander à l'expert").classes("nom")
+                                ui.label("une question sur cette donne, sans les mains cachées").classes("aide")
 
 
 def mode_de(c, d):
-    """Le mode montré pour cette donne : Revoir seulement si elle a été jouée jusqu'au bout, sinon Jouer."""
+    """Le mode montré pour cette donne : Modifier tant qu'elle est ouverte à l'éditeur ou incomplète ; « partie » :
+    votre jeu de cette donne, rejoué carte par carte (rejouer_partie) ; sinon jouer, revoir ou analyse."""
+    if d.get("a_completer") or F.vue.get("edition") == d["n"]: return "modifier"
     m = F.jeu.get("mode") or "jouer"
-    return "jouer" if m == "revoir" and not F.donne_jouee(c, d) else m
+    return "partie" if m == "jouer" and F.jeu.get("partie_de") == (c, d["n"]) and F.donne_jouee(c, d) else m
 
 
 def dernier_pli(_=None):
     """Un clic sur la dernière carte des plis gardés : le dernier pli dans une fenêtre, posé comme à la table, la carte
     gagnante dorée (l'utilisateur, 2026-11-11 : sans toucher aux cartes de la table)."""
     p = F.jeu.get("partie")
-    if not p or not p.plis or not F.jeu.get("cle") or F.mode_de(F.jeu["cle"][0], F.jeu["d"]) != "jouer": return    # la partie de Jouer (Revoir, Démo : leurs flèches)
+    if not p or not p.plis or not F.jeu.get("cle") or F.mode_de(F.jeu["cle"][0], F.jeu["d"]) != "jouer": return    # la partie de Jouer (Revoir, votre partie rejouée : leurs flèches)
     F.jeu["pli_montre"] = p.plis[-1]; F.contenu_pli.refresh(); F.fen_pli.open()
 
 
@@ -216,32 +251,25 @@ def basculer_plein():
     F.entete.set_value(not F.plein["on"]); F.montrer_barre(); F.vue_jouer.refresh()
 
 
-def outils_table(d, extra=None):
-    """Au-dessus de la table, sur sa ligne : la donne, son donneur et sa vulnérabilité (ôtés de la barre de droite pour
-    lui laisser la place ; le petit carré de la FFB aussi : il répétait l'étui), et à droite « table seule » (sans les
-    barres). Les cartes grandissent avec la place (l'utilisateur, 2026-11-11)."""
+def outils_table(d):
+    """Au-dessus de la table, sur sa ligne : le tour du joueur choisi. Le numéro de la donne est
+    en haut de la barre de droite (tete_donne)."""
+    if place_jouer() != "joueur":
+        return                                         # rien : la hauteur va aux cartes
     with ui.row().classes("w-full gap-x-4 gap-y-1 items-center justify-center").style(   # centrée au-dessus de la table (2026-11-14)
             "margin-bottom:-8px;white-space:nowrap"):   # pas de marge négative en haut : le panneau rognait le carré
-        # plus de petit carré de la donne : les mots disent le donneur et la vulnérabilité (l'utilisateur, 2026-11-14)
-        with ui.element("div"): titre_donne(d, centre=True)
         if place_jouer() == "joueur":                  # comme un joueur de la séance : son tour, ses adversaires
             pj = F.jeu.get("place_joueur")
             if pj:                                     # les noms sont près des mains
                 if pj.get("tour"): ui.html(f"<div style='font-size:var(--fs-titre)'>Tour <b>{pj['tour']}</b></div>", sanitize=False)
             else:
                 ui.html(f"<div style='font-size:var(--fs-titre);color:var(--bc-tapis-600)'>{joueur_jouer()} n'a pas joué cette donne</div>", sanitize=False)
-        if extra:
-            with ui.row().classes("items-center gap-3 no-wrap"):   # Démo : le double mort, sur la même ligne
-                extra()                          # Démo : le double mort, au-dessus de la table
 
 
 @ui.refreshable
 def vue_jouer():
     c = F.choix["chemin"]; data = lire_seance(c)
-    if not data:
-        F.sans_seance(); return
-    es = F.entrees_de(data) if F.sur_jouer() else []
-    if not es: return
+    if not data or not F.sur_jouer(): return               # la séance, l'éditeur : vue_seance ; l'analyse : vue_analyse
     e = F.entree_effective(data)
     if e == "options":
         titre_page("Options", "encherir")
@@ -313,12 +341,12 @@ def vue_jouer():
                     on_change=lambda ev: (ecrire_etat(voir_signaux=bool(ev.value)), F.vue_jouer.refresh())).classes("text-base mt-2")
         ui.label("Sous chaque carte d'un robot qui signale, le genre de signal : le compte (pair ou impair), l'appel ou le "
                  "refus dans la couleur jouée, ou la préférence pour une autre couleur. Au survol, ce qu'il dit. Dans Jouer "
-                 "et dans la Démo.").classes("text-base text-gray-700 max-w-2xl")
+                 "et dans Revoir.").classes("text-base text-gray-700 max-w-2xl")
         return
     if e == "classement":
         page_classement(c, data, F.aller); return
     d = next(x for x in data["donnes"] if f"d{x['n']}" == e)
-    if F.mode_de(c, d) == "demo":                      # la démonstration, pour un cours : une vue à part
+    if F.mode_de(c, d) == "revoir":                    # le jeu du coach, pas à pas (demo.py) : une vue à part
         pj = moi.place_du_joueur(data, d, joueur_jouer()) if place_jouer() == "joueur" else None
         F.jeu["noms"] = (pj or {}).get("noms") or {}; F.jeu["place_joueur"] = pj
         F.vue_demo(c, d, data); return
@@ -338,18 +366,20 @@ def vue_jouer():
     places = (jouer.PART[bas], gauche, droite, bas); F.jeu["places"] = places
     attente = F.jeu["affiche"] < len(F.jeu["seq"])
     fini = F.jeu["indice"] is None and not attente
-    if F.mode_de(c, d) == "revoir" and p and p.fini():   # Revoir : votre partie, carte par carte, avec les pensées
+    if F.mode_de(c, d) == "partie" and p and p.fini():   # votre partie, carte par carte, avec les pensées
         if F.jeu.get("revoir") is None: F.jeu["revoir"] = 0
-        F.vue_revoir(c, d, data, places, p); return
+        F.noter_en_cours(c, d, F.jeu["revoir"] < sum(len(pli) for pli, _ in p.plis) - 1)
+        F.vue_partie(c, d, data, places, p); return
     c_, decl = jouer.contrat(F.jeu["seq"], d["donneur"]) if fini else ("passe", None)
     a_jouer = fini and not p and c_ != "passe" and not F.jeu.get("sans_jouer")   # au déclarant ou en défense
     montrer = (fini and not a_jouer and not p) or (p and p.fini())
+    F.noter_en_cours(c, d, not F.jeu.get("attend") and not montrer)
 
-    with ui.row().classes("w-full no-wrap items-start gap-4").style(f"padding-right:{LARGEUR_PANNEAU}px"):
+    with ui.row().classes("w-full no-wrap items-start gap-4").style(f"padding-right:{LARGEUR_PANNEAU}"):
         with ui.column().classes("grow min-w-0 gap-2 relative"):     # la table
             F.outils_table(d)
             if p:
-                F.vue_carte(c, d, data, places)
+                F.vue_carte(c, d, data, places); F.maitresses_fenetre(p)
             else:
                 def contenu(x, ou):
                     if x == s or montrer:
@@ -363,33 +393,34 @@ def vue_jouer():
                       ouvert=bool(montrer),
                       # la donne attend : un clic sur la table commence les enchères (l'utilisateur, 2026-11-30 : plus de bouton)
                       clic=F.jeu_commencer if F.jeu.get("attend") else None, clic_partout=bool(F.jeu.get("attend")))
-        expert_ici = {"fait": False}                  # « Demander à l'expert » placé sur la ligne de l'Indice ?
         with F.panneau_droit():                                                         # la barre de droite : l'essentiel
             F.appliquer_plein()
-            F.tete_donne(d)
+            finie = bool((p and p.fini()) or (montrer and not p))
+            F.tete_donne(d, expert=not finie and not F.jeu.get("attend"))
             F.magneto(c, d)
-            # la grille des enchères, toujours ouverte sur sa carte blanche, même pendant le jeu (elle dit le contrat) ;
-            # l'étui n'est plus que sur la table (l'utilisateur, 2026-11-11 : pas deux fois)
-            with ui.element("div").classes("w-full rounded-xl border border-gray-200 bg-white p-2"):
-                vues = F.jeu["seq"] if p else F.jeu["seq"][:F.jeu["affiche"]]
-                ui.html(grille_html(jouer.grille(vues, d["donneur"], not fini and not attente and not p), d["vul"],
-                                    sens=F.sens_jouer(len(vues)))
-                        .replace("border-collapse:collapse", "border-collapse:separate;border-spacing:4px 0"), sanitize=False)
+            # comme sur le site (l'utilisateur, 2026-12-27) : pendant les enchères, les cartons sont sur la table (leur sens
+            # au survol) ; pendant le jeu, le contrat et les levées ; la grille des enchères à la fin de la donne
+            if p and not p.fini():
+                n_decl, n_def = p.levees(); nous, eux = (n_def, n_decl) if p.en_defense() else (n_decl, n_def)
+                ui.html(f"<div class='contrat-jeu'><p>Contrat : <b>{rouge(p.contrat)}</b> par <b>{SIEGE[p.decl]}</b></p>"
+                        f"<p>Levées : <b>vous {nous}</b> · eux {eux}</p></div>", sanitize=False).classes("w-full")
+            elif finie:
+                with ui.element("div").classes("w-full grille-barre"):
+                    ui.html(grille_html(jouer.grille(F.jeu["seq"], d["donneur"], False), d["vul"], donneur=d["donneur"], sens=F.sens_jouer(len(F.jeu["seq"])))
+                            .replace("border-collapse:collapse", "border-collapse:separate;border-spacing:4px 0"), sanitize=False)
             if p:
                 if not p.fini():
-                    with ui.row().classes("gap-2 items-center"):
-                        # plus de bouton Indice (l'utilisateur, 2026-11-18) : le coach vous arrête quand il aurait joué autrement
-                        F.bouton_expert(c, d, False, pleine=False); expert_ici["fait"] = True
-                        if not p.en_defense():
-                            ui.button("Réclamer", icon="done_all", on_click=lambda: F.carte_reclamer()).props("outline dense no-caps") \
-                                .tooltip("Réclamer : vous annoncez que vous ferez toutes les levées qui restent, sans les jouer. "
-                                         "Le coach vérifie, cartes vues : si la défense peut en faire une, la donne continue.")
+                    # plus de bouton Indice (l'utilisateur, 2026-11-18) : le coach vous arrête quand il aurait joué autrement
+                    if not p.en_defense():
+                        ui.button("Réclamer", icon="done_all", on_click=lambda: F.carte_reclamer()).props("outline dense no-caps") \
+                            .tooltip("Réclamer : vous annoncez que vous ferez toutes les levées qui restent, sans les jouer. "
+                                     "Le coach vérifie, cartes vues : si la défense peut en faire une, la donne continue.")
                     if F.jeu["msg"]: ui.label(F.jeu["msg"]).classes("text-base")
                     F.bloc_avis_coach(d)
                 # pas de pensées des robots pendant le jeu : à la table, on n'entend pas les autres réfléchir (et elles
-                # disent ce qu'ils croient des mains cachées ; l'utilisateur, 2026-11-11). Elles restent pour « Revoir la
-                # donne avec les pensées », après la donne, et pour la Démo
-            elif F.jeu.get("attend"):                         # « Cliquez sur la table » est en haut : rien à redire ici
+                # disent ce qu'ils croient des mains cachées ; l'utilisateur, 2026-11-11). Elles restent pour votre
+                # partie rejouée, après la donne, et pour Revoir
+            elif F.jeu.get("attend"):                         # le bouton « Commencer » est en haut (magneto) : rien d'autre
                 pass
             elif not fini and attente:                      # les autres enchérissent : la boîte reste, grisée
                 F.boite_encheres(d, actif=False)
@@ -397,15 +428,10 @@ def vue_jouer():
                 F.bloc_avis_coach(d)                          # en haut, là où l'on regarde (l'utilisateur, 2026-11-18 : la barre)
             elif not fini and not attente:
                 F.boite_encheres(d)
-                with ui.row().classes("w-full gap-2 items-center"):   # sous la boîte (plus d'Indice : le coach vous arrête)
-                    F.bouton_expert(c, d, False, pleine=False); expert_ici["fait"] = True
                 if F.jeu.get("note"):
                     ui.html(f"<div style='font-size:var(--fs-texte);color:var(--bc-jaune-700)'>{rouge(F.jeu['note'])}</div>", sanitize=False)
-                if F.jeu.get("clavier"):                      # un chiffre tapé au clavier : la couleur est attendue
+                if F.jeu.get("clavier"):                      # un chiffre tapé au clavier : la couleur est attendue (l'aide dit les touches)
                     ui.label(f"Au clavier : {F.jeu['clavier']}… puis T, K, C, P ou S (Échap pour effacer)").classes("text-base text-primary")
-                else:
-                    ui.label("Au clavier : 1 puis T K C P S (1♣ … 1SA), Entrée passe, X contre, R surcontre.") \
-                        .classes("text-sm text-gray-600")
             elif a_jouer:                                   # les enchères finies : le jeu de la carte part tout seul, comme à
                 ui.label(f"{'Vous jouez' if jouer.camp(decl) == jouer.camp(s) else 'Vous défendez contre'} {c_} par {SIEGE[decl]} : "
                          "le jeu de la carte commence…").classes("text-base")      # la table (l'utilisateur, 2026-11-11)
@@ -436,23 +462,21 @@ def vue_jouer():
                         .props("unelevated no-caps").classes("w-full text-base")
                     v = F.verdict(c, d, p)                        # en deux lignes : face au contrat recommandé, et au jeu
                     if v: ui.html(f"<div style='font-size:16px;line-height:1.4'>{v}</div>", sanitize=False)
-                    if p:                                       # Revoir, ouvert là où vous avez perdu une levée
+                    if p:                                       # votre partie, ouverte là où vous avez perdu une levée
                         f_ = F.faute_de(p)
-                        ui.button("Voir pourquoi" if f_ is not None else "Revoir la donne", icon="replay",
-                                  on_click=lambda f_=f_: (F.changer_mode("revoir"), F.jeu.update(revoir=f_ or 0), F.vue_jouer.refresh())) \
+                        ui.button("Voir pourquoi" if f_ is not None else "Rejouer votre partie", icon="replay",
+                                  on_click=lambda f_=f_: F.rejouer_partie(c, d, f_ or 0)) \
                             .props("outline no-caps").classes("w-full text-base")
-            if not F.jeu.get("attend") and not expert_ici["fait"]:   # ailleurs que sur la ligne de l'Indice : sur toute la
-                fin_ = bool((p and p.fini()) or (montrer and not p))   # largeur (une question à l'outil d'IA réglé)
-                F.bouton_expert(c, d, fin_).classes("mt-2")
+            if finie: F.bouton_expert(c, d, True).classes("mt-2")   # pendant la donne : dans le menu des modes (tete_donne)
 
     if fini and not F.jeu["garde"]:
         jouer.enregistrer(base_seance(c), d["n"], s, F.jeu["seq"], d["donneur"]); F.jeu["garde"] = True; F.barre_seance.refresh()
     # la donne finie : rien sous la table (l'utilisateur, 2026-11-11) ; le résultat et « Donne suivante » sont dans la
-    # barre, le résumé dans Revoir à la dernière carte
+    # barre, le résumé à la dernière carte de votre partie rejouée
     if p and p.fini() and not F.jeu["garde_jeu"]:
         jouer.completer_jeu(base_seance(c), d["n"], [carte.carte_fr(cc, r) for pli, _ in p.plis for _x, cc, r in pli],
                             p.resultat()[0])
-        F.jeu["garde_jeu"] = True
+        F.jeu["garde_jeu"] = True; F.barre_seance.refresh()   # « · jouée » dans la liste, plus « · enchérie »
 
 
 def resume_de(d, p):
@@ -467,8 +491,8 @@ def resume_de(d, p):
     return F.jeu.get("resume") or []
 
 
-def vue_revoir(c, d, data, places, p):
-    """La donne rejouée carte par carte : les quatre mains telles qu'elles étaient, le pli en cours, et ce que
+def vue_partie(c, d, data, places, p):
+    """Votre partie rejouée carte par carte : les quatre mains telles qu'elles étaient, le pli en cours, et ce que
     pensait le joueur de la carte montrée (◀ ▶). Votre carte : ce que le programme aurait joué à votre place."""
     cartes = [(cc, r_) for pli, _ in p.plis for _x, cc, r_ in pli]
     k = max(0, min(F.jeu["revoir"], len(cartes) - 1)); F.jeu["revoir"] = k; F.jeu["revoir_n"] = len(cartes)   # pour les flèches du clavier
@@ -486,7 +510,7 @@ def vue_revoir(c, d, data, places, p):
         if x == q.mort(): F.mort_etale(reste, None, None, q.den, ou,
                                      F.carte_posee(*posees[x], premiere=x == next(iter(posees), None), cote=ou) if x in posees else "")
         else: F.eventail(reste, colonnes=ou in ("gauche", "droite"), cote=ou, grande=x == F.jeu["siege"], depart=F.mains_fr(d, x))
-    with ui.row().classes("w-full no-wrap items-start gap-4").style(f"padding-right:{LARGEUR_PANNEAU}px"):
+    with ui.row().classes("w-full no-wrap items-start gap-4").style(f"padding-right:{LARGEUR_PANNEAU}"):
         with ui.column().classes("grow min-w-0 gap-2"):
             F.outils_table(d)
             F.table(d, places, contenu, centre,
@@ -495,7 +519,9 @@ def vue_revoir(c, d, data, places, p):
         with F.panneau_droit():
             F.appliquer_plein()
             F.tete_donne(d)
-            F.boutons_pas(lambda: F.revoir_aller(0), lambda: F.revoir_aller(k - 1), lambda: F.revoir_aller(k + 1),   # comme Jouer et Démo
+            ui.button("Retour au résultat", icon="arrow_back", on_click=lambda: F.changer_mode("jouer")).props("flat dense no-caps").classes("text-base")
+            ui.label("Votre partie, carte par carte").classes("text-base font-bold")
+            F.boutons_pas(lambda: F.revoir_aller(0), lambda: F.revoir_aller(k - 1), lambda: F.revoir_aller(k + 1),   # comme Jouer et Revoir
                         ok_debut=k > 0, ok_recul=k > 0, ok_avance=k < len(cartes) - 1 and not F.jeu.get("revoir_suite"),
                         aide_recul="Une carte en arrière (←)", aide_avance="Une carte (→ ; Maj + → : tout le pli)")
             rv = F.revue_de(p, d, cartes)
@@ -540,7 +566,7 @@ def vue_revoir(c, d, data, places, p):
                 if mieux: css += f" .cadre-table [data-c='{mieux}'] {{ outline: 3px solid var(--bc-trefle-600); outline-offset: 1px; }}"
                 ui.html(f"<style>{css}</style>", sanitize=False)
             z = next((z for z in p.pensees if z["n"] == k), None)
-            if z:                                           # court, comme dans la Démo ; le détail derrière « Plus »
+            if z:                                           # court, comme dans Revoir ; le détail derrière « Plus »
                 t_ = carte.texte_pensee(z, p.decl)
                 court = t_["raison"] if z["humain"] else carte.justification(z, p.decl)
                 ui.html(pensee_html(dict(titre=t_["titre"], raison=court, croyance=[], plan="")), sanitize=False).classes("w-full")
@@ -587,4 +613,4 @@ def comparaison(c, d, data, s):
     page_dm_par(d)
 
 
-NOMS = ("mains_fr", "vue_carte", "options_joueurs", "siege_pour", "donne_jouee", "verdict", "feuille_html", "faute_de", "changer_mode", "tete_donne", "mode_de", "dernier_pli", "appliquer_plein", "basculer_plein", "outils_table", "vue_jouer", "resume_de", "vue_revoir", "comparaison",)   # rangés dans F par fenetre.construire
+NOMS = ("mains_fr", "vue_carte", "options_joueurs", "siege_pour", "donne_jouee", "verdict", "feuille_html", "faute_de", "changer_mode", "rejouer_partie", "tete_donne", "mode_de", "dernier_pli", "appliquer_plein", "basculer_plein", "outils_table", "vue_jouer", "resume_de", "vue_partie", "comparaison",)   # rangés dans F par fenetre.construire

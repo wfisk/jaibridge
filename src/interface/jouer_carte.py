@@ -46,17 +46,48 @@ async def carte_defense():
     après un temps de réflexion, jusqu'à votre tour."""
     p = F.jeu["partie"]
     while p and not p.fini() and not p.au_joueur() and F.jeu["partie"] is p:
+        if F.maitresses_annoncer(p): return
         F.jeu["pense"] = p.au_trait(); F.vue_jouer.refresh()
         pause = 0.4 if len(p.legales()) == 1 else 1.3 if not p.pos.pli else 0.8   # forcée : vite ; une entame : on réfléchit
         def robot(p=p):
             t0 = time.monotonic(); x_ = p.carte_robot()
             noter_temps("La carte d'un robot (" + ("déclarant" if p.camp(p.pos.au_trait()) else "défense") + ")", time.monotonic() - t0)
             return x_
-        x, _ = await asyncio.gather(run.io_bound(robot), asyncio.sleep(pause))
+        x, _ = await asyncio.gather(run.io_bound(robot), asyncio.sleep(max(pause, F.reste_pose())))
         if getattr(p, "difficile", False): await asyncio.sleep(1.4)   # la bonne carte ne s'imposait pas : il hésite
         F.jeu["pense"] = None
         await F.carte_poser(x)
+    if F.jeu["partie"] is p and F.maitresses_annoncer(p): return
     F.coach_prevoir(p)
+
+
+def maitresses_annoncer(p):
+    """Une main n'a plus que des cartes maîtresses (carte.maitresses) : une fenêtre le dit, puis la donne finit, comme quand
+    on réclame à la table (l'utilisateur, 2026-12-28). Vrai si c'est annoncé."""
+    if not p or p.fini() or not p.maitresses(): return False
+    F.jeu["maitresses"] = (p, len(p.pos.jouees)); F.vue_jouer.refresh()
+    return True
+
+
+def maitresses_fenetre(p):
+    """La fenêtre de maitresses_annoncer, dessinée avec la table (vue_jouer), tant que la donne en est là."""
+    m = F.jeu.get("maitresses")
+    if not m or m[0] is not p or m[1] != len(p.pos.jouees) or p.fini(): return
+    n, s = p.maitresses(), p.au_trait()
+    if not n: return
+    vous = p.camp(s) == p.camp(p.humain)
+    DE = {"N": "de Nord", "S": "de Sud", "E": "d'Est", "O": "d'Ouest"}
+    qui = ("vos cartes" if s == p.humain or (p.au_joueur(s) and s != p.mort()) else "les cartes du mort" if s == p.mort() else
+           f"les cartes {DE[s]}{', votre partenaire,' if vous else ''}")
+    gagne = "vous faites" if vous and p.au_joueur(s) else "votre camp fait" if vous else "l'autre camp fait"
+    def finir():
+        F.jeu["maitresses"] = None
+        if F.jeu.get("partie") is p and not p.fini() and p.finir_maitresses(): F.jeu_garder()
+        F.vue_jouer.refresh()
+    with ui.dialog(value=True).props("persistent") as dlg, ui.card().classes("p-6 gap-4").style("max-width:30rem"):
+        ui.label(f"Toutes {qui} sont maîtresses : {gagne} les {n} levées qui restent.") \
+            .style("font-size:var(--fs-titre);line-height:1.4")
+        ui.button("D'accord", on_click=lambda: (dlg.close(), finir())).props("unelevated no-caps autofocus").classes("self-end text-base")
 
 
 def coach_prevoir(p):
@@ -218,4 +249,4 @@ async def carte_reclamer():
     F.vue_jouer.refresh()
 
 
-NOMS = ("carte_demarrer", "attendre_ou_clic", "ramasser_vite", "carte_poser", "carte_defense", "coach_prevoir", "avis_carte", "meme_resultat", "carte_jouer", "avis_ici", "bloc_avis_coach", "carte_reclamer",)   # rangés dans F par fenetre.construire
+NOMS = ("carte_demarrer", "attendre_ou_clic", "ramasser_vite", "carte_poser", "carte_defense", "maitresses_annoncer", "maitresses_fenetre", "coach_prevoir", "avis_carte", "meme_resultat", "carte_jouer", "avis_ici", "bloc_avis_coach", "carte_reclamer",)   # rangés dans F par fenetre.construire

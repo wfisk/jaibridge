@@ -44,7 +44,7 @@ def largeur_main(cartes, grande):
 
 def contenu_boite(seq_vues, donneur, siege, ok, tout_voir=False):
     """Ce que montre la boîte à enchères : (rangées, tout). Les enchères encore possibles, à partir du palier le plus
-    bas, quatre paliers au plus (tout : tous les paliers sont montrés, sinon un bouton « … les autres enchères »).
+    bas, quatre paliers au plus (tout : tous les paliers sont montrés, sinon un bouton « Plus… »).
     Comme une vraie boîte : votre dernière enchère et tous les cartons en dessous sont sortis (posés sur la table) ;
     ceux que les enchères des autres ont dépassés restent, en gris pâle. rangées : [[(enchère, état)]], état « ok »,
     « depassee » ou « vide ». ok : les enchères possibles (jouer.legales)."""
@@ -206,8 +206,10 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
   font-size: 16px; line-height: 1.35; font-weight: 400; color: var(--bc-tapis-900); white-space: normal; }
 .enc-sens.c1 .bulle { left: -60px; } .enc-sens.c2 .bulle { left: auto; right: -60px; } .enc-sens.c3 .bulle { left: auto; right: 0; }
 .enc-sens:hover .bulle, .enc-sens.ouverte .bulle { display: block; }
-.marque-alerte { display: inline-block; margin-left: 3px; padding: 0 4px; border-radius: 4px; background: var(--bc-pique-700); color: var(--bc-blanc);
-  font-size: 11px; font-weight: 700; line-height: 15px; vertical-align: 2px; }
+.dite { position: relative; display: inline-block; }        /* une enchère de la grille : ses marques au coin, sans l'élargir */
+.marques { position: absolute; left: calc(100% + 1px); top: -3px; display: flex; gap: 1px; }
+.marques i { font-style: normal; font-weight: 700; font-size: 11px; line-height: 15px; width: 15px; text-align: center; border-radius: 4px; color: var(--bc-blanc); background: var(--bc-pique-700); }
+.marques i.m-s { background: var(--bc-coeur-600); } .carton .marques i { font-size: 13px; line-height: 18px; width: 18px; border: 1px solid var(--bc-blanc); }
 .carte.gagnante { box-shadow: 0 0 0 2px var(--bc-jaune-400), 0 0 14px color-mix(in srgb, var(--bc-jaune-400) 55%, transparent); transform: translateY(-3px);
   transition: box-shadow .3s, transform .3s; }   /* la carte qui gagne le pli : une lueur dorée, discrète */
 .carte.vers-bas { animation: vers-bas .45s ease-in forwards; } .carte.vers-haut { animation: vers-haut .45s ease-in forwards; }
@@ -339,6 +341,8 @@ div:has(> .zone-table) { height: calc(100dvh / var(--zoom, 1) - 109px); }
 .carton.alerte .face { background: var(--bc-pique-700); }
 .carton:not(.derniere) .face { filter: saturate(.75) brightness(1.04) contrast(.88); }   /* les précédentes un peu effacées, sans cadre */
 .carton[data-sens] { cursor: help; }
+.carton .marques { right: 0; top: -9px; }                 /* au coin, sur la part du carton qui reste visible sous le suivant */
+.cadre.droit .carton .marques { right: auto; left: 57px; transform: translateX(-100%); } .cadre.droit .carton.carre .marques { left: 34px; }
 .bulle-carton { position: fixed; z-index: 50; display: none; max-width: 320px; padding: 8px 12px; border-radius: 8px;
   background: var(--bc-blanc); color: var(--bc-tapis-900); border: 1px solid var(--bc-tapis-200); font-size: 16px; line-height: 1.35;
   box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; }   /* le sens d'un carton, à l'endroit, au-dessus de la table */
@@ -487,6 +491,9 @@ JS_GLISSE = r"""<script>
     document.querySelectorAll('[data-c]').forEach(function (el) {
       var k = el.getAttribute('data-c');
       if (envol.has(el)) { vues.set(k, places.get(k)); return; }
+      var m = el.closest('.mort-table.pose');        // le mort s'étale : sa place se note quand il est posé, il ne vole pas
+      if (m && m.getAnimations && m.getAnimations({subtree: true}).some(function (a) {
+        return /^pose-mort/.test(a.animationName) && a.playState !== 'finished'; })) return;
       var avant = places.get(k);
       if (avant && !calme && /arrive-/.test(el.className)) {   // déjà vue ailleurs : pas de glissement depuis le bord,
         el.className = el.className.replace(/\s*arrive-\S+/g, ''); el.style.animationDelay = '';   // et il fausserait la mesure
@@ -514,6 +521,7 @@ JS_GLISSE = r"""<script>
   }
   function plusTard() { if (!prevu) { prevu = true; requestAnimationFrame(noter); } }
   window.addEventListener('resize', function () { calme = true; plusTard(); });   // la fenêtre change : rien ne vole
+  document.addEventListener('animationend', function (e) { if (/^pose-mort/.test(e.animationName)) plusTard(); });
   document.addEventListener('DOMContentLoaded', function () {
     new MutationObserver(plusTard).observe(document.body, {childList: true, subtree: true});
     plusTard();
@@ -527,13 +535,15 @@ def rouge(t):
     return str(t).replace("♥", '<span style="color:var(--bc-coeur-600)">♥</span>').replace("♦", '<span style="color:var(--bc-coeur-600)">♦</span>')
 
 
-def nom_html(nom, deux_lignes=False, droite=False, etat="", siege="", une_ligne=False, bande=None):
+def nom_html(nom, deux_lignes=False, droite=False, etat="", siege="", une_ligne=False, bande=None, lettre=False):
     """Le nom d'un joueur près de ses cartes, discret (l'utilisateur, 2026-11-11 : pas de bandeau ni de photo) : une
-    ligne en gris foncé. bande : (vulnérable, donneur) : la place écrite comme sur l'étui (le site)."""
+    ligne en gris foncé. bande : (vulnérable, donneur) : la place écrite comme sur l'étui (le site). lettre : le donneur
+    garde son nom, suivi de « (D) », comme dans la grille des enchères (le bureau, l'utilisateur, 2026-12-28)."""
     import html as h_
-    cls = "siege-lbl" + (" bande" + " vul" * bande[0] + " donneur" * bande[1] if bande else "")
+    cls = "siege-lbl" + (" bande" + " vul" * bande[0] + " donneur" * (bande[1] and not lettre) if bande else "")
     # le donneur : « Donneur » seul, comme sur l'étui (l'utilisateur, 2026-11-30 : pas « SUD · DONNEUR »)
-    lbl = ("Donneur" if bande and bande[1] else SIEGE[siege].upper()) if siege else ""
+    lbl = ("Donneur" if bande and bande[1] and not lettre else SIEGE[siege].upper()) if siege else ""
+    if lettre and siege and bande and bande[1]: lbl += " (D)"
     tete = f"<div class='{cls}'>{lbl}</div>" if siege else ""   # la place, en gras, au-dessus du nom
     if une_ligne:                                        # le mort étalé en haut ou en bas : « OUEST Prénom NOM » sur une ligne,
         mots = (nom or "").split()                       # ses cartes centrées dessous ; le prénom d'abord, comme sur deux lignes
@@ -553,37 +563,62 @@ def nom_html(nom, deux_lignes=False, droite=False, etat="", siege="", une_ligne=
     return f"<div class='nom-joueur {etat}'>{h_.escape(nom or '')}</div>"
 
 
-def grille_html(enc, vul=None, qui=None, sens=None, joueur=None):
+def sauts(seq):
+    """Les rangs des enchères qui sautent un palier (celles qu'un Stop précède), comme jouer.saut."""
+    dens = ("♣", "♦", "♥", "♠", "SA"); out, n0, d0 = set(), 1, -1    # la dernière enchère : son palier, sa dénomination
+    for k, b in enumerate(seq):
+        if b[:1].isdigit() and b[1:] in dens:
+            n, x = int(b[0]), dens.index(b[1:])
+            if n > (n0 if x > d0 else n0 + 1): out.add(k)
+            n0, d0 = n, x
+    return out
+
+
+def marques_html(alerte, stop):
+    """Les petites marques au coin d'une enchère, dans la grille et sur son carton : A blanc sur bleu, alertée ; S blanc
+    sur rouge, un saut précédé du Stop (l'utilisateur, 2026-12-28 ; le « A » de la grille, retiré le 2026-11-18, revient)."""
+    return ("<span class='marques'>" + "<i class='m-a'>A</i>" * bool(alerte) + "<i class='m-s'>S</i>" * bool(stop) + "</span>") if alerte or stop else ""
+
+
+def grille_html(enc, vul=None, qui=None, sens=None, joueur=None, donneur=None):
     """Une grille d'enchères Ouest Nord Est Sud (lignes d'une analyse, standard ou expert). vul : la vulnérabilité de
     la donne ; chaque place est alors soulignée d'un trait épais, rouge si vulnérable, vert sinon. qui : "coach" ou
     "expert", l'en-tête au fond de qui recommande ces enchères (build_pdf.AVIS), comme dans le PDF.
     sens : {rang dans la séquence: (siège, texte, alertée)} ; une enchère qui a un sens s'ouvre en bulle au survol, et
-    reste ouverte d'un clic (JS_SENS) ; une enchère alertée porte un petit « A » bleu (l'utilisateur, 2026-11-11 : le sens
+    reste ouverte d'un clic (JS_SENS) ; une enchère alertée porte un petit « A » bleu, un saut un « S » rouge (marques_html ; l'utilisateur, 2026-11-11 : le sens
     sur l'enchère elle-même, plutôt qu'une liste à part). joueur : la place de l'élève, sa colonne teintée de vert pâle
-    (le site, l'utilisateur, 2026-11-30)."""
+    (le site, l'utilisateur, 2026-11-30). donneur : sa place ; « (D) » suit alors son nom, et les noms des joueurs
+    vulnérables sont en rouge et en gras, comme sur le site au téléphone (l'utilisateur, 2026-12-28 : la grille dit le
+    donneur et la vulnérabilité, plus besoin de les écrire à part)."""
     teinte = lambda k: ";background:var(--bc-trefle-100)" if joueur and "ONES"[k] == joueur else ""
+    rouge_ = lambda s: vul == "Tous" or vul == ("N-S" if s in "NS" else "E-O")
     trait = lambda s: "" if vul is None else \
-        f";width:25%;border-bottom:6px solid {'var(--bc-coeur-600)' if vul == 'Tous' or vul == ('N-S' if s in 'NS' else 'E-O') else 'var(--bc-trefle-600)'}"
+        f";width:25%;border-bottom:6px solid {'var(--bc-coeur-600)' if rouge_(s) else 'var(--bc-trefle-600)'}"
+    nom = lambda s: "" if vul is None or not donneur else \
+        ";color:var(--bc-coeur-600);font-weight:700" if rouge_(s) else ";color:var(--bc-trefle-700);font-weight:400"
+    pad = "2px 0;white-space:nowrap" if donneur else "2px 10px"
+    pad_c = "1px 2px" if donneur else "1px 10px"             # « passe » quatre fois tient dans la barre de droite
     fond = ""
     if qui:                                       # "reco" : vert pâle, les enchères recommandées ; "autre" : gris, celles du coach
         from build_pdf import GRILLE
         fond = f";background:{GRILLE[qui][0]}"
-    tete = "".join(f"<th style='padding:2px 10px;text-align:center{trait(s)}{fond or teinte(k)}'>{SIEGE[s]}</th>"
+    tete = "".join(f"<th style='padding:{pad};text-align:center{trait(s)}{nom(s)}{fond or teinte(k)}'>{SIEGE[s]}{' (D)' if s == donneur else ''}</th>"
                    for k, s in enumerate("ONES"))
     import html as h_
     debut = sum(1 for c in (enc[0] if enc else []) if c == "–")      # les cases avant le donneur
+    dits = sauts([c for r in enc for c in r][debut:]) if sens else ()
     def case(i, c):
+        m = i - debut in dits
         x = (sens or {}).get(i - debut) if c not in ("", "–", "?") else None
         if not x or not (x[1] or x[2]):
-            return f"<td style='padding:1px 10px;text-align:center{teinte(i % 4)}'>{rouge(c)}</td>"
+            return f"<td style='padding:{pad_c};text-align:center{teinte(i % 4)}'><span class='dite'>{rouge(c)}{marques_html(False, m)}</span></td>"
         siege, texte, alerte = x
-        a = ""                                    # pas de « A » : le carton Alerte ne reste pas sur la table (l'utilisateur, 2026-11-18)
         bulle = (f"<b>{'Alerte — ' if alerte else ''}{SIEGE[siege]} {rouge(c)}</b>" + (f" : {rouge(h_.escape(texte))}" if texte else ""))
         cote = f" c{i % 4}"                                     # la colonne : la bulle reste dans la grille
-        return (f"<td class='enc-sens{cote}' style='padding:1px 10px;text-align:center{teinte(i % 4)}'>{rouge(c)}{a}"
+        return (f"<td class='enc-sens{cote}' style='padding:{pad_c};text-align:center{teinte(i % 4)}'><span class='dite'>{rouge(c)}{marques_html(alerte, m)}</span>"
                 f"<span class='bulle'>{bulle}</span></td>")
     corps = "".join("<tr>" + "".join(case(ri * 4 + ci, c) for ci, c in enumerate(r)) + "</tr>" for ri, r in enumerate(enc))
-    large = "" if vul is None else ";width:100%;table-layout:fixed"          # quatre colonnes égales
+    large = "" if vul is None else ";width:100%" + ("" if donneur else ";table-layout:fixed")   # quatre colonnes égales, sauf « Ouest (D) » s'il lui faut plus
     return f"<table style='border-collapse:collapse;font-size:16px{large}'><tr>{tete}</tr>{corps}</table>"
 
 
@@ -625,7 +660,7 @@ def etui(d, places, petit=False, pale=False, pense=None):
 
 
 def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=None, avec_etui=True, centrer=False, droites=False,
-                   sens=None):
+                   sens=None, alertees=None):
     """Les enchères posées devant chaque joueur, comme les cartons d'une boîte à enchères ; la dernière ressort, l'étui
     au centre. vues : les enchères à montrer, depuis le donneur ; recent : (le dernier carton vient d'être posé, depuis
     combien de secondes) pour son glissement ; stop : le siège qui a posé le Stop ; alertes : les sièges qui ont posé
@@ -635,7 +670,8 @@ def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=No
     bas à l'endroit pour qui regarde l'écran, leurs rangées de gauche à droite ; ceux des côtés restent tournés d'un quart
     de tour (l'utilisateur, 2026-11-30 : ce qui se lit le mieux à l'écran, plutôt que la vraie table). sens : {rang dans
     la séquence: texte} : ce que montre chaque enchère, dans une bulle au survol du carton (JS_CARTONS ; l'utilisateur,
-    2026-11-30 : la grille n'est plus là pendant les enchères)."""
+    2026-11-30 : la grille n'est plus là pendant les enchères). alertees : les rangs des enchères qui portent le « A »
+    (marques_html) ; None : celles dont le sens commence par « Alerte »."""
     import html as h_
     devant = {x: [] for x in "NESO"}
     rangs = {x: [] for x in "NESO"}
@@ -643,6 +679,8 @@ def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=No
     for k, b in enumerate(vues):
         devant["NESO"[(i0 + k) % 4]].append(b); rangs["NESO"[(i0 + k) % 4]].append(k)
     sens = sens or {}
+    if alertees is None: alertees = {k for k, t in sens.items() if t.startswith("Alerte")}
+    dits = sauts(vues)
     dernier = "NESO"[(i0 + len(vues) - 1) % 4] if vues else None
     nouveau, ecoule = recent or (False, 0)
     def carton(b, recent, k, derniere=False, avant=None, rang=None):
@@ -666,7 +704,7 @@ def tapis_encheres(d, places, vues, recent=None, stop=None, alertes=(), pense=No
             cls = f" bid {c}" + cls
         marge = f";margin-left:-{LARGEUR_CARTON[avant] - VU_CARTON[avant]}px" if avant else ""   # le carton d'avant en dépasse de VU_CARTON
         bulle = f" data-sens='{h_.escape(sens[rang], quote=True)}'" if rang in sens else ""
-        return f"<div class='carton{cls}'{bulle} style='z-index:{k + 1}{marge}{retard}'><div class='face'>{face}</div></div>"
+        return f"<div class='carton{cls}'{bulle} style='z-index:{k + 1}{marge}{retard}'><div class='face'>{face}{marques_html(rang in alertees, rang in dits)}</div></div>"
     def a_part(x):
         """Stop et Alerte : posés devant le joueur, à gauche de sa rangée, pas parmi les enchères."""
         out = ""
@@ -772,10 +810,16 @@ def main_html(cartes, grande=False, a_vous=False, colonnes=False, depart=None, j
     return "".join(out) + "</div>"
 
 
+def ordre_mort(atout):
+    """Les couleurs du mort, de sa droite à sa gauche (de gauche à droite à l'écran) : l'atout d'abord, le trèfle à
+    sans-atout ; puis noir et rouge en alternant, les majeures le plus à gauche possible (l'utilisateur, 2026-12-28)."""
+    return list({"♠": "♠♥♣♦", "♥": "♥♠♦♣", "♦": "♦♠♥♣"}.get(atout, "♣♥♠♦"))
+
+
 def mort_html(cartes, atout, cote="haut", jouables=None, attrs=None, a_vous=False, poser=False, interdite=None):
     """Le mort étalé sur la table, comme table.mort_etale du bureau, en HTML : en haut (ou en bas), une colonne par
     couleur, la plus forte carte en haut, chacune montrant 26 px de la précédente ; l'atout à gauche (à la droite du mort),
-    puis les couleurs en alternant noir et rouge. Sur un côté, une ligne par couleur, la plus forte vers le mort, l'atout
+    puis les couleurs en alternant noir et rouge (ordre_mort). Sur un côté, une ligne par couleur, la plus forte vers le mort, l'atout
     à sa droite. jouables, attrs : comme main_html (le site, l'utilisateur 2026-11-30). poser : le mort vient d'être
     étalé, ses couleurs sont posées une à une (l'animation pose-mort)."""
     def carte(coul, r):
@@ -783,7 +827,7 @@ def mort_html(cartes, atout, cote="haut", jouables=None, attrs=None, a_vous=Fals
         if (coul, r) in jouables: return carte_html(coul, r, " jouable", attrs(coul, r) if attrs else "")
         return carte_html(coul, r, "", interdite(coul, r)) if interdite else carte_html(coul, r, " terne")
     vide = lambda coul: f"<div class='carte vide'><span class='rang-vide'>A</span><br/><span class='enseigne'>{coul}</span></div>"
-    ordre = ([atout] if atout in ORDRE_MAIN else []) + [c for c in ORDRE_MAIN if c != atout]
+    ordre = ordre_mort(atout)
     luit = " a-vous" * a_vous + f" pose pose-{cote}" * poser
     if cote in ("gauche", "droite"):
         if cote == "gauche": ordre = ordre[::-1]          # le mort à gauche regarde vers la droite : sa droite est en bas
@@ -805,7 +849,7 @@ def mort_html(cartes, atout, cote="haut", jouables=None, attrs=None, a_vous=Fals
 
 def boite_html(rangees, tout, ok, attrs=lambda b: "", actif=True, stop=None, alerte=None):
     """La boîte à enchères, comme jouer_encheres.boite_encheres : rangees, tout = contenu_boite(…) ; attrs(enchère) :
-    les attributs qui la rendent cliquable (hx-post… sur le site), « autres » pour « … les autres enchères », « stop »
+    les attributs qui la rendent cliquable (hx-post… sur le site), « autres » pour « Plus… », « stop »
     et « alerte » pour leurs onglets. stop, alerte : posés ou non ; None (les deux) : la boîte sans eux."""
     h = [f"<div class='boite-encheres{'' if actif else ' en-attente'}'><div class='ratelier'>"]
     for rangee in rangees:
@@ -815,7 +859,7 @@ def boite_html(rangees, tout, ok, attrs=lambda b: "", actif=True, stop=None, ale
             elif etat == "depassee": h.append(f"<div class='tirette depassee'>{b}</div>")
             else: h.append("<div class='tirette vide'></div>")
         h.append("</div>")
-    if not tout: h.append(f"<div class='tirette autres' {attrs('autres')}>… les autres enchères</div>")
+    if not tout: h.append(f"<div class='tirette autres' {attrs('autres')}>Plus…</div>")
     h.append("</div><div class='nicegui-column gap-1 compartiment'><div class='nicegui-row gap-1 no-wrap justify-center w-full'>")
     for b, nom in (("passe", "PASS"), ("contre", "X"), ("surcontre", "XX")):
         h.append(f"<div class='onglet {b}{'' if b in ok else ' eteint'}' data-tab='{nom}' {attrs(b) if b in ok else ''}>{nom}</div>")

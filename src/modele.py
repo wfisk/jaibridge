@@ -24,6 +24,8 @@ LIRE_SIGNAUX = True                                        # un défenseur lit l
 LIRE_HONNEURS = False                                      # lire les honneurs du partenaire (le plus bas de cartes équivalentes en fournissant,
 EPS_HONNEUR = 0.2                                          # le plus haut d'une séquence en menant, carte.SEQUENCE) : essayé le 2026-11-11,
                                                            # −0,008 levée (± 0,018) seul, −0,028 (± 0,019) avec SEQUENCE : non gardé
+DESSERRER = True                                           # la lecture des enchères se desserre quand plus aucune donne ne lui va
+ESSAIS_DESSERRER, TROP_PEU = 3000, 5                       # …après tant de tirages qui donnent moins de donnes que cela
 EPS_ENTAME = 0.05                                           # une entame que la règle n'aurait pas choisie
 
 
@@ -84,6 +86,15 @@ class Modele:
         connues = set().union(*self.connues.values()) | {k for x in self.caches for k in self.jouees_par[x]}
         libres = [(c, r) for c in COULEURS for r in ORDRE if (c, r) not in connues]
         self.rnd.shuffle(libres)
+        if DESSERRER and len(self.caches) == 2:            # une couleur vide chez l'un est toute chez l'autre : placée d'abord
+            a, b = self.caches                             # (avant : tiré au hasard et rejeté, des milliers de fois)
+            na, nb = (13 - len(self.jouees_par[x]) for x in (a, b))
+            pour_a = [k for k in libres if k[0] in self.vides[b]]
+            pour_b = [k for k in libres if k[0] in self.vides[a]]
+            if set(pour_a) & set(pour_b) or len(pour_a) > na or len(pour_b) > nb: return None
+            reste = [k for k in libres if k[0] not in self.vides[a] and k[0] not in self.vides[b]]
+            m = na - len(pour_a)
+            return {a: set(pour_a + reste[:m]) | self.jouees_par[a], b: set(pour_b + reste[m:]) | self.jouees_par[b]}
         mains, i = {}, 0
         for x in self.caches:
             k = 13 - len(self.jouees_par[x])
@@ -92,13 +103,15 @@ class Modele:
             mains[x] = set(lot) | self.jouees_par[x]
         return mains
 
-    def _plausible(self, mains):
-        """Préfiltre lâche : les points et les longueurs lus simplement dans les enchères (jeu.lire_encheres)."""
+    def _plausible(self, mains, large=0):
+        """Préfiltre lâche : les points et les longueurs lus simplement dans les enchères (jeu.lire_encheres). large :
+        1, seulement les points ; 2, rien (_completer)."""
+        if large > 1: return True
         for x, cartes in mains.items():
             h = sum(PTS.get(r, 0) for _, r in cartes)
             lo, hi = self.cx[x]["pts"]
             if not lo - 3 <= h <= hi + 3: return False
-            for c, v in self.cx[x]["L"].items():
+            for c, v in () if large else self.cx[x]["L"].items():
                 if sum(1 for k, _ in cartes if k == c) < v - 1: return False
         return True
 
@@ -155,13 +168,22 @@ class Modele:
         return m
 
     def _completer(self):
-        """Ajoute des donnes tirées à neuf jusqu'à n (et assez de donnes efficaces)."""
+        """Ajoute des donnes tirées à neuf jusqu'à n (et assez de donnes efficaces). Quand presque aucune ne va avec la
+        lecture simple des enchères, c'est qu'elle se trompe (3♣ après 1♠ – 2SA : un contrôle, une chicane, lu « des
+        trèfles ») : elle se desserre, et les enchères refaites par le moteur (_poids) font le tri. Avant, le défenseur
+        n'imaginait plus rien et jouait sa plus petite carte, l'as gardé pour rien (l'utilisateur, 2026-12-28)."""
+        large = neuves = essais = 0
         out = self._mondes or []
         sw = sum(w for _, w in out); sw2 = sum(w * w for _, w in out)
         for _ in range(self.n_max * 60):
             if len(out) >= self.n and (len(out) >= self.n_max or sw * sw >= self.cible * sw2): break
+            if DESSERRER and essais >= ESSAIS_DESSERRER and large < 2:
+                if neuves < TROP_PEU: large += 1
+                neuves = essais = 0
+            essais += 1
             mains = self._tirer()
-            if mains is None or (self.prefiltre and not self._plausible(mains)): continue
+            if mains is None or (self.prefiltre and not self._plausible(mains, large)): continue
+            neuves += 1
             w, mm = self._poids(mains)
             out.append((mm, w)); sw += w; sw2 += w * w
         self._mondes = out
