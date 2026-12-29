@@ -2759,6 +2759,14 @@ ouverture:
 
 # ------------------------------------------------------------------ après une intervention à la couleur
 "(1x) 1x | (1x) 2x | (1x) 3x | (1x) 1x (contre) | (1x) 2x (contre)":
+  # SEF 2024 p. 70 et 71 : une nouvelle couleur à saut est une rencontre, 7–10 H, quatre atouts et une longue ; au palier
+  # de 4, plus de distribution quand le saut au palier de 3 existait. Fit majeur, intervention sans saut
+  - 4K: { si: "(palier(Y) 2, (Y est C || Y est P) || Y est C, U est P), non U est K, Y 4+, K 5+, bonne K, irreg, H 7-10, (palier(K) 3 || palier(K) 2, Y+K 10+)", montre: "rencontre : 4+ atouts, 5+ beaux carreaux, 7–10 H, de la distribution", nature: forcing, atout: Y, alerte: oui, source: SEF 2024, nom: Rencontre en intervention }
+  - 4T: { si: "(palier(Y) 2, (Y est C || Y est P) || Y est C, U est P), non U est T, Y 4+, T 5+, bonne T, irreg, H 7-10, (palier(T) 3 || palier(T) 2, Y+T 10+)", montre: "rencontre : 4+ atouts, 5+ beaux trèfles, 7–10 H, de la distribution", nature: forcing, atout: Y, alerte: oui, source: SEF 2024, nom: Rencontre en intervention }
+  - "*P+1": { si: "Y est C, palier(P) 1, non U est P, Y 4+, P 5+, bonne P, H 7-10", montre: "rencontre : 4+ atouts, 5+ beaux piques, 7–10 H", nature: forcing, atout: Y, alerte: oui, source: SEF 2024, nom: Rencontre en intervention }
+  - "*C+1": { si: "Y est P, palier(C) 2, non U est C, Y 4+, C 5+, bonne C, H 7-10", montre: "rencontre : 4+ atouts, 5+ beaux cœurs, 7–10 H", nature: forcing, atout: Y, alerte: oui, source: SEF 2024, nom: Rencontre en intervention }
+  - "*K+1": { si: "(palier(Y) 2, (Y est C || Y est P) || Y est C, U est P), palier(K) 2, non U est K, Y 4+, K 5+, bonne K, H 7-10", montre: "rencontre : 4+ atouts, 5+ beaux carreaux, 7–10 H", nature: forcing, atout: Y, alerte: oui, source: SEF 2024, nom: Rencontre en intervention }
+  - "*T+1": { si: "(palier(Y) 2, (Y est C || Y est P) || Y est C, U est P), palier(T) 2, non U est T, Y 4+, T 5+, bonne T, H 7-10", montre: "rencontre : 4+ atouts, 5+ beaux trèfles, 7–10 H", nature: forcing, atout: Y, alerte: oui, source: SEF 2024, nom: Rencontre en intervention }
   - "*U+1": { si: "Y 4+, HLD(Y) 12+, (Y est C || Y est P), palier(U) 2-", montre: "cue-bid à saut : 4+ atouts, 12+ points", nature: cue, atout: Y }
   - "*U": { si: "Y 3+, HLD(Y) 11+, (Y est C || Y est P), palier(U) 3-", montre: "cue-bid : fit, 11+ points, demande la force de l'intervention", nature: cue, atout: Y }
   - 4Y:  { si: "Y 3+, HLD 13+, (Y est C || Y est P)", montre: "fit et 13+ points : manche", nature: conclusion }
@@ -2789,6 +2797,9 @@ ouverture:
       - { main: "R82 D752 RV7 X52", apres: (1T) 1P, attendu: 2P }       # soutien simple
       - { main: "R82 AD75 R87 X52", apres: (1T) 1P, attendu: 2T }       # 12 points : cue-bid
       - { main: "R842 AD75 R87 52", apres: (1T) 1P, attendu: 3T }       # 13 points, 4 atouts : cue-bid à saut
+      - { main: "RX84 5 8632 ARX74", apres: (1K) 1P, attendu: 3T }      # rencontre : 10 H, quatre atouts, cinq beaux trèfles
+      - { main: "RX842 5 83 ARX74", apres: (1K) 1P, attendu: 4T }       # rencontre au palier de 4 : 5-5
+      - { main: "95 RX84 ARX63 74", apres: (1P) 2C, attendu: 4K }       # rencontre : 3K, sans saut, dénierait le fit
       - { main: "4 A8762 D98643 5", apres: (1T) 1P (contre), attendu: 2K }   # donne 21 du 19/11
 
 # l'intervenant après le surcontre du partenaire (7–11 H, deux cartes) et la redemande de l'ouvreur : le camp adverse a
@@ -2805,6 +2816,14 @@ ouverture:
 # couleur au palier minimal n'est pas forcing. Pas écrit : le contre d'appel (la 4e couleur) ; avec ou sans les réponses de
 # l'intervenant, il perd au banc (−220 et −206 IMP, 2026-12-19)
 "(1x) 1x (1x) | (1x) 1x (2x) | (1x) 1x (3x) | (1x) 2x (2x) | (1x) 2x (3x)":
+  # SEF 2024 p. 70 et 71 : une nouvelle couleur à saut est une rencontre, 7–10 H, quatre atouts et une longue ; au palier
+  # de 4, plus de distribution quand le saut au palier de 3 existait. Fit majeur, intervention sans saut
+  - 4K: { si: "non leur couleur, (palier(Y) 2, (Y est C || Y est P) || Y est C, U est P), non U est K, non W est K, Y 4+, K 5+, bonne K, irreg, H 7-10, (palier(K) 3 || palier(K) 2, Y+K 10+)", montre: "rencontre : 4+ atouts, 5+ beaux carreaux, 7–10 H, de la distribution", nature: forcing, atout: Y, alerte: oui, source: SEF 2024, nom: Rencontre en intervention }
+  - 4T: { si: "non leur couleur, (palier(Y) 2, (Y est C || Y est P) || Y est C, U est P), non U est T, non W est T, Y 4+, T 5+, bonne T, irreg, H 7-10, (palier(T) 3 || palier(T) 2, Y+T 10+)", montre: "rencontre : 4+ atouts, 5+ beaux trèfles, 7–10 H, de la distribution", nature: forcing, atout: Y, alerte: oui, source: SEF 2024, nom: Rencontre en intervention }
+  - "*P+1": { si: "non leur couleur, Y est C, palier(P) 1, non U est P, non W est P, Y 4+, P 5+, bonne P, H 7-10", montre: "rencontre : 4+ atouts, 5+ beaux piques, 7–10 H", nature: forcing, atout: Y, alerte: oui, source: SEF 2024, nom: Rencontre en intervention }
+  - "*C+1": { si: "non leur couleur, Y est P, palier(C) 2, non U est C, non W est C, Y 4+, C 5+, bonne C, H 7-10", montre: "rencontre : 4+ atouts, 5+ beaux cœurs, 7–10 H", nature: forcing, atout: Y, alerte: oui, source: SEF 2024, nom: Rencontre en intervention }
+  - "*K+1": { si: "non leur couleur, (palier(Y) 2, (Y est C || Y est P) || Y est C, U est P), palier(K) 2, non U est K, non W est K, Y 4+, K 5+, bonne K, H 7-10", montre: "rencontre : 4+ atouts, 5+ beaux carreaux, 7–10 H", nature: forcing, atout: Y, alerte: oui, source: SEF 2024, nom: Rencontre en intervention }
+  - "*T+1": { si: "non leur couleur, (palier(Y) 2, (Y est C || Y est P) || Y est C, U est P), palier(T) 2, non U est T, non W est T, Y 4+, T 5+, bonne T, H 7-10", montre: "rencontre : 4+ atouts, 5+ beaux trèfles, 7–10 H", nature: forcing, atout: Y, alerte: oui, source: SEF 2024, nom: Rencontre en intervention }
   - "*U": { si: "non leur couleur, Y 3+, HLD(Y) 11+, palier(U) 2", montre: "cue-bid : trois atouts au moins, main positive", nature: cue, atout: Y, source: FFB }
   - "*U+1": { si: "non leur couleur, Y 4+, HLD(Y) 12-14, palier(U) 2, (Y est C || Y est P)", montre: "cue-bid à saut : quatre atouts, proposition de manche", nature: cue, atout: Y, source: FFB }
   - 4Y:  { si: "non leur couleur, Y 3+, HLD(Y) 13+, (Y est C || Y est P)", montre: "fit, 13+ points : manche", nature: conclusion }
@@ -2829,6 +2848,7 @@ ouverture:
       - { main: "RV5 X96 D842 AD3", apres: (1T) 1C (1P), attendu: 2T }       # trois atouts, 12 H : cue-bid
       - { main: "AD62 R853 V92 74", apres: (1K) 1P (2C), attendu: 3K }       # quatre atouts, 11 HLD : cue-bid à 3
       - { main: "X984 4 R8532 762", apres: (1K) 1P (2C), attendu: 3P }       # quatre atouts, 3 H : barrage
+      - { main: "RX84 5 832 ARX74", apres: (1K) 1P (2C), attendu: 4T }       # rencontre
       - { main: "A52 D74 RX86 V75", apres: (1K) 1C (1P), attendu: 2C }      # 10 H, trois atouts
       - { main: "R52 D74 RX86 V75", apres: (1K) 1C (2P), attendu: 3C }      # 11–12 HLD au palier de 3 : invitation
 # l'intervenant après le cue-bid du partenaire (le joueur n°3 a parlé) : au minimum, il répète sa couleur
@@ -2840,6 +2860,26 @@ ouverture:
   - exemples:
       - { main: "R4 AD975 852 D73", apres: (1T) 1C - 2T, attendu: 2C }        # 11 H : minimum
       - { main: "R4 AD9753 A52 D7", apres: (1T) 1C - 2T, attendu: 4C }        # six cœurs, 15 HL : la manche
+
+# l'intervenant après l'enchère de rencontre du partenaire (SEF 2024 p. 70–71 : 7–10 H, quatre atouts, une belle longue) : au
+# minimum, retour dans sa couleur ; la manche avec 14 HLD, ou 13 et quatre cartes dans la longue du partenaire (double fit)
+"(1K) 1C 3T | (1K) 1C (contre) 3T | (1K) 1C (1P) 3T | (1K) 1P 3T | (1K) 1P (contre) 3T | (1C) 1P 3T | (1C) 1P (contre) 3T":
+  - 4Y: { si: "HLD(Y) 14+ || T 4+, HLD(Y) 13+", montre: "la manche : intervention maximale ou double fit", nature: conclusion, source: SEF 2024, nom: Rencontre en intervention }
+  - 3Y: { montre: "intervention minimale : retour dans sa couleur", nature: conclusion, source: SEF 2024, nom: Rencontre en intervention }
+"(1T) 1C 3K | (1T) 1C (contre) 3K | (1T) 1C (1P) 3K | (1T) 1C (2T) 3K | (1T) 1P 3K | (1T) 1P (contre) 3K | (1T) 1P (2T) 3K | (1C) 1P 3K | (1C) 1P (contre) 3K | (1C) 1P (2T) 3K":
+  - 4Y: { si: "HLD(Y) 14+ || K 4+, HLD(Y) 13+", montre: "la manche : intervention maximale ou double fit", nature: conclusion, source: SEF 2024, nom: Rencontre en intervention }
+  - 3Y: { montre: "intervention minimale : retour dans sa couleur", nature: conclusion, source: SEF 2024, nom: Rencontre en intervention }
+"(1T) 1P 3C | (1T) 1P (contre) 3C | (1T) 1P (2T) 3C | (1T) 1P (2K) 3C | (1K) 1P 3C | (1K) 1P (contre) 3C | (1K) 1P (2T) 3C | (1K) 1P (2K) 3C":
+  - 4Y: { si: "HLD(Y) 14+ || C 4+, HLD(Y) 13+", montre: "la manche : intervention maximale ou double fit", nature: conclusion, source: SEF 2024, nom: Rencontre en intervention }
+  - 3Y: { montre: "intervention minimale : retour dans sa couleur", nature: conclusion, source: SEF 2024, nom: Rencontre en intervention }
+"(1T) 1C 2P | (1T) 1C (contre) 2P | (1K) 1C 2P | (1K) 1C (contre) 2P":
+  - 4Y: { si: "HLD(Y) 14+ || P 4+, HLD(Y) 13+", montre: "la manche : intervention maximale ou double fit", nature: conclusion, source: SEF 2024, nom: Rencontre en intervention }
+  - 3Y: { montre: "intervention minimale : retour dans sa couleur", nature: conclusion, source: SEF 2024, nom: Rencontre en intervention }
+"(1T) 1C 4K | (1T) 1C (contre) 4K | (1T) 1C (1P) 4K | (1T) 1C (2T) 4K | (1T) 1C (2C) 4K | (1T) 1C (2P) 4K | (1T) 1C (3T) 4K | (1T) 1P 4K | (1T) 1P (contre) 4K | (1T) 1P (2T) 4K | (1T) 1P (2C) 4K | (1T) 1P (2P) 4K | (1T) 1P (3T) 4K | (1K) 1C 4T | (1K) 1C (contre) 4T | (1K) 1C (1P) 4T | (1K) 1C (2K) 4T | (1K) 1C (2C) 4T | (1K) 1C (2P) 4T | (1K) 1P 4T | (1K) 1P (contre) 4T | (1K) 1P (2K) 4T | (1K) 1P (2C) 4T | (1K) 1P (2P) 4T | (1C) 1P 4T | (1C) 1P 4K | (1C) 1P (contre) 4T | (1C) 1P (contre) 4K | (1C) 1P (2T) 4K | (1C) 1P (2K) 4T | (1C) 1P (2C) 4T | (1C) 1P (2C) 4K | (1C) 1P (2P) 4T | (1C) 1P (2P) 4K | (1C) 1P (3T) 4K | (1P) 2C 4T | (1P) 2C 4K | (1P) 2C (contre) 4T | (1P) 2C (contre) 4K | (1P) 2C (2P) 4T | (1P) 2C (2P) 4K | (1P) 2C (3T) 4K":
+  - 4Y: { montre: "retour dans sa couleur, à la manche", nature: conclusion, source: SEF 2024, nom: Rencontre en intervention }
+# le partenaire a tout dit
+"(1T) 1C 3K 3C | (1T) 1C 2P 3C | (1T) 1C (contre) 3K 3C | (1T) 1C (contre) 2P 3C | (1T) 1C (1P) 3K 3C | (1T) 1C (2T) 3K 3C | (1T) 1P 3K 3P | (1T) 1P 3C 3P | (1T) 1P (contre) 3K 3P | (1T) 1P (contre) 3C 3P | (1T) 1P (2T) 3K 3P | (1T) 1P (2T) 3C 3P | (1T) 1P (2K) 3C 3P | (1K) 1C 3T 3C | (1K) 1C 2P 3C | (1K) 1C (contre) 3T 3C | (1K) 1C (contre) 2P 3C | (1K) 1C (1P) 3T 3C | (1K) 1P 3T 3P | (1K) 1P 3C 3P | (1K) 1P (contre) 3T 3P | (1K) 1P (contre) 3C 3P | (1K) 1P (2T) 3C 3P | (1K) 1P (2K) 3C 3P | (1C) 1P 3T 3P | (1C) 1P 3K 3P | (1C) 1P (contre) 3T 3P | (1C) 1P (contre) 3K 3P | (1C) 1P (2T) 3K 3P":
+  - passe: { montre: "la rencontre a tout dit", nom: Rencontre en intervention }
 
 # ------------------------------------------------------------------ après une intervention bicolore du partenaire (à confirmer)
 # Les bicolores 5-5 (au moins), 8–18 H, alertés. Sur 1♣ ou 1♦ : 2♦ = les deux majeures, 2SA = les deux couleurs

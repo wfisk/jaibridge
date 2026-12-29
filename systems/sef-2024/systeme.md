@@ -197,6 +197,9 @@ Là où le moteur garde autre chose que le SEF, c'est que le SEF perdait au banc
 - Intervention à 1 : 9–12 HL avec une belle couleur ou une main irrégulière, 13–18 HL toujours. Sauts : barrages,
   six cartes à 2 (sans autre couleur 5e), sept à 3 (SEF 2024 p. 66) ; vert contre rouge, six cartes et une 4e
   comptent comme sept ; huit cartes : le palier de 4.
+- Le partenaire d'une intervention à 1♥, 1♠ ou 2♥ (sur 1♠), couleur nouvelle à saut : enchère de rencontre, 7–10 H, quatre atouts,
+  cinq belles cartes (SEF 2024 p. 70–71). L'intervenant : la manche avec 14+ HLD, ou 13 et quatre cartes dans cette longue ; sinon il
+  revient dans sa couleur.
 
 ### Partenaire de l'intervenant
 - Sur une intervention en majeure : soutien 7–10 DH au palier le plus bas, saut = barrage (4+ atouts),

@@ -1318,3 +1318,15 @@ Gardés, ensemble : **+219 / +460** :
   (SANS_FUITE_2SA) : +20 / +96.
 - Après (1♠) 2♠ ou (1♥) 2♥ bicolore, l'ouvreur soutenu : la règle générale prenait leur couleur pour la nôtre (« non leur couleur »)
   et le cue-bid était passé ; à la place, le fit majeur et les couvrantes, comme sans leur soutien.
+
+## 2026-12-29 : l'enchère de rencontre du partenaire de l'intervenant (SEF 2024 p. 70–71)
+
+Essayée le 2026-12-20 sans les réponses de l'intervenant : −129 / −34. Écrite avec elles (nom « Rencontre en intervention »,
+coupée dans le SEF simplifié) : après 1♥, 1♠ ou 2♥ sur 1♠, sans saut, une nouvelle couleur à saut = 7–10 H, quatre atouts,
+cinq belles cartes ; 4♣ / 4♦ quand le saut est à ce palier avec une main irrégulière, ou un double saut avec dix cartes dans les deux
+couleurs ; que le n° 3 passe, contre ou nomme une couleur. L'intervenant : la manche avec 14+ HLD, ou 13 et quatre cartes dans la longue
+du partenaire ; sinon retour à 3 dans sa couleur (à 4 sur 4♣ / 4♦). Bancs 2 × 20 000 (graines 11 et 12), contre b2431a2 :
+- premier essai (aussi sur les interventions à saut faible, sans réponse après leur cue-bid) : −69 / 0 ;
+- interventions sans saut seulement, réponse après le cue-bid, manche à 15+ HLD : −34 / −12 ;
+- manche à 14+ HLD : **−18 / −11** (35 et 20 séquences) : gardé, neutre, c'est le texte du SEF.
+Non écrit : la rencontre avec un fit mineur (1♣ – 1♦ – 2♠), la rencontre après un barrage du partenaire, le chelem.
