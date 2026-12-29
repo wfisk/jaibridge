@@ -168,7 +168,7 @@ def finir(d):
     d["hcp"] = {s: points(d["mains"][s]) for s in SIEGES}
     n_cartes, doubles, _ = etat(d)
     complete = n_cartes == 52 and not doubles and all(len(cartes(d["mains"][s])) == 13 for s in SIEGES)
-    for k in ("dm", "par", "chances", "cas", "presque", "accord"): d.pop(k, None)   # ce que le thème disait des mains d'avant
+    for k in ("dm", "par", "chances", "cas", "presque", "accord", "banque"): d.pop(k, None)   # ce que le thème disait des mains d'avant
     d.pop("a_completer", None)
     if complete:
         d.update({k: v for k, v in donne_complete(d["n"], d.get("theme") or SAISIE, d["mains"], True, d["donneur"], d["vul"]).items()

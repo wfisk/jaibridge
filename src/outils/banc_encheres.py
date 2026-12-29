@@ -33,7 +33,7 @@ def donne(graine, n):
 
 def _init(drapeaux):
     import encheres
-    for k, v in drapeaux.items(): setattr(encheres, k, v)
+    for k, v in drapeaux.items(): setattr(encheres if hasattr(encheres, k) else encheres.S, k, v)
 
 
 def _encherir(arg):

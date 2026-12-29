@@ -1343,7 +1343,39 @@ QUATRIEME_SANS_ARRET = True   # placer : après ma 4e couleur forcing, sans arr�
                               # le fit 4-3 en majeure ou le fit mineur (donne 1 de l'entraînement 4e couleur, 19/12)
 
 
+FORCING_TENU = True            # placer : on ne passe jamais sur une enchère forcing du partenaire (la réserve, 2026-12-29)
+SANS_FUITE_2SA = True          # placer : mon « pour jouer » à deux, passé par le partenaire puis contré : pas de fuite à 2SA
+
+
 def placer(m, s, nos, infos, dernier, adverse=False):
+    if SANS_FUITE_2SA and len(_SEQ) >= 6 and _SEQ[-6] == dernier and _SEQ[-5:] == ["passe", "passe", "contre", "passe", "passe"]:
+        return Appel("passe", "j'ai déjà passé : le contre n'y change rien")
+    a = _placer(m, s, nos, infos, dernier, adverse)
+    dp = next((x for y, x in reversed(nos) if y == PART[s]), None)
+    if a.enchere != "passe" or adverse or not dp: return a
+    if not FORCING_TENU or dp.nature != "forcing" or dp.enchere != dernier or dernier[1:] not in COULEURS or rang(dernier) >= rang("3SA"): return a
+    mien = next((x for y, x in reversed(nos) if y == s), None)
+    if mien and (mien.nature in ("forcing", "relais", "cue", "demande_arret") or "couleur forcing" in (mien.texte or "")):
+        return a                                           # il répond à ma question (4e couleur…) : avec un minimum, on s'arrête
+    return tenir_forcing(m, dernier) or a
+
+
+def tenir_forcing(m, dernier):
+    """La réponse la plus simple à une enchère forcing, quand rien d'autre ne convient : le soutien, les Sans-Atout, sa couleur."""
+    c = dernier[1:]; n = int(dernier[0])
+    eux = {b.enchere[1:] for x, b in _HIST if b.enchere[0].isdigit() and b.enchere[1:] in COULEURS and b.nature not in ARTIFICIELLES
+           and camp(x) != camp(next(y for y, z in reversed(_HIST) if z.enchere == dernier))}
+    sa = Appel(e(n, "SA"), "l'enchère du partenaire est forcing : les Sans-Atout, sans fit", nature="limite")
+    soutien = Appel(e(n + 1, c), f"l'enchère du partenaire est forcing : {m.L[c]} cartes à {c}", L={c: m.L[c]},
+                    nature="conclusion" if n == 3 and c in MAJEURES else "limite")
+    if m.L[c] >= (3 if c in MAJEURES else 4): return soutien
+    if all(S.arret(m, x) for x in eux): return sa
+    if m.L[c] >= 2: return soutien
+    d = m.longue(); k = S.plus_bas(d, dernier)
+    return Appel(e(k, d), f"l'enchère du partenaire est forcing : {m.L[d]} cartes à {d}", L={d: m.L[d]}, nature="limite") if d not in eux and k <= 4 else sa
+
+
+def _placer(m, s, nos, infos, dernier, adverse=False):
     """adverse : le contrat en cours appartient aux adversaires (concurrence)."""
     part = infos[PART[s]]; moi = infos[s]
     dp = next((a for x, a in reversed(nos) if x == PART[s]), None)
@@ -1474,6 +1506,8 @@ def placer(m, s, nos, infos, dernier, adverse=False):
     if dernier[1:] in fits: return Appel("passe", "partielle dans le fit")
     cible_manche = e(MANCHE[d], d)
     n = S.plus_bas(d, dernier)
+    if SANS_FUITE_2SA and d == "SA" and len(_SEQ) >= 4 and _SEQ[-1] == "contre" and _SEQ[-2] == "passe" and _SEQ[-4] == dernier:
+        return Appel("passe", "contré : rien de mieux, on joue ma couleur")
     if n <= (2 if d == "SA" else 3) and rang(e(n, d)) < rang(cible_manche):
         return Appel(e(n, d), "partielle", nature="conclusion")
     return Appel("passe", "partielle, rien de mieux")

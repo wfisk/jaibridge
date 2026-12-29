@@ -30,6 +30,7 @@ The code comes from earlier sessions: build on it rather than rewriting it.
     systems/                       bidding systems: sef-2024/ (regles.yaml = the robots' rules, systeme.md, entames.yaml,
                                    a-faire.md = bench log), conventions/*.md, sef-simplifie/ (hidden), technique/;
                                    */ffb/ (official documents, transcriptions) ignored by git
+    banque/                        the reserve of ready-made theme deals (src/banque.py; filled by outils/remplir_banque, scored by analyser_banque)
     docs/                          notes-detaillees.md (the detailed notes), bridge-analysis/ (old instructions)
     tests/                         one script per module, plain asserts
     src/

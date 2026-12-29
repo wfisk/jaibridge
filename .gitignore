@@ -23,3 +23,6 @@ dist/
 systems/*/ffb/
 .claude/
 .ancien-programme/
+
+# les analyses faites d'avance des donnes de la réserve (src/outils/analyser_banque.py) : lourdes, sur ce Mac seulement
+banque/analyses/

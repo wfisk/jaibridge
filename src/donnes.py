@@ -839,8 +839,9 @@ def tirer(rnd):
 
 def chercher_chrono(arg):
     """chercher, avec l'heure où le processus a commencé cette donne et sa durée (temps-de-calcul.txt : un PC lent
-    perd-il son temps à démarrer les processus ou à calculer ?)."""
-    t = time.time(); x = chercher_cas(arg)
+    perd-il son temps à démarrer les processus ou à calculer ?). arg : (celui de chercher_cas, les id de la réserve déjà donnés)."""
+    import banque
+    t = time.time(); x = banque.donner(*arg)
     return t, time.time() - t, x
 
 
@@ -1011,13 +1012,22 @@ def creer(quotas, graine=None, delai=DELAI, dossier=None):
     nombre = len(tirage)
     tirage = melanger(tirage, rnd)
     args = [(i, t, rnd.randrange(2 ** 31), delai, c) for (i, t), c in zip(enumerate(tirage, 1), distribuer_cas(tirage, rnd))]
+    import banque
+    deja = banque.prises()                                 # la réserve ne redonne pas une donne déjà donnée ici
     res = []; departs = []; durees = []; npro = lignes.nb_processus(); t_pool = time.time()
     with multiprocessing.Pool(npro) as p:
-        for k, (dep, duree, x) in enumerate(p.imap_unordered(chercher_chrono, args), 1):
+        for k, (dep, duree, x) in enumerate(p.imap_unordered(chercher_chrono, [(a, deja.get(a[1], ())) for a in args]), 1):
             res.append(x); departs.append(dep); durees.append(duree); print(f"Donne {k} sur {nombre}", flush=True)
     print(f"Temps : chargement {t_pool - _T0:.1f} s, démarrage des {npro} processus {min(departs) - t_pool:.1f} s, "
           f"une donne {sum(durees) / len(durees):.1f} s de calcul en moyenne, en tout {time.time() - t_pool:.1f} s", flush=True)
     res.sort(key=lambda x: x[0])
+    vues = set()                                           # deux processus ont pu prendre la même donne de la réserve
+    for k, x in enumerate(res):
+        i = (x[5] or {}).get("banque")
+        if i and i in vues:
+            res[k] = banque.donner(args[x[0] - 1], [*deja.get(x[1], ()), *vues]); i = res[k][5].get("banque")
+        if i: vues.add(i)
+    banque.noter_prises([(x[1], x[5]["banque"]) for x in res if x[3] and (x[5] or {}).get("banque")])
     manquees = [x[1] for x in res if not x[3]]
     voulus = {i: t for i, t, *_ in args}
     for n, t, m, ok, *_ in res:                             # deux thèmes voulus, un seul trouvé : on le dit

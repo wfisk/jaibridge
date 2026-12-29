@@ -266,3 +266,25 @@ assert app.sens_public("12 H, quatre cœurs : 6+ H, 4+ cœurs. 1♠ (6+ H, 4+ pi
 assert app.sens_public("petit chelem") == "Petit chelem"
 print("sens_public ok")
 assert app.sens_public("réponse au Blackwood 3041 : 3 clés (3 ou 0)") == "Réponse au Blackwood 3041 : 3 ou 0 clés"
+
+# une donne d'entraînement pas jouée s'ouvre dans Jouer en venant d'une donne jouée ; sinon le mode reste (2026-12-28)
+from interface import navigation
+from interface.commun import F
+_c = os.path.join(ESSAI, "seances", "2026-10", "essai.jb.json")
+def _seance(type_):
+    json.dump({"format": "bridge-coach", "version": 1, "source": {"type": type_}, "session": {"date": "30/10/2026"},
+               "donnes": [{"n": k, "tables": []} for k in (1, 2, 3)]}, open(_c, "w"))
+_seance("entrainement"); _garde = {k: getattr(F, k, None) for k in ("choix", "jeu")}
+F.choix, F.jeu = {"chemin": _c}, {"mode": "revoir"}
+_base = navigation.base_seance(_c)
+navigation.jouer.enregistrer(_base, 1, "S", ["passe"] * 4, "N")          # la donne 1 : jouée (passe générale)
+navigation.jouer.enregistrer(_base, 3, "S", ["1SA", "passe", "passe", "passe"], "N")   # la donne 3 : enchérie seulement
+assert navigation.pour_jouer("d1", "d2") and navigation.pour_jouer("d1", "d3")
+assert not navigation.pour_jouer("d2", "d3") and not navigation.pour_jouer("d2", "d1")   # la classe : Revoir reste
+assert not navigation.pour_jouer("seance", "d2") and not navigation.pour_jouer("d1", "classement")
+F.jeu["mode"] = "analyse"; assert navigation.pour_jouer("d1", "d2")
+F.jeu["mode"] = "jouer"; assert not navigation.pour_jouer("d1", "d2")
+F.jeu["mode"] = "analyse"; _seance("bws"); os.utime(_c, (1, 1))
+assert not navigation.pour_jouer("d1", "d2")                             # un tournoi : on lit d'une donne à l'autre
+for _k, _v in _garde.items(): setattr(F, _k, _v)
+print("ok : la donne pas jouée s'ouvre dans Jouer")

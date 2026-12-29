@@ -767,6 +767,9 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         after one step forward; without it the opponents' cards (hidden hands: no known place for JS_GLISSE) just appeared.
                         (demo_pli; in Revoir too, revoir_pli; no added pause in Démo or Revoir, pauses are for Jouer only; a finished trick in Démo stays on the table while the teacher talks about it; the next ▶ or › first ends it as in Jouer (the winning card glows 0.35 s, the four cards fly to the winner: demo_ramasser), then plays on; → the trick, Maj + → one card; the user, 2026-11-13: less clicking); during the
                         auction ▶ is one call; double-mort counts as badges on the cards' top corner (marques_dm, .carte .dm). tests/test_demo.py
+                        Changing deals (navigation.pour_jouer, 2026-12-28): in a training session, from a deal already played (« · jouée ») in Revoir
+                        or Analyse, a deal not played opens in Jouer, not to give away its auction; from a deal not played the mode stays: the
+                        teacher goes through the deals in Revoir in class. Tournaments keep the mode. Site: views._entrees_donnes (not in a lesson).
       quiz.py           the quiz in Démo (2026-11-16, the user: inside Démo, not a new menu; a full-width « Faire un quiz » /
                         « Quiz : activé » button under Jouer | Revoir | Démo, app.bouton_quiz, 2026-11-17: a switch above the table went unseen; etat demo_quiz): question_entame(m) for a demo.Demo is plain data (pas = the end of the auction,
                         siege = the leader, voit = only their hand and the auction, question, choix = one card per suit, the
@@ -827,6 +830,11 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         PARALLELE is switched on only by rapport.py (spawn re-reads the running script:
                         keep a __main__ guard); one Pool per run, falls back to plain play if it fails. Each worker
                         takes about 0.7 GB (the solver): nb_processus() leaves one core and 4 GB free, and since 1.17.1 counts only the memory available now, less MARGE_LIBRE 2 GB (a Windows PC with VS Code open was at 97 % and swapping with 6)
+      banque.py         the reserve of theme deals (2026-12-29, planning/2026-12-29-reserve-de-donnes.md): banque/<theme>.jsonl, id = md5 of
+                        donnes.texte_de. donner() wraps donnes.chercher_cas: LENTS from the reserve first, others when the search fails (40 s).
+                        choisir() turns the table so dealer and relative vulnerability fit the number, and checks the theme's test again (rules
+                        change). « souple »: fits only donnes.SOUPLE
+                        (a squeeze nothing announces), served last. Ids already given: banque-prises.json beside etat.json (desktop), Donne.exemple["banque"] (site).
       modele.py         the model of the hidden hands, from one seat (declarer or a defender): Modele(d, seat, calls, cards played,
                         dummy). Imagined deals (known cards in place, shown voids respected, loose prefilter jeu.lire_encheres),
                         each weighted: the engine re-bids it with the real calls imposed (encherir returns "ecarts")

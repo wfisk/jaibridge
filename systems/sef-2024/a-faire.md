@@ -1307,3 +1307,14 @@ Essayés et retirés :
   majeure à choisir qui n'existe pas ; un contre fort quand les adversaires ont nommé les quatre couleurs. Il passait par défaut ; il
   passe maintenant par choix, et la séquence est « complète ».
 
+## 2026-12-29 : ce que la réserve de donnes a montré (planning/2026-12-29-reserve-de-donnes.md)
+
+3 869 donnes de thèmes, le contrat du coach face au par ; les 125 plus grands écarts relus. Bancs 2 × 20 000 (graines 11 et 12).
+Gardés, ensemble : **+219 / +460** :
+- placer ne passe plus sur une enchère forcing du partenaire (FORCING_TENU, tenir_forcing), sauf s'il
+  répond à ma propre question, 4e couleur… (sept donnes de la réserve finissaient à 3SA sans arrêt) : +90 / +197.
+- Sur leur manche, après le contre d'appel du partenaire, une couleur au palier de 5 demande six cartes (PALIER_5_SIXIEME) : +81 / +113.
+- Mon « pour jouer » à deux, passé puis contré : on reste, pas de 2SA, et le partenaire qui a déjà passé n'invite pas
+  (SANS_FUITE_2SA) : +20 / +96.
+- Après (1♠) 2♠ ou (1♥) 2♥ bicolore, l'ouvreur soutenu : la règle générale prenait leur couleur pour la nôtre (« non leur couleur »)
+  et le cue-bid était passé ; à la place, le fit majeur et les couvrantes, comme sans leur soutien.

@@ -26,6 +26,13 @@ assert dit("D5 8762 VX85 AD8", ["1SA", P, "2♣", P, "2SA", P]) == "3♣"
 assert dit("AR73 AV54 D92 R9", ["1SA", P, "2♣", P, "2SA", P, "3♣", P], part="D5 8762 VX85 AD8") == "4♥"
 assert dit("D5 76542 A85 842", ["1♠", P, "1SA", P, "2♦", P]) == "2♠"
 
+# ce que la réserve de donnes a montré (2026-12-29) : on ne passe pas sur une enchère forcing ; pas de fuite à 2SA ; pas de
+# couleur 4e au palier de 5 ; (1♠) 2♠ bicolore (3♦) : leur couleur n'est pas la nôtre
+assert dit("AR DVX6 AX6 R762", [P, "1SA", "2SA", "3♠", P], donneur="O", part="DV732 A94 D43 D3") != P
+assert dit("A9743 - VX62 D765", [P, P, "1SA", P, "2♣", P, "2♥", P, "2♠", P, P, "contre"], donneur="E", part="RVX AD87 94 AV93") == P
+assert dit("D D852 RV43 D843", ["2♠", "contre", "4♠"]) == P
+assert dit("AR954 V7542 983 -", ["1♠", "2♠", "3♦"]) == "3♥"
+
 for f in glob.glob(os.path.join(RACINE, "systems", "*", "reference", "*.yaml")):
     from ruamel.yaml import YAML
     d = YAML(typ="safe").load(open(f, encoding="utf-8"))

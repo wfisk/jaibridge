@@ -331,6 +331,7 @@ def avance_couleur(m, p, oc, dernier, reveil=False):
     return Appel("passe", "rien à ajouter")
 
 AVANCE_MANCHE = 10      # sur leur ouverture au palier de 2 contrée d'appel : 4M avec 5+ cartes dès ces points DH (0 : jamais)
+PALIER_5_SIXIEME = True   # sur leur manche, après le contre d'appel du partenaire : une couleur au palier de 5 demande six cartes (2026-12-29)
 SAUT_4_CARTES = True   # sur un contre d'appel, pas de saut dans une couleur de trois cartes (2026-11-13)
 
 def avance_contre(m, eux, dernier, libre):
@@ -353,6 +354,8 @@ def avance_contre(m, eux, dernier, libre):
         # sur leur deux faible, le saut serait la manche : 4M avec cinq cartes et des valeurs (donne 8 du 19/11)
         return Appel(e(4, c), f"{AVANCE_MANCHE}+ points, 5+ cartes à {c} : manche (le saut au palier de 4)", (AVANCE_MANCHE, 11), {c: 5},
                      nature="conclusion")
+    if PALIER_5_SIXIEME and libre and n >= 5 and m.L[c] < 6:
+        return Appel("passe", "trop haut pour nommer ma couleur : le contre du partenaire est derrière nous, on défend")
     if h >= 9 and n + 1 <= 3 and (m.L[c] >= 4 or not SAUT_4_CARTES):   # le saut promet quatre cartes
         return Appel(e(n + 1, c), f"9–11 H, 4+ cartes à {c} (saut)", (9, 11), {c: 4}, nature="invite")
     return Appel(e(n, c), f"0–8 H, meilleure couleur {c}", (0, 8), {c: 4 if m.L[c] >= 4 else 3}, nature="limite")

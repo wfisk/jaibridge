@@ -241,7 +241,21 @@ def montrer_controles():
                                and ((T.actif and T.genre == "analyse") or bool(F.faute.text)))
 
 
+def pour_jouer(avant, k):
+    """Une donne d'entraînement pas encore jouée s'ouvre dans Jouer quand on vient (Revoir, Analyse) d'une donne qu'on a
+    jouée : le mode gardé donnait les enchères et le jeu avant d'avoir essayé. Venant d'une donne pas jouée, le mode
+    reste : le professeur parcourt les donnes en Revoir devant la classe (l'utilisateur, 2026-12-28)."""
+    if F.jeu.get("mode") not in ("revoir", "analyse") or avant == k: return False
+    if not all(re.fullmatch(r"d\d+", x or "") for x in (avant, k)): return False
+    data = lire_seance(F.choix["chemin"]) or {}
+    if (data.get("source") or {}).get("type") != "entrainement": return False
+    essais = jouer.lire_essais(base_seance(F.choix["chemin"]))["donnes"]
+    jouee = lambda x: bool(classement.dernier_fini(essais.get(x[1:]) or []))   # « · jouée » dans la liste
+    return jouee(avant) and not jouee(k)
+
+
 def aller(k):
+    if F.pour_jouer(F.vue.get("entree"), k): F.jeu["mode"] = "jouer"; ecrire_etat(mode_jouer="jouer")
     F.vue["entree"] = k; F.vue["edition"] = None; F.redessiner()
 
 
@@ -389,4 +403,4 @@ def montrer_barre():
                                     and lire_seance(F.choix["chemin"]) is not None))   # l'aide a toujours sa barre
 
 
-NOMS = ("aller_sequence", "ecarts_fiche", "retenir_page", "onglet_a_pages", "montrer_pages", "voir_page", "rafraichir_fichier", "voir_aide", "cle_aide", "ouvrir_aide", "page_aide", "entrees_de", "etapes_expert", "maj_rapports", "preparer_expert", "copier_consigne", "importer_expert_de", "choisir_expert", "recu_x", "entree_effective", "montrer_controles", "aller", "barre_seance", "verrou_tournoi", "changer_verrou", "deplacer_", "basculer_liste", "donne_en_cours", "liste_cachee", "noter_en_cours", "montrer_barre",)   # rangés dans F par fenetre.construire
+NOMS = ("aller_sequence", "ecarts_fiche", "retenir_page", "onglet_a_pages", "montrer_pages", "voir_page", "rafraichir_fichier", "voir_aide", "cle_aide", "ouvrir_aide", "page_aide", "entrees_de", "etapes_expert", "maj_rapports", "preparer_expert", "copier_consigne", "importer_expert_de", "choisir_expert", "recu_x", "entree_effective", "montrer_controles", "pour_jouer", "aller", "barre_seance", "verrou_tournoi", "changer_verrou", "deplacer_", "basculer_liste", "donne_en_cours", "liste_cachee", "noter_en_cours", "montrer_barre",)   # rangés dans F par fenetre.construire
