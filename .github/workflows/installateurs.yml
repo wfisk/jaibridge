@@ -4,11 +4,9 @@
 #   page Releases, avec SHA256SUMS et l'attestation de GitHub (gh attestation verify) ;
 # - sur main, quand installer/, requirements.txt ou ce fichier changent : les mêmes essais, sans rien publier ;
 # - à la demande (onglet Actions, « Run workflow ») : les essais.
-# Le programme s'est appelé Bridge Coach (1.x), puis Je bridge (2.0), puis J'ai bridge (2.1). Chaque fichier est aussi
-# publié sous les anciens noms : les versions 2.0.x ne cherchent que jebridge-X.Y.zip pour se mettre à jour, les 1.x que
-# bridge-coach-X.Y.zip, et les liens déjà envoyés aux membres pointent vers les anciens installateurs
-# (jebridge-setup.exe / jebridge.pkg, Bridge-Coach-Setup.exe / Bridge-Coach.pkg) : copiés aussi. Plus de
-# Je-bridge-Setup.exe / Je-bridge.pkg depuis 2026-12-14 (les noms de la 2.0.0 seulement, plus téléchargés).
+# Le programme s'est appelé Bridge Coach (1.x), puis Je bridge (2.0), puis J'ai bridge (2.1). Depuis 2026-12-29, plus de
+# copies sous les anciens noms (jebridge-*, bridge-coach-*) : les versions 1.x et 2.0.x, qui ne les trouvent pas,
+# prennent d'elles-mêmes l'archive de l'étiquette (maj.archive_verifiee), sans empreinte.
 name: Installateurs
 
 on:
@@ -37,8 +35,6 @@ jobs:
           V="${{ steps.v.outputs.version }}"
           mkdir dist
           git archive --format=zip --prefix="jaibridge-$V/" -o "dist/jaibridge-$V.zip" HEAD
-          cp "dist/jaibridge-$V.zip" "dist/jebridge-$V.zip"       # le même, pour les versions 2.0.x
-          cp "dist/jaibridge-$V.zip" "dist/bridge-coach-$V.zip"   # et pour les versions 1.x
           ls -l dist
       - uses: actions/upload-artifact@v4
         with:
@@ -62,8 +58,6 @@ jobs:
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
           & $iscc "/DVersion=${{ needs.programme.outputs.version }}" "/O$PWD\dist" installer\windows\bridge-coach.iss
           if ($LASTEXITCODE) { exit 1 }
-          Copy-Item dist\jaibridge-setup.exe dist\jebridge-setup.exe   # les anciens noms, pour les liens déjà envoyés
-          Copy-Item dist\jaibridge-setup.exe dist\Bridge-Coach-Setup.exe
       - name: Essai de l'installation (Windows PowerShell, comme chez les membres)
         shell: powershell
         run: |
@@ -80,7 +74,7 @@ jobs:
           Invoke-WebRequest "$r/SHA256SUMS" -OutFile "$env:RUNNER_TEMP\SHA256SUMS-1.19" -UseBasicParsing
           powershell -NoProfile -ExecutionPolicy Bypass -File installer\windows\installer.ps1 -Dossier "$env:RUNNER_TEMP\Ancien" -Zip "$env:RUNNER_TEMP\bridge-coach-1.19.0.zip" -Sommes "$env:RUNNER_TEMP\SHA256SUMS-1.19" -SansPause
           if ($LASTEXITCODE) { exit 1 }
-          $zip = Get-ChildItem dist\bridge-coach-*.zip | Select-Object -First 1
+          $zip = Get-ChildItem dist\jaibridge-*.zip | Select-Object -First 1
           & "$env:RUNNER_TEMP\Ancien\.venv\Scripts\python.exe" -I -X utf8 installer\essai-mise-a-jour.py "$env:RUNNER_TEMP\Ancien" $zip.FullName
           if ($LASTEXITCODE) { exit 1 }
       - name: Essai de la mise à jour depuis la 2.0.1 (Je bridge), par son propre maj.py
@@ -91,17 +85,14 @@ jobs:
           Invoke-WebRequest "$r/SHA256SUMS" -OutFile "$env:RUNNER_TEMP\SHA256SUMS-2.0.1" -UseBasicParsing
           powershell -NoProfile -ExecutionPolicy Bypass -File installer\windows\installer.ps1 -Dossier "$env:RUNNER_TEMP\Ancien2" -Zip "$env:RUNNER_TEMP\jebridge-2.0.1.zip" -Sommes "$env:RUNNER_TEMP\SHA256SUMS-2.0.1" -SansPause
           if ($LASTEXITCODE) { exit 1 }
-          $zip = Get-ChildItem dist\jebridge-*.zip | Select-Object -First 1
+          $zip = Get-ChildItem dist\jaibridge-*.zip | Select-Object -First 1
           & "$env:RUNNER_TEMP\Ancien2\.venv\Scripts\python.exe" -I -X utf8 installer\essai-mise-a-jour.py "$env:RUNNER_TEMP\Ancien2" $zip.FullName
           if ($LASTEXITCODE) { exit 1 }
       - uses: actions/upload-artifact@v4
         with:
           if-no-files-found: error
           name: windows
-          path: |
-            dist/jaibridge-setup.exe
-            dist/jebridge-setup.exe
-            dist/Bridge-Coach-Setup.exe
+          path: dist/jaibridge-setup.exe
 
   mac:
     needs: programme
@@ -115,8 +106,6 @@ jobs:
       - name: jaibridge.pkg
         run: |
           ./installer/mac/construire.sh "${{ needs.programme.outputs.version }}" dist
-          cp dist/jaibridge.pkg dist/jebridge.pkg   # les anciens noms, pour les liens déjà envoyés
-          cp dist/jaibridge.pkg dist/Bridge-Coach.pkg
       - name: Essai de l'installation
         run: |
           ZIP="$(ls dist/jaibridge-*.zip | head -1)"
@@ -128,22 +117,19 @@ jobs:
           curl -fsSL -o "$RUNNER_TEMP/bridge-coach-1.19.0.zip" "$R/bridge-coach-1.19.0.zip"
           curl -fsSL -o "$RUNNER_TEMP/SHA256SUMS-1.19" "$R/SHA256SUMS"
           /bin/bash installer/mac/scripts/installer-mac.sh "$RUNNER_TEMP/Ancien" "$RUNNER_TEMP/bridge-coach-1.19.0.zip" "$RUNNER_TEMP/SHA256SUMS-1.19"
-          "$RUNNER_TEMP/Ancien/.venv/bin/python" -I -X utf8 installer/essai-mise-a-jour.py "$RUNNER_TEMP/Ancien" "$(ls "$PWD"/dist/bridge-coach-*.zip | head -1)"
+          "$RUNNER_TEMP/Ancien/.venv/bin/python" -I -X utf8 installer/essai-mise-a-jour.py "$RUNNER_TEMP/Ancien" "$(ls "$PWD"/dist/jaibridge-*.zip | head -1)"
       - name: Essai de la mise à jour depuis la 2.0.1 (Je bridge), par son propre maj.py
         run: |
           R=https://github.com/wfisk/jebridge/releases/download/v2.0.1
           curl -fsSL -o "$RUNNER_TEMP/jebridge-2.0.1.zip" "$R/jebridge-2.0.1.zip"
           curl -fsSL -o "$RUNNER_TEMP/SHA256SUMS-2.0.1" "$R/SHA256SUMS"
           /bin/bash installer/mac/scripts/installer-mac.sh "$RUNNER_TEMP/Ancien2" "$RUNNER_TEMP/jebridge-2.0.1.zip" "$RUNNER_TEMP/SHA256SUMS-2.0.1"
-          "$RUNNER_TEMP/Ancien2/.venv/bin/python" -I -X utf8 installer/essai-mise-a-jour.py "$RUNNER_TEMP/Ancien2" "$(ls "$PWD"/dist/jebridge-*.zip | head -1)"
+          "$RUNNER_TEMP/Ancien2/.venv/bin/python" -I -X utf8 installer/essai-mise-a-jour.py "$RUNNER_TEMP/Ancien2" "$(ls "$PWD"/dist/jaibridge-*.zip | head -1)"
       - uses: actions/upload-artifact@v4
         with:
           if-no-files-found: error
           name: mac
-          path: |
-            dist/jaibridge.pkg
-            dist/jebridge.pkg
-            dist/Bridge-Coach.pkg
+          path: dist/jaibridge.pkg
 
   publier:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -162,7 +148,7 @@ jobs:
       - name: Empreintes
         run: |
           cd dist
-          sha256sum jaibridge-*.zip jaibridge-setup.exe jaibridge.pkg jebridge-*.zip jebridge-setup.exe jebridge.pkg bridge-coach-*.zip Bridge-Coach-Setup.exe Bridge-Coach.pkg > SHA256SUMS
+          sha256sum jaibridge-*.zip jaibridge-setup.exe jaibridge.pkg > SHA256SUMS
           cat SHA256SUMS
       - uses: actions/attest-build-provenance@v2
         with:
@@ -170,12 +156,6 @@ jobs:
             dist/jaibridge-*.zip
             dist/jaibridge-setup.exe
             dist/jaibridge.pkg
-            dist/jebridge-*.zip
-            dist/jebridge-setup.exe
-            dist/jebridge.pkg
-            dist/bridge-coach-*.zip
-            dist/Bridge-Coach-Setup.exe
-            dist/Bridge-Coach.pkg
       - name: Version sur la page Releases
         env:
           GH_TOKEN: ${{ github.token }}

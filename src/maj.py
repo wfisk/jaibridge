@@ -80,8 +80,8 @@ def verifier(donnees, attendu, nom):
 def archive_verifiee(version, journal=print):
     """L'archive de la version, vérifiée par son empreinte quand la version publiée en a une (jaibridge-X.Y.zip,
     jebridge-X.Y.zip en 2.0, bridge-coach-X.Y.zip avant, et SHA256SUMS joints par GitHub Actions) ; sinon l'archive de
-    l'étiquette, comme avant les installateurs. La même archive est publiée sous les trois noms : les versions 2.0.x, qui
-    ne connaissent que jebridge-X.Y.zip, et 1.x (bridge-coach-X.Y.zip) se mettent à jour aussi."""
+    l'étiquette, comme avant les installateurs. Depuis 2026-12-29, seulement jaibridge-X.Y.zip : les versions 1.x et 2.0.x,
+    qui ne connaissent pas ce nom, prennent l'archive de l'étiquette."""
     try:
         publiee = json.loads(lire(f"https://api.github.com/repos/{DEPOT}/releases/tags/v{version}"))
     except urllib.error.HTTPError as ex:

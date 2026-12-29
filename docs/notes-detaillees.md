@@ -115,6 +115,11 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
   installer : jaibridge-setup.exe ou jaibridge.pkg », the other files being for older versions. maj.archive_verifiee and both installers take the first of
   jaibridge-, jebridge-, bridge-coach-. The windows and mac jobs now also update 2.0.1 (from its Release) with the
   jebridge- zip through 2.0.1's own maj.poser, as they did for 1.19.
+  **From 2026-12-29 (the user), only the jaibridge names**: jaibridge-X.Y.zip, jaibridge-setup.exe, jaibridge.pkg and
+  SHA256SUMS. The 1.x (from 1.4) and 2.0.x updaters, not finding their name, take the tag's archive, without a checksum
+  (tried with 1.19's and 2.0.1's own maj.py). What stops working: `releases/latest/download/` links to the old installer
+  names, and installers downloaded before 2.1, which refuse a release without their zip. The update tries from 1.19 and
+  2.0.1 stay, with the jaibridge- zip.
 - **Shortcuts.** raccourcis.windows renames « Je bridge.lnk » and « Bridge Coach.lnk » (when both exist, the one renamed
   first wins and the other is removed), and the « Applications » entry when its name is a former one. raccourcis.mac
   runs `raccourci-mac.sh --remplacer` when either old app exists; the script loops over both former names (Dock tile,

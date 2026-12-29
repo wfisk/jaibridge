@@ -57,8 +57,8 @@ The code comes from earlier sessions: build on it rather than rewriting it.
 
 The renames (2.0 Je bridge, 2.1 J'ai bridge) changed only what members see. Hidden names keep « Bridge Coach » so 1.x updates and members' files keep
 working: bridge-coach.ini, the settings / program folders, bridge-coach.sh / .bat, BRIDGE_COACH_* variables, "format":
-"bridge-coach". Releases carry every file under all three names (jaibridge-, jebridge- and bridge-coach-X.Y.zip, the installers too):
-2.0.x updaters only look for jebridge-X.Y.zip, 1.x ones for bridge-coach-X.Y.zip. Session files are `.jb.json`; `.bc.json` ones are renamed at launch
+"bridge-coach". Releases carry only the jaibridge names since 2026-12-29 (no more jebridge- / Bridge-Coach copies):
+1.x and 2.0.x updaters fall back to the tag's archive. Session files are `.jb.json`; `.bc.json` ones are renamed at launch
 (rapport.migrer) and back before « Annuler la mise à jour » to a 1.x.
 
 Bidding systems: a regles.yaml may say `base: sef-2024` and write only its differences, `sans: [Roudi, …]` switches
