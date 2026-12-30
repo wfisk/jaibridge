@@ -335,6 +335,7 @@ def construire():
 
     F.a_jeter = {"c": None}                                  # la séance que la fenêtre de confirmation mettra à la corbeille
 
+    ui.on("systeme_page", lambda e: F.voir_page("Système", e.args) if e.args in dict(SYSTEME_PAGES) else None)
     ui.on("systeme_vers", lambda e: F.aller_sequence(SYSTEME_ANCRES.get(e.args, "")) if isinstance(e.args, str) else None)
     ui.on("aide", lambda e: F.ouvrir_aide(e.args if isinstance(e.args, str) else None))   # les « ? » des titres (titre_page)
     try:                                                   # un tournoi pas encore importé : son import s'ouvre, une fois par fichier

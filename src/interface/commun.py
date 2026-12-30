@@ -32,7 +32,7 @@ def vue_systeme(nom="sef-2024"):
         s = systeme_vue.lire()
     SYSTEME_DATA.clear(); SYSTEME_DATA.update(s)
     convs = systeme_vue.conventions(s)
-    SYSTEME_PAGES[:] = ([("sy-vue", "Vue d'ensemble")] + [("sy-" + k, t) for k, t, _ in systeme_vue.familles(s)]
+    SYSTEME_PAGES[:] = ([("sy-vue", "Vue d'ensemble"), ("sy-legende", "Légende")] + [("sy-" + k, t) for k, t, _ in systeme_vue.familles(s)]
                         + [("sy-entames", "Entames et signaux")] + [("sy-conv-" + k, t) for k, t, _ in convs]
                         + [("systeme", "Votre fiche de conventions"), ("ecarts", "Écarts fiche / robots")])
     SYSTEME_ANCRES.clear(); SYSTEME_ANCRES.update({systeme_vue.ancre(c): c for _, l in s["sections"] for c, _, _ in l})
@@ -45,6 +45,8 @@ JS_SYSTEME = """<script>
 document.addEventListener('click', function (e) {
   var s = e.target.closest && e.target.closest('.syst .suite[data-vers]');
   if (s) emitEvent('systeme_vers', s.getAttribute('data-vers'));
+  var p = e.target.closest && e.target.closest('.syst .suite[data-page]');      // « La légende → »
+  if (p) emitEvent('systeme_page', p.getAttribute('data-page'));
 });
 </script>"""
 LARGEUR_BARRE = 220                                        # la barre de gauche (Donnes, Jouer, Analyse) : « Donne 24 » et la barre de défilement

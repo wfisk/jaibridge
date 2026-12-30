@@ -32,6 +32,8 @@ def panneau():
                         "votre partenaire ; elle ne change pas les robots. « Écarts fiche / robots » liste où les deux "
                         "diffèrent.</p></div>", sanitize=False)
                 ui.markdown(systeme_vue.lire_doc("systeme.md", SYSTEME_DATA["nom"], SYSTEME_DATA["base"])).classes("syst aide")
+            elif cle == "sy-legende":
+                ui.html(systeme_vue.legende(SYSTEME_DATA), sanitize=False)
             elif cle == "sy-entames":
                 ui.markdown(systeme_vue.lire_doc("entames.md", SYSTEME_DATA["nom"], SYSTEME_DATA["base"])).classes("syst aide")
             elif cle.startswith("sy-conv-"):

@@ -382,7 +382,11 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         (SYSTEME_PAGES: Vue d'ensemble with systeme.md, the families, Entames et signaux, the four conventions'
                         .md, then « Votre partenariat »: the convention card, moved here from Réglages (pages_ui["systeme"].move),
                         and « Écarts fiche / robots » (ecarts_fiche: every card line that differs from Bridge Coach, i.e. from
-                        what the robots play). Family pages are drawn on demand (page_systeme). ♥ and ♦ are red in every text of the tab (systeme_vue.rouge, the global .rouge class: meanings, notes, headings, links, examples, the .md pages, page titles, search buttons, and the Fichier / Système / Rapports / Réglages sidebar entries; the user, 2026-11-16: « it makes a big difference »). tests/test_systeme_vue.py
+                        what the robots play). « Légende » (sy-legende, 2026-12-29, the user: « are the letters explained anywhere ? »): systeme_vue.legende,
+                        the letters M N x U W Y Z, * +1 +2, the grey cards, H / HL / HLD, the definitions in plain words (MOTS: a new
+                        definition in regles.yaml needs its line there) and the badges; every family page links to it (LIEN_LEGENDE →
+                        event systeme_page). The test checks every letter used in the rules is explained and has a tooltip (sens_enchere).
+                        Family pages are drawn on demand (page_systeme). ♥ and ♦ are red in every text of the tab (systeme_vue.rouge, the global .rouge class: meanings, notes, headings, links, examples, the .md pages, page titles, search buttons, and the Fichier / Système / Rapports / Réglages sidebar entries; the user, 2026-11-16: « it makes a big difference »). tests/test_systeme_vue.py
       resume_systeme.py the printable summary of a bidding system (2026-11-22, the user: « print out a summary of the bidding
                         system … give it to someone and they can clearly understand it », « the same standard » as the analysis
                         report, « including inferences, for example I don't have three spades »). The content is

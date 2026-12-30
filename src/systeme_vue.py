@@ -132,7 +132,9 @@ def enchere_html(e, adverse=False):
         rouge = " rouge" if m[2] in "CK" else ""
         return f"<span class='carton-s{rouge}{' adv' if adverse else ''}'>{m[1]}{COUL[m[2]]}</span>"
     lib = {"contre": "X", "surcontre": "XX", "passe": "Passe"}.get(e, e)
-    return f"<span class='carton-s{' adv' if adverse else ''}' title='{html.escape(sens_enchere(e))}'>{html.escape(lib)}</span>"
+    sens = sens_enchere(e)
+    return (f"<span class='carton-s{' adv' if adverse else ''}{' bulle' if sens else ''}'"
+            + (f" data-bulle='{html.escape(sens)}'" if sens else "") + f">{html.escape(lib)}</span>")
 
 
 def sens_enchere(e):
@@ -141,10 +143,11 @@ def sens_enchere(e):
     if m: return {"M": f"{m[1]}♥ ou {m[1]}♠", "N": f"{m[1]}♣ ou {m[1]}♦", "x": f"{m[1]} dans une couleur"}[m[2]]
     m = re.fullmatch(r"([1-7])([UWYZ])([MN]?)", e)
     if m: return f"{m[1]} dans la {'majeure' if m[3] == 'M' else 'mineure' if m[3] == 'N' else 'couleur'} {JOUEUR[m[2]]}"
-    m = re.fullmatch(r"\*([TKCPUWYZ])(\+1)?", e)
+    m = re.fullmatch(r"\*(SA|[TKCPUWYZ])(\+[12])?", e)
     if m:
-        c = NOM_COUL[m[1]][0] if m[1] in COUL else "la couleur " + JOUEUR[m[1]]
-        return f"le palier le plus bas à {c}" + (", avec un saut" if m[2] else "")
+        c = ("à " + NOM_COUL[m[1]][0] if m[1] in COUL else "à sans-atout" if m[1] == "SA"
+             else "dans la couleur " + JOUEUR[m[1]])
+        return f"le palier le plus bas {c}" + {"+1": ", avec un saut", "+2": ", avec un double saut"}.get(m[2], "")
     return ""
 
 
@@ -160,7 +163,7 @@ def jetons(cle):
 
 
 def rouge(t):
-    """♥ et ♦ en rouge dans un texte déjà échappé (pas dans un attribut : title='…' garde ses symboles tels quels)."""
+    """♥ et ♦ en rouge dans un texte déjà échappé (pas dans un attribut : data-bulle='…' garde ses symboles tels quels)."""
     return str(t).replace("♥", "<span class='rouge'>♥</span>").replace("♦", "<span class='rouge'>♦</span>")
 
 
@@ -248,6 +251,17 @@ def _nom_contexte(c):
     return None
 
 
+# les « definitions: » de regles.yaml (en italique dans les conditions), en mots simples : la légende et leur infobulle
+MOTS = {
+    "ouvrable": "De quoi ouvrir : 12 H ; ou 11 H avec la règle des 20 en 1re ou 2e position, 11 H en 3e ; ou, en 4e, 10 ou "
+                "11 H avec la règle des 15 ou une couleur de six cartes.",
+    "leger": "Une ouverture légère, en 3e position seulement : 8 à 10 H avec la règle des 20, ou 10 H avec neuf cartes dans "
+             "les majeures.",
+    "majeure libre": "Quatre cartes exactement dans une majeure que ni l'ouvreur ni l'intervenant n'a nommée.",
+    "leur couleur": "L'adversaire a nommé la même couleur que notre ouvreur.",
+}
+
+
 def atome(a, definitions=()):
     """Une condition simple en français, ou None (elle reste écrite telle quelle)."""
     a = a.strip(); m = None
@@ -262,7 +276,7 @@ def atome(a, definitions=()):
         if m: return "un singleton ou une chicane à " + " ou à ".join(NOM_COUL[x][0] for x in m[1])
         t = atome(b, definitions)
         return ("sauf " + t) if t else None
-    if a in definitions: return f"<i title='{html.escape(str(definitions[a]))}'>{a}</i>"
+    if a in definitions: return f"<i class='bulle' data-bulle='{html.escape(MOTS.get(a, str(definitions[a])))}'>{a.replace('leger', 'léger')}</i>"
     if a == "reg": return "main régulière"
     if a == "irreg": return "main irrégulière"
     if a in ("regle des 20", "règle des 20"): return "règle des 20"
@@ -409,6 +423,13 @@ CSS = """
 .syst .sequence.vise { border-color: var(--bc-trefle-600); box-shadow: 0 0 0 2px var(--bc-trefle-200); }
 .syst .regle { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: start;
   padding: var(--sp-2) 0; border-top: 1px solid var(--bc-tapis-200); }
+/* l'infobulle d'une enchère générale (1M, *P+1) ou d'un mot en italique : lisible et immédiate, pas celle du navigateur */
+.syst .bulle { position: relative; cursor: help; }
+.syst .bulle:hover::after { content: attr(data-bulle); position: absolute; left: 0; top: calc(100% + 6px); z-index: 20;
+  width: max-content; max-width: min(340px, 70vw); padding: var(--sp-2) var(--sp-3); border-radius: 8px; background: var(--bc-tapis-900);
+  color: var(--bc-blanc); font-size: 16px; font-weight: 400; font-style: normal; line-height: 1.4; white-space: normal;
+  text-align: left; pointer-events: none; }
+.syst .regle.legende { grid-template-columns: 120px minmax(0, 1fr); align-items: center; }
 .syst .montre { font-size: 17px; }
 .syst .cond { font-size: 15px; color: var(--bc-tapis-700); margin-top: 2px; }
 .syst .cond code { font-size: 14px; background: var(--bc-tapis-100); padding: 0 4px; border-radius: 4px; }
@@ -467,6 +488,62 @@ def sequence_bloc(cle, regles, exemples, ix, definitions):
             + "".join(regle_html(r, cle, ix, definitions) for r in regles) + ex + "</div>")
 
 
+LIEN_LEGENDE = "<span class='suite' data-page='sy-legende'>Que veulent dire 1M, 2U, *P+1 ? La légende →</span>"
+
+
+def legende(s=None):
+    """La page « Légende » (l'utilisateur, 2026-12-29 : « are the letters explained anywhere ? ») : les lettres et les
+    signes des enchères générales, les points, les mots en italique (definitions du système) et les étiquettes."""
+    s = s or lire()
+    def table(lignes):
+        return "".join(f"<div class='regle legende'><div>{a}</div><div class='montre'>{rouge(b)}</div></div>" for a, b in lignes)
+    cartons = lambda *es: " ".join(enchere_html(e) for e in es)
+    badge = lambda cl, t: f"<span class='badge {cl}'>{t}</span>"
+    out = ["<div class='syst'><p>Une même règle vaut souvent pour plusieurs couleurs. Au lieu de la répéter, on écrit une "
+           "lettre à la place de la couleur. Dans les pages, posez la souris sur l'enchère : son sens s'affiche.</p>",
+           "<h3>Une lettre à la place de la couleur</h3>", table([
+               (cartons("1M"), "<b>M</b> : une majeure. 1M, c'est 1♥ ou 1♠."),
+               (cartons("1N"), "<b>N</b> : une mineure. 1N, c'est 1♣ ou 1♦."),
+               (cartons("2x"), "<b>x</b> : n'importe quelle couleur."),
+               (cartons("4U"), "<b>U</b> : la couleur de l'ouvreur. Sur 1♠, 4U, c'est 4♠."),
+               (cartons("3W"), "<b>W</b> : la couleur du répondant, le partenaire de l'ouvreur."),
+               (cartons("4Y"), "<b>Y</b> : la couleur de l'intervenant, l'adversaire qui parle après l'ouverture."),
+               (cartons("4Z"), "<b>Z</b> : la couleur du partenaire de l'intervenant."),
+               (cartons("3UM", "3UN"), "<b>UM</b>, <b>UN</b> : la majeure, la mineure de l'ouvreur.")]),
+           "<h3>L'étoile : l'enchère la moins chère</h3>", table([
+               (cartons("*P"), "<b>*</b> : le palier le plus bas possible dans cette couleur. Les lettres sont <b>T</b> trèfle, "
+                               "<b>K</b> carreau, <b>C</b> cœur, <b>P</b> pique, et <b>SA</b> sans-atout. Sur 1♥, *P, c'est 1♠."),
+               (cartons("*P+1"), "<b>+1</b> : avec un saut. Sur 1♥, *P+1, c'est 2♠."),
+               (cartons("*P+2"), "<b>+2</b> : avec un double saut. Sur 1♥, *P+2, c'est 3♠."),
+               (cartons("*U"), "Avec une lettre de joueur : ici, la couleur de l'ouvreur, au palier le plus bas.")]),
+           "<h3>La séquence, en haut de chaque cadre</h3>", table([
+               (enchere_html("1K"), "Une enchère de votre camp."),
+               (enchere_html("1P", True), "En gris : une enchère de l'adversaire. Dans un texte, elle est entre parenthèses : (1♠)."),
+               (cartons("contre", "surcontre"), "Le contre et le surcontre."),
+               ("<span class='carton-s attente'>?</span>", "L'enchère à trouver : les réponses possibles sont dessous.")]),
+           "<h3>Les points</h3>", table([
+               ("<b>H</b>", "Les points d'honneurs : As 4, Roi 3, Dame 2, Valet 1."),
+               ("<b>HL</b>", "H, plus 1 point par carte à partir de la sixième dans une couleur."),
+               ("<b>HLD</b>", "Les points pour soutenir une couleur, comme les robots les comptent : H, plus 3 pour une chicane, 2 pour un singleton, 1 pour "
+                              "un doubleton (hors atout), et, avec un singleton ou une chicane, 1 par atout à partir du quatrième.")])]
+    out += ["<h3>Les mots des conditions</h3>", table(
+        [("position", "La place à la table d'enchères : le donneur est en 1re position, le dernier à parler en 4e."),
+         ("règle des 20", "Les points H et les longueurs des deux couleurs les plus longues font 20 ou plus."),
+         ("règle des 15", "Les points H et le nombre de piques font 15 ou plus.")]
+        + [(f"<i>{html.escape(k.replace('leger', 'léger'))}</i>", MOTS[k]) for k in s["definitions"] if k in MOTS]),
+        "<h3>Les étiquettes, à droite</h3>", table([
+        (badge("b-alerte", "Alerte"), "Le partenaire alerte cette enchère."),
+        (badge("b-conv", "Stayman"), "Le nom de la convention."),
+        (badge("b-nat", "forcing"), "Le partenaire ne doit pas passer."),
+        (badge("b-nat", "limite"), "La force est précise : le partenaire peut passer."),
+        (badge("b-nat", "invitation"), "On propose la manche ou le chelem : le partenaire accepte avec un maximum."),
+        (badge("b-nat", "pour jouer"), "Le partenaire passe, en principe."),
+        (badge("b-nat", "relais"), "On demande un renseignement au partenaire, sans rien dire de la couleur nommée."),
+        (badge("b-nat", "cue-bid"), "Une enchère artificielle : on ne propose pas de jouer cette couleur."),
+        (badge("b-conf", "À confirmer"), "Pas encore vérifié dans le livret de la FFB.")]), "</div>"]
+    return "".join(out)
+
+
 def page_famille(cle_famille, s=None):
     """Le HTML d'une famille : ses intertitres, puis chaque séquence."""
     s = s or lire()
@@ -477,7 +554,7 @@ def page_famille(cle_famille, s=None):
         out = [f"<div class='syst'>"]
         out.append("<p class='note' style='font-style:normal;font-size:15px;margin:0 0 var(--sp-3)'>Pour chaque séquence, "
                    "les enchères dans l'ordre où le robot les essaie : il fait la première dont la condition est vraie. "
-                   "Ce qui n'est pas décrit ici, il le joue avec ses règles générales.</p>")
+                   f"Ce qui n'est pas décrit ici, il le joue avec ses règles générales.<br>{LIEN_LEGENDE}</p>")
         for t, seqs in sections:
             out.append(f"<h3>{rouge(html.escape(t[0].upper() + t[1:]))}</h3>")
             out += [sequence_bloc(c, r, e, ix, defs) for c, r, e in seqs]
@@ -564,7 +641,7 @@ def regles_convention(cle, s=None):
     if not blocs: return ""
     return ("<div class='syst'><h3>Comme les robots la jouent</h3><p class='note' style='font-style:normal;font-size:15px;"
             "margin:0 0 var(--sp-3)'>Chaque séquence où la convention intervient, avec les mains d'exemple que le "
-            "programme vérifie à chaque lancement.</p>" + "".join(blocs) + "</div>")
+            f"programme vérifie à chaque lancement.<br>{LIEN_LEGENDE}</p>" + "".join(blocs) + "</div>")
 
 
 def conventions(s=None):

@@ -48,4 +48,15 @@ for _, seqs in ss["sections"]:
         for r in regles: assert "<code>" not in v.condition(r["si"], ss["definitions"]), (cle, r["si"])
 assert v.lire_doc("systeme.md", "sef-simplifie", "sef-2024").startswith("# SEF simplifié")
 assert v.lire_doc("entames.md", "sef-simplifie", "sef-2024") == v.lire_doc("entames.md")   # les entames de sa base
+# la légende (2026-12-29) : chaque enchère générale des règles a son sens (l'infobulle), chaque lettre y est expliquée
+for s_ in (s, ss):
+    lg = v.legende(s_)
+    assert "<code>" not in lg and set(s_["definitions"]) <= set(v.MOTS)
+    vues = {x for _, l in s_["sections"] for c, rr, _ in l for x in [r["enchere"] for r in rr] + [e for a in v.alternatives(c) for e, _ in v.jetons(a)]}
+    for e in vues:
+        if re.fullmatch(r"[1-7]([TKCP]|SA)|passe|contre|surcontre|ouverture", e): continue
+        assert v.sens_enchere(e), e
+        for x in re.findall(r"SA|[A-Zx]|\+\d|\*", e): assert f"<b>{x}</b>" in lg, (e, x)
+assert v.sens_enchere("*P+2") == "le palier le plus bas à pique, avec un double saut"
+assert "data-page='sy-legende'" in v.page_famille("majeure", s)
 print("ok")
