@@ -1752,7 +1752,7 @@ def avec_avis_html(texte):
     return h + "".join(f"<div style='margin-top:6px'>{colonne_avis_html(q, x)}</div>" for q, x in (("coach", coach), ("expert", expert)) if x)
 
 
-BANDE_HTML = "background:var(--bc-blanc);border-radius:6px;padding:4px 16px 12px"   # blanche sur la page crème ; gris pâle dans le PDF (build_pdf.BANDE)
+BANDE_HTML = "background:var(--bc-tapis-100);border-radius:6px;padding:4px 16px 12px"   # pâle sur la page blanche, comme le PDF (build_pdf.BANDE ; 2027-01-02)
 
 
 def page_analyse(d, a, repli, version, data=None, c=None, replis=None, retenir=lambda: None):

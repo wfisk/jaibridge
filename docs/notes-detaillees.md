@@ -1632,7 +1632,9 @@ Réglages went too far (the user, the same day). The left bar is the same in eve
   the web app on the bidding table »): dessin.grille_html(donneur=…) puts « (D) » after the dealer's name and the vulnerable names in bold red,
   as on the site's phone pages. The table's place names say both too; Analyse shows them round the hands, Modifier in its fields.
 - The page is the site's cream (--bc-tapis-50, the user, the same day); white: what is read or filled in (cards, frames, fields,
-  outlined buttons, BANDE_HTML) and the help (.page-blanche). The top bar stays white.
+  outlined buttons) and the help (.page-blanche). The top bar stays white.
+- Analyse is a white page too (.page-blanche, 2027-01-02, the user: « on a white background, maybe with some parts highlighted, just like the
+  pdf report »): the plan and the lead on a pale band (BANDE_HTML, tapis-100), as the PDF's grey one; the bars stay cream.
 - **Fichier › Créer un entraînement** (2026-12-28, the user: a page only for this, one level at a time, the themes in some order):
   onglet_fichier.page_entrainement, page « entrainement » of the Fichier tab. One level (`F.niveau_t`, etat « niveau »; the older
   list « niveaux » is only read once); the themes under donnes.GROUPES (Ouvrir et répondre, Autour de Sans-Atout, Manches et chelems,

@@ -90,7 +90,7 @@ def vue_analyse():
     versions = [v for v, a in (("Standard", std), ("Expert", exp)) if a and (a.get("donnes") or {}).get(n, {}).get("enc")]
     F.vue["attend_analyse"] = None if versions else (c, d["n"])   # rafraichir la redessine dès que le coach l'a analysée
     if not versions:                                      # les mains et les résultats, sans attendre le coach
-        with ui.column().classes("w-full gap-3").style(f"padding-right:{LARGEUR_PANNEAU}"):
+        with ui.column().classes("w-full gap-3 page-blanche").style(f"padding-right:{LARGEUR_PANNEAU}"):
             with ui.row().classes("w-full items-center gap-3 no-wrap rounded px-3 py-2").style("background:var(--bc-trefle-50)"):
                 ui.icon("insights", size="24px").style("color:var(--bc-trefle-700)")
                 if F.vue.get("sans_auto") == c or F.vue.get("auto_essai", (None,))[0] == c and not T.actif:   # arrêtée par vous, ou en panne
@@ -109,7 +109,7 @@ def vue_analyse():
         a = rapport.avec_texte_membres(a, exp["donnes"][n])   # ce que l'IA a écrit pour les membres, surligné, comme le
                                                         # rapport du développeur (l'utilisateur, 2026-12-13)
     repli = (std or {}).get("donnes", {}).get(n, {})   # l'expert reprend du programme ce qu'il n'écrit pas (cartes vues…)
-    with ui.column().classes("w-full gap-3").style(f"padding-right:{LARGEUR_PANNEAU}"):
+    with ui.column().classes("w-full gap-3 page-blanche").style(f"padding-right:{LARGEUR_PANNEAU}"):   # une page du rapport (2027-01-02)
         page_analyse(d, a, repli, F.vue["version"], data, c, F.replis, F.retenir_page)
     with F.panneau_droit():
         F.tete_donne(d)

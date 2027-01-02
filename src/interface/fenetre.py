@@ -15,7 +15,7 @@ def construire():
         for nom in m.NOMS: setattr(F, nom, getattr(m, nom))
     ui.colors(primary="#1f6b45")
     ui.add_css("body, .q-layout, .q-page, .q-page-container, .q-tab-panels, .q-tab-panel { background: var(--bc-tapis-50); } "   # la page : le
-               # crème du site (l'utilisateur, 2026-12-27) ; blanc, ce qu'on lit ou remplit (cartes, cadres, champs, boutons) et l'aide
+               # crème du site (l'utilisateur, 2026-12-27) ; blanc, ce qu'on lit ou remplit (cartes, cadres, champs, boutons), l'analyse d'une donne et l'aide
                "body:has(.page-blanche), body:has(.page-blanche) :is(.q-layout, .q-page, .q-page-container, .q-tab-panels, .q-tab-panel) { background: var(--bc-blanc); } "
                ".q-page .q-field--outlined .q-field__control, .q-page .q-btn--outline { background: var(--bc-blanc); } "
                # l'échelle du texte (palette.TEXTE, l'utilisateur, 2026-11-17) : 16 le texte et les boutons, 14 les listes, la
