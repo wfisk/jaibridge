@@ -1330,3 +1330,16 @@ du partenaire ; sinon retour à 3 dans sa couleur (à 4 sur 4♣ / 4♦). Bancs 
 - interventions sans saut seulement, réponse après le cue-bid, manche à 15+ HLD : −34 / −12 ;
 - manche à 14+ HLD : **−18 / −11** (35 et 20 séquences) : gardé, neutre, c'est le texte du SEF.
 Non écrit : la rencontre avec un fit mineur (1♣ – 1♦ – 2♠), la rencontre après un barrage du partenaire, le chelem.
+
+## 2027-01-02 : l'ouverture de 2SA en HL (SEF 2024 p. 35), vue sur une donne d'entraînement
+
+♠A4 ♥A8 ♦RV5 ♣ADVX86 (19 H, 21 HL) ouvrait de 2♣, puis 3♣, et finissait à 6SA avec 29 H. Le SEF ouvre de 2SA les mains
+régulières ou semi-régulières de 20–21 HL. Banc ciblé (seulement les donnes où une main sans courte, avec une couleur de cinq ou
+six cartes, a 20–23 HL), tirées dans 100 000 donnes (graines 21, 22) et 200 000 (23, 24) :
+- **gardé** : 6-3-2-2 avec une mineure sixième, 20–21 HL, avant le 2♣ : **+51 / +142 / +554 / +140** (1 180 séquences) ;
+- la même avec chaque doubleton gardé par l'As ou le Roi (idée de l'utilisateur) : +21 / +115 / +242 / +132 (516
+  séquences) ; les mains qu'elle écarte gagnent aussi à ouvrir de 2SA ;
+- la même avec les quatre couleurs arrêtées : −19 / +111 (graines 21, 22) ;
+- aussi les 5-4-2-2 avec une mineure cinquième, et 2♣ puis 2SA avec 22–23 HL : −115 / +230 ;
+- aussi les 5-3-3-2 comptées en HL : −68 / +300. Ces deux-là sont incertains : pas écrits.
+Une seule règle 2SA, pas deux : le partenaire ne doit pas savoir quelle sorte de main l'ouvreur a. Le SEF simplifié garde la sienne.

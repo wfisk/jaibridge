@@ -30,7 +30,8 @@ dans `ffb/` avant de s'y fier.
   Après leur intervention (SEF 2024 p. 30) : contre punitif, couleur nouvelle naturelle et forcing un tour, 3SA avec
   l'arrêt, la manche avec le fit (15+ HLD) ou dix atouts, le soutien reste un barrage ; après leur contre : la manche
   avec le fit, surcontre = main forte sans fit.
-- 2SA : 20–21 H, régulier
+- 2SA : 20–21 H, régulier ; aussi 20–21 HL en 6-3-2-2 avec une mineure sixième, 18–19 H (SEF 2024 p. 35 : 20–21 HL,
+  régulier ou semi-régulier) ; avec les huit levées mais six cartes seulement, pas de 2♣ (2♣ – 2♦ – 3♣ promet sept cartes)
 - 3♣ à 3♠ : barrage, sept cartes, 4–10 H ; 4♣ à 4♠ : huit cartes (ou 7-4), 5–10 H (SEF 2024)
 - En troisième position : ouverture légère dès 8 H avec la règle des 20, ou à 10 H avec neuf cartes dans les
   majeures. Un deux faible ou un barrage reste prioritaire.

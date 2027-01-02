@@ -20,3 +20,7 @@ bench allows it; a lesson stays here until then.
   by South, but the ♥D lead was in North's hand, so West declared (a pass was missing from the Bridgemate auction).
   When the lead is not in the hand on the declarer's left, or the declarer beats double dummy by many tricks, say in
   the comments that the result looks mis-entered, and do not draw lessons from that table.
+- 2027-01-02, deal 1: **the SEF 2SA opening counts HL, and takes a semi-regular hand** (20–21 HL; SEF 2024 p. 35): 19 H
+  with a six-card minor in a 6-3-2-2 (♣ADVX86) opens 2SA, not 1♣. Not 2♣ either, even with about eight playing tricks:
+  2♣ – 2♦ – 3♣ needs seven cards and 8½ tricks or more, 2♣ – 2♦ – 2SA needs 22–23 HL. Check that an opening has an
+  honest rebid before choosing it.

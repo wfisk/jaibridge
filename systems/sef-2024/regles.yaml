@@ -117,13 +117,15 @@ definitions:
 # ------------------------------------------------------------------ ouvertures
 ouverture:
   - 2K:  { si: "reg, H 24+ || HL 25+", montre: "forcing de manche", source: à confirmer, phrase: "Avec {H} points d'honneurs : 2♦, forcing de manche, la seule ouverture qui dise une main aussi forte" }
+  # SEF 2024 p. 35 : 2SA se compte en HL, main régulière ou semi-régulière : aussi la mineure 6e en 6-3-2-2 (18–19 H), avant
+  # le 2♣ (2♣ – 2♦ – 3♣ promet sept cartes). Les 5-3-3-2 et 5-4-2-2 comptés en HL : pas gagné (banc, 2027-01-02)
+  - 2SA: { si: "reg, H 20-21 || forme 6-3-2-2, N 6, HL 20-21", montre: "20–21 HL, régulier, parfois une mineure 6e", source: SEF 2024, phrase: ["Avec {H} points d'honneurs ({HL} en comptant la longueur) et une main régulière ou presque : 2SA, qui montre 20 ou 21 points", "Avec {H} points d'honneurs, {HL} avec la longueur, dans une main sans courte : l'ouverture de 2SA décrit tout d'un coup, 20 ou 21 points"] }
   - 2T:  { si: "reg, H 22-23 || irreg, HL 21-24", montre: "fort indéterminé", source: à confirmer, phrase: "Avec {H} points d'honneurs ({HL} en comptant la longueur), trop fort pour ouvrir au palier de 1 : 2♣, fort indéterminé ; la nature de la main viendra ensuite" }
   # SEF 2024 p. 32 : le 2♣ se compte aussi en levées de jeu : six cartes en majeure et 8 levées (2♥/2♠ ensuite), sept
   # très belles cartes et 8 levées en majeure, 9 en mineure (3 de la couleur ensuite), un bicolore majeur à trois
   # perdantes (3SA, 4♣, 4♦ ensuite). La mineure septième (9 levées) n'est pas ouverte de 2♣ : avec nos suites encore
   # sommaires sur 2♣ – 2♦ – 3♣/3♦, elle perdait (banc −19 / −23, 2026-12-20)
   - 2T:  { si: "irreg, H 14+, (P 7+, bonne P, levees 8+ || C 7+, bonne C, levees 8+ || C 5+, P 5+, levees 10+)", montre: "fort indéterminé : des levées de jeu", source: SEF 2024 }
-  - 2SA: { si: "reg, H 20-21", montre: "20–21 H, régulier", phrase: ["Avec {H} points d'honneurs et une main régulière : 2SA, qui montre 20 ou 21 points", "Avec une main régulière de {H} points d'honneurs : l'ouverture de 2SA décrit tout d'un coup, 20 ou 21 points"] }
   - 1SA: { si: "reg, H 15-17, M 4-", montre: "15–17 H, régulier", phrase: ["Avec {H} points d'honneurs et une main régulière sans majeure cinquième : 1SA, qui montre 15 à 17 points", "Avec une main régulière de {H} points d'honneurs : l'ouverture de 1SA décrit la force et la forme d'un seul coup (15 à 17 points)"] }
   - 1SA: { si: "H 15-16, forme 5-3-3-2, M 5", montre: "15–16 H, 5-3-3-2 avec la majeure 5e", phrase: "Avec {H} points d'honneurs et une majeure cinquième dans une main 5-3-3-2 : 1SA plutôt que la majeure, pour dire d'un coup la force et la forme (15 ou 16 points)" }
   - 1SA: { si: "H 15-16, forme 6-3-2-2, N 6", montre: "15–16 H, mineure 6e", phrase: "Avec {H} points d'honneurs et une mineure sixième dans une main 6-3-2-2 : 1SA, qui dit la force mieux que la mineure (15 ou 16 points)" }
@@ -155,6 +157,8 @@ ouverture:
   - exemples:
       - { main: "A765 AX43 A982 3", position: 1, attendu: 1K }     # donne 2 du 23/10
       - { main: "AR5 D84 RV7 A962", position: 1, attendu: 1SA }
+      - { main: "A4 A8 RV5 ADVX86", position: 3, attendu: 2SA }          # 19 H, 21 HL, 6-3-2-2 (SEF 2024 p. 35 ; l'utilisateur, 2027-01-02)
+      - { main: "A4 A8 R5 ADVX863", position: 3, attendu: 2T }          # sept trèfles : pas 2SA
       - { main: "RD7652 85 X42 V3", position: 1, attendu: 2P }
       - { main: "RD7652 85 X42 V3", position: 4, attendu: passe }
       - { main: "5 RX96543 R2 AD5", position: 4, attendu: 1C }             # donne 15 du 30/10 : 12 H, règle des 15 non remplie
