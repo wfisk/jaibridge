@@ -12,8 +12,11 @@ The code comes from earlier sessions: build on it rather than rewriting it.
 ## Running
 
 - Python 3 from `.venv/` (`.venv/bin/python -I -X utf8 …`; always `-I`, and `-X utf8` because Windows does not default to
-  UTF-8). This Mac's system Python is 3.9, so `.venv` pins `reportlab<4.3`; endplay (double-dummy solver) has no wheel
-  for 3.14. Recreate: `python3 -m venv .venv && .venv/bin/pip install "reportlab<4.3" pypdfium2 endplay ruamel.yaml`.
+  UTF-8). `.venv` runs on Python 3.12.15, the installers' python-build-standalone kept in `../jaibridge-web/.python`
+  (not 3.14: endplay, the double-dummy solver, has no wheel for it). The folder syncs through iCloud between two Macs
+  with different user names, so `.venv/bin/python3` is a relative link (`../../../jaibridge-web/.python/bin/python3`)
+  and pip runs as `.venv/bin/python -m pip`. Recreate: `../jaibridge-web/.python/bin/python3 -m venv .venv &&
+  .venv/bin/python -m pip install -r requirements.txt`, then remake that link with `ln -sfn`.
 - `./bridge-coach.sh` opens the app (NiceGUI in a pywebview window, `--navigateur` for a browser; port 8123,
   `BRIDGE_COACH_PORT` / `BRIDGE_COACH_DONNEES` for a second test instance started from the shell).
 - `./rapport.sh [file.bws] [--sans-analyse] [--avec-noms]`: the PDF report from the command line.

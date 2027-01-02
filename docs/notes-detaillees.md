@@ -1248,6 +1248,9 @@ Stayman's clubs, and after a minor texas it may be the relay suit: write the sui
                         Then 15 more (the user: « both groups »), each with `groupe: SEF` or `hors SEF`, shown in two lists;
                         all ticked by default (Contre mineure-majeure, SEF 2024 p. 77, too: its small bench loss does not outweigh SEF; the Cachalot is the one unticked). The card's
                         lines tied to an option (OPTION_ROBOTS) now show as écarts when the card says Non and the robots play it.
+                        2027-01-02: options_du_systeme keeps each parsed regles.yaml until its mtime changes
+                        (encheres._regles_yaml): ruamel 0.19 comes without its C module, a parse takes 2 s, and the page
+                        asked three times (Système, options_robots, Écarts fiche), 8 s before the window showed; now 0.9 s.
                         2024 and the user's summary win over it. Then the user dropped SEF's game-forcing 2♦: 2♣ = every
                         strong hand (22+ H balanced, 21+ HL unbalanced as in SEF), after 2♣ – 2♦ the level shows strength
                         (2SA 22–23, 3SA 24–25; a suit 22–23 passable, a jump 24–25 game-forcing, 4M 26–27), and 2♦ is a weak

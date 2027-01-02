@@ -50,6 +50,22 @@ def choisir_options(noms):
     with _VERROU: _SYSTEME.clear()
 
 
+_YAML_LU = {}
+
+
+def _regles_yaml(chemin):
+    """Le regles.yaml lu, gardé tant que le fichier ne change pas : le lire prend 2 secondes (ruamel sans son module
+    en C), et la page de l'application le demandait trois fois, 6 secondes avant d'apparaître."""
+    import os
+    cle = (chemin, os.path.getmtime(chemin))
+    if cle not in _YAML_LU:
+        from ruamel.yaml import YAML
+        with open(chemin, encoding="utf-8") as f: y = YAML(typ="safe").load(f)
+        for k in [k for k in _YAML_LU if k[0] == chemin]: del _YAML_LU[k]
+        _YAML_LU[cle] = y
+    return _YAML_LU[cle]
+
+
 def options_du_systeme(nom=None):
     """{nom de l'option: (ce qu'elle fait, jouée par défaut, groupe « SEF » ou « hors SEF »)} : les options du regles.yaml
     du système (et de sa base), dans l'ordre du fichier."""
@@ -57,9 +73,8 @@ def options_du_systeme(nom=None):
     racine = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     out, nom, coupees = {}, nom or systeme_actif(), set()
     try:
-        from ruamel.yaml import YAML
         while nom:                                       # le système, puis sa base : ce qu'il coupe n'est pas une option
-            y = YAML(typ="safe").load(open(os.path.join(racine, "systems", nom, "regles.yaml"), encoding="utf-8"))
+            y = _regles_yaml(os.path.join(racine, "systems", nom, "regles.yaml"))
             coupees |= {str(x).lower() for x in (y.get("sans") or [])}
             for k, v in (y.get("options") or {}).items():
                 v = v if isinstance(v, dict) else {"texte": v}
